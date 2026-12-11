@@ -66,3 +66,12 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 6: the turtle with LotS abilities, keeping the alternative mage upgrade as in VCMI;
   - tier 7 as in VCMI;
   - level 8 as in LotS.
+- Fairy town (Wróżkolandia, LotS "Fairy"):
+  - faction-wide ability as in LotS: Cure cast on any Fairy creature also resurrects with the same power;
+  - tier 1 as in VCMI, with the dragon icon (not the LotS icon);
+  - tier 2 as in VCMI;
+  - tier 3: both versions as alternatives - LotS Moon Elk and VCMI Moon/Sun Deer (Księżycowy/Słoneczny Jeleń); one of them uses the deer model from Sanctuary (Ostoja) so they look different;
+  - tiers 4-5 as in LotS;
+  - tier 6 as in VCMI;
+  - tier 7 as in LotS;
+  - level 8 = Latawica, working as in LotS.
