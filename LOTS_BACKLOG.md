@@ -36,4 +36,5 @@ Ideas from the user, with a first estimate: **mod** = can be done in the `legacy
 - Courtyard (Dwór): level 8 = LotS Tower 8th-level creature, Escaton's Crystal (LotS creature 267).
 - Kremlin (Gród): level 8 = Wolot (an existing creature, "already in Alchemia" per the user; find it in the installed mods).
 - Cradle (Kolebka): level 8 = Lord of the Stars (existing VCMI creature; find it in the installed mods).
-- Tartarus: level 8 = LotS Sea Dragon (Abyss 8th level in LotS, creature 513), renamed Ice Dragon. Open: what Abyss (Głębia) gets on level 8 instead.
+- Tartarus: level 8 = LotS Sea Dragon (Abyss 8th level in LotS, creature 513), renamed Ice Dragon, same stats and abilities, colours shifted to look icy.
+- Abyss (Głębia): level 8 = Deep Worm ("czerwie głębinowe", existing VCMI creature; find it in the installed mods).
