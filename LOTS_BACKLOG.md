@@ -121,8 +121,8 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 1 as now;
   - tier 2 as in LotS;
   - tiers 3-4 as now; Death Mark of the tier-4 upgrade must hit only the attacked unit (fixed 2026-12-12: its spell was mass at Expert level);
-  - tier 5 as now (to confirm);
-  - tier 6 as in LotS (to confirm: back to the LotS sphinx, i.e. drop the curse and Tomb Curator added earlier?);
+  - tier 5 as now;
+  - tier 6: the LotS sphinx (retaliation block, as in LotS) plus an alternative version working as now (curse on attack + Tomb Curator), recoloured so the two differ;
   - tier 7 as now;
   - level 8 as in LotS (Dark Lord, creature 512).
 - All mods active in the current launcher must work in the fork; inactive ones stay off (the fork uses the same user data folder and mod settings, so this holds automatically; check each new engine change against the preset).
