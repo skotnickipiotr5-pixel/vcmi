@@ -59,3 +59,10 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tiers 5-6 as in VCMI;
   - tier 7 as in LotS, but the sand fields it creates around itself last only 2 rounds;
   - level 8 = Deep Worm (see above).
+- Haven (Przystań, pirate town, not Cove):
+  - tier 1 as in VCMI (rat model);
+  - tier 2: LotS abilities on the rat-man model, plus an alternative upgrade "rat-man bombardier" (model already in VCMI);
+  - tiers 3-5 as in VCMI;
+  - tier 6: the turtle with LotS abilities, keeping the alternative mage upgrade as in VCMI;
+  - tier 7 as in VCMI;
+  - level 8 as in LotS.
