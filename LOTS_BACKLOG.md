@@ -46,3 +46,10 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 
 - Cathedral: tiers 1-3 as in VCMI; tiers 4-5 as in LotS; tier 6 as in VCMI; tier 7 as in VCMI plus an alternative upgrade that works like the LotS tier 7 (recoloured graphics); level 8 as in LotS.
 - Preserve: town 100% as in VCMI; level 8 as in LotS.
+- Ruins:
+  - tier 1 as in LotS, but its ability can be used only once per battle;
+  - tiers 2-3 as in LotS;
+  - tiers 4-5 as in VCMI (tier 5 has two creatures to choose from); the Peryton keeps its VCMI place but gets its LotS abilities;
+  - tier 6: one creature combining the LotS and VCMI abilities;
+  - tier 7: both the LotS and the VCMI version, as alternatives; the second one uses the model of the existing VCMI creature "Kamienni Władcy" (Stone Lords) so the two don't look the same;
+  - level 8 as in LotS.
