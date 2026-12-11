@@ -22,7 +22,7 @@
 #include "../../lib/GameLibrary.h"
 #include "../../lib/bonuses/Bonus.h"
 #include "../../lib/bonuses/BonusList.h"
-#include "../../lib/bonuses/Selector.h"
+#include "../../lib/bonuses/BonusSelector.h"
 #include "../../lib/callback/CCallback.h"
 #include "../../lib/filesystem/Filesystem.h"
 #include "../../lib/mapObjects/CGHeroInstance.h"
