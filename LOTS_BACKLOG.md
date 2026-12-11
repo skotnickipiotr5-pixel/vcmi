@@ -154,3 +154,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 6 as in VCMI;
   - tier 7 as in LotS;
   - level 8: left empty for now.
+- Forge 2000:
+  - creatures as in VCMI, except tier 5: the Jumpers ("skoczkowie") are removed from the town and replaced by the neutral creature "Daleki" (Daleks?) in its two versions (base + upgrade);
+  - level 8: a mechanical dragon named "Hydrauliczny smok" (Hydraulic Dragon); find the existing creature in the installed mods.
+  - Open: should the Jumpers stay in the game as neutrals?
