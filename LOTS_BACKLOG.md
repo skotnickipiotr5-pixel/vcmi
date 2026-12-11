@@ -133,3 +133,10 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tiers 2-7 as in VCMI;
   - plus an alternative level-7 dwelling (mutually exclusive) with the LotS tier 7 creatures;
   - level 8 as in LotS.
+- Grove (Gaj):
+  - tier 1 as in VCMI;
+  - tier 2 moved from LotS, with its LotS model;
+  - tiers 3-5 as in LotS;
+  - tier 6 as in VCMI, with its model;
+  - tier 7: a dragon on level 7 with LotS abilities (to clarify: which creature/model - the user mentioned the LotS 6th tier);
+  - level 8 as in LotS.
