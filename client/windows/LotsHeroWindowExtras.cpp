@@ -75,7 +75,9 @@ namespace
 
 bool LotsHeroWindow::isEnabled()
 {
-	return CResourceHandler::get()->existsResource(ImagePath::builtin("lotsHeroWindow/background"));
+	static const ImagePath image = ImagePath::builtin("lotsHeroWindow/background");
+	return CResourceHandler::get()->existsResource(image.addPrefix("DATA/"))
+		|| CResourceHandler::get()->existsResource(image.addPrefix("SPRITES/"));
 }
 
 bool LotsHeroWindow::classSystemPresent()
