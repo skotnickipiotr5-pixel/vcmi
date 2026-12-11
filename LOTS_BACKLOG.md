@@ -32,3 +32,4 @@ Ideas from the user, with a first estimate: **mod** = can be done in the `legacy
 - Stronghold: cyclops (5 versions) and couatls (2) both on level 6, mutually exclusive; level 8 freed for the LotS 8th-level creature.
 - Tower: titans and drake golems both on level 7, mutually exclusive; level 8 = LotS Titan (Lord of Titans?) from Tartarus.
 - Fortress: level 5 gorgons or trolls (mutually exclusive), level 6 wyverns, level 7 hydras, level 8 LotS creature.
+- 8th-level dwelling uses the town's grail graphic. The real Grail can still be built in every town with all its effects; it just adds no second picture (both buildings share the same town-screen image).
