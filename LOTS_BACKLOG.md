@@ -23,3 +23,12 @@ Ideas from the user, with a first estimate: **mod** = can be done in the `legacy
 | 15 | Resource silo gives the resource needed by the town's level 7 (exceptions like Tower) | mod | Town building config (`town-tweaks`). |
 | 16 | Keep VCMI's AI | – | Nothing to change. |
 | 17 | Witch Hut teaches a new skill every month | mod | Rewardable object reset period. To check. |
+
+## Towns: user's detailed guidelines (2026-12-11)
+
+- Castle, Rampart: exactly as in VCMI, plus the 8th-level dwelling with the LotS 8th-level creature.
+- Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conflux: base town plus the 8th-level dwelling (user to confirm: VCMI or LotS version of the town).
+- Up to 8 creatures per level (engine change done: `DWELL_LVL_n_UP6/UP7`).
+- Stronghold: cyclops (5 versions) and couatls (2) both on level 6, mutually exclusive; level 8 freed for the LotS 8th-level creature.
+- Tower: titans and drake golems both on level 7, mutually exclusive; level 8 = LotS Titan (Lord of Titans?) from Tartarus.
+- Fortress: level 5 gorgons or trolls (mutually exclusive), level 6 wyverns, level 7 hydras, level 8 LotS creature.
