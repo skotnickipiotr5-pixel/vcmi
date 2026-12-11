@@ -34,3 +34,4 @@ Ideas from the user, with a first estimate: **mod** = can be done in the `legacy
 - Fortress: level 5 gorgons or trolls (mutually exclusive), level 6 wyverns, level 7 hydras, level 8 LotS creature.
 - 8th-level dwelling uses the town's grail graphic. The real Grail can still be built in every town with all its effects; it just adds no second picture (both buildings share the same town-screen image).
 - Courtyard (Dwór): level 8 = LotS Tower 8th-level creature, Escaton's Crystal (LotS creature 267).
+- Kremlin (Gród): level 8 = Wolot (an existing creature, "already in Alchemia" per the user; find it in the installed mods).
