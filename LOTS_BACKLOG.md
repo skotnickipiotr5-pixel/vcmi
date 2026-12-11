@@ -159,3 +159,4 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - level 8: a mechanical dragon named "Hydrauliczny smok" (Hydraulic Dragon); find the existing creature in the installed mods.
   - the Jumpers are removed from the game entirely;
   - the Hydraulic Dragon already exists in one of the installed mods (it was in another town/version before); move it to level 8 of Forge 2000.
+- If a town's hall has no free slot for the 8th-level dwelling, tell the user before changing anything (the user decides what to move, as with Inferno's Cages).
