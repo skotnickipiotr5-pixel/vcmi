@@ -38,3 +38,4 @@ Ideas from the user, with a first estimate: **mod** = can be done in the `legacy
 - Cradle (Kolebka): level 8 = Lord of the Stars (existing VCMI creature; find it in the installed mods).
 - Tartarus: level 8 = LotS Sea Dragon (Abyss 8th level in LotS, creature 513), renamed Ice Dragon, same stats and abilities, colours shifted to look icy.
 - Abyss (Głębia): level 8 = Deep Worm ("czerwie głębinowe", existing VCMI creature; find it in the installed mods).
+- Sanctuary (Ostoja): remove the third versions (second upgrades) of its creatures; keep only base + upgraded. Level 8 as in LotS.
