@@ -157,4 +157,5 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - Forge 2000:
   - creatures as in VCMI, except tier 5: the Jumpers ("skoczkowie") are removed from the town and replaced by the neutral creature "Daleki" (Daleks?) in its two versions (base + upgrade);
   - level 8: a mechanical dragon named "Hydrauliczny smok" (Hydraulic Dragon); find the existing creature in the installed mods.
-  - Open: should the Jumpers stay in the game as neutrals?
+  - the Jumpers are removed from the game entirely;
+  - the Hydraulic Dragon already exists in one of the installed mods (it was in another town/version before); move it to level 8 of Forge 2000.
