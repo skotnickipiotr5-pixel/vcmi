@@ -36,7 +36,7 @@ Ideas from the user, with a first estimate: **mod** = can be done in the `legacy
 - Courtyard (Dwór): level 8 = LotS Tower 8th-level creature, Escaton's Crystal (LotS creature 267).
 - Kremlin (Gród): level 8 = Wolot (an existing creature, "already in Alchemia" per the user; find it in the installed mods).
 - Cradle (Kolebka): level 8 = Lord of the Stars (existing VCMI creature; find it in the installed mods).
-- Tartarus: level 8 = LotS Sea Dragon (Abyss 8th level in LotS, creature 513), renamed Ice Dragon, same stats and abilities, colours shifted to look icy.
+- Glacier (Lodowiec): level 8 = LotS Sea Dragon (Abyss 8th level in LotS, creature 513), renamed Ice Dragon, same stats and abilities, colours shifted to look icy. (Moved here from Tartarus by the user.)
 - Abyss (Głębia): level 8 = Deep Worm ("czerwie głębinowe", existing VCMI creature; find it in the installed mods).
 - Sanctuary (Ostoja): remove the third versions (second upgrades) of its creatures; keep only base + upgraded. The third versions stay in the game as neutral creatures. Level 8 as in LotS.
 
@@ -92,3 +92,12 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 6 as in VCMI, plus an alternative dwelling (mutually exclusive) that gives the LotS tier 6 creatures with their own LotS model;
   - tier 7 as in VCMI;
   - level 8 as in LotS.
+- Tartarus:
+  - tier 1 as in LotS, abilities and model;
+  - tier 2: both versions as alternative dwellings - aurochs ("uroksy") or ice golems;
+  - tier 3 as in LotS, but its ability works once per battle and only if the stack has at least 10 creatures;
+  - tier 4 as in VCMI;
+  - tier 5 as in LotS, abilities and model;
+  - tiers 6 and 7 use the models of VCMI's tiers 5 and 6 (moved up one level);
+  - level 8 = "lodowi baronowie" (Ice Barons, model of VCMI's tier 7);
+  - stats and abilities of tiers 6-8 still to be discussed.
