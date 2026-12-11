@@ -645,7 +645,7 @@ jobs:
     - name: Extract Artifact
       run: |
         mkdir artifact/extracted
-        unzip "artifact/${{ env.VCMI_PACKAGE_FILE_NAME }}.zip" -d artifact/extracted
+        7z x "artifact/${{ env.VCMI_PACKAGE_FILE_NAME }}.zip" -oartifact/extracted
 
     - name: Ensure Inno Setup is installed
       run: |
