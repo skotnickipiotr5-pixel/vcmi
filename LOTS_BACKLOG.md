@@ -18,7 +18,8 @@ Ideas from the user, with a first estimate: **mod** = can be done in the `legacy
 | 11 | Artifacts exactly as in LotS, with set bonuses | mod + engine | Check what VCMI combined artifacts can do for partial sets. |
 | 12 | LotS spells missing in VCMI | mostly mod | Some effects may need engine. |
 | 13 | All LotS creature abilities; towns mix VCMI and LotS units | engine, per ability | User will give the per-town list later. |
-| 14 | 8th-level dwelling in every town, built in a grail-like slot | mod, maybe engine | Check VCMI support for creature level 8 in towns. |
+| 14 | 8th-level dwelling in every town, built in a grail-like slot | mod, maybe engine | Same cost everywhere: 50 000 gold, 60 wood, 60 ore, 30 of each rare resource. One creature, no upgrade. Creatures: as in LotS for Castle, Rampart, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conflux, Cathedral, Preserve (VCMI town kept, LotS 8th level), Sanctuary (Ostoja), Death Valley, Asylum, Haven, Crypt, Abyss, Ruins, Cetatea, Pavilion, Fairy town (Latawica, abilities as in LotS). Tower: Titan (from LotS Tartarus). Inferno: Cages move into the Kennels upgrade chain (after Cerberi) to free a slot. Check VCMI support for creature level 8 in towns. |
+| 18 | Every LotS town building ability available in VCMI, so towns can mix LotS and VCMI buildings | mod + engine | Per town list to come from the user. |
 | 15 | Resource silo gives the resource needed by the town's level 7 (exceptions like Tower) | mod | Town building config (`town-tweaks`). |
 | 16 | Keep VCMI's AI | – | Nothing to change. |
 | 17 | Witch Hut teaches a new skill every month | mod | Rewardable object reset period. To check. |
