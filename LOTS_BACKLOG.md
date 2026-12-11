@@ -53,3 +53,9 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 6: one creature combining the LotS and VCMI abilities;
   - tier 7: both the LotS and the VCMI version, as alternatives; the second one uses the model of the existing VCMI creature "Kamienni Władcy" (Stone Lords) so the two don't look the same;
   - level 8 as in LotS.
+- Abyss (Głębia):
+  - tier 1 as in VCMI, but its ability chance drops to 5%;
+  - tiers 2-4 as in LotS;
+  - tiers 5-6 as in VCMI;
+  - tier 7 as in LotS, but the sand fields it creates around itself last only 2 rounds;
+  - level 8 = Deep Worm (see above).
