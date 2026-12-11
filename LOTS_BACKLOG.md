@@ -42,7 +42,7 @@ Ideas from the user, with a first estimate: **mod** = can be done in the `legacy
 
 ## Creatures per tier in other towns (user, 2026-12-11)
 
-Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conflux and Cove keep their VCMI creatures unchanged (only the level-8 additions and tier moves noted above). Open: does Cove get a level-8 dwelling, and which creature?
+Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conflux and Cove keep their VCMI creatures unchanged (only the level-8 additions and tier moves noted above). Cove: level 8 = LotS Evil Sorceress (creature 509), unchanged from LotS.
 
 - Cathedral: tiers 1-3 as in VCMI; tiers 4-5 as in LotS; tier 6 as in VCMI; tier 7 as in VCMI plus an alternative upgrade that works like the LotS tier 7 (recoloured graphics); level 8 as in LotS.
 - Preserve: town 100% as in VCMI; level 8 as in LotS.
