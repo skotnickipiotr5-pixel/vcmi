@@ -127,3 +127,9 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - level 8 as in LotS (Dark Lord, creature 512).
 - All mods active in the current launcher must work in the fork; inactive ones stay off (the fork uses the same user data folder and mod settings, so this holds automatically; check each new engine change against the preset).
 - Heroes-o-pedia: add a full section on the advanced classes (what each class does, how it is reached, its abilities).
+- Bleeding (all creatures with any bleed, light or heavy, from any mod): damage works by the LotS rules. Need the exact LotS formula; likely engine.
+- Kasztel (Bastion/Kasztel, Polish name "Kasztel"; check which mod):
+  - tier 1 as in LotS;
+  - tiers 2-7 as in VCMI;
+  - plus an alternative level-7 dwelling (mutually exclusive) with the LotS tier 7 creatures;
+  - level 8 as in LotS.
