@@ -138,5 +138,5 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 2 moved from LotS, with its LotS model;
   - tiers 3-5 as in LotS;
   - tier 6 as in VCMI, with its model;
-  - tier 7: a dragon on level 7 with LotS abilities (to clarify: which creature/model - the user mentioned the LotS 6th tier);
+  - tier 7: the crystal dragon (level 7 in VCMI, level 6 in LotS) stays on level 7 with its VCMI model, but gets its LotS abilities;
   - level 8 as in LotS.
