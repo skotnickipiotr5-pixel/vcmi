@@ -108,3 +108,12 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 6: two alternatives, one as in LotS, one as in VCMI;
   - tier 7: two alternatives, one as in LotS, one as in VCMI;
   - level 8 = the LotS dragon of this town.
+- Asylum (Azyl):
+  - every creature of the faction: morale always neutral and immune to mind spells;
+  - tiers 1-2 as in VCMI;
+  - tier 3 as in LotS (same model);
+  - tier 4 as in LotS, but leaving a clone after moving works at most 2 times per battle;
+  - tier 5 as in VCMI;
+  - tier 6 as in LotS, plus the spell "Oko grozy" (eye of terror, from the VCMI version); its damage may be lowered later;
+  - tier 7 as in LotS;
+  - level 8 as in LotS.
