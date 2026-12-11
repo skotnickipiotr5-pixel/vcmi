@@ -125,3 +125,5 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 6 as in LotS (to confirm: back to the LotS sphinx, i.e. drop the curse and Tomb Curator added earlier?);
   - tier 7 as now;
   - level 8 as in LotS (Dark Lord, creature 512).
+- All mods active in the current launcher must work in the fork; inactive ones stay off (the fork uses the same user data folder and mod settings, so this holds automatically; check each new engine change against the preset).
+- Heroes-o-pedia: add a full section on the advanced classes (what each class does, how it is reached, its abilities).
