@@ -142,7 +142,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - level 8 as in LotS.
 - Sanctuary (Ostoja) creatures:
   - tiers 1-2 as in VCMI;
-  - tiers 3 and 4 swap places to match LotS (LotS: tier 3 "Maid Soldiers" = VCMI's club-wielding bears, tier 4 Martial Artists = VCMI's cultivators): new tier 3 works as in LotS, new tier 4 works as in VCMI (to confirm);
+  - tiers 3 and 4 swap places to match LotS (LotS: tier 3 "Maid Soldiers" = VCMI's club-wielding bears, tier 4 Martial Artists = VCMI's cultivators): new tier 3 works as in LotS, new tier 4 (cultivators) keeps its own VCMI abilities;
   - tier 5 as in LotS, with the LotS model;
-  - tiers 6-7 with LotS models (to confirm: LotS abilities too?);
+  - tiers 6-7 as in LotS, abilities and models;
   - level 8 as in LotS; third versions become neutral (see above).
