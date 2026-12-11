@@ -8,6 +8,7 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 |---|---|---|---|
 | CI builds only Windows x64 on `lots-*` branches | `.github/workflows/github.yml` | – | Re-apply by hand if the workflow changes. |
 | LotS hero screen layout | `client/windows/CHeroWindow.*`, `client/windows/LotsHeroWindowExtras.*`, `client/widgets/MiscWidgets.*` (flag `showValueLabel`), `Mods/vcmi/Content/config/translations/lots/*`, `Mods/vcmi/mod.json` | `legacy-of-the-silence` mod, sub-mod `interface` (supplies `lotsHeroWindow/background`, `bonusTable`, `classTable`) | Active only when the image `lotsHeroWindow/background` exists, otherwise the stock window is shown. Reads class points from the hidden `lotsClassWarrior/Mage/Adventurer` counters and class texts from the class luck markers of the advanced-classes mod. |
+| Up to 8 creatures per town level (was 6) | `lib/constants/EntityIdentifiers.h` | `town-tweaks` (Stronghold cyclops + couatls on level 6, Tower titan + drake golem on level 7) | New dwelling building ids: `DWELL_LVL_n_UP6` = 999+n, `DWELL_LVL_n_UP7` = 1009+n (n = 1..8). A town must define every dwelling id of a level up to the last one used. |
 
 ## LotS hero screen
 
