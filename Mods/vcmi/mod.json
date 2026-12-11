@@ -125,7 +125,8 @@
 	"polish" : {
 		"skipValidation" : true,
 		"translations" : [
-			"config/translations/polish.json"
+			"config/translations/polish.json",
+			"config/translations/lots/polish.json"
 		]
 	},
 
@@ -193,7 +194,8 @@
 	},
 
 	"translations" : [
-		"config/translations/english.json"
+		"config/translations/english.json",
+		"config/translations/lots/english.json"
 	],
 
 	"templates" : [

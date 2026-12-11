@@ -1,0 +1,20 @@
+# Legacy of the Silence fork: list of changes
+
+This fork of VCMI adds Legacy of the Silence (LotS) features that a mod cannot add on its own.
+Every change is a separate commit, so it can be moved onto a new VCMI release one at a time.
+Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the-silence` mod, not here.
+
+| Change | Files | Used by | Notes for updating |
+|---|---|---|---|
+| CI builds only Windows x64 on `lots-*` branches | `.github/workflows/github.yml` | – | Re-apply by hand if the workflow changes. |
+| LotS hero screen layout | `client/windows/CHeroWindow.*`, `client/windows/LotsHeroWindowExtras.*`, `client/widgets/MiscWidgets.*` (flag `showValueLabel`), `Mods/vcmi/Content/config/translations/lots/*`, `Mods/vcmi/mod.json` | `legacy-of-the-silence` mod, sub-mod `interface` (supplies `lotsHeroWindow/background`, `bonusTable`, `classTable`) | Active only when the image `lotsHeroWindow/background` exists, otherwise the stock window is shown. Reads class points from the hidden `lotsClassWarrior/Mage/Adventurer` counters and class texts from the class luck markers of the advanced-classes mod. |
+
+## LotS hero screen
+
+- Specialty icon right of the name; no specialty/experience boxes.
+- Row of six boxes: attack, defense, power, knowledge, morale, luck (value under each).
+- Spell points with the orb icon.
+- Three icons: experience and level (click), bonus table (left click: window, right click: popup),
+  class (left click: current class, right click: class points table).
+- Ten secondary skill slots, scroll bar when the hero knows more.
+- No commander button; the five misc artifact slots are placed in the LotS grid.

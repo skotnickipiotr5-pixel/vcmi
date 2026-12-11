@@ -255,6 +255,7 @@ class MoraleLuckBox : public LRClickableAreaWTextComp
 public:
 	bool morale; //true if morale, false if luck
 	bool small;
+	bool showValueLabel = true; // LotS hero window draws the value itself
 
 	void set(const AFactionMember *node);
 
