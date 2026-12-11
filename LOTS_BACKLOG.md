@@ -1,0 +1,24 @@
+# Legacy of the Silence fork: wish list
+
+Ideas from the user, with a first estimate: **mod** = can be done in the `legacy-of-the-silence` mod (JSON/graphics),
+**engine** = needs a change in this fork. Done items move to `LOTS_CHANGES.md`.
+
+| # | Idea | Estimate | Notes |
+|---|---|---|---|
+| 1 | LotS hero screen | engine + mod | In progress (see LOTS_CHANGES.md). |
+| 2 | Morale and luck from -5 to +5, 5% per point (bad luck too) | mod | Done in sub-mod `game-rules` (`settings.combat`, dice 20, chances 1..5). |
+| 3 | First Aid at Expert: First Aid Tent also raises killed creatures permanently (HoMM5 style) | mod, maybe engine | VCMI's tent casts the `firstAid` spell; its Expert level can probably use heal level `resurrect` + `permanent`. To check. |
+| 4 | Keep VCMI's pre-game town/hero selection | – | Nothing to change. |
+| 5 | LotS "Quick Combat Battle Options" (quick battle with or without magic) | engine | Need the exact LotS options. |
+| 6 | Scouting as in LotS (random joiners, found resources, strong random enemies) | engine | Needs exact LotS rules (chances, values). |
+| 7 | Estates as in LotS (extra loot after each won battle) | engine | Needs exact LotS rules. |
+| 8 | All LotS adventure map buildings (e.g. Palace of Dreams) | mostly mod | VCMI rewardable objects + LotS graphics; some may need engine features. |
+| 9 | War banners for creatures with selectable bonuses, expensive | engine (choice UI) or mod (fixed banners) | VCMI already has creature artifacts. |
+| 10 | Advanced classes exactly as in LotS | engine, per ability | Stand-ins listed in `work/classes/class_abilities.md` of the mod tools. |
+| 11 | Artifacts exactly as in LotS, with set bonuses | mod + engine | Check what VCMI combined artifacts can do for partial sets. |
+| 12 | LotS spells missing in VCMI | mostly mod | Some effects may need engine. |
+| 13 | All LotS creature abilities; towns mix VCMI and LotS units | engine, per ability | User will give the per-town list later. |
+| 14 | 8th-level dwelling in every town, built in a grail-like slot | mod, maybe engine | Check VCMI support for creature level 8 in towns. |
+| 15 | Resource silo gives the resource needed by the town's level 7 (exceptions like Tower) | mod | Town building config (`town-tweaks`). |
+| 16 | Keep VCMI's AI | – | Nothing to change. |
+| 17 | Witch Hut teaches a new skill every month | mod | Rewardable object reset period. To check. |
