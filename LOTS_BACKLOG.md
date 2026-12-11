@@ -75,3 +75,11 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 6 as in VCMI;
   - tier 7 as in LotS;
   - level 8 = Latawica, working as in LotS.
+- Pavilion:
+  - tiers 1-2 as in LotS;
+  - tier 3 as in VCMI;
+  - tier 4 as in LotS;
+  - tier 5 as in LotS, but its "ignores defense" ability is replaced by the ability of the VCMI version;
+  - tier 6 as in LotS;
+  - tier 7: both the VCMI and the LotS version as alternatives; the alternative upgrade uses the extra VCMI model "Anubiańscy Mistrzowie Ostrzy" (Anubian Blade Masters);
+  - level 8 as in LotS.
