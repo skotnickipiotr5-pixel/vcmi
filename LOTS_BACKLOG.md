@@ -83,3 +83,12 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 6 as in LotS;
   - tier 7: both the VCMI and the LotS version as alternatives; the alternative upgrade uses the extra VCMI model "Anubiańscy Mistrzowie Ostrzy" (Anubian Blade Masters);
   - level 8 as in LotS.
+- Forge? "Warownia" (dwarf town; check VCMI name):
+  - tier 1 as in LotS;
+  - tier 2 as in VCMI;
+  - tier 3 as in LotS;
+  - tier 4 as in VCMI;
+  - tier 5 as in LotS, plus 100% immunity to fire spells;
+  - tier 6 as in VCMI, plus an alternative dwelling (mutually exclusive) that gives the LotS tier 6 creatures with their own LotS model;
+  - tier 7 as in VCMI;
+  - level 8 as in LotS.
