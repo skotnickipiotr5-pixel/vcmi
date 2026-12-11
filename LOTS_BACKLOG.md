@@ -146,3 +146,11 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 5 as in LotS, with the LotS model;
   - tiers 6-7 as in LotS, abilities and models;
   - level 8 as in LotS; third versions become neutral (see above).
+- Forge ("Porcz"; the plain Forge, not Forge 2000):
+  - every creature except tier 1 is non-living;
+  - tier 1 as in VCMI plus new ability "Great Shield": the unit and adjacent allies take 30% less ranged damage (adjacent aura: needs a working adjacency limiter, engine);
+  - tiers 2-4 as in VCMI; the upgraded Biomutant gets the LotS repair ability;
+  - tier 5 as in LotS;
+  - tier 6 as in VCMI;
+  - tier 7 as in LotS;
+  - level 8: left empty for now.
