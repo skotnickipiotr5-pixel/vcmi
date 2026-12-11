@@ -117,3 +117,11 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 6 as in LotS, plus the spell "Oko grozy" (eye of terror, from the VCMI version); its damage may be lowered later;
   - tier 7 as in LotS;
   - level 8 as in LotS.
+- Crypt ("as in VCMI" = as in our current port):
+  - tier 1 as now;
+  - tier 2 as in LotS;
+  - tiers 3-4 as now; Death Mark of the tier-4 upgrade must hit only the attacked unit (fixed 2026-12-12: its spell was mass at Expert level);
+  - tier 5 as now (to confirm);
+  - tier 6 as in LotS (to confirm: back to the LotS sphinx, i.e. drop the curse and Tomb Curator added earlier?);
+  - tier 7 as now;
+  - level 8 as in LotS (Dark Lord, creature 512).
