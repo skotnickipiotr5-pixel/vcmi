@@ -14,6 +14,7 @@
 #include "../GameInstance.h"
 #include "../gui/Shortcut.h"
 #include "../widgets/Buttons.h"
+#include "../widgets/CComponentHolder.h"
 #include "../widgets/Images.h"
 #include "../widgets/Slider.h"
 #include "../widgets/TextControls.h"
@@ -191,7 +192,6 @@ LotsClassTableWindow::LotsClassTableWindow(const CGHeroInstance * h, bool popup)
 	auto points = LotsHeroWindow::classPoints(h);
 
 	// skill -> points per pool at Basic level, grouped by the dominant pool (ties go to Warrior)
-	std::array<std::vector<std::pair<std::string, std::string>>, 3> groups;
 	if(counters[0] != SpellID::NONE)
 	{
 		for(const auto & skill : LIBRARY->skillh->objects)
@@ -214,28 +214,28 @@ LotsClassTableWindow::LotsClassTableWindow(const CGHeroInstance * h, bool popup)
 				if(p[i] > p[dominant])
 					dominant = i;
 			std::string values = boost::str(boost::format("%s %d  %s %d  %s %d") % tr("short.Warrior") % p[0] % tr("short.Mage") % p[1] % tr("short.Adventurer") % p[2]);
-			std::string name = skill->getNameTranslated();
-			if(h->getSecSkillLevel(skill->getId()) > 0)
-				name = "{" + name + "}";
-			groups[dominant].emplace_back(name, values);
+			entries[dominant].push_back({skill->getId(), skill->getNameTranslated(), values, h->getSecSkillLevel(skill->getId()) > 0});
 		}
 	}
 
 	for(int i = 0; i < 3; ++i)
 	{
-		std::sort(groups[i].begin(), groups[i].end());
+		std::sort(entries[i].begin(), entries[i].end(), [](const Entry & a, const Entry & b){ return a.name < b.name; });
 		std::string header = tr("pool." + poolKeys[i]);
 		if(!points.empty())
 			header += ": " + std::to_string(points[i]);
 		headers.push_back(std::make_shared<CLabel>(20 + 245 * i + 115, 60, FONT_MEDIUM, ETextAlignment::CENTER, Colors::YELLOW, header));
 
-		std::string text;
-		for(const auto & entry : groups[i])
-			text += entry.first + "\n    " + entry.second + "\n";
-		if(text.empty())
-			text = tr("noClassMod");
-		columns.push_back(std::make_shared<CTextBox>(text, Rect(20 + 245 * i, 80, 235, 380), CSlider::BLUE, FONT_SMALL));
+		int count = static_cast<int>(entries[i].size());
+		if(count > visibleRows)
+		{
+			sliders[i] = std::make_shared<CSlider>(Point(20 + 245 * i + 218, 80), visibleRows * 42, [this, i](int to){ showColumn(i, to); }, visibleRows, count, 0, Orientation::VERTICAL, CSlider::BLUE);
+			sliders[i]->setScrollBounds(Rect(-218, 0, 236, visibleRows * 42));
+		}
+		showColumn(i, 0);
 	}
+	if(counters[0] == SpellID::NONE)
+		noData = std::make_shared<CLabel>(pos.w / 2, 240, FONT_SMALL, ETextAlignment::CENTER, Colors::WHITE, tr("noClassMod"));
 
 	footer = std::make_shared<CTextBox>(tr("classTableFooter"), Rect(20, 465, popup ? 720 : 620, 60), 0, FONT_SMALL, ETextAlignment::CENTER);
 
@@ -243,4 +243,21 @@ LotsClassTableWindow::LotsClassTableWindow(const CGHeroInstance * h, bool popup)
 		ok = std::make_shared<CButton>(Point(pos.w - 90, pos.h - 50), AnimationPath::builtin("IOKAY.DEF"), CButton::tooltip(), [this](){ close(); }, EShortcut::GLOBAL_ACCEPT);
 
 	center();
+}
+
+void LotsClassTableWindow::showColumn(int column, int firstRow)
+{
+	OBJECT_CONSTRUCTION;
+	rows[column].clear();
+	const auto & list = entries[column];
+	for(int r = 0; r < visibleRows && firstRow + r < static_cast<int>(list.size()); ++r)
+	{
+		const Entry & e = list[firstRow + r];
+		int x = 20 + 245 * column;
+		int y = 80 + 42 * r;
+		rows[column].push_back(std::make_shared<CSecSkillPlace>(Point(x, y + 4), CSecSkillPlace::ImageSize::SMALL, e.skill, 1));
+		rows[column].push_back(std::make_shared<CLabel>(x + 38, y + 4, FONT_SMALL, ETextAlignment::TOPLEFT, e.known ? Colors::YELLOW : Colors::WHITE, e.name, 175));
+		rows[column].push_back(std::make_shared<CLabel>(x + 38, y + 22, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::WHITE, e.points, 175));
+	}
+	redraw();
 }
