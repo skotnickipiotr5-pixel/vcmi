@@ -44,7 +44,7 @@ Ideas from the user, with a first estimate: **mod** = can be done in the `legacy
 
 Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conflux and Cove keep their VCMI creatures unchanged (only the level-8 additions and tier moves noted above). Cove: level 8 = LotS Evil Sorceress (creature 509), unchanged from LotS.
 
-- Cathedral: tiers 1-3 as in VCMI; tiers 4-5 as in LotS; tier 6 as in VCMI; tier 7 as in VCMI plus an alternative upgrade that works like the LotS tier 7 (recoloured graphics); level 8 as in LotS.
+- Cathedral (done 2026-12-12, level8 `cathedral` sub, TOWN_LINEUPS in the build script: Couatls/Sextons with LotS stats and abilities, Wrathful Chastener = LotS Chastener as an exclusive alternative upgrade, building dwellingUp2Lvl7): tiers 1-3 as in VCMI; tiers 4-5 as in LotS; tier 6 as in VCMI; tier 7 as in VCMI plus an alternative upgrade that works like the LotS tier 7 (recoloured graphics); level 8 as in LotS.
 - Preserve: town 100% as in VCMI; level 8 as in LotS.
 - Ruins:
   - tier 1 as in LotS, but its ability can be used only once per battle;
