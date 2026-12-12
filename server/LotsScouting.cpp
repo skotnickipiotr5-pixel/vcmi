@@ -17,6 +17,7 @@
 #include "../lib/entities/artifact/EArtifactClass.h"
 #include "../lib/gameState/CGameState.h"
 #include "../lib/mapObjects/CGHeroInstance.h"
+#include "../lib/mapping/TerrainTile.h"
 #include "../lib/networkPacks/PacksForClient.h"
 #include "../lib/networkPacks/StackLocation.h"
 #include "../lib/spells/CSpellHandler.h"
@@ -53,6 +54,12 @@ void CGameHandler::lotsScoutingStep(const CGHeroInstance * h)
 	if(level <= 0)
 		return;
 	level = std::min(level, 3);
+
+	// no events while flying or walking on water over water, mountains or other obstacles:
+	// a dialog there would stop the hero on a tile it cannot stand on
+	const TerrainTile * tile = gameInfo().getTile(h->visitablePos());
+	if(!tile || tile->blocked() || (tile->isWater() ? !h->inBoat() : !tile->entrableTerrain(true, false)))
+		return;
 
 	auto & rand = getRandomGenerator();
 	int maxEvent = 17;
