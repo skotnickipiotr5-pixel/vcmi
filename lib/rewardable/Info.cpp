@@ -22,6 +22,7 @@
 #include "../mapObjects/IObjectInterface.h"
 #include "../modding/IdentifierStorage.h"
 #include "../texts/CGeneralTextHandler.h"
+#include "../CSkillHandler.h"
 #include "../entities/ResourceTypeHandler.h"
 
 #include <vstd/RNG.h>
@@ -103,6 +104,7 @@ void Rewardable::Info::init(const JsonNode & objectConfig, const std::string & o
 	}
 
 	loadString(parameters["onSelectMessage"], TextIdentifier(objectName, "onSelect"));
+	loadString(parameters["lotsForgetSkill"]["message"], TextIdentifier(objectName, "lotsForgetSkill"));
 	loadString(parameters["description"], TextIdentifier(objectName, "description"));
 	loadString(parameters["notVisitedTooltip"], TextIdentifier(objectName, "notVisitedText"));
 	loadString(parameters["visitedTooltip"], TextIdentifier(objectName, "visitedTooltip"));
@@ -441,6 +443,22 @@ void Rewardable::Info::configureObject(Rewardable::Configuration & object, IGame
 	configureVariables(object, gameRandomizer, cb, parameters["variables"]);
 
 	configureRewards(object, gameRandomizer, cb, parameters["rewards"], Rewardable::EEventType::EVENT_FIRST_VISIT, "rewards");
+	if(!parameters["lotsForgetSkill"].isNull())
+	{
+		// LotS (Torture Room): one option per secondary skill, offered only if the hero has that skill
+		const JsonNode & forget = parameters["lotsForgetSkill"];
+		for(const auto & skill : LIBRARY->skillh->objects)
+		{
+			if(!skill)
+				continue;
+			Rewardable::VisitInfo info;
+			info.limiter.secondary[skill->getId()] = 1;
+			info.reward.secondary[skill->getId()] = -MasteryLevel::EXPERT;
+			info.visitType = Rewardable::EEventType::EVENT_FIRST_VISIT;
+			info.message = loadMessage(forget["message"], TextIdentifier(objectTextID, "lotsForgetSkill"));
+			object.info.push_back(info);
+		}
+	}
 	configureRewards(object, gameRandomizer, cb, parameters["onVisited"], Rewardable::EEventType::EVENT_ALREADY_VISITED, "onVisited");
 	configureRewards(object, gameRandomizer, cb, parameters["onEmpty"], Rewardable::EEventType::EVENT_NOT_AVAILABLE, "onEmpty");
 

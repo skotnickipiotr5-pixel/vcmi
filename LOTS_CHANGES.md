@@ -153,3 +153,11 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - `lotsAddBleed` / `lotsClearBleed`: every hit of a unit with `LOTS_INFLICT_BLEED` adds val% of the damage to the target's bleeding (living units or units with `LOTS_FLESH_MARK`, never `LOTS_BLOODLESS`), refreshed to 5 turns, with -1 morale.
 - `makeBattleActionImpl`: when a bleeding unit moves, attacks, shoots or casts, it takes the whole accumulated bleeding and the bleeding ends; defending ends it without damage (LotS).
 - `doAttackAction`: `LOTS_DOUBLE_ATTACK_BLEEDING` - one more attack against a bleeding target (Dire Wolf). `lotsAfterAttack`: chain attack, burning blood, strike all bleeding (Infernal Witch, Demon Rider, Arbiter, Proxy).
+
+## Rewardable: forget a secondary skill (`lotsForgetSkill`)
+
+`lib/rewardable/Info.cpp`, `config/schemas/rewardable.json`: a rewardable object or town building can have
+`"lotsForgetSkill": { "message": ... }`. It adds one reward per secondary skill in the game (from every mod):
+the hero must have the skill, and gets it removed. With `"selectMode": "selectPlayer"` the player picks which
+skill to forget. Used by the LotS Torture Room in Cetatea (level8 `cetatea` sub-mod), in place of
+Zamolxes' Treasure.
