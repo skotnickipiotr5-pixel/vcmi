@@ -19,6 +19,7 @@
 #include "../../lib/battle/CBattleInfoCallback.h"
 #include "../../lib/battle/CObstacleInstance.h"
 #include "../../lib/battle/IBattleState.h"
+#include "../../lib/battle/CUnitState.h"
 #include "../../lib/battle/BattleAction.h"
 #include "../../lib/bonuses/BonusParameters.h"
 #include "../../lib/callback/IGameInfoCallback.h"
@@ -362,6 +363,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 	removeBonuses(battle, stack, attackerBonusesToRemove);
 	removeBonuses(battle, destinationStack, defenderBonusesToRemove);
 
+	lotsHitClone(battle, destinationStack);
 	return true;
 }
 
@@ -467,6 +469,7 @@ bool BattleActionProcessor::doShootAction(const CBattleInfoCallback & battle, co
 	removeBonuses(battle, stack, attackerBonusesToRemove);
 	removeBonuses(battle, destinationStack, defenderBonusesToRemove);
 
+	lotsHitClone(battle, destinationStack);
 	return true;
 }
 
@@ -1560,6 +1563,82 @@ void BattleActionProcessor::handleAfterAttackCasting(const CBattleInfoCallback &
 		gameHandler->sendAndApply(si);
 		sendGenericKilledLog(battle, defender, bsa.killedAmount, false);
 	}
+}
+
+// LotS: LOTS_HIT_CLONE - once per turn, an attacked unit that survives leaves a clone where it stood
+// and moves to a random free place of the battlefield
+void BattleActionProcessor::lotsHitClone(const CBattleInfoCallback & battle, const CStack * stack)
+{
+	if(!stack || !stack->alive() || stack->isClone() || !stack->hasBonusOfType(BonusType::LOTS_HIT_CLONE)
+		|| stack->hasBonusOfType(BonusType::LOTS_HIT_CLONE_USED))
+		return;
+
+	const BattleHex oldPosition = stack->getPosition();
+	BattleHex newPosition = BattleHex::INVALID;
+	for(int attempt = 0; attempt < 20 && !newPosition.isValid(); ++attempt)
+	{
+		BattleHex wanted(gameHandler->getRandomGenerator().nextInt(0, GameConstants::BFIELD_SIZE - 1));
+		if(!wanted.isAvailable())
+			continue;
+		BattleHex found = battle.getAvailableHex(stack->creatureId(), stack->unitSide(), wanted.toInt());
+		if(found.isValid() && found != oldPosition)
+			newPosition = found;
+	}
+	if(!newPosition.isValid())
+		return;
+
+	const auto battleID = battle.getBattle()->getBattleID();
+
+	// the unit can do it only once this turn
+	SetStackEffect used;
+	used.battleID = battleID;
+	Bonus usedTag(BonusDuration::N_TURNS, BonusType::LOTS_HIT_CLONE_USED, BonusSource::OTHER, 0, BonusSourceID());
+	usedTag.turnsRemain = 1;
+	used.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{usedTag});
+	gameHandler->sendAndApply(used);
+
+	BattleStackMoved move;
+	move.battleID = battleID;
+	move.stack = stack->unitId();
+	move.tilesToMove.insert(newPosition);
+	move.teleporting = true;
+	gameHandler->sendAndApply(move);
+
+	// the clone (dies from any damage, disappears after the battle)
+	auto unitId = battle.battleNextUnitId();
+	battle::UnitInfo info;
+	info.id = unitId;
+	info.count = stack->getCount();
+	info.type = stack->creatureId();
+	info.side = stack->unitSide();
+	info.position = oldPosition;
+	info.summoned = true;
+
+	BattleUnitsChanged add;
+	add.battleID = battleID;
+	add.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
+	info.save(add.changedStacks.back().data);
+	gameHandler->sendAndApply(add);
+
+	const auto * cloneUnit = battle.battleGetUnitByID(unitId);
+	if(cloneUnit)
+	{
+		BattleUnitsChanged flags;
+		flags.battleID = battleID;
+		auto cloneState = cloneUnit->acquireState();
+		cloneState->cloned = true;
+		flags.changedStacks.emplace_back(cloneState->unitId(), UnitChanges::EOperation::RESET_STATE);
+		cloneState->save(flags.changedStacks.back().data);
+		gameHandler->sendAndApply(flags);
+	}
+
+	BattleLogMessage message;
+	message.battleID = battleID;
+	MetaString text;
+	text.appendTextID("vcmi.lotsBattle.hitClone");
+	stack->addNameReplacement(text);
+	message.lines.push_back(text);
+	gameHandler->sendAndApply(message);
 }
 
 // LotS: LOTS_HIT_SHIELD - the first hits of a battle deal no damage; every absorbed hit uses one charge

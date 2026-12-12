@@ -550,6 +550,15 @@
 		"hidden": true
 	},
 
+	"LOTS_HIT_CLONE":
+	{
+	},
+
+	"LOTS_HIT_CLONE_USED":
+	{
+		"hidden": true
+	},
+
 	"PRISM_HEX_ATTACK_BREATH":
 	{
 	},

@@ -52,5 +52,7 @@
 	"vcmi.lotsTown.topLevelGrowthLimit": "Limit 8. poziomu: najwyżej 1 na tydzień",
 	"vcmi.lotsBattle.hitShield": "%s ignoruje trafienie (pozostałe ładunki: %d).",
 	"core.bonus.LOTS_HIT_SHIELD.description": "{Ignoruje trafienia}\nNie otrzymuje obrażeń od pierwszych ${val} trafień w bitwie.",
-	"core.bonus.LOTS_HIT_SHIELD_DEFEND.description": "{Ładunki z obrony}\nObrona przywraca ${val} ładunki ignorowania trafień."
+	"core.bonus.LOTS_HIT_SHIELD_DEFEND.description": "{Ładunki z obrony}\nObrona przywraca ${val} ładunki ignorowania trafień.",
+	"vcmi.lotsBattle.hitClone": "%s zostawia klona i przenosi się w inne miejsce.",
+	"core.bonus.LOTS_HIT_CLONE.description": "{Klon po trafieniu}\nRaz na turę, gdy zostanie zaatakowana, zostawia klona (ginie od każdych obrażeń) i przenosi się w losowe miejsce."
 }

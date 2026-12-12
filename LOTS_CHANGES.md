@@ -66,3 +66,9 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 ## core:lotsVolley area mode
 
 - `"area": true`: every enemy unit in the area of the spell takes one shot of the caster (allies are never hit). Used by the Conflux 8th-level Oracle (any hex, radius 3).
+
+## Clone when hit: LOTS_HIT_CLONE (LotS)
+
+- New bonus types `LOTS_HIT_CLONE` and `LOTS_HIT_CLONE_USED` (hidden) at the end of `BonusEnum.h` and in `config/bonuses.json`.
+- `BattleActionProcessor::lotsHitClone`, called at the end of `doAttackAction` and `doShootAction` for the attacked unit: once per turn (tag bonus for 1 turn), if the unit survived, it teleports to a random free hex and a clone (dies from any damage, summoned) appears where it stood. Battle log line `vcmi.lotsBattle.hitClone`.
+- Used by the Cove 8th-level Evil Sorceress.
