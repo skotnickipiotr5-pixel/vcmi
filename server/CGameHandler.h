@@ -169,6 +169,11 @@ public:
 	void giveHeroBonus(GiveBonus * bonus) override;
 	/// LotS fork: random Scouting event after a hero's step (server/LotsScouting.cpp)
 	void lotsScoutingStep(const CGHeroInstance * h);
+	void lotsScoutingFight(const CGHeroInstance * h, vstd::RNG & rand);
+	/// winnerHero is null if the hero lost or fled
+	void lotsScoutingFightFinished(const CGHeroInstance * winnerHero, ObjectInstanceID monsterID);
+	/// monsters created for Scouting encounters (not saved: an encounter is short-lived)
+	std::set<ObjectInstanceID> lotsScoutingMonsters;
 	void setMovePoints(SetMovePoints * smp) override;
 	void setMovePoints(ObjectInstanceID hid, int val) override;
 	void setManaPoints(ObjectInstanceID hid, int val) override;

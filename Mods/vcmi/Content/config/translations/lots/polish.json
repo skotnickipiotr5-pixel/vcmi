@@ -46,5 +46,7 @@
 	"vcmi.lotsSkills.scouting.reveal": "Zwiad: z wysokiego punktu Twój bohater widzi daleko w głąb krainy.",
 	"vcmi.lotsSkills.scouting.artifact": "Zwiad: Twój bohater znajduje artefakt.",
 	"vcmi.lotsSkills.scouting.spell": "Zwiad: Twój bohater znajduje stary zwój i uczy się zaklęcia.",
-	"vcmi.lotsSkills.scouting.primarySkill": "Zwiad: to, co bohater zobaczył po drodze, czyni go mądrzejszym."
+	"vcmi.lotsSkills.scouting.primarySkill": "Zwiad: to, co bohater zobaczył po drodze, czyni go mądrzejszym.",
+	"vcmi.lotsSkills.scouting.fight": "Słysząc hałas, %s zatrzymuje armię i rusza na zwiad. Tuż przy drodze stoi grupa: %d × %s. Może strzegą jakiegoś skarbu, który dałoby się zdobyć.\n\nCzy chcesz z nimi walczyć, czy przemknąć obok?",
+	"vcmi.lotsSkills.scouting.fightReward": "Wśród pokonanych wrogów Twój bohater znajduje coś, co czyni go silniejszym."
 }

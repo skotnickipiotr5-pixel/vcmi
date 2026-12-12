@@ -11,6 +11,11 @@
 #include "CGameHandler.h"
 
 #include "../lib/CCreatureHandler.h"
+#include "../lib/CPlayerState.h"
+#include "../lib/CSkillHandler.h"
+#include "../lib/entities/hero/CHero.h"
+#include "queries/CQuery.h"
+#include "queries/QueriesProcessor.h"
 #include "../lib/GameLibrary.h"
 #include "../lib/bonuses/Bonus.h"
 #include "../lib/callback/GameRandomizer.h"
@@ -27,7 +32,7 @@
 // Scouting as in Legacy of the Silence (Advanced Classes Mod, FU(Improved_Scouting_Bonus)).
 // Every step of a hero with Scouting may trigger a random event.
 // LotS has 5 skill levels, VCMI 3: Basic = LotS Basic, Advanced = LotS Expert, Expert = LotS Grandmaster.
-// Not ported: monster fights (events 11-13) and mithril (event 14); those rolls give nothing.
+// Mithril (event 14) is not ported on purpose; that roll gives nothing.
 
 namespace
 {
@@ -44,16 +49,44 @@ namespace
 	{
 		return "vcmi.lotsSkills.scouting." + name;
 	}
+
+	bool isScoutingSpecialist(const CGHeroInstance * h)
+	{
+		const auto & skill = LIBRARY->skillh->objects.at(SecondarySkill(SecondarySkill::SCOUTING).getNum());
+		for(const auto & b : h->getHeroType()->specialty)
+			for(const auto & t : skill->specialtyTargetBonuses)
+				if(b->type == t->type && b->subtype == t->subtype && b->valType == t->valType)
+					return true;
+		return false;
+	}
+
+	const CCreature * randomCreature(vstd::RNG & rand)
+	{
+		std::vector<const CCreature *> pool;
+		for(const auto & c : LIBRARY->creh->objects)
+		{
+			if(!c || c->special || c->getLevel() < 1 || c->getLevel() > 7 || c->getGrowth() <= 0)
+				continue;
+			pool.push_back(c.get());
+		}
+		if(pool.empty())
+			return nullptr;
+		return *RandomGeneratorUtil::nextItem(pool, rand);
+	}
 }
 
 void CGameHandler::lotsScoutingStep(const CGHeroInstance * h)
 {
 	if(!h)
 		return;
+	const bool pendant = h->hasArt(ArtifactID(101), true); // Pendant of Second Sight
 	int level = h->getSecSkillLevel(SecondarySkill::SCOUTING);
+	if(level <= 0 && pendant)
+		level = 1; // as in LotS, the pendant gives Scouting events to heroes without the skill
 	if(level <= 0)
 		return;
 	level = std::min(level, 3);
+	const bool specialist = isScoutingSpecialist(h);
 
 	// no events while flying or walking on water over water, mountains or other obstacles:
 	// a dialog there would stop the hero on a tile it cannot stand on
@@ -66,7 +99,12 @@ void CGameHandler::lotsScoutingStep(const CGHeroInstance * h)
 	if(h->hasArt(ArtifactID(52), true) || h->hasArt(ArtifactID(53), true)) // Speculum, Spyglass
 		maxEvent = 18;
 
-	int event = rand.nextInt(1, rollSize[level - 1]);
+	int denominator = rollSize[level - 1];
+	if(specialist)
+		denominator -= 75 + 4 * static_cast<int>(h->level);
+	if(pendant)
+		denominator -= 75;
+	int event = rand.nextInt(1, std::max(100, denominator));
 	if(event > maxEvent)
 		return;
 
@@ -84,7 +122,7 @@ void CGameHandler::lotsScoutingStep(const CGHeroInstance * h)
 	{
 		case SPELL_POINTS:
 		{
-			int mana = rand.nextInt(10, 20);
+			int mana = rand.nextInt(10, 20) + (specialist ? 5 : 0);
 			setManaPoints(h->id, h->mana + mana);
 			iw.text.appendTextID(textID("spellPoints"));
 			iw.components.emplace_back(ComponentType::MANA, mana);
@@ -92,7 +130,7 @@ void CGameHandler::lotsScoutingStep(const CGHeroInstance * h)
 		}
 		case GOLD:
 		{
-			int gold = rand.nextInt(1, std::max(1, heroLevel * 200)) + 500 + rand.nextInt(0, 1000);
+			int gold = rand.nextInt(1, std::max(1, heroLevel * 200)) + 500 + rand.nextInt(0, 1000) + (specialist ? 1000 : 0);
 			giveResource(owner, GameResID(GameResID::GOLD), gold);
 			iw.text.appendTextID(textID("gold"));
 			iw.components.emplace_back(ComponentType::RESOURCE, GameResID(GameResID::GOLD), gold);
@@ -102,7 +140,7 @@ void CGameHandler::lotsScoutingStep(const CGHeroInstance * h)
 		case LARGE_RESOURCES:
 		{
 			GameResID res(rand.nextInt(GameResID::WOOD, GameResID::GEMS));
-			int count = event == SMALL_RESOURCES ? rand.nextInt(1, 3) : rand.nextInt(3, 5);
+			int count = (event == SMALL_RESOURCES ? rand.nextInt(1, 3) : rand.nextInt(3, 5)) + (specialist ? 2 : 0);
 			if(res == GameResID::WOOD || res == GameResID::ORE)
 				count = count * 3 / 2;
 			giveResource(owner, res, count);
@@ -126,18 +164,9 @@ void CGameHandler::lotsScoutingStep(const CGHeroInstance * h)
 					creature = *RandomGeneratorUtil::nextItem(own, rand);
 			}
 			if(!creature)
-			{
-				std::vector<const CCreature *> pool;
-				for(const auto & c : LIBRARY->creh->objects)
-				{
-					if(!c || c->special || c->getLevel() < 1 || c->getLevel() > 7 || c->getGrowth() <= 0)
-						continue;
-					pool.push_back(c.get());
-				}
-				if(pool.empty())
-					return;
-				creature = *RandomGeneratorUtil::nextItem(pool, rand);
-			}
+				creature = randomCreature(rand);
+			if(!creature)
+				return;
 			// strong creatures do not join early
 			if((creature->getLevel() >= 7 && day < 15) || (creature->getLevel() >= 6 && day < 8))
 				return;
@@ -181,7 +210,7 @@ void CGameHandler::lotsScoutingStep(const CGHeroInstance * h)
 		}
 		case REVEAL:
 		{
-			int radius = 3 * lotsLevel[level - 1] + 10;
+			int radius = 3 * lotsLevel[level - 1] + 10 + (specialist ? 3 : 0);
 			changeFogOfWar(h->visitablePos(), radius, owner, ETileVisibility::REVEALED);
 			iw.text.appendTextID(textID("reveal"));
 			break;
@@ -209,6 +238,9 @@ void CGameHandler::lotsScoutingStep(const CGHeroInstance * h)
 					continue;
 				if(!gameInfo().isAllowed(spell->getId()) || h->spellbookContainsSpell(spell->getId()))
 					continue;
+				// as in LotS: level 3 spells need Basic Wisdom, level 4 Advanced
+				if(spell->getLevel() - 2 > h->getSecSkillLevel(SecondarySkill::WISDOM))
+					continue;
 				pool.push_back(spell->getId());
 			}
 			if(pool.empty())
@@ -227,9 +259,112 @@ void CGameHandler::lotsScoutingStep(const CGHeroInstance * h)
 			iw.components.emplace_back(ComponentType::PRIM_SKILL, skill, 1);
 			break;
 		}
+		case FIGHT_1:
+		case FIGHT_2:
+		case FIGHT_3:
+			lotsScoutingFight(h, rand);
+			return;
 		default:
-			return; // fights and mithril are not ported
+			return; // mithril is not ported
 	}
 
 	sendAndApply(iw);
+}
+
+void CGameHandler::lotsScoutingFight(const CGHeroInstance * h, vstd::RNG & rand)
+{
+	// LotS: only human players get these encounters
+	const PlayerState * playerState = gameInfo().getPlayerState(h->getOwner(), false);
+	if(!playerState || !playerState->isHuman())
+		return;
+
+	const CCreature * creature = randomCreature(rand);
+	if(!creature)
+		return;
+
+	// strength as in LotS: hero level * hero attack * multiplier for weak creatures, halved, at least 25-50
+	static const std::array<int, 8> multiplier = {6, 6, 6, 4, 3, 3, 2, 1};
+	const int heroLevel = static_cast<int>(h->level);
+	const int attack = std::max(1, h->getPrimSkillLevel(PrimarySkill::ATTACK));
+	int count = heroLevel * attack * multiplier.at(std::clamp(creature->getLevel(), 0, 7)) / 2;
+	if(count < 50)
+		count = rand.nextInt(25, 50);
+
+	BlockingDialog dialog(true, false);
+	dialog.player = h->getOwner();
+	dialog.text.appendTextID("vcmi.lotsSkills.scouting.fight");
+	dialog.text.replaceRawString(h->getNameTranslated());
+	dialog.text.replaceNumber(count);
+	dialog.text.replaceNamePlural(creature->getId());
+	dialog.components.emplace_back(ComponentType::SEC_SKILL, SecondarySkill(SecondarySkill::SCOUTING), h->getSecSkillLevel(SecondarySkill::SCOUTING));
+	dialog.components.emplace_back(ComponentType::CREATURE, creature->getId(), count);
+
+	const ObjectInstanceID heroID = h->id;
+	const CreatureID creatureID = creature->getId();
+	auto query = std::make_shared<CGenericQuery>(this, h->getOwner(), [this, heroID, creatureID, count](std::optional<int32_t> answer)
+	{
+		if(!answer || *answer == 0)
+			return; // the hero sneaks past
+		const CGHeroInstance * hero = gameInfo().getHero(heroID);
+		if(!hero)
+			return;
+
+		// put the monsters on a free land tile next to the hero and fight there
+		const int3 heroPos = hero->visitablePos();
+		std::optional<int3> spot;
+		for(int dy = -1; dy <= 1 && !spot; ++dy)
+			for(int dx = -1; dx <= 1 && !spot; ++dx)
+			{
+				if(dx == 0 && dy == 0)
+					continue;
+				int3 pos = heroPos + int3(dx, dy, 0);
+				if(!gameInfo().isInTheMap(pos))
+					continue;
+				const TerrainTile * t = gameInfo().getTile(pos);
+				if(!t || t->isWater() || t->blocked() || t->visitable() || !t->entrableTerrain(true, false))
+					continue;
+				spot = pos;
+			}
+		if(!spot)
+			return;
+
+		createWanderingMonster(*spot, creatureID, count);
+		const TerrainTile * t = gameInfo().getTile(*spot);
+		if(!t || t->visitableObjects.empty())
+			return;
+		const auto * monster = dynamic_cast<const CArmedInstance *>(gameInfo().getObjInstance(t->visitableObjects.back()));
+		if(!monster)
+			return;
+		lotsScoutingMonsters.insert(monster->id);
+		startBattle(hero, monster);
+	});
+	dialog.queryID = query->queryID;
+	queries->addQuery(query);
+	sendAndApply(dialog);
+}
+
+void CGameHandler::lotsScoutingFightFinished(const CGHeroInstance * winnerHero, ObjectInstanceID monsterID)
+{
+	lotsScoutingMonsters.erase(monsterID);
+
+	if(winnerHero)
+	{
+		// LotS reward: 3 in 4 chance for +1 to a random primary skill
+		auto & rand = getRandomGenerator();
+		if(rand.nextInt(1, 4) > 1)
+		{
+			PrimarySkill skill(rand.nextInt(0, GameConstants::PRIMARY_SKILLS - 1));
+			changePrimSkill(winnerHero, skill, 1, ChangeValueMode::RELATIVE);
+			InfoWindow iw;
+			iw.player = winnerHero->getOwner();
+			iw.type = EInfoWindowMode::AUTO;
+			iw.text.appendTextID(textID("fightReward"));
+			iw.components.emplace_back(ComponentType::PRIM_SKILL, skill, 1);
+			sendAndApply(iw);
+		}
+	}
+
+	// the encounter disappears whatever the result
+	if(const auto * monster = gameInfo().getObjInstance(monsterID))
+		removeObject(monster, PlayerColor::NEUTRAL);
 }

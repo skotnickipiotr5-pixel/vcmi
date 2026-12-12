@@ -593,6 +593,15 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 	//BattleResultsApplied does not end the battle, it only applies most of its consequences
 	gameHandler->sendAndApply(resultsApplied);
 
+	// LotS fork: end of a Scouting encounter (reward, then the monsters disappear)
+	for(const ObjectInstanceID & id : {finishingBattle->winnerId, finishingBattle->loserId})
+	{
+		if(!gameHandler->lotsScoutingMonsters.count(id))
+			continue;
+		const bool heroWon = winnerHero && winnerHasUnitsLeft && finishingBattle->winnerId != id;
+		gameHandler->lotsScoutingFightFinished(heroWon ? winnerHero : nullptr, id);
+	}
+
 	// LotS fork: Estates gives extra loot after every won battle
 	if(winnerHero && winnerHasUnitsLeft)
 	{

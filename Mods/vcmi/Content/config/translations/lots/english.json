@@ -46,5 +46,7 @@
 	"vcmi.lotsSkills.scouting.reveal": "Scouting: from a high vantage point your hero sees far across the land.",
 	"vcmi.lotsSkills.scouting.artifact": "Scouting: your hero finds an artifact.",
 	"vcmi.lotsSkills.scouting.spell": "Scouting: your hero finds an old scroll and learns a spell.",
-	"vcmi.lotsSkills.scouting.primarySkill": "Scouting: what your hero saw on the way makes them wiser."
+	"vcmi.lotsSkills.scouting.primarySkill": "Scouting: what your hero saw on the way makes them wiser.",
+	"vcmi.lotsSkills.scouting.fight": "Hearing some noise, %s stops the army and scouts ahead. Just off the path there is a group of %d %s. They might be guarding some treasure you could loot.\n\nDo you wish to fight them or sneak past them?",
+	"vcmi.lotsSkills.scouting.fightReward": "Among the defeated enemies your hero finds something that makes them stronger."
 }
