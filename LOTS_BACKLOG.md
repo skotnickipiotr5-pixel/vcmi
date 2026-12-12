@@ -162,3 +162,4 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - If a town's hall has no free slot for the 8th-level dwelling, tell the user before changing anything (the user decides what to move, as with Inferno's Cages).
 - Nevermore: level 8 = Lord Cieni (Lord of Shadows), an existing VCMI creature; find it in the installed mods.
 - Bulwark (HotA, Polish "Warownia" in HotA): level 8 = "Centamuty Łowcy" (Centaur Hunters? centaur-like club wielder, attack/defense 18, damage 36-46, 180 HP, speed 7, ability "Mistrzowski Król"; existing creature, user sent a screenshot); plus an alternative to the Great Shaman's level: Snow Witch and Ice Sorceress (existing VCMI creatures) as an alternative dwelling.
+- Factory (HotA): level 8 = "T-Rex" (existing VCMI creature; NOT the similarly named "Tyrannosaurus").
