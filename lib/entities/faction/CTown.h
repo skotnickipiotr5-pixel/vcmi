@@ -97,7 +97,7 @@ public:
 		ImagePath hallBackground;
 		/// vector[row][column] = list of buildings in this slot
 		std::vector< std::vector< std::vector<BuildingID> > > hallSlots;
-		/// LotS: row that got one more slot for the 8th-level dwelling, and a row whose picture of 4 frames
+		/// LotS: row that got one more slot for the 8th-level dwelling, and a row with as many slots whose picture
 		/// the hall draws over it (backgrounds with frames painted for the original layout), -1 if none
 		int lotsHallRowFixed = -1;
 		int lotsHallRowSource = -1;
