@@ -127,8 +127,8 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - level 8 as in LotS (Dark Lord, creature 512).
 - All mods active in the current launcher must work in the fork; inactive ones stay off (the fork uses the same user data folder and mod settings, so this holds automatically; check each new engine change against the preset).
 - Heroes-o-pedia: add a full section on the advanced classes (what each class does, how it is reached, its abilities).
-- Bleeding (all creatures with any bleed, light or heavy, from any mod): damage works by the LotS rules. Need the exact LotS formula; likely engine.
-- Cetatea (the user calls it "Kasztel"):
+- Bleeding: done in the engine by the LotS rules (half the damage of each hit accumulates for 5 rounds, dealt when the unit acts, defending stops it); Cetatea's bleeding creatures use it. Still to do: bleeding creatures of other mods, if any.
+- Cetatea (the user calls it "Kasztel") - done 2026-12-12 (level8 `cetatea` sub: Court of Blood with Arbiters/Proxies exclusive with level 7, Infernal Witch on level 8; wolves with LotS stats and abilities in the town-tweaks bleeding part):
   - tier 1 as in LotS;
   - tiers 2-7 as in VCMI;
   - plus an alternative level-7 dwelling (mutually exclusive) with the LotS tier 7 creatures;
