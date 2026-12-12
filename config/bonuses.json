@@ -661,6 +661,23 @@
 	{
 	},
 
+	"LOTS_PRECISION_KILL":
+	{
+	},
+
+	"LOTS_MARKED_HEX":
+	{
+		"hidden": true
+	},
+
+	"LOTS_STORM_ON_ACTION":
+	{
+	},
+
+	"LOTS_JOINS_ALLY_ATTACKS":
+	{
+	},
+
 	"PRISM_HEX_ATTACK_BREATH":
 	{
 	},

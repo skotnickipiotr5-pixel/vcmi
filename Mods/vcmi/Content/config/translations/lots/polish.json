@@ -94,5 +94,9 @@
 	"core.bonus.LOTS_BURROW_EMERGE.description": "{Zakopanie się}\nPo ruchu wyłania się spod ziemi: sąsiedni wrogowie otrzymują ${val}% jej obrażeń i mogą zostać ogłuszeni (brak kontrataku przez turę).",
 	"core.bonus.LOTS_ACID_BLOOD.description": "{Kwasowa krew}\nAtakujący wręcz otrzymuje ${val}% zadanych obrażeń i traci obronę do końca bitwy.",
 	"core.bonus.LOTS_SPAWN_ON_DEATH.description": "{Pomiot}\nZ zabitych jednostek tego oddziału wypełzają: ${subtype.creature}.",
-	"vcmi.lotsBattle.emergeStun": "Wyłaniający się %s ogłusza część wrogów."
+	"vcmi.lotsBattle.emergeStun": "Wyłaniający się %s ogłusza część wrogów.",
+	"vcmi.lotsBattle.precision": "Precyzyjny strzał: %s powala dodatkowe jednostki.",
+	"core.bonus.LOTS_PRECISION_KILL.description": "{Wzmocniony precyzyjny strzał}\nKażdy strzał zabija też jedną jednostkę celu na każdych 4 takich strzelców.",
+	"core.bonus.LOTS_STORM_ON_ACTION.description": "{Zamieć}\nPo każdej swojej akcji uderza w wybrane miejsce czarem ${subtype.spell}, raniąc tylko wrogów.",
+	"core.bonus.LOTS_JOINS_ALLY_ATTACKS.description": "{Rezonans}\nGdy sojuszniczy oddział atakuje, strzela w ten sam cel."
 }

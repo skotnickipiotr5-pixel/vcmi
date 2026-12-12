@@ -65,6 +65,8 @@ class BattleActionProcessor : boost::noncopyable
 	std::set<SpellID> getSpellsForAttackCasting(const TConstBonusListPtr & spells, const CStack *defender);
 
 	// damage, drain life & fire shield; returns amount of drained life
+	void lotsPrecisionShot(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target);
+	void lotsStormOnAction(const CBattleInfoCallback & battle, const CStack * stack);
 	void lotsRandomSpellAfterShot(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target);
 	void lotsHunger(const CBattleInfoCallback & battle, const CStack * unit) const;
 	int64_t lotsPartialDamage(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * victim, int percent) const;

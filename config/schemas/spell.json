@@ -188,7 +188,8 @@
 						"core:lotsPull",
 						"core:lotsShieldTransfer",
 						"core:lotsThrow",
-						"core:lotsRuneCycle"
+						"core:lotsRuneCycle",
+						"core:lotsMarkHex"
 					]
 				},
 				"indirect" : { "type" : "boolean" },
@@ -398,6 +399,17 @@
 							"self" : { "type" : "boolean" },
 							"aroundCaster" : { "type" : "number" },
 							"bonus" : { "additionalProperties" : { "$ref" : "bonusInstance.json" } }
+						},
+						"additionalProperties" : false
+					}
+				},
+				{
+					"if" : { "properties" : { "type" : { "const" : "core:lotsMarkHex" } } },
+					"then" : {
+						"properties" : {
+							"type" : {},
+							"indirect" : {},
+							"optional" : {}
 						},
 						"additionalProperties" : false
 					}

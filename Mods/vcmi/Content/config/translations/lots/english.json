@@ -94,5 +94,9 @@
 	"core.bonus.LOTS_BURROW_EMERGE.description": "{Burrow}\nAfter moving it bursts out of the ground: adjacent enemies take ${val}% of its damage and have a chance to be stunned (no retaliation for a turn).",
 	"core.bonus.LOTS_ACID_BLOOD.description": "{Acid blood}\nA melee attacker takes ${val}% of the damage it dealt and loses Defense for the battle.",
 	"core.bonus.LOTS_SPAWN_ON_DEATH.description": "{Spawn}\nKilled creatures of this stack leave ${subtype.creature}.",
-	"vcmi.lotsBattle.emergeStun": "The emerging %s stuns some of the enemies."
+	"vcmi.lotsBattle.emergeStun": "The emerging %s stuns some of the enemies.",
+	"vcmi.lotsBattle.precision": "The precise shot of %s fells extra creatures.",
+	"core.bonus.LOTS_PRECISION_KILL.description": "{Enhanced precision shot}\nEvery shot also kills one target creature per 4 of these shooters.",
+	"core.bonus.LOTS_STORM_ON_ACTION.description": "{Blizzard}\nAfter each of its actions it strikes the chosen place with ${subtype.spell}, hitting only enemies.",
+	"core.bonus.LOTS_JOINS_ALLY_ATTACKS.description": "{Resonance}\nWhenever an allied stack attacks, it shoots the same target."
 }

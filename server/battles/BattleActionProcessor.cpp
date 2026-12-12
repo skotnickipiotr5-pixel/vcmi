@@ -573,6 +573,7 @@ bool BattleActionProcessor::doShootAction(const CBattleInfoCallback & battle, co
 
 	lotsAfterAttack(battle, stack, destinationStack, lotsDefenderCount);
 	lotsRandomSpellAfterShot(battle, stack, destinationStack);
+	lotsPrecisionShot(battle, stack, destinationStack);
 	lotsHitClone(battle, destinationStack);
 	return true;
 }
@@ -854,6 +855,11 @@ bool BattleActionProcessor::makeBattleActionImpl(const CBattleInfoCallback & bat
 	}
 
 	bool result = dispatchBattleAction(battle, ba);
+
+	// LotS: LOTS_STORM_ON_ACTION - after its actions the unit casts its storm at its marked hex
+	if(result && stack && (ba.actionType == EActionType::WALK || ba.actionType == EActionType::WALK_AND_ATTACK
+		|| ba.actionType == EActionType::SHOOT || ba.actionType == EActionType::DEFEND))
+		lotsStormOnAction(battle, stack);
 
 	if (!ba.isBattleEndAction())
 	{
@@ -1970,6 +1976,22 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		}
 	}
 
+	// Philosopher's Stone: allied units with LOTS_JOINS_ALLY_ATTACKS shoot the same target
+	if(target->alive() && !stack->hasBonusOfType(BonusType::LOTS_JOINS_ALLY_ATTACKS))
+	{
+		auto joiners = battle.battleGetUnitsIf([stack](const battle::Unit * unit)
+		{
+			return unit->alive() && unit->unitSide() == stack->unitSide() && unit->unitId() != stack->unitId()
+				&& unit->hasBonusOfType(BonusType::LOTS_JOINS_ALLY_ATTACKS);
+		});
+		for(const auto * unit : joiners)
+		{
+			const CStack * joiner = battle.battleGetStackByID(unit->unitId());
+			if(joiner && target->alive() && joiner->canShoot() && battle.battleCanShoot(joiner, target->getPosition()))
+				makeAttack(battle, joiner, target, 0, target->getPosition(), false, true, false);
+		}
+	}
+
 	// Chaos Blader: attacks random other enemy stacks too (without retaliation)
 	if(stack->alive() && stack->hasBonusOfType(BonusType::LOTS_RANDOM_EXTRA_TARGETS))
 	{
@@ -2122,6 +2144,44 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		sse.toAdd.emplace_back(target->unitId(), std::vector<Bonus>{noRetaliation});
 		gameHandler->sendAndApply(sse);
 	}
+}
+
+// LotS: LOTS_PRECISION_KILL - each shot also kills val% of the shooters' count in target creatures
+void BattleActionProcessor::lotsPrecisionShot(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target)
+{
+	if(!stack || !target || !stack->alive() || !target->alive() || !stack->hasBonusOfType(BonusType::LOTS_PRECISION_KILL))
+		return;
+	int64_t scaled = static_cast<int64_t>(stack->getCount()) * stack->valOfBonuses(BonusType::LOTS_PRECISION_KILL);
+	int64_t kills = scaled / 100;
+	if(gameHandler->getRandomGenerator().nextInt(0, 99) < scaled % 100)
+		kills++;
+	if(kills <= 0)
+		return;
+	int64_t damage = kills >= target->getCount() ? target->getAvailableHealth()
+		: target->getFirstHPleft() + (kills - 1) * static_cast<int64_t>(target->getMaxHealth());
+	lotsInjure(battle, stack, {{target, damage}});
+	lotsLog(battle, stack, "vcmi.lotsBattle.precision");
+}
+
+// LotS: LOTS_STORM_ON_ACTION - the spell of the bonus is cast at the unit's marked hex (LOTS_MARKED_HEX)
+void BattleActionProcessor::lotsStormOnAction(const CBattleInfoCallback & battle, const CStack * stack)
+{
+	if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_STORM_ON_ACTION) || !stack->hasBonusOfType(BonusType::LOTS_MARKED_HEX))
+		return;
+	BattleHex hex(stack->valOfBonuses(BonusType::LOTS_MARKED_HEX) - 1);
+	if(!hex.isValid())
+		return;
+	auto bonus = stack->getBonus(Selector::type()(BonusType::LOTS_STORM_ON_ACTION));
+	const CSpell * spell = bonus->subtype.as<SpellID>().toSpell();
+	if(!spell)
+		return;
+	spells::AbilityCaster caster(stack, bonus->val);
+	spells::Target spellTarget;
+	spellTarget.emplace_back(hex);
+	spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
+	auto m = spell->battleMechanics(&parameters);
+	if(m->canBeCastAt(spellTarget))
+		parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
 }
 
 // LotS: LOTS_RANDOM_SPELL_AFTER_SHOT - after a shot one of the unit's spells, chosen at random, is cast at the target

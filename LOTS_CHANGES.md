@@ -136,3 +136,9 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - Burrow: adjacent enemies take val% of the damage, each with addInfo% chance of no retaliation for a turn; the spell of the bonus subtype is shown as the animation (BattleSpellCast, not an active cast).
 - `BattleActionProcessor`: helpers `lotsPartialDamage`, `lotsInjure`, `lotsLog`; `lotsMeleeAfterAttack` (end of `doAttackAction`: swallow, tail swipe, acid blood); `lotsBurrowEmerge` (after the move in `doWalkAction` and `doAttackAction`); `lotsHunger` (an attacked unit, `applyBattleEffects`); spawn on death in `lotsAfterAttack`.
 - `core:timed` gets `"aroundCaster": N`: all enemy units within N hexes of the caster (T-Rex's Roar).
+
+## Precision shot, blizzard, resonance (LotS)
+
+- `LOTS_PRECISION_KILL` (val %): `lotsPrecisionShot` (end of `doShootAction`) kills count*val/100 more target creatures (remainder by chance) - Master Hunter (Ruins).
+- New spell effect `core:lotsMarkHex` (`lib/spells/effects/LotsMarkHex.{h,cpp}`): the caster remembers the chosen hex in hidden `LOTS_MARKED_HEX`. `LOTS_STORM_ON_ACTION` (subtype spell, val level): `lotsStormOnAction` (in `makeBattleActionImpl`, after walk, attack, shot or defence) casts the spell at the marked hex - Ice Dragon (Glacier).
+- `LOTS_JOINS_ALLY_ATTACKS`: in `lotsAfterAttack`, allied units with it shoot the target of any attacking ally - Philosopher's Stone (Courtyard).

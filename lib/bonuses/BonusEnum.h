@@ -234,6 +234,10 @@ class JsonNode;
 	BONUS_NAME(LOTS_BURROW_EMERGE) /* LotS: after moving, enemies next to the unit take val% of its damage, addInfo% chance each to lose retaliation for a turn (subtype: spell shown as the animation) */ \
 	BONUS_NAME(LOTS_ACID_BLOOD) /* LotS: a melee attacker takes val% of the damage it dealt and loses addInfo Defense for the battle */ \
 	BONUS_NAME(LOTS_SPAWN_ON_DEATH) /* LotS: for every creature of the stack killed by an attack, val/100 creatures of the subtype are summoned */ \
+	BONUS_NAME(LOTS_PRECISION_KILL) /* LotS: every shot also kills val% of the shooters' count in target creatures (remainder by chance) */ \
+	BONUS_NAME(LOTS_MARKED_HEX) /* LotS, internal: hex chosen by the unit (val = hex + 1), set by core:lotsMarkHex */ \
+	BONUS_NAME(LOTS_STORM_ON_ACTION) /* LotS: after each of its actions the unit casts the spell of the subtype (level val) at its marked hex */ \
+	BONUS_NAME(LOTS_JOINS_ALLY_ATTACKS) /* LotS: whenever an allied stack attacks, the unit shoots the same target */ \
 
 	/* end of list */
 
