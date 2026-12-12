@@ -1751,8 +1751,6 @@ void BattleActionProcessor::lotsBurrowEmerge(const CBattleInfoCallback & battle,
 	if(!stack || !stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_BURROW_EMERGE))
 		return;
 	std::vector<std::pair<const CStack *, int64_t>> victims;
-	SetStackEffect sse;
-	sse.battleID = battle.getBattle()->getBattleID();
 	for(const auto & hex : stack->getSurroundingHexes())
 	{
 		const CStack * unit = battle.battleGetStackByPos(hex);
@@ -1764,14 +1762,29 @@ void BattleActionProcessor::lotsBurrowEmerge(const CBattleInfoCallback & battle,
 		if(seen)
 			continue;
 		victims.emplace_back(unit, lotsPartialDamage(battle, stack, unit, stack->valOfBonuses(BonusType::LOTS_BURROW_EMERGE)));
-		Bonus noRetaliation(BonusDuration::N_TURNS, BonusType::NO_RETALIATION, BonusSource::OTHER, 0, BonusSourceID());
-		noRetaliation.turnsRemain = 1;
-		sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{noRetaliation});
 	}
+
+	// the animation: the spell given as the bonus subtype (e.g. earth bursting) on the unit and its victims
+	auto emerge = stack->getBonus(Selector::type()(BonusType::LOTS_BURROW_EMERGE));
+	if(emerge && emerge->subtype.as<SpellID>().hasValue())
+	{
+		BattleSpellCast sc;
+		sc.battleID = battle.getBattle()->getBattleID();
+		sc.activeCast = false;
+		sc.castByHero = false;
+		sc.side = stack->unitSide();
+		sc.spellID = emerge->subtype.as<SpellID>();
+		sc.tile = stack->getPosition();
+		sc.casterStack = stack->unitId();
+		sc.affectedCres.insert(stack->unitId());
+		for(const auto & v : victims)
+			sc.affectedCres.insert(v.first->unitId());
+		gameHandler->sendAndApply(sc);
+	}
+
 	if(victims.empty())
 		return;
 	lotsInjure(battle, stack, victims);
-	gameHandler->sendAndApply(sse);
 	lotsLog(battle, stack, "vcmi.lotsBattle.emerge");
 }
 
