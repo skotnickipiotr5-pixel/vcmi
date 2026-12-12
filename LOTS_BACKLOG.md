@@ -163,3 +163,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - Nevermore: level 8 = Lord Cieni (Lord of Shadows), an existing VCMI creature; find it in the installed mods.
 - Bulwark (HotA, Polish "Warownia" in HotA): level 8 = "Centamuty Łowcy" (Centaur Hunters? centaur-like club wielder, attack/defense 18, damage 36-46, 180 HP, speed 7, ability "Mistrzowski Król"; existing creature, user sent a screenshot); plus an alternative to the Great Shaman's level: Snow Witch and Ice Sorceress (existing VCMI creatures) as an alternative dwelling.
 - Factory (HotA): level 8 = "T-Rex" (existing VCMI creature; NOT the similarly named "Tyrannosaurus").
+
+## Balance rule
+
+- Level-8 creatures should have roughly balanced stats. Creatures that clearly stand out (e.g. moved up from lower levels) get HP, defense, damage etc. raised to fit their new level. Same for any creature moved between levels in any town. Before applying, show the user a table: creature, old stats, proposed stats, reference values for that level.
