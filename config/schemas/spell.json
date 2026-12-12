@@ -189,7 +189,8 @@
 						"core:lotsShieldTransfer",
 						"core:lotsThrow",
 						"core:lotsRuneCycle",
-						"core:lotsMarkHex"
+						"core:lotsMarkHex",
+						"core:lotsSwampStep"
 					]
 				},
 				"indirect" : { "type" : "boolean" },
@@ -410,6 +411,18 @@
 							"type" : {},
 							"indirect" : {},
 							"optional" : {}
+						},
+						"additionalProperties" : false
+					}
+				},
+				{
+					"if" : { "properties" : { "type" : { "const" : "core:lotsSwampStep" } } },
+					"then" : {
+						"properties" : {
+							"type" : {},
+							"indirect" : {},
+							"optional" : {},
+							"swamps" : { "type" : "array", "items" : { "type" : "string" } }
 						},
 						"additionalProperties" : false
 					}

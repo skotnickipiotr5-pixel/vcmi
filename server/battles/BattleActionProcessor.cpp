@@ -457,6 +457,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 	lotsMeleeAfterAttack(battle, stack, destinationStack, lotsDefenderHealthBefore);
 	lotsAfterAttack(battle, stack, destinationStack, defenderInitialQuantity);
 	lotsChasten(battle, stack, destinationStack);
+	lotsSwampOnHit(battle, stack, destinationStack);
 	lotsHitClone(battle, destinationStack);
 	return true;
 }
@@ -886,6 +887,22 @@ bool BattleActionProcessor::makeBattleActionImpl(const CBattleInfoCallback & bat
 		}
 	}
 
+	// LotS: LOTS_STONE_SKIN - the stored damage is taken when the unit acts (val% of it when it defends)
+	if(result && stack && stack->alive() && stack->hasBonusOfType(BonusType::LOTS_STONE_STORED)
+		&& (ba.actionType == EActionType::DEFEND || ba.actionType == EActionType::WALK || ba.actionType == EActionType::WALK_AND_ATTACK
+			|| ba.actionType == EActionType::SHOOT || ba.actionType == EActionType::MONSTER_SPELL))
+	{
+		int64_t stored = stack->valOfBonuses(BonusType::LOTS_STONE_STORED);
+		if(ba.actionType == EActionType::DEFEND)
+			stored = stored * std::max(0, stack->valOfBonuses(BonusType::LOTS_STONE_SKIN)) / 100;
+		lotsRemoveBonuses(battle, stack, Selector::type()(BonusType::LOTS_STONE_STORED));
+		if(stored > 0)
+		{
+			lotsInjure(battle, nullptr, {{stack, stored}});
+			lotsLog(battle, stack, "vcmi.lotsBattle.stoneSkin");
+		}
+	}
+
 	// LotS: LOTS_STORM_ON_ACTION - after its actions the unit casts its storm at its marked hex
 	if(result && stack && (ba.actionType == EActionType::WALK || ba.actionType == EActionType::WALK_AND_ATTACK
 		|| ba.actionType == EActionType::SHOOT || ba.actionType == EActionType::DEFEND))
@@ -999,7 +1016,7 @@ BattleActionProcessor::MovementResult BattleActionProcessor::moveStack(const CBa
 		return false;
 	};
 
-	if (currentUnit->hasBonusOfType(BonusType::FLYING))
+	if (currentUnit->hasBonusOfType(BonusType::FLYING) && !currentUnit->hasBonusOfType(BonusType::LOTS_GROUNDED))
 	{
 		if (pathDistance <= unitMovementRange && !unitPath.empty())
 		{
@@ -1799,6 +1816,36 @@ void BattleActionProcessor::lotsChasten(const CBattleInfoCallback & battle, cons
 	lotsLog(battle, attacker, "vcmi.lotsBattle.chasten");
 }
 
+// LotS: LOTS_SWAMP_ON_HIT - after its melee attack, a sand swamp (the spell) appears on val random free hexes next to the target
+void BattleActionProcessor::lotsSwampOnHit(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * target) const
+{
+	if(!attacker || !target || !attacker->alive() || !attacker->hasBonusOfType(BonusType::LOTS_SWAMP_ON_HIT))
+		return;
+	auto bonus = attacker->getBonus(Selector::type()(BonusType::LOTS_SWAMP_ON_HIT));
+	const CSpell * spell = bonus->subtype.as<SpellID>().toSpell();
+	if(!spell)
+		return;
+	std::vector<BattleHex> free;
+	for(const auto & hex : target->getSurroundingHexes())
+	{
+		if(!hex.isAvailable() || battle.battleGetUnitByPos(hex, true) || !battle.battleGetAllObstaclesOnPos(hex, false).empty())
+			continue;
+		free.push_back(hex);
+	}
+	auto & rng = gameHandler->getRandomGenerator();
+	for(int i = 0; i < bonus->val && !free.empty(); ++i)
+	{
+		int index = rng.nextInt(0, static_cast<int>(free.size()) - 1);
+		BattleHex hex = free[index];
+		free.erase(free.begin() + index);
+		spells::AbilityCaster caster(attacker, 1);
+		spells::Target spellTarget;
+		spellTarget.emplace_back(hex);
+		spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
+		parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
+	}
+}
+
 // LotS: LOTS_HUNGER - every hit taken: +val% damage until its next attack, up to addInfo%
 void BattleActionProcessor::lotsHunger(const CBattleInfoCallback & battle, const CStack * unit) const
 {
@@ -2554,6 +2601,10 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 
 		auto range = battle.calculateDmgRange(bai);
 		bsa.damageAmount = battle.getBattle()->getActualDamage(range.damage, attackerState->getCount(), gameHandler->getRandomGenerator());
+		// LotS: LOTS_POINT_BLANK - shots at targets within 4 hexes deal +val% damage
+		if(bat.shot() && attackerState->hasBonusOfType(BonusType::LOTS_POINT_BLANK)
+			&& BattleHex::getDistance(attackerState->getPosition(), def->getPosition()) <= 4)
+			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_POINT_BLANK) / 100;
 		// LotS: LOTS_STORE_DAMAGE - the stored damage is added to its next melee strike
 		if(!secondary && !bat.shot() && !bat.counter() && attackerState->hasBonusOfType(BonusType::LOTS_STORED_DAMAGE))
 		{
@@ -2562,6 +2613,29 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 				lotsRemoveBonuses(battle, attackerStack, Selector::type()(BonusType::LOTS_STORED_DAMAGE));
 		}
 		lotsAbsorbHit(battle, def, bsa);
+		// LotS: LOTS_STONE_SKIN - the damage is stored, the unit takes it when it acts
+		if(bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_STONE_SKIN))
+		{
+			int64_t stored = def->valOfBonuses(BonusType::LOTS_STONE_STORED) + bsa.damageAmount;
+			lotsRemoveBonuses(battle, def, Selector::type()(BonusType::LOTS_STONE_STORED));
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			Bonus store(BonusDuration::ONE_BATTLE, BonusType::LOTS_STONE_STORED, BonusSource::OTHER,
+				static_cast<si32>(std::min<int64_t>(stored, 1000000000)), BonusSourceID(BonusCustomSource::lotsStone));
+			sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{store});
+			gameHandler->sendAndApply(sse);
+			bsa.damageAmount = 0;
+		}
+		// LotS: LOTS_GROUNDS_TARGET - melee hits take the target's flying ability for the battle
+		if(!bat.shot() && !secondary && attackerState->hasBonusOfType(BonusType::LOTS_GROUNDS_TARGET)
+			&& def->hasBonusOfType(BonusType::FLYING) && !def->hasBonusOfType(BonusType::LOTS_GROUNDED))
+		{
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			Bonus grounded(BonusDuration::ONE_BATTLE, BonusType::LOTS_GROUNDED, BonusSource::OTHER, 1, BonusSourceID(BonusCustomSource::lotsStone));
+			sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{grounded});
+			gameHandler->sendAndApply(sse);
+		}
 		CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), bai.defender->acquireState()); //calculate casualties
 		if(bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_HUNGER) && !bsa.killed())
 			lotsHunger(battle, def);

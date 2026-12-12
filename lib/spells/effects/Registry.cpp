@@ -20,6 +20,7 @@
 #include "Effects.h"
 #include "Heal.h"
 #include "LotsMarkHex.h"
+#include "LotsSwampStep.h"
 #include "LotsPull.h"
 #include "LotsRuneCycle.h"
 #include "LotsShieldTransfer.h"
@@ -60,6 +61,7 @@ public:
 		add("core:lotsThrow", std::make_shared<EffectFactory<LotsThrow>>()); // LotS: throw an ally at an enemy
 		add("core:lotsRuneCycle", std::make_shared<EffectFactory<LotsRuneCycle>>()); // LotS: switch to the next rune
 		add("core:lotsMarkHex", std::make_shared<EffectFactory<LotsMarkHex>>()); // LotS: remember a hex
+		add("core:lotsSwampStep", std::make_shared<EffectFactory<LotsSwampStep>>()); // LotS: move to a sand swamp
 		add("core:lotsVolley", std::make_shared<EffectFactory<LotsVolley>>()); // LotS: shots at random enemies
 		add("core:moat", std::make_shared<EffectFactory<Moat>>());
 		add("core:obstacle", std::make_shared<EffectFactory<Obstacle>>());

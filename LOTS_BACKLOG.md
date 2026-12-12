@@ -164,6 +164,10 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - Bulwark (HotA, Polish "Warownia" in HotA): level 8 = "Centamuty Łowcy" (Centaur Hunters? centaur-like club wielder, attack/defense 18, damage 36-46, 180 HP, speed 7, ability "Mistrzowski Król"; existing creature, user sent a screenshot); plus an alternative to the Great Shaman's level: Snow Witch and Ice Sorceress (existing VCMI creatures) as an alternative dwelling.
 - Factory (HotA): level 8 = "T-Rex" (existing VCMI creature; NOT the similarly named "Tyrannosaurus").
 
+## Alternatives within a level (user, 2026-12-12)
+
+- Two versions of the same creature on one level (e.g. a VCMI and a LotS tier 7) are two alternative upgrades of the same base creature, both from the one upgrade building (the second upgrade's building is an automatic, free building), not exclusive, same cost; stats brought close to each other (table for approval).
+
 ## Balance rule
 
 - Level-8 creatures should have roughly balanced stats. Creatures that clearly stand out (e.g. moved up from lower levels) get HP, defense, damage etc. raised to fit their new level. Same for any creature moved between levels in any town. Stats should be similar, not identical: creatures keep their character (one tougher, another faster or harder-hitting). Before applying, show the user a table: creature, old stats, proposed stats, reference values for that level.

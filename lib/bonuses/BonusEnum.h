@@ -252,6 +252,12 @@ class JsonNode;
 	BONUS_NAME(LOTS_DISPEL_ON_SHOT) /* LotS: its shots remove the effects of spell (subtype) from the target */ \
 	BONUS_NAME(LOTS_CHASTEN) /* LotS: enemies marked by its spell (subtype) also take damage whenever it attacks in melee */ \
 	BONUS_NAME(LOTS_CHASTENED) /* LotS: the unit was marked by LOTS_CHASTEN */ \
+	BONUS_NAME(LOTS_POINT_BLANK) /* LotS: +val% damage to targets within 4 hexes when shooting */ \
+	BONUS_NAME(LOTS_STONE_SKIN) /* LotS: physical damage taken is stored and taken when the unit acts; val% of it when it defends */ \
+	BONUS_NAME(LOTS_STONE_STORED) /* LotS: damage stored by LOTS_STONE_SKIN (val) */ \
+	BONUS_NAME(LOTS_GROUNDS_TARGET) /* LotS: its melee attacks take the flying ability from the target for the battle */ \
+	BONUS_NAME(LOTS_GROUNDED) /* LotS: the unit cannot fly */ \
+	BONUS_NAME(LOTS_SWAMP_ON_HIT) /* LotS: after its melee attack, casts spell (subtype) on val random free hexes next to the target */ \
 
 	/* end of list */
 

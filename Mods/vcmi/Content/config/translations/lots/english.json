@@ -115,5 +115,12 @@
 	"core.bonus.LOTS_DISPEL_ON_SHOT.description": "{Breaking the ward}\nIts shots remove ${subtype.spell} from the target.",
 	"core.bonus.LOTS_CHASTEN.description": "{Chastening}\nCasts ${subtype.spell} on an enemy (without losing its turn). The marked enemy also takes damage whenever this unit attacks in melee.",
 	"core.bonus.LOTS_CHASTENED.description": "{Marked for chastening}\nTakes damage whenever the Chastener that marked it attacks in melee.",
-	"vcmi.lotsBattle.chasten": "%s chastens the marked enemy!"
+	"vcmi.lotsBattle.chasten": "%s chastens the marked enemy!",
+	"core.bonus.LOTS_POINT_BLANK.description": "{Close hunt}\nDeals ${val}% more damage when shooting enemies within 4 hexes.",
+	"core.bonus.LOTS_STONE_SKIN.description": "{Stone body}\nTakes no damage immediately from attacks: the damage is stored and taken all at once after the unit acts (only ${val}% of it if it defends).",
+	"core.bonus.LOTS_STONE_STORED.description": "{Stored damage}\nWill take ${val} damage after its next action.",
+	"core.bonus.LOTS_GROUNDS_TARGET.description": "{Grounding}\nIts melee attacks take the flying ability from the target until the end of the battle.",
+	"core.bonus.LOTS_GROUNDED.description": "{Grounded}\nCannot fly until the end of the battle.",
+	"core.bonus.LOTS_SWAMP_ON_HIT.description": "{Sand swamp}\nAfter its melee attack, a sand swamp appears on ${val} free hexes next to the target.",
+	"vcmi.lotsBattle.stoneSkin": "%s takes the stored damage."
 }

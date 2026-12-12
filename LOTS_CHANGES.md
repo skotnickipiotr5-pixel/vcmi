@@ -161,3 +161,15 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 the hero must have the skill, and gets it removed. With `"selectMode": "selectPlayer"` the player picks which
 skill to forget. Used by the LotS Torture Room in Cetatea (level8 `cetatea` sub-mod), in place of
 Zamolxes' Treasure.
+
+## Cathedral and Ruins creature abilities (2026-12-12)
+
+`server/battles/BattleActionProcessor.cpp`, `lib/bonuses/BonusEnum.h`, `config/bonuses.json`:
+- `LOTS_STORE_DAMAGE` (val%): part of the damage taken is stored (`LOTS_STORED_DAMAGE`) and added to the next melee strike (Bloody Couatl).
+- `LOTS_DISPEL_ON_SHOT` (subtype spell): shots remove that spell's effects from the target (Cantor: Anti-Magic).
+- `LOTS_CHASTEN` (subtype = mark spell) / `LOTS_CHASTENED`: the marked enemy also takes this unit's damage after its melee attacks; casting the mark again moves it (one marked enemy).
+- `LOTS_POINT_BLANK` (val%): extra damage when shooting within 4 hexes (Tracker Hunter).
+- `LOTS_STONE_SKIN` (val% on defend) / `LOTS_STONE_STORED`: physical damage is stored and taken after the unit's next walk, attack, shot or creature spell, val% of it after defending (Walking Stones, Gar'kangtua).
+- `LOTS_GROUNDS_TARGET` / `LOTS_GROUNDED`: melee hits take the flying ability for the battle; grounded units walk (`ReachabilityInfo`, `CBattleInfoCallback`, server move, client cursor).
+- `LOTS_SWAMP_ON_HIT` (val, subtype spell): after its melee attack the spell (a sand swamp obstacle) is cast on val random free hexes next to the target (Peryton).
+- Spell effect `core:lotsSwampStep` (`lib/spells/effects/LotsSwampStep.*`): the caster moves to a chosen free hex holding an obstacle of one of the `swamps` spells (Wendigo).

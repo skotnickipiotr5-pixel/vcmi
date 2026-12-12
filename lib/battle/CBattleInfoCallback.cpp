@@ -1507,7 +1507,7 @@ BattleHexArray CBattleInfoCallback::getStoppers(BattleSide whichSidePerspective)
 
 BattleHex CBattleInfoCallback::getClosestHexToTargetInRange(const ReachabilityInfo & cache, const Unit & unit, const BattleHex & targetHex) const
 {
-	if (unit.hasBonusOfType(BonusType::FLYING))
+	if (unit.hasBonusOfType(BonusType::FLYING) && !unit.hasBonusOfType(BonusType::LOTS_GROUNDED))
 	{
 		BattleHexArray reachableHexes = battleGetAvailableHexes(cache, &unit, false);
 		return boost::min_element(reachableHexes, [&targetHex](const BattleHex & lhs, const BattleHex & rhs)

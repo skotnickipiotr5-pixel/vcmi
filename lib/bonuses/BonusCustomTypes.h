@@ -27,6 +27,7 @@ public:
 	static const BonusCustomSource lotsHunger; // -10, LotS: hunger of the T-Rex
 	static const BonusCustomSource lotsBleed; // -11, LotS: bleeding
 	static const BonusCustomSource lotsStore; // -12, LotS: stored damage
+	static const BonusCustomSource lotsStone; // -13, LotS: stone skin
 };
 
 class DLL_LINKAGE BonusCustomSubtype : public StaticIdentifier<BonusCustomSubtype>

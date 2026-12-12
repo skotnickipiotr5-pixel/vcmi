@@ -115,5 +115,12 @@
 	"core.bonus.LOTS_DISPEL_ON_SHOT.description": "{Łamanie osłony}\nJej strzały usuwają z celu zaklęcie ${subtype.spell}.",
 	"core.bonus.LOTS_CHASTEN.description": "{Karcenie}\nRzuca ${subtype.spell} na wroga (bez utraty tury). Naznaczony wróg otrzymuje obrażenia za każdym razem, gdy ta jednostka atakuje wręcz.",
 	"core.bonus.LOTS_CHASTENED.description": "{Naznaczony do skarcenia}\nOtrzymuje obrażenia za każdym razem, gdy naznaczający go Karciciel atakuje wręcz.",
-	"vcmi.lotsBattle.chasten": "%s karci naznaczonego wroga!"
+	"vcmi.lotsBattle.chasten": "%s karci naznaczonego wroga!",
+	"core.bonus.LOTS_POINT_BLANK.description": "{Bliskie łowy}\nZadaje ${val}% więcej obrażeń, strzelając do wrogów w promieniu 4 pól.",
+	"core.bonus.LOTS_STONE_SKIN.description": "{Kamienne ciało}\nAtaki nie ranią jej od razu: obrażenia się kumulują i jednostka otrzymuje je naraz po swoim ruchu (tylko ${val}% z nich, jeśli się broni).",
+	"core.bonus.LOTS_STONE_STORED.description": "{Zebrane obrażenia}\nPo swoim następnym ruchu otrzyma ${val} obrażeń.",
+	"core.bonus.LOTS_GROUNDS_TARGET.description": "{Ściągnięcie na ziemię}\nJej ataki wręcz odbierają celowi zdolność latania do końca bitwy.",
+	"core.bonus.LOTS_GROUNDED.description": "{Uziemiony}\nNie może latać do końca bitwy.",
+	"core.bonus.LOTS_SWAMP_ON_HIT.description": "{Piaskowe bagno}\nPo jej ataku wręcz na ${val} wolnych polach obok celu powstaje piaskowe bagno.",
+	"vcmi.lotsBattle.stoneSkin": "%s otrzymuje zebrane obrażenia."
 }
