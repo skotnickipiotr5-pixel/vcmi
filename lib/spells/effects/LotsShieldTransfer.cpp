@@ -12,6 +12,7 @@
 #include "../ISpellMechanics.h"
 
 #include "../../battle/CBattleInfoCallback.h"
+#include "../../battle/Unit.h"
 #include "../../battle/IBattleState.h"
 #include "../../bonuses/BonusList.h"
 #include "../../networkPacks/PacksForClientBattle.h"
