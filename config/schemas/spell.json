@@ -186,7 +186,8 @@
 						"core:timed",
 						"core:lotsVolley",
 						"core:lotsPull",
-						"core:lotsShieldTransfer"
+						"core:lotsShieldTransfer",
+						"core:lotsThrow"
 					]
 				},
 				"indirect" : { "type" : "boolean" },
@@ -395,6 +396,21 @@
 							"cumulative" : { "type" : "boolean" },
 							"self" : { "type" : "boolean" },
 							"bonus" : { "additionalProperties" : { "$ref" : "bonusInstance.json" } }
+						},
+						"additionalProperties" : false
+					}
+				},
+				{
+					"if" : { "properties" : { "type" : { "const" : "core:lotsThrow" } } },
+					"then" : {
+						"properties" : {
+							"type" : {},
+							"indirect" : {},
+							"optional" : {},
+							"ignoreImmunity" : { "type" : "boolean" },
+							"chainLength" : { "type" : "number" },
+							"chainFactor" : { "type" : "number" },
+							"bonus" : { "type" : "number" }
 						},
 						"additionalProperties" : false
 					}

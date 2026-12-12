@@ -982,7 +982,8 @@ void BattleActionsController::actionRealize(PossiblePlayerBattleAction action, c
 					selectedStack = targetStack;
 					return;
 				}
-				if (action.spell() == SpellID::TELEPORT)
+				// LotS: the Volot's throw is aimed in two steps like Teleport (the ally, then the enemy)
+				if (action.spell() == SpellID::TELEPORT || boost::algorithm::ends_with(action.spell().toSpell()->getJsonKey(), "lotsThrowAlly"))
 				{
 					if(heroSpellToCast)
 						heroSpellToCast->aimToUnit(targetStack);

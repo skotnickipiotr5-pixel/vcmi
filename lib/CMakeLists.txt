@@ -298,6 +298,7 @@ set(lib_MAIN_SRCS
 	spells/effects/Heal.cpp
 	spells/effects/LotsPull.cpp
 	spells/effects/LotsShieldTransfer.cpp
+	spells/effects/LotsThrow.cpp
 	spells/effects/LotsVolley.cpp
 	spells/effects/LocationEffect.cpp
 	spells/effects/Moat.cpp
@@ -780,6 +781,7 @@ set(lib_MAIN_HEADERS
 	spells/effects/Heal.h
 	spells/effects/LotsPull.h
 	spells/effects/LotsShieldTransfer.h
+	spells/effects/LotsThrow.h
 	spells/effects/LotsVolley.h
 	spells/effects/LocationEffect.h
 	spells/effects/Obstacle.h

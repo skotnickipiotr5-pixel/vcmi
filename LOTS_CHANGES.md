@@ -113,3 +113,9 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - `LOTS_SPELL_CASTS_LIMIT` (subtype spell, val) and hidden `LOTS_SPELL_CASTS_USED`: `BattleSpellMechanics::canBeCast` refuses a creature cast of that spell once used val times; `doUnitSpellAction` counts the casts. Lets one creature have an unlimited ability and a once-per-battle spell (Beelzebub: Pull unlimited, Summon Gelugon once).
 - `LOTS_SHIELD_FROM_DAMAGE` (val %) and `LOTS_SHIELD` (shield points, one bonus kept by `lotsSetShield`): the damage the unit's attacks deal is added to its shield (`applyBattleEffects`); `lotsAbsorbHit` takes attack damage off the shield first, with a battle log line `vcmi.lotsBattle.shieldAbsorb`.
 - New spell effect `core:lotsShieldTransfer` (`lib/spells/effects/LotsShieldTransfer.{h,cpp}`): the caster gives all its shield points to the chosen allied unit (Thetis, cast without losing the turn).
+
+## Spell effect `core:lotsThrow` (LotS)
+
+- New files `lib/spells/effects/LotsThrow.{h,cpp}` (registered, `lib/CMakeLists.txt`, spell schema): two aims like Teleport (an allied single-hex unit next to the caster, then the hex of an enemy unit); the ally lands next to the enemy and deals it its melee damage + `bonus`% (default 25), without retaliation. Siege weapons and two-hex units cannot be thrown.
+- `client/battle/BattleActionsController.cpp`: a creature spell whose identifier ends with `lotsThrowAlly` is aimed in two steps like Teleport.
+- Used by the Kremlin 8th-level Volot.
