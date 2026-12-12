@@ -133,6 +133,6 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 ## T-Rex and Deep Worm abilities (LotS)
 
 - New bonus types `LOTS_SWALLOW`, `LOTS_TAIL_SWIPE`, `LOTS_HUNGER` (addInfo = cap), `LOTS_BURROW_EMERGE`, `LOTS_ACID_BLOOD` (addInfo = Defense lost), `LOTS_SPAWN_ON_DEATH` (subtype creature, val %); `BonusCustomSource::lotsHunger` (-10).
-- Burrow: adjacent enemies take val% of the damage; the spell of the bonus subtype is shown as the animation (BattleSpellCast, not an active cast).
+- Burrow: adjacent enemies take val% of the damage, each with addInfo% chance of no retaliation for a turn; the spell of the bonus subtype is shown as the animation (BattleSpellCast, not an active cast).
 - `BattleActionProcessor`: helpers `lotsPartialDamage`, `lotsInjure`, `lotsLog`; `lotsMeleeAfterAttack` (end of `doAttackAction`: swallow, tail swipe, acid blood); `lotsBurrowEmerge` (after the move in `doWalkAction` and `doAttackAction`); `lotsHunger` (an attacked unit, `applyBattleEffects`); spawn on death in `lotsAfterAttack`.
 - `core:timed` gets `"aroundCaster": N`: all enemy units within N hexes of the caster (T-Rex's Roar).

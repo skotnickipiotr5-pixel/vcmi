@@ -91,7 +91,8 @@
 	"core.bonus.LOTS_SWALLOW.description": "{Swallow}\nAn attacked stack with less total health than one of these creatures is swallowed whole; the unit heals.",
 	"core.bonus.LOTS_TAIL_SWIPE.description": "{Tail swipe}\nIts melee attacks also hit enemies right behind it for ${val}% damage.",
 	"core.bonus.LOTS_HUNGER.description": "{Predator's hunger}\nEvery hit it takes gives +${val}% damage to its next attack.",
-	"core.bonus.LOTS_BURROW_EMERGE.description": "{Burrow}\nAfter moving it bursts out of the ground: adjacent enemies take ${val}% of its damage and cannot retaliate for a turn.",
+	"core.bonus.LOTS_BURROW_EMERGE.description": "{Burrow}\nAfter moving it bursts out of the ground: adjacent enemies take ${val}% of its damage and have a chance to be stunned (no retaliation for a turn).",
 	"core.bonus.LOTS_ACID_BLOOD.description": "{Acid blood}\nA melee attacker takes ${val}% of the damage it dealt and loses Defense for the battle.",
-	"core.bonus.LOTS_SPAWN_ON_DEATH.description": "{Spawn}\nKilled creatures of this stack leave ${subtype.creature}."
+	"core.bonus.LOTS_SPAWN_ON_DEATH.description": "{Spawn}\nKilled creatures of this stack leave ${subtype.creature}.",
+	"vcmi.lotsBattle.emergeStun": "The emerging %s stuns some of the enemies."
 }

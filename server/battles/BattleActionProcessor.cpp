@@ -1786,6 +1786,27 @@ void BattleActionProcessor::lotsBurrowEmerge(const CBattleInfoCallback & battle,
 		return;
 	lotsInjure(battle, stack, victims);
 	lotsLog(battle, stack, "vcmi.lotsBattle.emerge");
+
+	// addInfo% chance for each of them to be stunned: no retaliation for one turn
+	int stunChance = (emerge && emerge->parameters) ? emerge->parameters->toNumber() : 0;
+	if(stunChance > 0)
+	{
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		for(const auto & v : victims)
+		{
+			if(!v.first->alive() || gameHandler->getRandomGenerator().nextInt(1, 100) > stunChance)
+				continue;
+			Bonus stun(BonusDuration::N_TURNS, BonusType::NO_RETALIATION, BonusSource::OTHER, 0, BonusSourceID());
+			stun.turnsRemain = 1;
+			sse.toAdd.emplace_back(v.first->unitId(), std::vector<Bonus>{stun});
+		}
+		if(!sse.toAdd.empty())
+		{
+			gameHandler->sendAndApply(sse);
+			lotsLog(battle, stack, "vcmi.lotsBattle.emergeStun");
+		}
+	}
 }
 
 // LotS: abilities of melee attacks: swallow, tail swipe, acid blood, spawn on death (the defender's)
