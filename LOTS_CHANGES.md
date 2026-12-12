@@ -142,3 +142,7 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - `LOTS_PRECISION_KILL` (val %): `lotsPrecisionShot` (end of `doShootAction`) kills count*val/100 more target creatures (remainder by chance) - Master Hunter (Ruins).
 - New spell effect `core:lotsMarkHex` (`lib/spells/effects/LotsMarkHex.{h,cpp}`): the caster remembers the chosen hex in hidden `LOTS_MARKED_HEX`. `LOTS_STORM_ON_ACTION` (subtype spell, val level): `lotsStormOnAction` (in `makeBattleActionImpl`, after walk, attack, shot or defence) casts the spell at the marked hex - Ice Dragon (Glacier).
 - `LOTS_JOINS_ALLY_ATTACKS`: in `lotsAfterAttack`, allied units with it shoot the target of any attacking ally - Philosopher's Stone (Courtyard).
+
+## Shadow dodge: LOTS_EVADE (LotS)
+
+- `LOTS_EVADE` (val %): in `lotsAbsorbHit`, an attack on the unit deals no damage with val% chance (battle log `vcmi.lotsBattle.evade`). Used by the Nevermore 8th-level Shadow Lord.

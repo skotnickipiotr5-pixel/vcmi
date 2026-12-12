@@ -98,5 +98,7 @@
 	"vcmi.lotsBattle.precision": "The precise shot of %s fells extra creatures.",
 	"core.bonus.LOTS_PRECISION_KILL.description": "{Enhanced precision shot}\nEvery shot also kills one target creature per 4 of these shooters.",
 	"core.bonus.LOTS_STORM_ON_ACTION.description": "{Blizzard}\nAfter each of its actions it strikes the chosen place with ${subtype.spell}, hitting only enemies.",
-	"core.bonus.LOTS_JOINS_ALLY_ATTACKS.description": "{Resonance}\nWhenever an allied stack attacks, it shoots the same target."
+	"core.bonus.LOTS_JOINS_ALLY_ATTACKS.description": "{Resonance}\nWhenever an allied stack attacks, it shoots the same target.",
+	"vcmi.lotsBattle.evade": "The attack hits only the shadow of %s.",
+	"core.bonus.LOTS_EVADE.description": "{Shadow dodge}\n${val}% chance that an attack hits only its shadow and deals no damage."
 }

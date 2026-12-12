@@ -2311,6 +2311,15 @@ void BattleActionProcessor::lotsSetShield(const CBattleInfoCallback & battle, ui
 
 void BattleActionProcessor::lotsAbsorbHit(const CBattleInfoCallback & battle, const CStack * def, BattleStackAttacked & bsa) const
 {
+	// LotS: LOTS_EVADE - the attack hits only a shadow
+	if(bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_EVADE)
+		&& gameHandler->getRandomGenerator().nextInt(1, 100) <= def->valOfBonuses(BonusType::LOTS_EVADE))
+	{
+		bsa.damageAmount = 0;
+		lotsLog(battle, def, "vcmi.lotsBattle.evade");
+		return;
+	}
+
 	// LotS: LOTS_SHIELD - shield points absorb the damage of attacks
 	if(bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_SHIELD))
 	{

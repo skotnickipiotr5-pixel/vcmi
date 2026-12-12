@@ -238,6 +238,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_MARKED_HEX) /* LotS, internal: hex chosen by the unit (val = hex + 1), set by core:lotsMarkHex */ \
 	BONUS_NAME(LOTS_STORM_ON_ACTION) /* LotS: after each of its actions the unit casts the spell of the subtype (level val) at its marked hex */ \
 	BONUS_NAME(LOTS_JOINS_ALLY_ATTACKS) /* LotS: whenever an allied stack attacks, the unit shoots the same target */ \
+	BONUS_NAME(LOTS_EVADE) /* LotS: val% chance that an attack on the unit deals no damage */ \
 
 	/* end of list */
 

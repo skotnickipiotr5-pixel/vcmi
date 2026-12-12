@@ -98,5 +98,7 @@
 	"vcmi.lotsBattle.precision": "Precyzyjny strzał: %s powala dodatkowe jednostki.",
 	"core.bonus.LOTS_PRECISION_KILL.description": "{Wzmocniony precyzyjny strzał}\nKażdy strzał zabija też jedną jednostkę celu na każdych 4 takich strzelców.",
 	"core.bonus.LOTS_STORM_ON_ACTION.description": "{Zamieć}\nPo każdej swojej akcji uderza w wybrane miejsce czarem ${subtype.spell}, raniąc tylko wrogów.",
-	"core.bonus.LOTS_JOINS_ALLY_ATTACKS.description": "{Rezonans}\nGdy sojuszniczy oddział atakuje, strzela w ten sam cel."
+	"core.bonus.LOTS_JOINS_ALLY_ATTACKS.description": "{Rezonans}\nGdy sojuszniczy oddział atakuje, strzela w ten sam cel.",
+	"vcmi.lotsBattle.evade": "Atak trafia tylko w cień: %s.",
+	"core.bonus.LOTS_EVADE.description": "{Unik w cieniu}\n${val}% szans, że atak trafi tylko w cień i nie zada obrażeń."
 }
