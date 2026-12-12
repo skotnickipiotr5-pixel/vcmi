@@ -30,6 +30,8 @@
 #include "../../lib/mapObjects/CGTownInstance.h"
 #include "../../lib/networkPacks/PacksForClientBattle.h"
 #include "../../lib/spells/CSpellHandler.h"
+#include "../../lib/lots/LotsSkillRules.h"
+#include "../../lib/networkPacks/PacksForClient.h"
 
 #include <boost/lexical_cast.hpp>
 
@@ -590,6 +592,24 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 	resultsApplied.loser = finishingBattle->loser;
 	//BattleResultsApplied does not end the battle, it only applies most of its consequences
 	gameHandler->sendAndApply(resultsApplied);
+
+	// LotS fork: Estates gives extra loot after every won battle
+	if(winnerHero && winnerHasUnitsLeft)
+	{
+		TResources loot = LotsSkillRules::estatesBattleLoot(winnerHero, gameHandler->getRandomGenerator());
+		if(loot.nonZero())
+		{
+			gameHandler->giveResources(winnerHero->getOwner(), loot);
+			InfoWindow iw;
+			iw.player = winnerHero->getOwner();
+			iw.type = EInfoWindowMode::INFO;
+			iw.text.appendTextID("vcmi.lotsSkills.estatesLoot");
+			for(int res = GameResID::WOOD; res <= GameResID::GOLD; ++res)
+				if(loot[res] > 0)
+					iw.components.emplace_back(ComponentType::RESOURCE, GameResID(res), loot[res]);
+			gameHandler->sendAndApply(iw);
+		}
+	}
 
 	// Remove beaten hero
 	if(loserHero)

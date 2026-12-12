@@ -33,5 +33,18 @@
 	"vcmi.lotsHeroWindow.pool.Adventurer": "Poszukiwacz przygód",
 	"vcmi.lotsHeroWindow.short.Warrior": "W",
 	"vcmi.lotsHeroWindow.short.Mage": "M",
-	"vcmi.lotsHeroWindow.short.Adventurer": "P"
+	"vcmi.lotsHeroWindow.short.Adventurer": "P",
+	"vcmi.lotsSkills.estatesLoot": "Majątek: po bitwie Twój bohater znalazł dodatkowe łupy.",
+	"vcmi.lotsSkills.scouting.spellPoints": "Zwiad: Twój bohater znajduje spokojną polanę i odzyskuje punkty magii.",
+	"vcmi.lotsSkills.scouting.gold": "Zwiad: Twój bohater znajduje ukryty skarb złota.",
+	"vcmi.lotsSkills.scouting.resources": "Zwiad: Twój bohater znajduje porzucone surowce.",
+	"vcmi.lotsSkills.scouting.creatures": "Zwiad: stworzenia spotkane po drodze dołączają do armii bohatera.",
+	"vcmi.lotsSkills.scouting.morale": "Zwiad: dobre wieści z drogi podnoszą morale wojsk do następnej bitwy.",
+	"vcmi.lotsSkills.scouting.luck": "Zwiad: pomyślny znak; szczęście wojsk rośnie do następnej bitwy.",
+	"vcmi.lotsSkills.scouting.experience": "Zwiad: przemierzając kraj, Twój bohater zdobywa doświadczenie.",
+	"vcmi.lotsSkills.scouting.movement": "Zwiad: Twój bohater znajduje skrót i może dziś przejść dalej.",
+	"vcmi.lotsSkills.scouting.reveal": "Zwiad: z wysokiego punktu Twój bohater widzi daleko w głąb krainy.",
+	"vcmi.lotsSkills.scouting.artifact": "Zwiad: Twój bohater znajduje artefakt.",
+	"vcmi.lotsSkills.scouting.spell": "Zwiad: Twój bohater znajduje stary zwój i uczy się zaklęcia.",
+	"vcmi.lotsSkills.scouting.primarySkill": "Zwiad: to, co bohater zobaczył po drodze, czyni go mądrzejszym."
 }

@@ -1112,6 +1112,11 @@ bool CGameHandler::moveHero(ObjectInstanceID hid, int3 dst, EMovementMode moveme
 		turnTimerHandler->setEndTurnAllowed(h->getOwner(), !movingOntoWater && !movingOntoObstacle);
 		doMove(TryMoveHero::SUCCESS, lookForGuards, visitDest, LEAVING_TILE);
 		statistics->getPlayerAccumulator(asker).movementPointsUsed += tmh.movePoints;
+
+		// LotS fork: Scouting events, only on plain steps (no guards, no object to visit)
+		const bool guarded = lookForGuards == CHECK_FOR_GUARDS && gameInfo().isInTheMap(guardPos);
+		if(!guarded && !objectToVisit)
+			lotsScoutingStep(gameInfo().getHero(hid));
 		return true;
 	}
 }

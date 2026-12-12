@@ -10,6 +10,7 @@
 
 #include "StdInc.h"
 #include "CGResource.h"
+#include "../lots/LotsSkillRules.h"
 
 #include "../callback/IGameInfoCallback.h"
 #include "../callback/IGameEventCallback.h"
@@ -91,12 +92,14 @@ void CGResource::onHeroVisit(IGameEventCallback & gameEvents, const CGHeroInstan
 		}
 	}
 	else
-		collectRes(gameEvents, h->getOwner());
+		collectRes(gameEvents, h->getOwner(), h);
 }
 
-void CGResource::collectRes(IGameEventCallback & gameEvents, const PlayerColor & player) const
+void CGResource::collectRes(IGameEventCallback & gameEvents, const PlayerColor & player, const CGHeroInstance * hero) const
 {
-	gameEvents.giveResource(player, resourceID(), amount);
+	// LotS fork: Estates (Advanced/Expert) adds to every picked up pile
+	const int totalAmount = static_cast<int>(amount) + LotsSkillRules::estatesPileBonus(hero, resourceID());
+	gameEvents.giveResource(player, resourceID(), totalAmount);
 	InfoWindow sii;
 	sii.player = player;
 	if(!message.empty())
@@ -110,7 +113,7 @@ void CGResource::collectRes(IGameEventCallback & gameEvents, const PlayerColor &
 		sii.text.appendLocalString(EMetaText::ADVOB_TXT,113);
 		sii.text.replaceName(resourceID());
 	}
-	sii.components.emplace_back(ComponentType::RESOURCE, resourceID(), amount);
+	sii.components.emplace_back(ComponentType::RESOURCE, resourceID(), totalAmount);
 	sii.soundID = soundBase::pickup01 + gameEvents.getRandomGenerator().nextInt(6);
 	gameEvents.showInfoDialog(&sii);
 	gameEvents.removeObject(this, player);
@@ -119,7 +122,7 @@ void CGResource::collectRes(IGameEventCallback & gameEvents, const PlayerColor &
 void CGResource::battleFinished(IGameEventCallback & gameEvents, const CGHeroInstance *hero, const BattleResult &result) const
 {
 	if(result.winner == BattleSide::ATTACKER) //attacker won
-		collectRes(gameEvents, hero->getOwner());
+		collectRes(gameEvents, hero->getOwner(), hero);
 }
 
 void CGResource::blockingDialogAnswered(IGameEventCallback & gameEvents, const CGHeroInstance *hero, int32_t answer) const

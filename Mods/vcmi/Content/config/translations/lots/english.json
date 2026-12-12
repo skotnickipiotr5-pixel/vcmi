@@ -33,5 +33,18 @@
 	"vcmi.lotsHeroWindow.pool.Adventurer": "Adventurer",
 	"vcmi.lotsHeroWindow.short.Warrior": "W",
 	"vcmi.lotsHeroWindow.short.Mage": "M",
-	"vcmi.lotsHeroWindow.short.Adventurer": "A"
+	"vcmi.lotsHeroWindow.short.Adventurer": "A",
+	"vcmi.lotsSkills.estatesLoot": "Estates: your hero found extra spoils after the battle.",
+	"vcmi.lotsSkills.scouting.spellPoints": "Scouting: your hero finds a quiet glade and recovers spell points.",
+	"vcmi.lotsSkills.scouting.gold": "Scouting: your hero finds a hidden stash of gold.",
+	"vcmi.lotsSkills.scouting.resources": "Scouting: your hero finds abandoned resources.",
+	"vcmi.lotsSkills.scouting.creatures": "Scouting: creatures met on the way join your hero's army.",
+	"vcmi.lotsSkills.scouting.morale": "Scouting: good news from the road lifts the troops' spirits until the next battle.",
+	"vcmi.lotsSkills.scouting.luck": "Scouting: a lucky omen; your troops' luck rises until the next battle.",
+	"vcmi.lotsSkills.scouting.experience": "Scouting: exploring the land, your hero gains experience.",
+	"vcmi.lotsSkills.scouting.movement": "Scouting: your hero finds a shortcut and can travel further today.",
+	"vcmi.lotsSkills.scouting.reveal": "Scouting: from a high vantage point your hero sees far across the land.",
+	"vcmi.lotsSkills.scouting.artifact": "Scouting: your hero finds an artifact.",
+	"vcmi.lotsSkills.scouting.spell": "Scouting: your hero finds an old scroll and learns a spell.",
+	"vcmi.lotsSkills.scouting.primarySkill": "Scouting: what your hero saw on the way makes them wiser."
 }
