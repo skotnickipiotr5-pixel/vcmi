@@ -68,5 +68,9 @@
 	"core.bonus.LOTS_RANDOM_SPELL_AFTER_SHOT.description": "{Magia natury}\nPo strzale rzuca losowo jedno ze swoich zaklęć (m.in. ${subtype.spell}).",
 	"vcmi.lotsBattle.charm": "%s oczarowuje zaatakowany oddział.",
 	"core.bonus.LOTS_BERSERK_DAMAGE.description": "{Furia szału}\nW szale zadaje o ${val}% większe obrażenia.",
-	"core.bonus.LOTS_CHARM.description": "{Oczarowanie}\nOczarowuje (hipnotyzuje na 2 tury) zaatakowanych wrogów, których łączne zdrowie nie przekracza jej łącznego zdrowia x2 + 1000."
+	"core.bonus.LOTS_CHARM.description": "{Oczarowanie}\nOczarowuje (hipnotyzuje na 2 tury) zaatakowanych wrogów, których łączne zdrowie nie przekracza jej łącznego zdrowia x2 + 1000.",
+	"vcmi.lotsBattle.shieldAbsorb": "Tarcza: %s pochłania %d obrażeń (pozostało %d).",
+	"core.bonus.LOTS_SPELL_CASTS_LIMIT.description": "{Ograniczony czar}\n${subtype.spell}: ${val} raz(y) na bitwę.",
+	"core.bonus.LOTS_SHIELD_FROM_DAMAGE.description": "{Tarcza strażnika}\nZyskuje tarczę równą obrażeniom zadanym swoimi atakami; tarcza pochłania obrażenia od ataków.",
+	"core.bonus.LOTS_SHIELD.description": "{Tarcza}\nPochłania ${val} obrażeń od ataków."
 }

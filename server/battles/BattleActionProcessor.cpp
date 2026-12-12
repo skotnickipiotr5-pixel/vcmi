@@ -602,6 +602,22 @@ bool BattleActionProcessor::doUnitSpellAction(const CBattleInfoCallback & battle
 	if(randSpellcaster)
 		vstd::amax(spellLvl, randSpellcaster->val);
 	parameters.setSpellLevel(spellLvl);
+
+	// LotS: per-battle limit of this spell
+	if(stack->hasBonusOfType(BonusType::LOTS_SPELL_CASTS_LIMIT, BonusSubtypeID(spellID)))
+	{
+		if(stack->valOfBonuses(BonusType::LOTS_SPELL_CASTS_USED, BonusSubtypeID(spellID)) >= stack->valOfBonuses(BonusType::LOTS_SPELL_CASTS_LIMIT, BonusSubtypeID(spellID)))
+		{
+			gameHandler->complain("This spell was already used as many times as allowed in this battle!");
+			return false;
+		}
+		SetStackEffect used;
+		used.battleID = battle.getBattle()->getBattleID();
+		Bonus usedTag(BonusDuration::ONE_BATTLE, BonusType::LOTS_SPELL_CASTS_USED, BonusSource::OTHER, 1, BonusSourceID(), BonusSubtypeID(spellID));
+		used.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{usedTag});
+		gameHandler->sendAndApply(used);
+	}
+
 	parameters.cast(gameHandler->spellcastEnvironment(), target);
 
 	processBattleEventTriggers(battle, CombatEventType::UNIT_SPELLCAST, stack, nullptr);
@@ -1874,8 +1890,56 @@ void BattleActionProcessor::lotsHitClone(const CBattleInfoCallback & battle, con
 }
 
 // LotS: LOTS_HIT_SHIELD - the first hits of a battle deal no damage; every absorbed hit uses one charge
+void BattleActionProcessor::lotsSetShield(const CBattleInfoCallback & battle, uint32_t unitId, int64_t points) const
+{
+	const CStack * unit = battle.battleGetStackByID(unitId, false);
+	if(!unit)
+		return;
+	SetStackEffect sse;
+	sse.battleID = battle.getBattle()->getBattleID();
+	std::vector<Bonus> old;
+	for(const auto & bonus : *unit->getBonusesOfType(BonusType::LOTS_SHIELD))
+		if(bonus->source == BonusSource::OTHER)
+			old.push_back(*bonus);
+	if(!old.empty())
+	{
+		sse.toRemove.emplace_back(unitId, old);
+		gameHandler->sendAndApply(sse);
+	}
+	if(points > 0)
+	{
+		SetStackEffect add;
+		add.battleID = battle.getBattle()->getBattleID();
+		Bonus shield(BonusDuration::ONE_BATTLE, BonusType::LOTS_SHIELD, BonusSource::OTHER, static_cast<si32>(std::min<int64_t>(points, 1000000000)), BonusSourceID());
+		add.toAdd.emplace_back(unitId, std::vector<Bonus>{shield});
+		gameHandler->sendAndApply(add);
+	}
+}
+
 void BattleActionProcessor::lotsAbsorbHit(const CBattleInfoCallback & battle, const CStack * def, BattleStackAttacked & bsa) const
 {
+	// LotS: LOTS_SHIELD - shield points absorb the damage of attacks
+	if(bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_SHIELD))
+	{
+		int64_t shield = def->valOfBonuses(BonusType::LOTS_SHIELD);
+		int64_t absorbed = std::min<int64_t>(shield, bsa.damageAmount);
+		if(absorbed > 0)
+		{
+			bsa.damageAmount -= absorbed;
+			lotsSetShield(battle, def->unitId(), shield - absorbed);
+
+			BattleLogMessage message;
+			message.battleID = battle.getBattle()->getBattleID();
+			MetaString text;
+			text.appendTextID("vcmi.lotsBattle.shieldAbsorb");
+			def->addNameReplacement(text);
+			text.replaceNumber(absorbed);
+			text.replaceNumber(shield - absorbed);
+			message.lines.push_back(text);
+			gameHandler->sendAndApply(message);
+		}
+	}
+
 	if(bsa.damageAmount <= 0 || !def->hasBonusOfType(BonusType::LOTS_HIT_SHIELD))
 		return;
 	int charges = def->valOfBonuses(BonusType::LOTS_HIT_SHIELD) - def->valOfBonuses(BonusType::LOTS_HIT_SHIELD_USED);
@@ -1920,6 +1984,9 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 		bsa.damageAmount = battle.getBattle()->getActualDamage(range.damage, attackerState->getCount(), gameHandler->getRandomGenerator());
 		lotsAbsorbHit(battle, def, bsa);
 		CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), bai.defender->acquireState()); //calculate casualties
+		if(bsa.damageAmount > 0 && attackerState->hasBonusOfType(BonusType::LOTS_SHIELD_FROM_DAMAGE))
+			lotsSetShield(battle, attackerState->unitId(), attackerState->valOfBonuses(BonusType::LOTS_SHIELD)
+				+ bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_SHIELD_FROM_DAMAGE) / 100);
 	}
 
 	//life drain handling

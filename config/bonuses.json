@@ -608,6 +608,23 @@
 	{
 	},
 
+	"LOTS_SPELL_CASTS_LIMIT":
+	{
+	},
+
+	"LOTS_SPELL_CASTS_USED":
+	{
+		"hidden": true
+	},
+
+	"LOTS_SHIELD_FROM_DAMAGE":
+	{
+	},
+
+	"LOTS_SHIELD":
+	{
+	},
+
 	"PRISM_HEX_ATTACK_BREATH":
 	{
 	},

@@ -221,6 +221,10 @@ class JsonNode;
 	BONUS_NAME(LOTS_RANDOM_SPELL_AFTER_SHOT) /* LotS: after a shot, one of these spells (subtype spell, val spell level) is cast at random */ \
 	BONUS_NAME(LOTS_BERSERK_DAMAGE) /* LotS: while berserk, the unit deals val% more damage */ \
 	BONUS_NAME(LOTS_CHARM) /* LotS: an attacked enemy stack whose total health is at most (own total health * val/100 + addInfo) is hypnotized for 2 turns */ \
+	BONUS_NAME(LOTS_SPELL_CASTS_LIMIT) /* LotS: the unit can cast the spell of the subtype at most val times per battle */ \
+	BONUS_NAME(LOTS_SPELL_CASTS_USED) /* LotS, internal: casts of the spell of the subtype already used in this battle */ \
+	BONUS_NAME(LOTS_SHIELD_FROM_DAMAGE) /* LotS: the unit gains a shield of val% of the damage its attacks deal */ \
+	BONUS_NAME(LOTS_SHIELD) /* LotS: shield points that absorb damage of attacks */ \
 
 	/* end of list */
 

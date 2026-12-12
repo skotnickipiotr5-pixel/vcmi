@@ -20,6 +20,7 @@
 #include "Effects.h"
 #include "Heal.h"
 #include "LotsPull.h"
+#include "LotsShieldTransfer.h"
 #include "LotsVolley.h"
 #include "Moat.h"
 #include "LocationEffect.h"
@@ -52,6 +53,7 @@ public:
 		add("core:dispel", std::make_shared<EffectFactory<Dispel>>());
 		add("core:heal", std::make_shared<EffectFactory<Heal>>());
 		add("core:lotsPull", std::make_shared<EffectFactory<LotsPull>>()); // LotS: pull an enemy in front and strike it
+		add("core:lotsShieldTransfer", std::make_shared<EffectFactory<LotsShieldTransfer>>()); // LotS: give the shield to an ally
 		add("core:lotsVolley", std::make_shared<EffectFactory<LotsVolley>>()); // LotS: shots at random enemies
 		add("core:moat", std::make_shared<EffectFactory<Moat>>());
 		add("core:obstacle", std::make_shared<EffectFactory<Obstacle>>());

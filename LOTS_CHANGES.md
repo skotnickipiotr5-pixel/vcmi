@@ -107,3 +107,9 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 ## Spell effect `core:lotsPull` (LotS)
 
 - New files `lib/spells/effects/LotsPull.{h,cpp}` (registered, in `lib/CMakeLists.txt` and the spell schema): the chosen enemy unit is teleported to the free hex nearest to the hex in front of the casting unit, which then deals it the damage of its melee attack (no retaliation). Used by the Tartarus 8th-level Beelzebub.
+
+## Per-battle spell limit, guardian shield (LotS)
+
+- `LOTS_SPELL_CASTS_LIMIT` (subtype spell, val) and hidden `LOTS_SPELL_CASTS_USED`: `BattleSpellMechanics::canBeCast` refuses a creature cast of that spell once used val times; `doUnitSpellAction` counts the casts. Lets one creature have an unlimited ability and a once-per-battle spell (Beelzebub: Pull unlimited, Summon Gelugon once).
+- `LOTS_SHIELD_FROM_DAMAGE` (val %) and `LOTS_SHIELD` (shield points, one bonus kept by `lotsSetShield`): the damage the unit's attacks deal is added to its shield (`applyBattleEffects`); `lotsAbsorbHit` takes attack damage off the shield first, with a battle log line `vcmi.lotsBattle.shieldAbsorb`.
+- New spell effect `core:lotsShieldTransfer` (`lib/spells/effects/LotsShieldTransfer.{h,cpp}`): the caster gives all its shield points to the chosen allied unit (Thetis, cast without losing the turn).

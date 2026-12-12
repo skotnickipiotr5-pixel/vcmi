@@ -202,6 +202,16 @@ bool BattleSpellMechanics::canBeCast(Problem & problem) const
 		break;
 	}
 
+	// LotS: LOTS_SPELL_CASTS_LIMIT - a creature can cast this spell only so many times per battle
+	if(mode == Mode::CREATURE_ACTIVE)
+	{
+		const auto * casterUnit = dynamic_cast<const battle::Unit *>(caster);
+		if(casterUnit && casterUnit->hasBonusOfType(BonusType::LOTS_SPELL_CASTS_LIMIT, BonusSubtypeID(owner->getId()))
+			&& casterUnit->valOfBonuses(BonusType::LOTS_SPELL_CASTS_USED, BonusSubtypeID(owner->getId()))
+				>= casterUnit->valOfBonuses(BonusType::LOTS_SPELL_CASTS_LIMIT, BonusSubtypeID(owner->getId())))
+			genProblem = ESpellCastProblem::NOT_ENOUGH_MANA;
+	}
+
 	if(genProblem != ESpellCastProblem::OK)
 		return adaptProblem(genProblem, problem);
 
