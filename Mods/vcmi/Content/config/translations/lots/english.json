@@ -74,5 +74,13 @@
 	"core.bonus.LOTS_SHIELD_FROM_DAMAGE.description": "{Guardian shield}\nGains a shield equal to the damage its attacks deal; the shield absorbs damage of attacks.",
 	"core.bonus.LOTS_SHIELD.description": "{Shield}\nAbsorbs ${val} damage of attacks.",
 	"vcmi.lotsBattle.starAbsorb": "%s absorbs the enemy's magic.",
-	"core.bonus.LOTS_STAR_ABSORB.description": "{Star absorber}\nEvery spell of the enemy hero gives it back one spell cast and +${val}% damage until the end of the battle."
+	"core.bonus.LOTS_STAR_ABSORB.description": "{Star absorber}\nEvery spell of the enemy hero gives it back one spell cast and +${val}% damage until the end of the battle.",
+	"vcmi.lotsBattle.trample": "%s tramples the enemies along its way.",
+	"vcmi.lotsBattle.rune.frost": "%s takes up the Frost Rune.",
+	"vcmi.lotsBattle.rune.fire": "%s takes up the Fire Rune.",
+	"vcmi.lotsBattle.rune.stone": "%s takes up the Stone Rune.",
+	"vcmi.lotsRune.frost": "{Frost Rune}\nIts attacks slow the target by 2 until the end of the target's next turn.",
+	"vcmi.lotsRune.fire": "{Fire Rune}\n+30% damage, -5 Defense.",
+	"vcmi.lotsRune.stone": "{Stone Rune}\n+50% Defense, -2 Speed.",
+	"core.bonus.LOTS_TRAMPLE.description": "{Trample}\nEnemy stacks next to the path of its charge take ${val}% of its damage."
 }

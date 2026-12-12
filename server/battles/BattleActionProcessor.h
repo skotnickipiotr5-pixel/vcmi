@@ -66,6 +66,7 @@ class BattleActionProcessor : boost::noncopyable
 
 	// damage, drain life & fire shield; returns amount of drained life
 	void lotsRandomSpellAfterShot(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target);
+	void lotsTrample(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, const BattleHexArray & path);
 	void lotsAfterAttack(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, int32_t targetCountBefore);
 	void lotsStarAbsorb(const CBattleInfoCallback & battle, BattleSide casterSide);
 	void lotsSpellEmpower(const CBattleInfoCallback & battle);

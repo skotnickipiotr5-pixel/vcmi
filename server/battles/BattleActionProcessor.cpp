@@ -325,6 +325,10 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 
 	BattleHex startingPos = stack->getPosition();
 	int beforeAttackSpeed = stack->getMovementRange(0);
+	// LotS: LOTS_TRAMPLE needs the path of the charge
+	BattleHexArray lotsPath;
+	if(stack->hasBonusOfType(BonusType::LOTS_TRAMPLE) && attackPos != startingPos)
+		lotsPath = battle.getPath(startingPos, attackPos, stack).first;
 	const auto movementResult = moveStack(battle, ba.stackNumber, attackPos);
 
 	logGlobal->trace("%s will attack %s", stack->nodeName(), destinationStack->nodeName());
@@ -440,6 +444,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 	removeBonuses(battle, stack, attackerBonusesToRemove);
 	removeBonuses(battle, destinationStack, defenderBonusesToRemove);
 
+	lotsTrample(battle, stack, destinationStack, lotsPath);
 	lotsAfterAttack(battle, stack, destinationStack, defenderInitialQuantity);
 	lotsHitClone(battle, destinationStack);
 	return true;
@@ -1672,6 +1677,50 @@ void BattleActionProcessor::handleAfterAttackCasting(const CBattleInfoCallback &
 	}
 }
 
+// LotS: LOTS_TRAMPLE - every enemy stack next to the path of the charge (except the target) takes val% of the damage
+void BattleActionProcessor::lotsTrample(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, const BattleHexArray & path)
+{
+	if(!stack || !stack->alive() || path.empty())
+		return;
+	std::set<uint32_t> trampled;
+	for(const auto & hex : path)
+		for(const auto & near : BattleHexArray::getNeighbouringTiles(hex))
+		{
+			const auto * unit = battle.battleGetUnitByPos(near);
+			if(unit && unit->alive() && unit->unitSide() != stack->unitSide() && (!target || unit->unitId() != target->unitId()) && !unit->isTurret())
+				trampled.insert(unit->unitId());
+		}
+	if(trampled.empty())
+		return;
+
+	StacksInjured injured;
+	injured.battleID = battle.getBattle()->getBattleID();
+	for(uint32_t id : trampled)
+	{
+		const CStack * victim = battle.battleGetStackByID(id);
+		if(!victim)
+			continue;
+		BattleAttackInfo bai(stack, victim, 0, false);
+		auto range = battle.calculateDmgRange(bai);
+		BattleStackAttacked bsa;
+		bsa.damageAmount = battle.getBattle()->getActualDamage(range.damage, stack->getCount(), gameHandler->getRandomGenerator())
+			* stack->valOfBonuses(BonusType::LOTS_TRAMPLE) / 100;
+		bsa.stackAttacked = id;
+		bsa.attackerID = stack->unitId();
+		CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), victim->acquireState());
+		injured.stacks.push_back(bsa);
+	}
+	gameHandler->sendAndApply(injured);
+
+	BattleLogMessage message;
+	message.battleID = battle.getBattle()->getBattleID();
+	MetaString text;
+	text.appendTextID("vcmi.lotsBattle.trample");
+	stack->addNameReplacement(text);
+	message.lines.push_back(text);
+	gameHandler->sendAndApply(message);
+}
+
 // LotS: abilities that work after the whole attack sequence of an attacker
 void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, int32_t targetCountBefore)
 {
@@ -1816,6 +1865,17 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 			message.lines.push_back(text);
 			gameHandler->sendAndApply(message);
 		}
+	}
+
+	// Frost Rune (core:lotsRuneCycle): the target is slowed by 2 until the end of its next turn
+	if(target->alive() && stack->valOfBonuses(BonusType::LOTS_RUNE) == 1)
+	{
+		SetStackEffect sse;
+		sse.battleID = battleID;
+		Bonus chill(BonusDuration::N_TURNS, BonusType::STACKS_SPEED, BonusSource::OTHER, -2, BonusSourceID());
+		chill.turnsRemain = 2;
+		sse.toAdd.emplace_back(target->unitId(), std::vector<Bonus>{chill});
+		gameHandler->sendAndApply(sse);
 	}
 
 	// Sasquatch: the target cannot retaliate for one turn

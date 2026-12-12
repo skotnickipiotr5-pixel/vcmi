@@ -226,6 +226,8 @@ class JsonNode;
 	BONUS_NAME(LOTS_SHIELD_FROM_DAMAGE) /* LotS: the unit gains a shield of val% of the damage its attacks deal */ \
 	BONUS_NAME(LOTS_SHIELD) /* LotS: shield points that absorb damage of attacks */ \
 	BONUS_NAME(LOTS_STAR_ABSORB) /* LotS: every spell of the enemy hero gives the unit back one spell cast and +val% damage for the battle */ \
+	BONUS_NAME(LOTS_TRAMPLE) /* LotS: enemy stacks next to the path of the unit's charge take val% of its damage */ \
+	BONUS_NAME(LOTS_RUNE) /* LotS: active rune of the unit (val 1 Frost, 2 Fire, 3 Stone), set by the effect core:lotsRuneCycle */ \
 
 	/* end of list */
 

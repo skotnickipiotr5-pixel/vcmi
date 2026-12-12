@@ -74,5 +74,13 @@
 	"core.bonus.LOTS_SHIELD_FROM_DAMAGE.description": "{Tarcza strażnika}\nZyskuje tarczę równą obrażeniom zadanym swoimi atakami; tarcza pochłania obrażenia od ataków.",
 	"core.bonus.LOTS_SHIELD.description": "{Tarcza}\nPochłania ${val} obrażeń od ataków.",
 	"vcmi.lotsBattle.starAbsorb": "%s pochłania magię wroga.",
-	"core.bonus.LOTS_STAR_ABSORB.description": "{Pochłaniacz gwiazd}\nKażdy czar wrogiego bohatera przywraca mu jedno użycie czaru i daje +${val}% obrażeń do końca bitwy."
+	"core.bonus.LOTS_STAR_ABSORB.description": "{Pochłaniacz gwiazd}\nKażdy czar wrogiego bohatera przywraca mu jedno użycie czaru i daje +${val}% obrażeń do końca bitwy.",
+	"vcmi.lotsBattle.trample": "%s tratuje wrogów na swojej drodze.",
+	"vcmi.lotsBattle.rune.frost": "%s przybiera Runę Mrozu.",
+	"vcmi.lotsBattle.rune.fire": "%s przybiera Runę Ognia.",
+	"vcmi.lotsBattle.rune.stone": "%s przybiera Runę Kamienia.",
+	"vcmi.lotsRune.frost": "{Runa Mrozu}\nJego ataki spowalniają cel o 2 do końca następnej tury celu.",
+	"vcmi.lotsRune.fire": "{Runa Ognia}\n+30% obrażeń, -5 obrony.",
+	"vcmi.lotsRune.stone": "{Runa Kamienia}\n+50% obrony, -2 szybkości.",
+	"core.bonus.LOTS_TRAMPLE.description": "{Tratowanie}\nWrogie oddziały obok drogi jego szarży otrzymują ${val}% jego obrażeń."
 }

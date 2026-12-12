@@ -80,7 +80,7 @@ std::string CBonusTypeHandler::bonusToString(const std::shared_ptr<Bonus> & bonu
 		return "";
 
 	// LotS: an aura (a bonus that spreads to other units) shows its own description, if the mod gave one
-	if(bonus->propagator && !bonus->description.empty())
+	if((bonus->propagator || bonus->type == BonusType::LOTS_RUNE) && !bonus->description.empty())
 	{
 		std::string own = bonus->description.toString();
 		if(!own.empty() && own != "PLACEHOLDER")

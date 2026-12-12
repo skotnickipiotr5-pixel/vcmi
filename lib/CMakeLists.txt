@@ -297,6 +297,7 @@ set(lib_MAIN_SRCS
 	spells/effects/Effects.cpp
 	spells/effects/Heal.cpp
 	spells/effects/LotsPull.cpp
+	spells/effects/LotsRuneCycle.cpp
 	spells/effects/LotsShieldTransfer.cpp
 	spells/effects/LotsThrow.cpp
 	spells/effects/LotsVolley.cpp
@@ -780,6 +781,7 @@ set(lib_MAIN_HEADERS
 	spells/effects/EffectsFwd.h
 	spells/effects/Heal.h
 	spells/effects/LotsPull.h
+	spells/effects/LotsRuneCycle.h
 	spells/effects/LotsShieldTransfer.h
 	spells/effects/LotsThrow.h
 	spells/effects/LotsVolley.h
