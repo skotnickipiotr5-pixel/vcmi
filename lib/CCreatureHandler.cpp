@@ -892,6 +892,15 @@ void CCreatureHandler::loadJsonAnimation(CCreature * cre, const JsonNode & graph
 	cre->animation.idleAnimationTime = animationTime["idle"].Float();
 	cre->animation.attackAnimationTime = animationTime["attack"].Float();
 
+	// LotS: a creature whose mod has no animation times would have a walk time of 0, which makes the movement
+	// speed infinite and hangs the battle on the first flying move - fall back to the usual H3 values
+	if(cre->animation.walkAnimationTime <= 0)
+		cre->animation.walkAnimationTime = 1.0;
+	if(cre->animation.attackAnimationTime <= 0)
+		cre->animation.attackAnimationTime = 1.0;
+	if(cre->animation.idleAnimationTime <= 0)
+		cre->animation.idleAnimationTime = 10.0;
+
 	const JsonNode & missile = graphics["missile"];
 	const JsonNode & offsets = missile["offset"];
 	cre->animation.upperRightMissileOffsetX = static_cast<int>(offsets["upperX"].Float());

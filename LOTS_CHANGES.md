@@ -25,3 +25,6 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - Creatures of level 8 and above grow by at most 1 per week in towns, whatever buildings the town has (citadel, castle, grail, external dwellings, Statue of Legion). The town growth tooltip shows the limit as its own line.
 - The weekly growth bonuses ("week of …", double growth) also cannot raise it above 1. Creatures not recruited stay in the dwelling as usual.
 - Code: `LOTS_TOP_LEVEL` / `LOTS_TOP_LEVEL_GROWTH` in `lib/mapObjects/CGTownInstance.h`, `CGTownInstance::getGrowthInfo`, `NewTurnProcessor::generateTownGrowth`.
+
+## Missing creature animation times
+- A creature with no `animationTime` in its mod got a walk time of 0, so its flying movement never ended and the battle hung (found with an 8th-level creature). Missing or zero times now fall back to walk 1.0, attack 1.0, idle 10.0 (`CCreatureHandler::loadJsonAnimation`).
