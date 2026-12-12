@@ -409,7 +409,9 @@ void CGTownInstance::initializeConfigurableBuildings(IGameRandomizer & gameRando
 		{
 			std::string buildingConfig = kvp.second->rewardableObjectInfo.getParameters().toCompactString();
 			std::replace(buildingConfig.begin(), buildingConfig.end(), '\n', ' ');
-			throw std::runtime_error("Failed to load rewardable building data for " + kvp.second->getJsonKey() + " Reason: " + e.what() + ", config was: " + buildingConfig);
+			// LotS: a broken building of one mod (e.g. a reward naming a skill of a mod that is not active) used to
+			// stop the whole map from loading; now the building only loses its reward
+			logMod->error("Failed to load rewardable building data for %s, the building will give no reward. Reason: %s, config was: %s", kvp.second->getJsonKey(), e.what(), buildingConfig);
 		}
 	}
 }
