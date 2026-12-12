@@ -209,6 +209,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_HIT_SHIELD_USED) /* LotS, internal: used charges of LOTS_HIT_SHIELD (negative values give charges back) */ \
 	BONUS_NAME(LOTS_HIT_CLONE) /* LotS: once per turn, when attacked and still alive, the unit leaves a clone and moves to a random place */ \
 	BONUS_NAME(LOTS_HIT_CLONE_USED) /* LotS, internal: LOTS_HIT_CLONE already worked this turn */ \
+	BONUS_NAME(LOTS_SPELL_EMPOWER) /* LotS: whenever a hero casts a spell in battle, the unit regenerates and its next attack deals val% more damage */ \
 
 	/* end of list */
 

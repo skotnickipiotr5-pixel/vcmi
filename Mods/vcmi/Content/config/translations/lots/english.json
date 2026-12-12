@@ -54,5 +54,6 @@
 	"core.bonus.LOTS_HIT_SHIELD.description": "{Ignores hits}\nTakes no damage from its first ${val} hits in a battle.",
 	"core.bonus.LOTS_HIT_SHIELD_DEFEND.description": "{Charges from defending}\nDefending gives back ${val} charges of ignored hits.",
 	"vcmi.lotsBattle.hitClone": "%s leaves a clone and moves away.",
-	"core.bonus.LOTS_HIT_CLONE.description": "{Clone when hit}\nOnce per turn, when attacked, leaves a clone (which dies from any damage) and moves to a random place."
+	"core.bonus.LOTS_HIT_CLONE.description": "{Clone when hit}\nOnce per turn, when attacked, leaves a clone (which dies from any damage) and moves to a random place.",
+	"core.bonus.LOTS_SPELL_EMPOWER.description": "{Spell surge}\nWhenever a hero casts a spell in battle, regenerates and deals ${val}% more damage with its next attack."
 }

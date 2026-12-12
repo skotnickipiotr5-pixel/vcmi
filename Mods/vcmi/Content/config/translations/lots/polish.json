@@ -54,5 +54,6 @@
 	"core.bonus.LOTS_HIT_SHIELD.description": "{Ignoruje trafienia}\nNie otrzymuje obrażeń od pierwszych ${val} trafień w bitwie.",
 	"core.bonus.LOTS_HIT_SHIELD_DEFEND.description": "{Ładunki z obrony}\nObrona przywraca ${val} ładunki ignorowania trafień.",
 	"vcmi.lotsBattle.hitClone": "%s zostawia klona i przenosi się w inne miejsce.",
-	"core.bonus.LOTS_HIT_CLONE.description": "{Klon po trafieniu}\nRaz na turę, gdy zostanie zaatakowana, zostawia klona (ginie od każdych obrażeń) i przenosi się w losowe miejsce."
+	"core.bonus.LOTS_HIT_CLONE.description": "{Klon po trafieniu}\nRaz na turę, gdy zostanie zaatakowana, zostawia klona (ginie od każdych obrażeń) i przenosi się w losowe miejsce.",
+	"core.bonus.LOTS_SPELL_EMPOWER.description": "{Przypływ magii}\nGdy bohater rzuca zaklęcie w bitwie, regeneruje się, a jego następny atak zadaje ${val}% więcej obrażeń."
 }

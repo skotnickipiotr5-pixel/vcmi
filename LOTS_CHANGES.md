@@ -72,3 +72,9 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - New bonus types `LOTS_HIT_CLONE` and `LOTS_HIT_CLONE_USED` (hidden) at the end of `BonusEnum.h` and in `config/bonuses.json`.
 - `BattleActionProcessor::lotsHitClone`, called at the end of `doAttackAction` and `doShootAction` for the attacked unit: once per turn (tag bonus for 1 turn), if the unit survived, it teleports to a random free hex and a clone (dies from any damage, summoned) appears where it stood. Battle log line `vcmi.lotsBattle.hitClone`.
 - Used by the Cove 8th-level Evil Sorceress.
+
+## Spell surge: LOTS_SPELL_EMPOWER (LotS)
+
+- New bonus type `LOTS_SPELL_EMPOWER` (end of `BonusEnum.h`, `config/bonuses.json`).
+- `BattleActionProcessor::lotsSpellEmpower`, called after every hero spell (`doHeroSpellAction`): every living unit with the bonus regenerates (top creature back to full health, `BattleTriggerEffect` HP_REGENERATION) and gets `GENERAL_DAMAGE_PREMY` val% until its next own attack (not cumulative).
+- Used by the Farriery 8th-level Hydraulic Dragon (abilities of the LotS Naga Tank).

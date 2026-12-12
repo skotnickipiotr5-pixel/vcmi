@@ -128,8 +128,46 @@ bool BattleActionProcessor::doHeroSpellAction(const CBattleInfoCallback & battle
 
 	parameters.cast(gameHandler->spellcastEnvironment(), ba.getTarget(&battle));
 	gameHandler->useChargeBasedSpell(h->id, ba.spell);
+	lotsSpellEmpower(battle);
 
 	return true;
+}
+
+// LotS: LOTS_SPELL_EMPOWER - after any hero spell, the unit regenerates (top creature back to full health)
+// and its next own attack deals val% more damage (not cumulative)
+void BattleActionProcessor::lotsSpellEmpower(const CBattleInfoCallback & battle)
+{
+	auto units = battle.battleGetUnitsIf([](const battle::Unit * unit)
+	{
+		return unit->alive() && !unit->isGhost() && unit->hasBonusOfType(BonusType::LOTS_SPELL_EMPOWER);
+	});
+	for(const auto * unit : units)
+	{
+		const int32_t lostHealth = static_cast<int32_t>(unit->getMaxHealth()) - unit->getFirstHPleft();
+		if(lostHealth > 0)
+		{
+			BattleTriggerEffect bte;
+			bte.battleID = battle.getBattle()->getBattleID();
+			bte.stackID = unit->unitId();
+			bte.effect = BonusType::HP_REGENERATION;
+			bte.val = lostHealth;
+			gameHandler->sendAndApply(bte);
+		}
+
+		bool ready = false;
+		for(const auto & bonus : *unit->getBonusesOfType(BonusType::GENERAL_DAMAGE_PREMY))
+			if((bonus->duration & BonusDuration::UNTIL_OWN_ATTACK) && bonus->source == BonusSource::OTHER)
+				ready = true;
+		if(ready)
+			continue;
+
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		Bonus boost(BonusDuration::UNTIL_OWN_ATTACK, BonusType::GENERAL_DAMAGE_PREMY, BonusSource::OTHER,
+			unit->valOfBonuses(BonusType::LOTS_SPELL_EMPOWER), BonusSourceID());
+		sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{boost});
+		gameHandler->sendAndApply(sse);
+	}
 }
 
 bool BattleActionProcessor::doWalkAction(const CBattleInfoCallback & battle, const BattleAction & ba)
