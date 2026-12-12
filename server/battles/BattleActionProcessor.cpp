@@ -345,7 +345,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 	for (int i = 0; i < totalAttacks; ++i)
 	{
 		//first strike
-		if(i == 0 && firstStrike && destinationStack->ableToRetaliate() && !stack->hasBonusOfType(BonusType::BLOCKS_RETALIATION) && !stack->isInvincible() && !longWeaponAttack)
+		if(i == 0 && firstStrike && destinationStack->ableToRetaliate() && (!stack->hasBonusOfType(BonusType::BLOCKS_RETALIATION) || destinationStack->hasBonusOfType(BonusType::LOTS_IGNORES_RETALIATION_BLOCK)) && !stack->isInvincible() && !longWeaponAttack)
 		{
 			makeAttack(battle, destinationStack, stack, 0, stack->getPosition(), true, false, true);
 		}
@@ -371,7 +371,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 		//counterattack
 		//we check retaliation twice, so if it unblocked during attack it will work only on next attack
 		if(stack->alive()
-			&& !stack->hasBonusOfType(BonusType::BLOCKS_RETALIATION)
+			&& (!stack->hasBonusOfType(BonusType::BLOCKS_RETALIATION) || destinationStack->hasBonusOfType(BonusType::LOTS_IGNORES_RETALIATION_BLOCK))
 			&& !stack->isInvincible()
 			&& !longWeaponAttack
 			&& (i == 0 && !firstStrike)
@@ -401,6 +401,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 	removeBonuses(battle, stack, attackerBonusesToRemove);
 	removeBonuses(battle, destinationStack, defenderBonusesToRemove);
 
+	lotsAfterAttack(battle, stack, destinationStack, defenderInitialQuantity);
 	lotsHitClone(battle, destinationStack);
 	return true;
 }
@@ -458,6 +459,7 @@ bool BattleActionProcessor::doShootAction(const CBattleInfoCallback & battle, co
 		return false;
 	}
 
+	const int32_t lotsDefenderCount = destinationStack ? destinationStack->getCount() : 0;
 	bool firstStrike = false;
 	if(!emptyTileAreaAttack)
 	{
@@ -507,6 +509,7 @@ bool BattleActionProcessor::doShootAction(const CBattleInfoCallback & battle, co
 	removeBonuses(battle, stack, attackerBonusesToRemove);
 	removeBonuses(battle, destinationStack, defenderBonusesToRemove);
 
+	lotsAfterAttack(battle, stack, destinationStack, lotsDefenderCount);
 	lotsHitClone(battle, destinationStack);
 	return true;
 }
@@ -1600,6 +1603,121 @@ void BattleActionProcessor::handleAfterAttackCasting(const CBattleInfoCallback &
 
 		gameHandler->sendAndApply(si);
 		sendGenericKilledLog(battle, defender, bsa.killedAmount, false);
+	}
+}
+
+// LotS: abilities that work after the whole attack sequence of an attacker
+void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, int32_t targetCountBefore)
+{
+	if(!stack || !target)
+		return;
+	const auto battleID = battle.getBattle()->getBattleID();
+
+	// Moon Slayer: all allied shooters shoot the target too
+	if(stack->alive() && target->alive() && stack->hasBonusOfType(BonusType::LOTS_ALLIED_VOLLEY))
+	{
+		auto shooters = battle.battleGetUnitsIf([stack](const battle::Unit * unit)
+		{
+			return unit->alive() && unit->unitSide() == stack->unitSide() && unit->unitId() != stack->unitId() && !unit->isTurret();
+		});
+		for(const auto * unit : shooters)
+		{
+			const CStack * shooter = battle.battleGetStackByID(unit->unitId());
+			if(shooter && target->alive() && shooter->canShoot() && battle.battleCanShoot(shooter, target->getPosition()))
+				makeAttack(battle, shooter, target, 0, target->getPosition(), false, true, false);
+		}
+	}
+
+	// Chaos Blader: attacks random other enemy stacks too (without retaliation)
+	if(stack->alive() && stack->hasBonusOfType(BonusType::LOTS_RANDOM_EXTRA_TARGETS))
+	{
+		auto others = battle.battleGetUnitsIf([stack, target](const battle::Unit * unit)
+		{
+			return unit->alive() && !unit->isGhost() && !unit->isTurret() && unit->unitSide() != stack->unitSide() && unit->unitId() != target->unitId();
+		});
+		int count = stack->valOfBonuses(BonusType::LOTS_RANDOM_EXTRA_TARGETS);
+		for(int i = 0; i < count && !others.empty() && stack->alive(); ++i)
+		{
+			auto index = gameHandler->getRandomGenerator().nextInt(0, static_cast<int>(others.size()) - 1);
+			const CStack * extra = battle.battleGetStackByID(others[index]->unitId());
+			others.erase(others.begin() + index);
+			if(extra && extra->alive())
+				makeAttack(battle, stack, extra, 0, extra->getPosition(), false, false, false);
+		}
+	}
+
+	// Judge: a stack left with LOTS_EXECUTE% or less of its starting count dies at once, and the Judge acts again
+	if(stack->alive() && target->alive() && stack->hasBonusOfType(BonusType::LOTS_EXECUTE)
+		&& static_cast<int64_t>(target->getCount()) * 100 <= static_cast<int64_t>(stack->valOfBonuses(BonusType::LOTS_EXECUTE)) * target->unitBaseAmount())
+	{
+		StacksInjured killed;
+		killed.battleID = battleID;
+		BattleStackAttacked bsa;
+		bsa.damageAmount = target->getAvailableHealth();
+		bsa.stackAttacked = target->unitId();
+		bsa.attackerID = stack->unitId();
+		CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), target->acquireState());
+		killed.stacks.push_back(bsa);
+		gameHandler->sendAndApply(killed);
+
+		BattleLogMessage message;
+		message.battleID = battleID;
+		MetaString text;
+		text.appendTextID("vcmi.lotsBattle.execute");
+		stack->addNameReplacement(text);
+		message.lines.push_back(text);
+		gameHandler->sendAndApply(message);
+
+		if(!stack->hasBonusOfType(BonusType::LOTS_EXTRA_TURN))
+		{
+			SetStackEffect sse;
+			sse.battleID = battleID;
+			Bonus extraTurn(BonusDuration::N_TURNS, BonusType::LOTS_EXTRA_TURN, BonusSource::OTHER, 0, BonusSourceID());
+			extraTurn.turnsRemain = 1;
+			sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{extraTurn});
+			gameHandler->sendAndApply(sse);
+		}
+	}
+
+	// Spectral Dragon: an enemy stack annihilated by its attack rises on its side
+	if(!target->alive() && targetCountBefore > 0 && stack->hasBonusOfType(BonusType::LOTS_RAISE_KILLED) && !target->isClone()
+		&& !target->hasBonusOfType(BonusType::SIEGE_WEAPON))
+	{
+		BattleHex hex = battle.getAvailableHex(target->creatureId(), stack->unitSide(), target->getPosition().toInt());
+		if(hex.isValid())
+		{
+			battle::UnitInfo info;
+			info.id = battle.battleNextUnitId();
+			info.count = targetCountBefore;
+			info.type = target->creatureId();
+			info.side = stack->unitSide();
+			info.position = hex;
+			info.summoned = true;
+			BattleUnitsChanged add;
+			add.battleID = battleID;
+			add.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
+			info.save(add.changedStacks.back().data);
+			gameHandler->sendAndApply(add);
+
+			BattleLogMessage message;
+			message.battleID = battleID;
+			MetaString text;
+			text.appendTextID("vcmi.lotsBattle.raiseKilled");
+			stack->addNameReplacement(text);
+			message.lines.push_back(text);
+			gameHandler->sendAndApply(message);
+		}
+	}
+
+	// Sasquatch: the target cannot retaliate for one turn
+	if(target->alive() && stack->hasBonusOfType(BonusType::LOTS_NO_RETALIATION_AFTER_HIT))
+	{
+		SetStackEffect sse;
+		sse.battleID = battleID;
+		Bonus noRetaliation(BonusDuration::N_TURNS, BonusType::NO_RETALIATION, BonusSource::OTHER, 0, BonusSourceID());
+		noRetaliation.turnsRemain = 1;
+		sse.toAdd.emplace_back(target->unitId(), std::vector<Bonus>{noRetaliation});
+		gameHandler->sendAndApply(sse);
 	}
 }
 

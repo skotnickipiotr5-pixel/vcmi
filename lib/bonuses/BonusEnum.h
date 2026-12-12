@@ -210,6 +210,13 @@ class JsonNode;
 	BONUS_NAME(LOTS_HIT_CLONE) /* LotS: once per turn, when attacked and still alive, the unit leaves a clone and moves to a random place */ \
 	BONUS_NAME(LOTS_HIT_CLONE_USED) /* LotS, internal: LOTS_HIT_CLONE already worked this turn */ \
 	BONUS_NAME(LOTS_SPELL_EMPOWER) /* LotS: whenever a hero casts a spell in battle, the unit regenerates and its next attack deals val% more damage */ \
+	BONUS_NAME(LOTS_EXECUTE) /* LotS: an attacked stack left with val% or less of its starting count dies at once; then the unit acts again */ \
+	BONUS_NAME(LOTS_EXTRA_TURN) /* LotS, internal: the unit acts again after its current action */ \
+	BONUS_NAME(LOTS_ALLIED_VOLLEY) /* LotS: when the unit attacks, all allied shooters shoot its target */ \
+	BONUS_NAME(LOTS_RAISE_KILLED) /* LotS: an enemy stack annihilated by the unit's attack rises as an allied stack */ \
+	BONUS_NAME(LOTS_RANDOM_EXTRA_TARGETS) /* LotS: the unit also attacks val random other enemy stacks */ \
+	BONUS_NAME(LOTS_NO_RETALIATION_AFTER_HIT) /* LotS: the attacked target cannot retaliate for one turn */ \
+	BONUS_NAME(LOTS_IGNORES_RETALIATION_BLOCK) /* LotS: retaliates also against attackers that block retaliation */ \
 
 	/* end of list */
 

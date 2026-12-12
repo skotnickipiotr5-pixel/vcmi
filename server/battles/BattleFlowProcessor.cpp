@@ -23,6 +23,7 @@
 #include "../../lib/entities/building/TownFortifications.h"
 #include "../../lib/mapObjects/CGTownInstance.h"
 #include "../../lib/networkPacks/PacksForClientBattle.h"
+#include "../../lib/networkPacks/SetStackEffect.h"
 #include "../../lib/spells/BonusCaster.h"
 #include "../../lib/spells/CSpellHandler.h"
 #include "../../lib/spells/ISpellMechanics.h"
@@ -803,6 +804,20 @@ void BattleFlowProcessor::onActionMade(const CBattleInfoCallback & battle, const
 	{
 		assert(activeStack != nullptr);
 		assert(actedStack != nullptr);
+
+		// LotS: LOTS_EXTRA_TURN (e.g. the Judge after an execution) - the unit acts again
+		if(actedStack->alive() && actedStack->hasBonusOfType(BonusType::LOTS_EXTRA_TURN))
+		{
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			std::vector<Bonus> remove;
+			for(const auto & bonus : *actedStack->getBonusesOfType(BonusType::LOTS_EXTRA_TURN))
+				remove.push_back(*bonus);
+			sse.toRemove.emplace_back(actedStack->unitId(), remove);
+			gameHandler->sendAndApply(sse);
+			setActiveStack(battle, actedStack, BattleUnitTurnReason::MORALE);
+			return;
+		}
 
 		if (rollGoodMorale(battle, actedStack))
 		{

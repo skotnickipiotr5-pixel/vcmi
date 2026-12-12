@@ -55,5 +55,13 @@
 	"core.bonus.LOTS_HIT_SHIELD_DEFEND.description": "{Charges from defending}\nDefending gives back ${val} charges of ignored hits.",
 	"vcmi.lotsBattle.hitClone": "%s leaves a clone and moves away.",
 	"core.bonus.LOTS_HIT_CLONE.description": "{Clone when hit}\nOnce per turn, when attacked, leaves a clone (which dies from any damage) and moves to a random place.",
-	"core.bonus.LOTS_SPELL_EMPOWER.description": "{Spell surge}\nWhenever a hero casts a spell in battle, regenerates and deals ${val}% more damage with its next attack."
+	"core.bonus.LOTS_SPELL_EMPOWER.description": "{Spell surge}\nWhenever a hero casts a spell in battle, regenerates and deals ${val}% more damage with its next attack.",
+	"vcmi.lotsBattle.execute": "%s finishes off the weakened stack and acts again.",
+	"vcmi.lotsBattle.raiseKilled": "%s raises the destroyed stack to fight on its side.",
+	"core.bonus.LOTS_EXECUTE.description": "{Execution}\nAn attacked stack left with ${val}% or less of its starting number dies at once; then this unit acts again.",
+	"core.bonus.LOTS_ALLIED_VOLLEY.description": "{Joint volley}\nWhen this unit attacks, all allied shooters shoot its target.",
+	"core.bonus.LOTS_RAISE_KILLED.description": "{Raise the fallen}\nAn enemy stack destroyed by this unit's attack rises as an allied stack.",
+	"core.bonus.LOTS_RANDOM_EXTRA_TARGETS.description": "{Chaos strikes}\nAlso attacks ${val} random other enemy stacks.",
+	"core.bonus.LOTS_NO_RETALIATION_AFTER_HIT.description": "{Stunning blow}\nThe attacked target cannot retaliate for one turn.",
+	"core.bonus.LOTS_IGNORES_RETALIATION_BLOCK.description": "{Unstoppable retaliation}\nRetaliates also against attacks that normally prevent retaliation."
 }

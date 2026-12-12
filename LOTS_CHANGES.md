@@ -78,3 +78,15 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - New bonus type `LOTS_SPELL_EMPOWER` (end of `BonusEnum.h`, `config/bonuses.json`).
 - `BattleActionProcessor::lotsSpellEmpower`, called after every hero spell (`doHeroSpellAction`): every living unit with the bonus regenerates (top creature back to full health, `BattleTriggerEffect` HP_REGENERATION) and gets `GENERAL_DAMAGE_PREMY` val% until its next own attack (not cumulative).
 - Used by the Farriery 8th-level Hydraulic Dragon (abilities of the LotS Naga Tank).
+
+## After-attack abilities (LotS)
+
+- New bonus types (end of `BonusEnum.h`, `config/bonuses.json`, texts in `translations/lots`): `LOTS_EXECUTE`, `LOTS_EXTRA_TURN` (hidden), `LOTS_ALLIED_VOLLEY`, `LOTS_RAISE_KILLED`, `LOTS_RANDOM_EXTRA_TARGETS`, `LOTS_NO_RETALIATION_AFTER_HIT`, `LOTS_IGNORES_RETALIATION_BLOCK`.
+- `BattleActionProcessor::lotsAfterAttack`, called after the attack sequence of `doAttackAction` and `doShootAction`:
+  - allied volley (Moon Slayer): all allied shooters shoot the target;
+  - random extra targets (Chaos Blader): attacks val other random enemy stacks, no retaliation;
+  - execution (Judge): a target left with val% or less of its starting count dies, the attacker gets `LOTS_EXTRA_TURN`;
+  - raise killed (Spectral Dragon): a target annihilated by the attack rises on the attacker's side with its count before the attack (summoned);
+  - no retaliation after hit (Sasquatch): the target gets `NO_RETALIATION` for 1 turn.
+- `BattleFlowProcessor::onActionMade`: a unit with `LOTS_EXTRA_TURN` loses the tag and acts again.
+- `LOTS_IGNORES_RETALIATION_BLOCK` (Sasquatch): the defender retaliates even against `BLOCKS_RETALIATION` (server and damage estimation).

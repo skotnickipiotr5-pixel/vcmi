@@ -563,6 +563,35 @@
 	{
 	},
 
+	"LOTS_EXECUTE":
+	{
+	},
+
+	"LOTS_EXTRA_TURN":
+	{
+		"hidden": true
+	},
+
+	"LOTS_ALLIED_VOLLEY":
+	{
+	},
+
+	"LOTS_RAISE_KILLED":
+	{
+	},
+
+	"LOTS_RANDOM_EXTRA_TARGETS":
+	{
+	},
+
+	"LOTS_NO_RETALIATION_AFTER_HIT":
+	{
+	},
+
+	"LOTS_IGNORES_RETALIATION_BLOCK":
+	{
+	},
+
 	"PRISM_HEX_ATTACK_BREATH":
 	{
 	},

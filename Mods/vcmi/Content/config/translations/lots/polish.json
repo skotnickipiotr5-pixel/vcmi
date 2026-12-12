@@ -55,5 +55,13 @@
 	"core.bonus.LOTS_HIT_SHIELD_DEFEND.description": "{Ładunki z obrony}\nObrona przywraca ${val} ładunki ignorowania trafień.",
 	"vcmi.lotsBattle.hitClone": "%s zostawia klona i przenosi się w inne miejsce.",
 	"core.bonus.LOTS_HIT_CLONE.description": "{Klon po trafieniu}\nRaz na turę, gdy zostanie zaatakowana, zostawia klona (ginie od każdych obrażeń) i przenosi się w losowe miejsce.",
-	"core.bonus.LOTS_SPELL_EMPOWER.description": "{Przypływ magii}\nGdy bohater rzuca zaklęcie w bitwie, regeneruje się, a jego następny atak zadaje ${val}% więcej obrażeń."
+	"core.bonus.LOTS_SPELL_EMPOWER.description": "{Przypływ magii}\nGdy bohater rzuca zaklęcie w bitwie, regeneruje się, a jego następny atak zadaje ${val}% więcej obrażeń.",
+	"vcmi.lotsBattle.execute": "%s dobija osłabiony oddział i działa ponownie.",
+	"vcmi.lotsBattle.raiseKilled": "%s wskrzesza zniszczony oddział, który walczy teraz po jego stronie.",
+	"core.bonus.LOTS_EXECUTE.description": "{Egzekucja}\nZaatakowany oddział, któremu zostanie ${val}% lub mniej początkowej liczebności, ginie od razu; wtedy ta jednostka działa ponownie.",
+	"core.bonus.LOTS_ALLIED_VOLLEY.description": "{Wspólna salwa}\nGdy ta jednostka atakuje, wszyscy sojuszniczy strzelcy strzelają w jej cel.",
+	"core.bonus.LOTS_RAISE_KILLED.description": "{Wskrzeszenie poległych}\nOddział wroga zniszczony atakiem tej jednostki powstaje jako sojuszniczy.",
+	"core.bonus.LOTS_RANDOM_EXTRA_TARGETS.description": "{Ciosy chaosu}\nAtakuje też ${val} losowe inne oddziały wroga.",
+	"core.bonus.LOTS_NO_RETALIATION_AFTER_HIT.description": "{Ogłuszający cios}\nZaatakowany cel nie może kontratakować przez turę.",
+	"core.bonus.LOTS_IGNORES_RETALIATION_BLOCK.description": "{Niepowstrzymany kontratak}\nKontratakuje również ataki, które zwykle uniemożliwiają kontratak."
 }
