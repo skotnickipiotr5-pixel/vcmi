@@ -1,0 +1,100 @@
+/*
+ * LotsVolley.cpp, part of VCMI engine (LotS fork)
+ *
+ * License: GNU General Public License v2.0 or later
+ * Full text of license available in license.txt file, in main folder
+ *
+ */
+#include "StdInc.h"
+
+#include "LotsVolley.h"
+#include "Registry.h"
+#include "../ISpellMechanics.h"
+
+#include "../../CStack.h"
+#include "../../battle/BattleAttackInfo.h"
+#include "../../battle/CBattleInfoCallback.h"
+#include "../../battle/IBattleState.h"
+#include "../../networkPacks/PacksForClientBattle.h"
+#include "../../serializer/JsonSerializeFormat.h"
+
+#include <vcmi/spells/Caster.h>
+#include <vstd/RNG.h>
+
+VCMI_LIB_NAMESPACE_BEGIN
+
+namespace spells
+{
+namespace effects
+{
+
+static const battle::Unit * volleyShooter(const Mechanics * m)
+{
+	return m->battle()->battleGetUnitByID(m->caster->getCasterUnitId());
+}
+
+static battle::Units volleyTargets(const Mechanics * m, const battle::Unit * shooter)
+{
+	return m->battle()->battleGetUnitsIf([shooter](const battle::Unit * unit)
+	{
+		return unit->alive() && !unit->isGhost() && !unit->isTurret() && unit->unitSide() != shooter->unitSide();
+	});
+}
+
+bool LotsVolley::applicable(Problem & problem, const Mechanics * m) const
+{
+	const battle::Unit * shooter = volleyShooter(m);
+	if(!shooter || volleyTargets(m, shooter).empty())
+		return m->adaptProblem(ESpellCastProblem::NO_APPROPRIATE_TARGET, problem);
+	return UnitEffect::applicable(problem, m);
+}
+
+void LotsVolley::apply(ServerCallback * server, const Mechanics * m, const EffectTarget & target) const
+{
+	const battle::Unit * shooter = volleyShooter(m);
+	if(!shooter)
+		return;
+	battle::Units enemies = volleyTargets(m, shooter);
+	if(enemies.empty())
+		return;
+
+	// damage per hit unit; a unit hit several times takes the sum at once
+	std::map<uint32_t, int64_t> damage;
+	std::vector<uint32_t> order;
+	for(int i = 0; i < shots; ++i)
+	{
+		const battle::Unit * victim = enemies[server->getRNG()->nextInt(0, static_cast<int>(enemies.size()) - 1)];
+		BattleAttackInfo bai(shooter, victim, 0, true);
+		DamageEstimation estimation = m->battle()->calculateDmgRange(bai);
+		int64_t dealt = server->getRNG()->nextInt64(estimation.damage.min, std::max(estimation.damage.min, estimation.damage.max));
+		if(!damage.count(victim->unitId()))
+			order.push_back(victim->unitId());
+		damage[victim->unitId()] += dealt;
+	}
+
+	StacksInjured stacksInjured;
+	stacksInjured.battleID = m->battle()->getBattle()->getBattleID();
+	for(uint32_t id : order)
+	{
+		const battle::Unit * victim = m->battle()->battleGetUnitByID(id);
+		BattleStackAttacked bsa;
+		bsa.damageAmount = damage[id];
+		bsa.stackAttacked = id;
+		bsa.attackerID = shooter->unitId();
+		auto newState = victim->acquireState();
+		CStack::prepareAttacked(bsa, *server->getRNG(), newState);
+		stacksInjured.stacks.push_back(bsa);
+	}
+	if(!stacksInjured.stacks.empty())
+		server->apply(stacksInjured);
+}
+
+void LotsVolley::serializeJsonUnitEffect(JsonSerializeFormat & handler)
+{
+	handler.serializeInt("shots", shots, 5);
+}
+
+}
+}
+
+VCMI_LIB_NAMESPACE_END

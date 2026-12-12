@@ -1,0 +1,39 @@
+/*
+ * LotsVolley.h, part of VCMI engine (LotS fork)
+ *
+ * License: GNU General Public License v2.0 or later
+ * Full text of license available in license.txt file, in main folder
+ *
+ */
+
+#pragma once
+
+#include "UnitEffect.h"
+
+VCMI_LIB_NAMESPACE_BEGIN
+
+namespace spells
+{
+namespace effects
+{
+
+/// LotS: the casting unit fires "shots" ranged attacks at random enemy units (one unit can be hit several times).
+/// The chosen target only lets the player aim the ability; the shots ignore it.
+/// Each shot deals the damage of a normal shot of the caster at that unit (no retaliation).
+class LotsVolley : public UnitEffect
+{
+public:
+	bool applicable(Problem & problem, const Mechanics * m) const override;
+	void apply(ServerCallback * server, const Mechanics * m, const EffectTarget & target) const override;
+
+protected:
+	void serializeJsonUnitEffect(JsonSerializeFormat & handler) override;
+
+private:
+	int shots = 5;
+};
+
+}
+}
+
+VCMI_LIB_NAMESPACE_END
