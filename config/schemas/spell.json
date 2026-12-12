@@ -183,7 +183,8 @@
 						"core:sacrifice",
 						"core:summon",
 						"core:teleport",
-						"core:timed"
+						"core:timed",
+						"core:lotsVolley"
 					]
 				},
 				"indirect" : { "type" : "boolean" },
@@ -390,6 +391,21 @@
 							"chainFactor" : { "type" : "number" },
 							"cumulative" : { "type" : "boolean" },
 							"bonus" : { "additionalProperties" : { "$ref" : "bonusInstance.json" } }
+						},
+						"additionalProperties" : false
+					}
+				},
+				{
+					"if" : { "properties" : { "type" : { "const" : "core:lotsVolley" } } },
+					"then" : {
+						"properties" : {
+							"type" : {},
+							"indirect" : {},
+							"optional" : {},
+							"ignoreImmunity" : { "type" : "boolean" },
+							"chainLength" : { "type" : "number" },
+							"chainFactor" : { "type" : "number" },
+							"shots" : { "type" : "number" }
 						},
 						"additionalProperties" : false
 					}

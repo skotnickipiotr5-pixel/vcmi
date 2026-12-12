@@ -45,4 +45,5 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - New files `lib/spells/effects/LotsVolley.{h,cpp}`, registered in `Registry.cpp`, listed in `lib/CMakeLists.txt`.
 - The casting unit fires `shots` (default 5) ranged attacks at random enemy units; one unit can be hit several times. Each shot deals the damage of a normal shot of the caster at that unit (luck and retaliation do not apply); hits on one unit are summed.
 - It is a unit effect, so the player aims it at an enemy like any creature spell; the chosen unit only confirms the cast.
+- `config/schemas/spell.json` accepts the effect and its `shots` field.
 - Used by the Rampart 8th-level Queen of the Forest as her second firing mode.
