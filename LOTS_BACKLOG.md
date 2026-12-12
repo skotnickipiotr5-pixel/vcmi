@@ -161,3 +161,4 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - the Hydraulic Dragon already exists in one of the installed mods (it was in another town/version before); move it to level 8 of Farriery.
 - If a town's hall has no free slot for the 8th-level dwelling, tell the user before changing anything (the user decides what to move, as with Inferno's Cages).
 - Nevermore: level 8 = Lord Cieni (Lord of Shadows), an existing VCMI creature; find it in the installed mods.
+- Bulwark (HotA, Polish "Warownia" in HotA): level 8 = "Centamut bojowy" (war mammoth?; existing creature, find it in the installed mods); plus an alternative to the Great Shaman's level: Snow Witch and Ice Sorceress (existing VCMI creatures) as an alternative dwelling.
