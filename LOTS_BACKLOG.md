@@ -171,5 +171,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 
 ## 8th-level dwellings - status (2026-12-12)
 - Done (mod `level8`): Castle, Rampart, Inferno, Necropolis, Dungeon, Conflux (Tears of Ashan 2 layouts), and through the generic engine support: Cathedral, Preserve, Sanctuary (retreat), Grove, Death Valley, Asylum, Pavilion, Cove, Haven, Crypt, Glacier (ark), Ruins, Cetatea, Courtyard, Kremlin (rusVolot), Cradle (cradle_lvl8), Nevermore (shadowLord), Bulwark (centamonthHunter).
-- Already have a `dwellingLvl8` from another mod, to be replaced together with the tier moves: Tower and Stronghold (Tears of Ashan 2), Fortress (LotS town-tweaks), Highlands, Factory.
-- Creature identifiers to confirm: Abyss deep worm, Tartarus Ice Barons, Fairy Latawica, Farriery Hydraulic Dragon.
+- Factory: Couatls / Dreadnoughts are exclusive level-7 alternatives (ids 50/57), T-Rex on level 8. Highlands: Fire Dragons / Amazons-Valkyries exclusive on level 7, Sasquatch on level 8.
+- Tartarus: LotS level 5 (Frost/Deadly Spawn), Arachnids level 6, Gelugons level 7, Beelzebub level 8. Building names/pictures of levels 5-7 still the old ones.
+- Already have a `dwellingLvl8` from another mod, to be replaced together with the tier moves: Tower and Stronghold (Tears of Ashan 2), Fortress (LotS town-tweaks).
+- Abyss: abKrakken; Fairy: flugel (New Creatures); Farriery: falv7up only. Stats of the VCMI 8th-level creatures still to balance (T-Rex 24/27 250 HP is weak).
