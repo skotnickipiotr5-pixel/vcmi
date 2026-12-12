@@ -456,6 +456,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 	lotsTrample(battle, stack, destinationStack, lotsPath);
 	lotsMeleeAfterAttack(battle, stack, destinationStack, lotsDefenderHealthBefore);
 	lotsAfterAttack(battle, stack, destinationStack, defenderInitialQuantity);
+	lotsChasten(battle, stack, destinationStack);
 	lotsHitClone(battle, destinationStack);
 	return true;
 }
@@ -574,6 +575,7 @@ bool BattleActionProcessor::doShootAction(const CBattleInfoCallback & battle, co
 	removeBonuses(battle, destinationStack, defenderBonusesToRemove);
 
 	lotsAfterAttack(battle, stack, destinationStack, lotsDefenderCount);
+	lotsDispelOnShot(battle, stack, destinationStack);
 	lotsRandomSpellAfterShot(battle, stack, destinationStack);
 	lotsPrecisionShot(battle, stack, destinationStack);
 	lotsHitClone(battle, destinationStack);
@@ -854,6 +856,14 @@ bool BattleActionProcessor::makeBattleActionImpl(const CBattleInfoCallback & bat
 		StartAction startAction(ba);
 		startAction.battleID = battle.getBattle()->getBattleID();
 		gameHandler->sendAndApply(startAction);
+	}
+
+	// LotS: LOTS_CHASTEN - only one enemy can carry the mark: casting the mark spell again moves it
+	if(stack && ba.actionType == EActionType::MONSTER_SPELL && stack->hasBonusOfType(BonusType::LOTS_CHASTEN, BonusSubtypeID(ba.spell)))
+	{
+		for(const auto * unit : battle.battleGetAllStacks(false))
+			if(unit->hasBonusOfType(BonusType::LOTS_CHASTENED))
+				lotsRemoveBonuses(battle, unit, Selector::type()(BonusType::LOTS_CHASTENED));
 	}
 
 	bool result = dispatchBattleAction(battle, ba);
@@ -1745,6 +1755,50 @@ void BattleActionProcessor::lotsClearBleed(const CBattleInfoCallback & battle, c
 	gameHandler->sendAndApply(sse);
 }
 
+void BattleActionProcessor::lotsRemoveBonuses(const CBattleInfoCallback & battle, const CStack * unit, const CSelector & selector) const
+{
+	std::vector<Bonus> old;
+	for(const auto & bonus : *unit->getBonuses(selector))
+		if(bonus->source != BonusSource::CREATURE_ABILITY)
+			old.push_back(*bonus);
+	if(old.empty())
+		return;
+	SetStackEffect sse;
+	sse.battleID = battle.getBattle()->getBattleID();
+	sse.toRemove.emplace_back(unit->unitId(), old);
+	gameHandler->sendAndApply(sse);
+}
+
+// LotS: LOTS_DISPEL_ON_SHOT - its shots remove the effects of the given spell from the target (Cantor: Anti-Magic)
+void BattleActionProcessor::lotsDispelOnShot(const CBattleInfoCallback & battle, const CStack * shooter, const CStack * target) const
+{
+	if(!shooter || !target || !target->alive())
+		return;
+	for(const auto & bonus : *shooter->getBonusesOfType(BonusType::LOTS_DISPEL_ON_SHOT))
+	{
+		SpellID spell = bonus->subtype.as<SpellID>();
+		lotsRemoveBonuses(battle, target, Selector::source(BonusSource::SPELL_EFFECT, BonusSourceID(spell)));
+	}
+}
+
+// LotS: LOTS_CHASTEN - after its melee attack, the enemy it marked takes the damage this unit would deal to it
+void BattleActionProcessor::lotsChasten(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * target) const
+{
+	if(!attacker || !attacker->alive() || !attacker->hasBonusOfType(BonusType::LOTS_CHASTEN))
+		return;
+	std::vector<std::pair<const CStack *, int64_t>> victims;
+	for(const auto * unit : battle.battleGetAllStacks(false))
+	{
+		if(unit == target || !unit->alive() || unit->unitSide() == attacker->unitSide() || !unit->hasBonusOfType(BonusType::LOTS_CHASTENED))
+			continue;
+		victims.emplace_back(unit, lotsPartialDamage(battle, attacker, unit, 100));
+	}
+	if(victims.empty())
+		return;
+	lotsInjure(battle, attacker, victims);
+	lotsLog(battle, attacker, "vcmi.lotsBattle.chasten");
+}
+
 // LotS: LOTS_HUNGER - every hit taken: +val% damage until its next attack, up to addInfo%
 void BattleActionProcessor::lotsHunger(const CBattleInfoCallback & battle, const CStack * unit) const
 {
@@ -2500,10 +2554,31 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 
 		auto range = battle.calculateDmgRange(bai);
 		bsa.damageAmount = battle.getBattle()->getActualDamage(range.damage, attackerState->getCount(), gameHandler->getRandomGenerator());
+		// LotS: LOTS_STORE_DAMAGE - the stored damage is added to its next melee strike
+		if(!secondary && !bat.shot() && !bat.counter() && attackerState->hasBonusOfType(BonusType::LOTS_STORED_DAMAGE))
+		{
+			bsa.damageAmount += attackerState->valOfBonuses(BonusType::LOTS_STORED_DAMAGE);
+			if(const CStack * attackerStack = battle.battleGetStackByID(attackerState->unitId(), false))
+				lotsRemoveBonuses(battle, attackerStack, Selector::type()(BonusType::LOTS_STORED_DAMAGE));
+		}
 		lotsAbsorbHit(battle, def, bsa);
 		CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), bai.defender->acquireState()); //calculate casualties
 		if(bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_HUNGER) && !bsa.killed())
 			lotsHunger(battle, def);
+		if(bsa.damageAmount > 0 && !bsa.killed() && def->hasBonusOfType(BonusType::LOTS_STORE_DAMAGE))
+		{
+			int64_t stored = def->valOfBonuses(BonusType::LOTS_STORED_DAMAGE) + bsa.damageAmount * def->valOfBonuses(BonusType::LOTS_STORE_DAMAGE) / 100;
+			lotsRemoveBonuses(battle, def, Selector::type()(BonusType::LOTS_STORED_DAMAGE));
+			if(stored > 0)
+			{
+				SetStackEffect sse;
+				sse.battleID = battle.getBattle()->getBattleID();
+				Bonus store(BonusDuration::ONE_BATTLE, BonusType::LOTS_STORED_DAMAGE, BonusSource::OTHER,
+					static_cast<si32>(std::min<int64_t>(stored, 1000000000)), BonusSourceID(BonusCustomSource::lotsStore));
+				sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{store});
+				gameHandler->sendAndApply(sse);
+			}
+		}
 		if(bsa.damageAmount > 0 && !bsa.killed() && attackerState->hasBonusOfType(BonusType::LOTS_INFLICT_BLEED))
 			lotsAddBleed(battle, def, bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_INFLICT_BLEED) / 100);
 		if(bsa.damageAmount > 0 && attackerState->hasBonusOfType(BonusType::LOTS_SHIELD_FROM_DAMAGE))

@@ -109,5 +109,11 @@
 	"core.bonus.LOTS_DOUBLE_ATTACK_BLEEDING.description": "{Szał krwi}\nAtakuje dwa razy, gdy atakuje krwawiącego wroga.",
 	"core.bonus.LOTS_STRIKE_ALL_BLEEDING.description": "{Sąd krwi}\nAtakując, zadaje wszystkim innym krwawiącym wrogom ${val}% swoich obrażeń.",
 	"core.bonus.LOTS_CHAIN_ATTACK.description": "{Atak łańcuchowy}\nAtak przeskakuje na ${val} kolejne oddziały wroga, za każdym razem z połową obrażeń.",
-	"core.bonus.LOTS_BLEED_FIRE.description": "{Płonąca krew}\nKrwawiące cele jej ataku otrzymują dodatkowe obrażenia od ognia równe ich krwawieniu."
+	"core.bonus.LOTS_BLEED_FIRE.description": "{Płonąca krew}\nKrwawiące cele jej ataku otrzymują dodatkowe obrażenia od ognia równe ich krwawieniu.",
+	"core.bonus.LOTS_STORE_DAMAGE.description": "{Krwawa furia}\n${val}% otrzymanych obrażeń dodaje się do jej następnego ataku wręcz.",
+	"core.bonus.LOTS_STORED_DAMAGE.description": "{Zebrana furia}\nJej następny atak wręcz zada ${val} dodatkowych obrażeń.",
+	"core.bonus.LOTS_DISPEL_ON_SHOT.description": "{Łamanie osłony}\nJej strzały usuwają z celu zaklęcie ${subtype.spell}.",
+	"core.bonus.LOTS_CHASTEN.description": "{Karcenie}\nRzuca ${subtype.spell} na wroga (bez utraty tury). Naznaczony wróg otrzymuje obrażenia za każdym razem, gdy ta jednostka atakuje wręcz.",
+	"core.bonus.LOTS_CHASTENED.description": "{Naznaczony do skarcenia}\nOtrzymuje obrażenia za każdym razem, gdy naznaczający go Karciciel atakuje wręcz.",
+	"vcmi.lotsBattle.chasten": "%s karci naznaczonego wroga!"
 }

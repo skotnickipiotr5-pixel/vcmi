@@ -247,6 +247,11 @@ class JsonNode;
 	BONUS_NAME(LOTS_STRIKE_ALL_BLEEDING) /* LotS: when attacking, all other bleeding enemies take val% of its damage */ \
 	BONUS_NAME(LOTS_CHAIN_ATTACK) /* LotS: the attack jumps to val more enemy stacks, each jump halving the damage */ \
 	BONUS_NAME(LOTS_BLEED_FIRE) /* LotS: bleeding targets of its attack take extra fire damage equal to their bleeding */ \
+	BONUS_NAME(LOTS_STORE_DAMAGE) /* LotS: val% of the damage the unit takes is added to its next melee attack */ \
+	BONUS_NAME(LOTS_STORED_DAMAGE) /* LotS: damage stored by LOTS_STORE_DAMAGE (val) */ \
+	BONUS_NAME(LOTS_DISPEL_ON_SHOT) /* LotS: its shots remove the effects of spell (subtype) from the target */ \
+	BONUS_NAME(LOTS_CHASTEN) /* LotS: enemies marked by its spell (subtype) also take damage whenever it attacks in melee */ \
+	BONUS_NAME(LOTS_CHASTENED) /* LotS: the unit was marked by LOTS_CHASTEN */ \
 
 	/* end of list */
 

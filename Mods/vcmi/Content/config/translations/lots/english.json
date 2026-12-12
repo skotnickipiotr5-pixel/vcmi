@@ -109,5 +109,11 @@
 	"core.bonus.LOTS_DOUBLE_ATTACK_BLEEDING.description": "{Blood frenzy}\nAttacks twice when attacking a bleeding enemy.",
 	"core.bonus.LOTS_STRIKE_ALL_BLEEDING.description": "{Judgement of blood}\nWhen attacking, all other bleeding enemies take ${val}% of its damage.",
 	"core.bonus.LOTS_CHAIN_ATTACK.description": "{Chain attack}\nThe attack jumps to ${val} more enemy stacks, each jump dealing half damage.",
-	"core.bonus.LOTS_BLEED_FIRE.description": "{Burning blood}\nBleeding targets of its attack take extra fire damage equal to their bleeding."
+	"core.bonus.LOTS_BLEED_FIRE.description": "{Burning blood}\nBleeding targets of its attack take extra fire damage equal to their bleeding.",
+	"core.bonus.LOTS_STORE_DAMAGE.description": "{Blood fury}\n${val}% of the damage it takes is added to its next melee attack.",
+	"core.bonus.LOTS_STORED_DAMAGE.description": "{Stored fury}\nIts next melee attack deals ${val} extra damage.",
+	"core.bonus.LOTS_DISPEL_ON_SHOT.description": "{Breaking the ward}\nIts shots remove ${subtype.spell} from the target.",
+	"core.bonus.LOTS_CHASTEN.description": "{Chastening}\nCasts ${subtype.spell} on an enemy (without losing its turn). The marked enemy also takes damage whenever this unit attacks in melee.",
+	"core.bonus.LOTS_CHASTENED.description": "{Marked for chastening}\nTakes damage whenever the Chastener that marked it attacks in melee.",
+	"vcmi.lotsBattle.chasten": "%s chastens the marked enemy!"
 }
