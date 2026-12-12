@@ -91,3 +91,9 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - `BattleFlowProcessor::onActionMade`: a unit with `LOTS_EXTRA_TURN` loses the tag and acts again.
 - `LOTS_IGNORES_RETALIATION_BLOCK` (Sasquatch): the defender retaliates even against `BLOCKS_RETALIATION` (server and damage estimation).
 - A unit with `RANGED_RETALIATION` that is not a shooter (Chaos Blader) answers a shot with a melee-type strike from afar (`doShootAction`).
+
+## Summons and nature magic (LotS)
+
+- `core:summon` gets `"atTarget": true`: the creatures appear next to the chosen hex (`Summon.{h,cpp}`, `config/schemas/spell.json`).
+- `LOTS_SUMMONS_JOIN_ATTACK` (subtype creature): in `lotsAfterAttack`, all allied stacks of that creature strike the target too (Sword Saint and its Spirit Swords).
+- `LOTS_RANDOM_SPELL_AFTER_SHOT` (subtype spell, val level): `lotsRandomSpellAfterShot` (end of `doShootAction`) casts one of these spells, chosen at random, at the target (Druid Lord).

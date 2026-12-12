@@ -520,6 +520,7 @@ bool BattleActionProcessor::doShootAction(const CBattleInfoCallback & battle, co
 	removeBonuses(battle, destinationStack, defenderBonusesToRemove);
 
 	lotsAfterAttack(battle, stack, destinationStack, lotsDefenderCount);
+	lotsRandomSpellAfterShot(battle, stack, destinationStack);
 	lotsHitClone(battle, destinationStack);
 	return true;
 }
@@ -1638,6 +1639,25 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		}
 	}
 
+	// Sword Saint: its summoned swords strike its target too
+	if(stack->alive() && target->alive() && stack->hasBonusOfType(BonusType::LOTS_SUMMONS_JOIN_ATTACK))
+	{
+		for(const auto & bonus : *stack->getBonusesOfType(BonusType::LOTS_SUMMONS_JOIN_ATTACK))
+		{
+			CreatureID helperType = bonus->subtype.as<CreatureID>();
+			auto helpers = battle.battleGetUnitsIf([stack, helperType](const battle::Unit * unit)
+			{
+				return unit->alive() && unit->unitSide() == stack->unitSide() && unit->creatureId() == helperType;
+			});
+			for(const auto * unit : helpers)
+			{
+				const CStack * helper = battle.battleGetStackByID(unit->unitId());
+				if(helper && target->alive() && !helper->hasBonusOfType(BonusType::NOT_ACTIVE))
+					makeAttack(battle, helper, target, 0, target->getPosition(), false, false, false);
+			}
+		}
+	}
+
 	// Chaos Blader: attacks random other enemy stacks too (without retaliation)
 	if(stack->alive() && stack->hasBonusOfType(BonusType::LOTS_RANDOM_EXTRA_TARGETS))
 	{
@@ -1729,6 +1749,28 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		sse.toAdd.emplace_back(target->unitId(), std::vector<Bonus>{noRetaliation});
 		gameHandler->sendAndApply(sse);
 	}
+}
+
+// LotS: LOTS_RANDOM_SPELL_AFTER_SHOT - after a shot one of the unit's spells, chosen at random, is cast at the target
+void BattleActionProcessor::lotsRandomSpellAfterShot(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target)
+{
+	if(!stack || !target || !stack->alive() || !target->alive() || !stack->hasBonusOfType(BonusType::LOTS_RANDOM_SPELL_AFTER_SHOT))
+		return;
+	auto bonuses = stack->getBonusesOfType(BonusType::LOTS_RANDOM_SPELL_AFTER_SHOT);
+	if(bonuses->empty())
+		return;
+	auto bonus = (*bonuses)[gameHandler->getRandomGenerator().nextInt(0, static_cast<int>(bonuses->size()) - 1)];
+	const CSpell * spell = bonus->subtype.as<SpellID>().toSpell();
+	if(!spell)
+		return;
+
+	spells::AbilityCaster caster(stack, bonus->val);
+	spells::Target spellTarget;
+	spellTarget.emplace_back(target);
+	spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
+	auto m = spell->battleMechanics(&parameters);
+	if(m->canBeCastAt(spellTarget))
+		parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
 }
 
 // LotS: LOTS_HIT_CLONE - once per turn, an attacked unit that survives leaves a clone where it stood

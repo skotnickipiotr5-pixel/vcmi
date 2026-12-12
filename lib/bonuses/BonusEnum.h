@@ -217,6 +217,8 @@ class JsonNode;
 	BONUS_NAME(LOTS_RANDOM_EXTRA_TARGETS) /* LotS: the unit also attacks val random other enemy stacks */ \
 	BONUS_NAME(LOTS_NO_RETALIATION_AFTER_HIT) /* LotS: the attacked target cannot retaliate for one turn */ \
 	BONUS_NAME(LOTS_IGNORES_RETALIATION_BLOCK) /* LotS: retaliates also against attackers that block retaliation */ \
+	BONUS_NAME(LOTS_SUMMONS_JOIN_ATTACK) /* LotS: when the unit attacks, all allied stacks of creature subtype strike its target too */ \
+	BONUS_NAME(LOTS_RANDOM_SPELL_AFTER_SHOT) /* LotS: after a shot, one of these spells (subtype spell, val spell level) is cast at random */ \
 
 	/* end of list */
 

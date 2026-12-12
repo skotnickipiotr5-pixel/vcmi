@@ -45,6 +45,7 @@ private:
 
 	bool permanent = false;
 	bool exclusive = true;
+	bool atTarget = false; // LotS: summon next to the chosen hex instead of the army's corner
 	bool summonByHealth = false;
 	bool summonSameUnit = false;
 };

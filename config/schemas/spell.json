@@ -357,7 +357,8 @@
 							"permanent" : { "type" : "boolean" },
 							"exclusive" : { "type" : "boolean" },
 							"summonByHealth" : { "type" : "boolean" },
-							"summonSameUnit" : { "type" : "boolean" }
+							"summonSameUnit" : { "type" : "boolean" },
+							"atTarget" : { "type" : "boolean" }
 						},
 						"additionalProperties" : false
 					}

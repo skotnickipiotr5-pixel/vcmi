@@ -173,6 +173,7 @@ void Summon::serializeJsonEffect(JsonSerializeFormat & handler)
 	handler.serializeBool("exclusive", exclusive, true);
 	handler.serializeBool("summonByHealth", summonByHealth, false);
 	handler.serializeBool("summonSameUnit", summonSameUnit, false);
+	handler.serializeBool("atTarget", atTarget, false);
 }
 
 EffectTarget Summon::transformTarget(const Mechanics * m, const Target & aimPoint, const Target & spellTarget) const
@@ -191,6 +192,8 @@ EffectTarget Summon::transformTarget(const Mechanics * m, const Target & aimPoin
 	if(sameSummoned.empty() || !summonSameUnit)
 	{
 		BattleHex hex = m->battle()->getAvailableHex(creature, m->casterSide);
+		if(atTarget && !aimPoint.empty() && aimPoint.front().hexValue.isValid())
+			hex = m->battle()->getAvailableHex(creature, m->casterSide, aimPoint.front().hexValue.toInt());
 		if(!hex.isValid())
 			logGlobal->error("No free space to summon creature!");
 		else

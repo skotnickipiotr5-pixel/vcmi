@@ -63,5 +63,7 @@
 	"core.bonus.LOTS_RAISE_KILLED.description": "{Raise the fallen}\nAn enemy stack destroyed by this unit's attack rises as an allied stack.",
 	"core.bonus.LOTS_RANDOM_EXTRA_TARGETS.description": "{Chaos strikes}\nAlso attacks ${val} random other enemy stacks.",
 	"core.bonus.LOTS_NO_RETALIATION_AFTER_HIT.description": "{Stunning blow}\nThe attacked target cannot retaliate for one turn.",
-	"core.bonus.LOTS_IGNORES_RETALIATION_BLOCK.description": "{Unstoppable retaliation}\nRetaliates also against attacks that normally prevent retaliation."
+	"core.bonus.LOTS_IGNORES_RETALIATION_BLOCK.description": "{Unstoppable retaliation}\nRetaliates also against attacks that normally prevent retaliation.",
+	"core.bonus.LOTS_SUMMONS_JOIN_ATTACK.description": "{Joined by summons}\nIts summoned ${subtype.creature} strike its target too.",
+	"core.bonus.LOTS_RANDOM_SPELL_AFTER_SHOT.description": "{Nature magic}\nAfter a shot, casts one of its spells at random (${subtype.spell} among them)."
 }
