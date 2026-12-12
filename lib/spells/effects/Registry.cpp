@@ -19,6 +19,7 @@
 #include "Effect.h"
 #include "Effects.h"
 #include "Heal.h"
+#include "LotsPull.h"
 #include "LotsVolley.h"
 #include "Moat.h"
 #include "LocationEffect.h"
@@ -50,6 +51,7 @@ public:
 		add("core:demonSummon", std::make_shared<EffectFactory<DemonSummon>>());
 		add("core:dispel", std::make_shared<EffectFactory<Dispel>>());
 		add("core:heal", std::make_shared<EffectFactory<Heal>>());
+		add("core:lotsPull", std::make_shared<EffectFactory<LotsPull>>()); // LotS: pull an enemy in front and strike it
 		add("core:lotsVolley", std::make_shared<EffectFactory<LotsVolley>>()); // LotS: shots at random enemies
 		add("core:moat", std::make_shared<EffectFactory<Moat>>());
 		add("core:obstacle", std::make_shared<EffectFactory<Obstacle>>());

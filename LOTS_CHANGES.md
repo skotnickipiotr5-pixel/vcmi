@@ -103,3 +103,7 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - `LOTS_BERSERK_DAMAGE` (`DamageCalculator::getAttackLotsBerserkFactor`): +val% damage while the unit has `ATTACKS_NEAREST_CREATURE` (Gynosphinx).
 - `core:timed` gets `"self": true`: the effect works on the casting unit (`Timed::transformTarget`), used for the Gynosphinx's own berserk.
 - `LOTS_CHARM` (val %, addInfo flat): in `lotsAfterAttack`, an attacked enemy with total health up to own total health * val% + addInfo is hypnotized for 2 turns (Arcana's charm, on the Fairy 8th level).
+
+## Spell effect `core:lotsPull` (LotS)
+
+- New files `lib/spells/effects/LotsPull.{h,cpp}` (registered, in `lib/CMakeLists.txt` and the spell schema): the chosen enemy unit is teleported to the free hex nearest to the hex in front of the casting unit, which then deals it the damage of its melee attack (no retaliation). Used by the Tartarus 8th-level Beelzebub.

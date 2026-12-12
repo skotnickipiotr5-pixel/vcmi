@@ -184,7 +184,8 @@
 						"core:summon",
 						"core:teleport",
 						"core:timed",
-						"core:lotsVolley"
+						"core:lotsVolley",
+						"core:lotsPull"
 					]
 				},
 				"indirect" : { "type" : "boolean" },
@@ -393,6 +394,20 @@
 							"cumulative" : { "type" : "boolean" },
 							"self" : { "type" : "boolean" },
 							"bonus" : { "additionalProperties" : { "$ref" : "bonusInstance.json" } }
+						},
+						"additionalProperties" : false
+					}
+				},
+				{
+					"if" : { "properties" : { "type" : { "const" : "core:lotsPull" } } },
+					"then" : {
+						"properties" : {
+							"type" : {},
+							"indirect" : {},
+							"optional" : {},
+							"ignoreImmunity" : { "type" : "boolean" },
+							"chainLength" : { "type" : "number" },
+							"chainFactor" : { "type" : "number" }
 						},
 						"additionalProperties" : false
 					}
