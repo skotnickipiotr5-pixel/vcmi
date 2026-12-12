@@ -168,3 +168,8 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 
 - Level-8 creatures should have roughly balanced stats. Creatures that clearly stand out (e.g. moved up from lower levels) get HP, defense, damage etc. raised to fit their new level. Same for any creature moved between levels in any town. Stats should be similar, not identical: creatures keep their character (one tougher, another faster or harder-hitting). Before applying, show the user a table: creature, old stats, proposed stats, reference values for that level.
 - Factory (HotA): couatls and dreadnoughts become mutually exclusive alternatives on level 7 (VCMI currently puts dreadnoughts on level 8); level 8 freed for the T-Rex.
+
+## 8th-level dwellings - status (2026-12-12)
+- Done (mod `level8`): Castle, Rampart, Inferno, Necropolis, Dungeon, Conflux (Tears of Ashan 2 layouts), and through the generic engine support: Cathedral, Preserve, Sanctuary (retreat), Grove, Death Valley, Asylum, Pavilion, Cove, Haven, Crypt, Glacier (ark), Ruins, Cetatea, Courtyard, Kremlin (rusVolot), Cradle (cradle_lvl8), Nevermore (shadowLord), Bulwark (centamonthHunter).
+- Already have a `dwellingLvl8` from another mod, to be replaced together with the tier moves: Tower and Stronghold (Tears of Ashan 2), Fortress (LotS town-tweaks), Highlands, Factory.
+- Creature identifiers to confirm: Abyss deep worm, Tartarus Ice Barons, Fairy Latawica, Farriery Hydraulic Dragon.
