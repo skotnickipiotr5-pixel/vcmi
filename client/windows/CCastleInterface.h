@@ -286,6 +286,7 @@ class CHallInterface : public CStatusbarWindow
 
 		std::shared_ptr<CAnimImage> header;
 		std::shared_ptr<CAnimImage> icon;
+		std::shared_ptr<CAnimImage> lotsPortrait;
 		std::shared_ptr<CAnimImage> mark;
 		std::shared_ptr<CLabel> name;
 	public:
@@ -312,6 +313,7 @@ class CBuildWindow: public CStatusbarWindow
 	const CBuilding * building;
 
 	std::shared_ptr<CAnimImage> icon;
+	std::shared_ptr<CAnimImage> lotsPortrait;
 	std::shared_ptr<CLabel> name;
 	std::shared_ptr<CTextBox> description;
 	std::shared_ptr<CTextBox> stateText;
@@ -354,6 +356,7 @@ class CFortScreen : public CStatusbarWindow
 		std::vector<std::shared_ptr<LabeledValue>> values;
 		std::shared_ptr<CPicture> icons;
 		std::shared_ptr<CAnimImage> buildingIcon;
+		std::shared_ptr<CAnimImage> lotsPortrait;
 		std::shared_ptr<CLabel> buildingName;
 
 		const CCreature * getMyCreature();

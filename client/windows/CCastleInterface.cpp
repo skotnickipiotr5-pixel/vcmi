@@ -124,6 +124,33 @@ CSpellResearchDialog::CSpellResearchDialog(const std::string & textToShow, const
 	statusbar = CGStatusBar::create(std::make_shared<CPicture>(background->getSurface(), Rect(8, pos.h - 26, pos.w - 16, 19), 8, pos.h - 26));
 }
 
+namespace
+{
+/// LotS: hall icon frame of a building. Towns whose icon animation has no frame for their 8th-level dwelling
+/// (most mod towns) show the grail picture instead, with the creature's portrait added by lotsBuildingPortrait
+int lotsBuildingIconFrame(const CGTownInstance * town, BuildingID bid)
+{
+	if(!bid.isDwelling() || BuildingID::getLevelIndexFromDwelling(bid) < 7)
+		return bid.getNum();
+	auto anim = ENGINE->renderHandler().loadAnimation(town->getTown()->clientInfo.buildingsIcons, EImageBlitMode::OPAQUE);
+	if(anim && anim->size(0) > static_cast<size_t>(bid.getNum()))
+		return bid.getNum();
+	return BuildingID::GRAIL;
+}
+
+/// LotS: portrait of the creature of an 8th-level dwelling drawn over the grail icon (see lotsBuildingIconFrame)
+std::shared_ptr<CAnimImage> lotsBuildingPortrait(const CGTownInstance * town, BuildingID bid, int x, int y)
+{
+	if(lotsBuildingIconFrame(town, bid) == bid.getNum())
+		return nullptr;
+	int level = BuildingID::getLevelIndexFromDwelling(bid);
+	const auto & creatures = town->getTown()->creatures;
+	if(level >= creatures.size() || creatures[level].empty())
+		return nullptr;
+	return std::make_shared<CAnimImage>(AnimationPath::builtin("CPRSMALL"), creatures[level].front().toCreature()->getIconIndex(), 0, x + 150 - 34, y + 2);
+}
+}
+
 CBuildingRect::CBuildingRect(CCastleBuildings * Par, const CGTownInstance * Town, const CStructure * Str)
 	: CShowableAnim(0, 0, Str->defName, CShowableAnim::BASE, BUILDING_FRAME_TIME),
 	  parent(Par),
@@ -1766,7 +1793,8 @@ CHallInterface::CBuildingBox::CBuildingBox(int x, int y, const CGTownInstance * 
 		-1, -1, -1, 0, 0, 1, 2, -1, 1, 1, -1, -1
 	};
 
-	icon = std::make_shared<CAnimImage>(town->getTown()->clientInfo.buildingsIcons, building->bid.getNum(), 0, 2, 2);
+	icon = std::make_shared<CAnimImage>(town->getTown()->clientInfo.buildingsIcons, lotsBuildingIconFrame(town, building->bid), 0, 2, 2);
+	lotsPortrait = lotsBuildingPortrait(town, building->bid, 2, 2);
 	header = std::make_shared<CAnimImage>(AnimationPath::builtin("TPTHBAR"), panelIndex[static_cast<int>(state)], 0, 1, 73);
 	if(iconIndex[static_cast<int>(state)] >=0)
 		mark = std::make_shared<CAnimImage>(AnimationPath::builtin("TPTHCHK"), iconIndex[static_cast<int>(state)], 0, 136, 56);
@@ -1872,7 +1900,8 @@ CBuildWindow::CBuildWindow(const CGTownInstance *Town, const CBuilding * Buildin
 	pos.h = 520;
 	updateShadow();
 
-	icon = std::make_shared<CAnimImage>(town->getTown()->clientInfo.buildingsIcons, building->bid.getNum(), 0, 125, 50);
+	icon = std::make_shared<CAnimImage>(town->getTown()->clientInfo.buildingsIcons, lotsBuildingIconFrame(town, building->bid), 0, 125, 50);
+	lotsPortrait = lotsBuildingPortrait(town, building->bid, 125, 50);
 	auto statusbarBackground = std::make_shared<CPicture>(background->getSurface(), Rect(8, pos.h - 26, pos.w - 16, 19), 8, pos.h - 26);
 	statusbar = CGStatusBar::create(statusbarBackground);
 
@@ -2121,7 +2150,8 @@ CFortScreen::RecruitArea::RecruitArea(int posX, int posY, const CGTownInstance *
 
 	if(getMyBuilding() != nullptr)
 	{
-		buildingIcon = std::make_shared<CAnimImage>(town->getTown()->clientInfo.buildingsIcons, getMyBuilding()->bid, 0, 4, 21);
+		buildingIcon = std::make_shared<CAnimImage>(town->getTown()->clientInfo.buildingsIcons, lotsBuildingIconFrame(town, getMyBuilding()->bid), 0, 4, 21);
+		lotsPortrait = lotsBuildingPortrait(town, getMyBuilding()->bid, 4, 21);
 		buildingName = std::make_shared<CLabel>(78, 101, FONT_SMALL, ETextAlignment::CENTER, Colors::WHITE, getMyBuilding()->getNameTranslated(), 152);
 
 		if(town->hasBuilt(getMyBuilding()->bid))

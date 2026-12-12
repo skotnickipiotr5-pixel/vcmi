@@ -28,3 +28,10 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 
 ## Missing creature animation times
 - A creature with no `animationTime` in its mod got a walk time of 0, so its flying movement never ended and the battle hung (found with an 8th-level creature). Missing or zero times now fall back to walk 1.0, attack 1.0, idle 10.0 (`CCreatureHandler::loadJsonAnimation`).
+
+## 8th-level dwellings in any town
+- A building can have `"lotsRequiresAllDwellings": true`. It then requires the castle and, for every lower creature level, any dwelling of that level, so alternative dwellings added by any mod count too. The requirement is generated after loading (`CTownHandler::lotsFinalizeTopLevelDwellings`).
+- A town that has an 8th-level dwelling (`dwellingLvl8`) but no slot for it in the hall layout gets one: at the end of the last row if it has room, otherwise of the third row, otherwise of any row with room.
+- A town that has no town-screen picture for that dwelling draws it in place of the grail, one layer above it.
+- A town whose hall icons have no frame for that dwelling shows the grail icon with the creature's small portrait (hall, build window, fort window).
+- Together these let a mod add an 8th-level dwelling to any town with only the creature, the building's name and cost, and the flag.
