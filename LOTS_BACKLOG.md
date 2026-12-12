@@ -166,4 +166,4 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 
 ## Balance rule
 
-- Level-8 creatures should have roughly balanced stats. Creatures that clearly stand out (e.g. moved up from lower levels) get HP, defense, damage etc. raised to fit their new level. Same for any creature moved between levels in any town. Before applying, show the user a table: creature, old stats, proposed stats, reference values for that level.
+- Level-8 creatures should have roughly balanced stats. Creatures that clearly stand out (e.g. moved up from lower levels) get HP, defense, damage etc. raised to fit their new level. Same for any creature moved between levels in any town. Stats should be similar, not identical: creatures keep their character (one tougher, another faster or harder-hitting). Before applying, show the user a table: creature, old stats, proposed stats, reference values for that level.
