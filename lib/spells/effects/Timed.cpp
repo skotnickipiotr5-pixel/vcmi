@@ -23,6 +23,8 @@
 #include "../../networkPacks/SetStackEffect.h"
 #include "../../serializer/JsonSerializeFormat.h"
 
+#include <vcmi/spells/Caster.h>
+
 VCMI_LIB_NAMESPACE_BEGIN
 
 namespace spells
@@ -96,6 +98,19 @@ static void describeEffect(std::vector<MetaString> & log, const Mechanics * m, c
 			break;
 		}
 	}
+}
+
+EffectTarget Timed::transformTarget(const Mechanics * m, const Target & aimPoint, const Target & spellTarget) const
+{
+	if(self)
+	{
+		EffectTarget result;
+		const battle::Unit * casterUnit = m->battle()->battleGetUnitByID(m->caster->getCasterUnitId());
+		if(casterUnit && casterUnit->alive())
+			result.emplace_back(casterUnit);
+		return result;
+	}
+	return UnitEffect::transformTarget(m, aimPoint, spellTarget);
 }
 
 void Timed::apply(ServerCallback * server, const Mechanics * m, const EffectTarget & target) const
@@ -246,6 +261,7 @@ void Timed::serializeJsonUnitEffect(JsonSerializeFormat & handler)
 {
 	assert(!handler.saving);
 	handler.serializeBool("cumulative", cumulative, false);
+	handler.serializeBool("self", self, false);
 	{
 		auto guard = handler.enterStruct("bonus");
 		const JsonNode & data = handler.getCurrent();

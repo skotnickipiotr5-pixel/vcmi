@@ -477,6 +477,14 @@ double DamageCalculator::getDefenseMindFactor() const
 	return 0.0;
 }
 
+// LotS: LOTS_BERSERK_DAMAGE - more damage while berserk (Gynosphinx)
+double DamageCalculator::getAttackLotsBerserkFactor() const
+{
+	if(info.attacker->hasBonusOfType(BonusType::ATTACKS_NEAREST_CREATURE))
+		return info.attacker->valOfBonuses(BonusType::LOTS_BERSERK_DAMAGE) / 100.0;
+	return 0.0;
+}
+
 std::vector<double> DamageCalculator::getAttackFactors() const
 {
 	return {
@@ -490,7 +498,8 @@ std::vector<double> DamageCalculator::getAttackFactors() const
 		getAttackDoubleDamageFactor(),
 		getAttackHateCreatureFactor(),
 		getAttackHateTraitFactor(),
-		getAttackRevengeFactor()
+		getAttackRevengeFactor(),
+		getAttackLotsBerserkFactor()
 	};
 }
 

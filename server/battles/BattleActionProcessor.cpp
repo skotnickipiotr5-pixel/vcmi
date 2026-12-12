@@ -1739,6 +1739,30 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		}
 	}
 
+	// Arcana: charms (hypnotizes for 2 turns) a target with total health up to own total health * val% + addInfo
+	if(stack->alive() && target->alive() && stack->hasBonusOfType(BonusType::LOTS_CHARM) && !target->hasBonusOfType(BonusType::HYPNOTIZED))
+	{
+		auto charm = stack->getBonus(Selector::type()(BonusType::LOTS_CHARM));
+		int64_t limit = stack->getAvailableHealth() * charm->val / 100 + (charm->parameters ? charm->parameters->toNumber() : 0);
+		if(target->getAvailableHealth() <= limit && !target->hasBonusOfType(BonusType::MIND_IMMUNITY))
+		{
+			SetStackEffect sse;
+			sse.battleID = battleID;
+			Bonus hypnotized(BonusDuration::N_TURNS, BonusType::HYPNOTIZED, BonusSource::SPELL_EFFECT, 0, BonusSourceID(SpellID(SpellID::HYPNOTIZE)));
+			hypnotized.turnsRemain = 2;
+			sse.toAdd.emplace_back(target->unitId(), std::vector<Bonus>{hypnotized});
+			gameHandler->sendAndApply(sse);
+
+			BattleLogMessage message;
+			message.battleID = battleID;
+			MetaString text;
+			text.appendTextID("vcmi.lotsBattle.charm");
+			stack->addNameReplacement(text);
+			message.lines.push_back(text);
+			gameHandler->sendAndApply(message);
+		}
+	}
+
 	// Sasquatch: the target cannot retaliate for one turn
 	if(target->alive() && stack->hasBonusOfType(BonusType::LOTS_NO_RETALIATION_AFTER_HIT))
 	{

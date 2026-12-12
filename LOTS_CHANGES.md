@@ -97,3 +97,9 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - `core:summon` gets `"atTarget": true`: the creatures appear next to the chosen hex (`Summon.{h,cpp}`, `config/schemas/spell.json`).
 - `LOTS_SUMMONS_JOIN_ATTACK` (subtype creature): in `lotsAfterAttack`, all allied stacks of that creature strike the target too (Sword Saint and its Spirit Swords).
 - `LOTS_RANDOM_SPELL_AFTER_SHOT` (subtype spell, val level): `lotsRandomSpellAfterShot` (end of `doShootAction`) casts one of these spells, chosen at random, at the target (Druid Lord).
+
+## Berserk fury, charm, self-cast timed effects (LotS)
+
+- `LOTS_BERSERK_DAMAGE` (`DamageCalculator::getAttackLotsBerserkFactor`): +val% damage while the unit has `ATTACKS_NEAREST_CREATURE` (Gynosphinx).
+- `core:timed` gets `"self": true`: the effect works on the casting unit (`Timed::transformTarget`), used for the Gynosphinx's own berserk.
+- `LOTS_CHARM` (val %, addInfo flat): in `lotsAfterAttack`, an attacked enemy with total health up to own total health * val% + addInfo is hypnotized for 2 turns (Arcana's charm, on the Fairy 8th level).

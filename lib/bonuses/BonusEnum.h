@@ -219,6 +219,8 @@ class JsonNode;
 	BONUS_NAME(LOTS_IGNORES_RETALIATION_BLOCK) /* LotS: retaliates also against attackers that block retaliation */ \
 	BONUS_NAME(LOTS_SUMMONS_JOIN_ATTACK) /* LotS: when the unit attacks, all allied stacks of creature subtype strike its target too */ \
 	BONUS_NAME(LOTS_RANDOM_SPELL_AFTER_SHOT) /* LotS: after a shot, one of these spells (subtype spell, val spell level) is cast at random */ \
+	BONUS_NAME(LOTS_BERSERK_DAMAGE) /* LotS: while berserk, the unit deals val% more damage */ \
+	BONUS_NAME(LOTS_CHARM) /* LotS: an attacked enemy stack whose total health is at most (own total health * val/100 + addInfo) is hypnotized for 2 turns */ \
 
 	/* end of list */
 

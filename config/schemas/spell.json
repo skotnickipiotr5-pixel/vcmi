@@ -391,6 +391,7 @@
 							"chainLength" : { "type" : "number" },
 							"chainFactor" : { "type" : "number" },
 							"cumulative" : { "type" : "boolean" },
+							"self" : { "type" : "boolean" },
 							"bonus" : { "additionalProperties" : { "$ref" : "bonusInstance.json" } }
 						},
 						"additionalProperties" : false

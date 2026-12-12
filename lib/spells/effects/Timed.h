@@ -27,6 +27,9 @@ class Timed : public UnitEffect
 {
 public:
 	bool cumulative = false;
+	bool self = false; // LotS: the effect works on the casting unit itself (e.g. the Gynosphinx's own berserk)
+
+	EffectTarget transformTarget(const Mechanics * m, const Target & aimPoint, const Target & spellTarget) const override;
 	std::vector<std::shared_ptr<Bonus>> bonus;
 
 	void apply(ServerCallback * server, const Mechanics * m, const EffectTarget & target) const override;

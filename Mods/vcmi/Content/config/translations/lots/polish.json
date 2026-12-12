@@ -65,5 +65,8 @@
 	"core.bonus.LOTS_NO_RETALIATION_AFTER_HIT.description": "{Ogłuszający cios}\nZaatakowany cel nie może kontratakować przez turę.",
 	"core.bonus.LOTS_IGNORES_RETALIATION_BLOCK.description": "{Niepowstrzymany kontratak}\nKontratakuje również ataki, które zwykle uniemożliwiają kontratak.",
 	"core.bonus.LOTS_SUMMONS_JOIN_ATTACK.description": "{Wsparcie przywołańców}\nPrzywołane ${subtype.creature} również uderzają w jego cel.",
-	"core.bonus.LOTS_RANDOM_SPELL_AFTER_SHOT.description": "{Magia natury}\nPo strzale rzuca losowo jedno ze swoich zaklęć (m.in. ${subtype.spell})."
+	"core.bonus.LOTS_RANDOM_SPELL_AFTER_SHOT.description": "{Magia natury}\nPo strzale rzuca losowo jedno ze swoich zaklęć (m.in. ${subtype.spell}).",
+	"vcmi.lotsBattle.charm": "%s oczarowuje zaatakowany oddział.",
+	"core.bonus.LOTS_BERSERK_DAMAGE.description": "{Furia szału}\nW szale zadaje o ${val}% większe obrażenia.",
+	"core.bonus.LOTS_CHARM.description": "{Oczarowanie}\nOczarowuje (hipnotyzuje na 2 tury) zaatakowanych wrogów, których łączne zdrowie nie przekracza jej łącznego zdrowia x2 + 1000."
 }
