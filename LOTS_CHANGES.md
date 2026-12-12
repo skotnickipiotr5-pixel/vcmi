@@ -90,3 +90,4 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
   - no retaliation after hit (Sasquatch): the target gets `NO_RETALIATION` for 1 turn.
 - `BattleFlowProcessor::onActionMade`: a unit with `LOTS_EXTRA_TURN` loses the tag and acts again.
 - `LOTS_IGNORES_RETALIATION_BLOCK` (Sasquatch): the defender retaliates even against `BLOCKS_RETALIATION` (server and damage estimation).
+- A unit with `RANGED_RETALIATION` that is not a shooter (Chaos Blader) answers a shot with a melee-type strike from afar (`doShootAction`).

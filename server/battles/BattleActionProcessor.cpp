@@ -485,6 +485,16 @@ bool BattleActionProcessor::doShootAction(const CBattleInfoCallback & battle, co
 	{
 		makeAttack(battle, destinationStack, stack, 0, stack->getPosition(), true, true, true);
 	}
+	// LotS: a unit that cannot shoot but has RANGED_RETALIATION (Chaos Blader) strikes the shooter from afar
+	else if (!emptyTileAreaAttack
+		&& destinationStack->hasBonusOfType(BonusType::RANGED_RETALIATION)
+		&& !destinationStack->hasBonusOfType(BonusType::SHOOTER)
+		&& !stack->hasBonusOfType(BonusType::BLOCKS_RANGED_RETALIATION)
+		&& destinationStack->ableToRetaliate()
+		&& stack->alive())
+	{
+		makeAttack(battle, destinationStack, stack, 0, stack->getPosition(), true, false, true);
+	}
 	//allow more than one additional attack
 
 	int totalRangedAttacks = stack->getTotalAttacks(true);
