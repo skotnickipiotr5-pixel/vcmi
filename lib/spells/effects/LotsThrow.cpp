@@ -92,8 +92,21 @@ const battle::Unit * LotsThrow::landing(const Mechanics * m, const battle::Unit 
 
 bool LotsThrow::applicable(Problem & problem, const Mechanics * m, const EffectTarget & target) const
 {
-	if(target.size() < 2 || !target[0].unitValue)
+	if(target.empty() || !target[0].unitValue)
 		return m->adaptProblem(ESpellCastProblem::WRONG_SPELL_TARGET, problem);
+
+	// first step of aiming (only the ally chosen, its own hex as the second point): check the ally only
+	const battle::Unit * ally = target[0].unitValue;
+	if(target.size() == 1 || ally->coversPos(target[1].hexValue))
+	{
+		const battle::Unit * caster = m->battle()->battleGetUnitByID(m->caster->getCasterUnitId());
+		if(!caster || !ally->alive() || ally->unitId() == caster->unitId() || ally->unitSide() != caster->unitSide()
+			|| ally->doubleWide() || ally->hasBonusOfType(BonusType::SIEGE_WEAPON) || ally->isTurret()
+			|| !caster->getSurroundingHexes().contains(ally->getPosition()))
+			return m->adaptProblem(ESpellCastProblem::WRONG_SPELL_TARGET, problem);
+		return true;
+	}
+
 	const battle::Unit * enemy = m->battle()->battleGetUnitByPos(target[1].hexValue);
 	BattleHex destination;
 	if(!landing(m, target[0].unitValue, enemy, destination))
