@@ -72,5 +72,7 @@
 	"vcmi.lotsBattle.shieldAbsorb": "Tarcza: %s pochłania %d obrażeń (pozostało %d).",
 	"core.bonus.LOTS_SPELL_CASTS_LIMIT.description": "{Ograniczony czar}\n${subtype.spell}: ${val} raz(y) na bitwę.",
 	"core.bonus.LOTS_SHIELD_FROM_DAMAGE.description": "{Tarcza strażnika}\nZyskuje tarczę równą obrażeniom zadanym swoimi atakami; tarcza pochłania obrażenia od ataków.",
-	"core.bonus.LOTS_SHIELD.description": "{Tarcza}\nPochłania ${val} obrażeń od ataków."
+	"core.bonus.LOTS_SHIELD.description": "{Tarcza}\nPochłania ${val} obrażeń od ataków.",
+	"vcmi.lotsBattle.starAbsorb": "%s pochłania magię wroga.",
+	"core.bonus.LOTS_STAR_ABSORB.description": "{Pochłaniacz gwiazd}\nKażdy czar wrogiego bohatera przywraca mu jedno użycie czaru i daje +${val}% obrażeń do końca bitwy."
 }

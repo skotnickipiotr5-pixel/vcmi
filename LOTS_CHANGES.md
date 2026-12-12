@@ -119,3 +119,7 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - New files `lib/spells/effects/LotsThrow.{h,cpp}` (registered, `lib/CMakeLists.txt`, spell schema): two aims like Teleport (an allied single-hex unit next to the caster, then the hex of an enemy unit); the ally lands next to the enemy and deals it its melee damage + `bonus`% (default 25), without retaliation. Siege weapons and two-hex units cannot be thrown.
 - `client/battle/BattleActionsController.cpp`: a creature spell whose identifier ends with `lotsThrowAlly` is aimed in two steps like Teleport.
 - Used by the Kremlin 8th-level Volot.
+
+## Star absorber: LOTS_STAR_ABSORB (LotS)
+
+- `BattleActionProcessor::lotsStarAbsorb` (after every hero spell, `doHeroSpellAction`): each living unit of the other side with the bonus gets back one spell cast (not above its normal number; `CAmmo::use(-1)` + RESET_STATE) and `GENERAL_DAMAGE_PREMY` +val% for the battle; battle log line `vcmi.lotsBattle.starAbsorb`. Used by the Cradle 8th-level Lord of the Stars.

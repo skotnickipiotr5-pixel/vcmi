@@ -225,6 +225,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_SPELL_CASTS_USED) /* LotS, internal: casts of the spell of the subtype already used in this battle */ \
 	BONUS_NAME(LOTS_SHIELD_FROM_DAMAGE) /* LotS: the unit gains a shield of val% of the damage its attacks deal */ \
 	BONUS_NAME(LOTS_SHIELD) /* LotS: shield points that absorb damage of attacks */ \
+	BONUS_NAME(LOTS_STAR_ABSORB) /* LotS: every spell of the enemy hero gives the unit back one spell cast and +val% damage for the battle */ \
 
 	/* end of list */
 

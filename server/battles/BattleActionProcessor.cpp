@@ -129,8 +129,47 @@ bool BattleActionProcessor::doHeroSpellAction(const CBattleInfoCallback & battle
 	parameters.cast(gameHandler->spellcastEnvironment(), ba.getTarget(&battle));
 	gameHandler->useChargeBasedSpell(h->id, ba.spell);
 	lotsSpellEmpower(battle);
+	lotsStarAbsorb(battle, ba.side);
 
 	return true;
+}
+
+// LotS: LOTS_STAR_ABSORB - a spell of the enemy hero gives the unit back one spell cast (up to its normal number)
+// and +val% damage until the end of the battle
+void BattleActionProcessor::lotsStarAbsorb(const CBattleInfoCallback & battle, BattleSide casterSide)
+{
+	auto units = battle.battleGetUnitsIf([casterSide](const battle::Unit * unit)
+	{
+		return unit->alive() && !unit->isGhost() && unit->unitSide() != casterSide && unit->hasBonusOfType(BonusType::LOTS_STAR_ABSORB);
+	});
+	for(const auto * unit : units)
+	{
+		auto state = unit->acquireState();
+		if(state->casts.isLimited() && state->casts.available() < state->casts.total())
+		{
+			state->casts.use(-1);
+			BattleUnitsChanged changes;
+			changes.battleID = battle.getBattle()->getBattleID();
+			changes.changedStacks.emplace_back(state->unitId(), UnitChanges::EOperation::RESET_STATE);
+			state->save(changes.changedStacks.back().data);
+			gameHandler->sendAndApply(changes);
+		}
+
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		Bonus boost(BonusDuration::ONE_BATTLE, BonusType::GENERAL_DAMAGE_PREMY, BonusSource::OTHER,
+			unit->valOfBonuses(BonusType::LOTS_STAR_ABSORB), BonusSourceID());
+		sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{boost});
+		gameHandler->sendAndApply(sse);
+
+		BattleLogMessage message;
+		message.battleID = battle.getBattle()->getBattleID();
+		MetaString text;
+		text.appendTextID("vcmi.lotsBattle.starAbsorb");
+		unit->addNameReplacement(text);
+		message.lines.push_back(text);
+		gameHandler->sendAndApply(message);
+	}
 }
 
 // LotS: LOTS_SPELL_EMPOWER - after any hero spell, the unit regenerates (top creature back to full health)

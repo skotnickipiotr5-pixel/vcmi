@@ -72,5 +72,7 @@
 	"vcmi.lotsBattle.shieldAbsorb": "The shield of %s absorbs %d damage (%d left).",
 	"core.bonus.LOTS_SPELL_CASTS_LIMIT.description": "{Limited spell}\n${subtype.spell} can be cast ${val} times per battle.",
 	"core.bonus.LOTS_SHIELD_FROM_DAMAGE.description": "{Guardian shield}\nGains a shield equal to the damage its attacks deal; the shield absorbs damage of attacks.",
-	"core.bonus.LOTS_SHIELD.description": "{Shield}\nAbsorbs ${val} damage of attacks."
+	"core.bonus.LOTS_SHIELD.description": "{Shield}\nAbsorbs ${val} damage of attacks.",
+	"vcmi.lotsBattle.starAbsorb": "%s absorbs the enemy's magic.",
+	"core.bonus.LOTS_STAR_ABSORB.description": "{Star absorber}\nEvery spell of the enemy hero gives it back one spell cast and +${val}% damage until the end of the battle."
 }
