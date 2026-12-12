@@ -640,6 +640,10 @@ void MoraleLuckBox::set(const AFactionMember * node)
 		std::string addInfo = "";
 		for(auto & bonus : * modifierList)
 		{
+			// LotS fork: the advanced classes mod marks the hero's class with LUCK bonuses that have no effect
+			// (INDEPENDENT_MIN 99); the LotS hero window shows them in the class icon instead
+			if(bonus->valType == BonusValueType::INDEPENDENT_MIN && bonus->val >= 99)
+				continue;
 			if(GAME->interface() && bonus->val) {
 				const std::string& description = bonus->Description(GAME->interface()->cb.get());
 				//arraytxt already contains \n
