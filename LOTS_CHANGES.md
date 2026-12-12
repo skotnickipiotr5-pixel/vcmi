@@ -47,3 +47,7 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - It is a unit effect, so the player aims it at an enemy like any creature spell; the chosen unit only confirms the cast.
 - `config/schemas/spell.json` accepts the effect and its `shots` field.
 - Used by the Rampart 8th-level Queen of the Forest as her second firing mode.
+
+## Aura descriptions (LotS)
+
+- `lib/CBonusTypeHandler.cpp` `bonusToString`: a bonus with a propagator (an aura) that has its own `description` shows that text in the creature window instead of the generic text of its bonus type ("PLACEHOLDER" is ignored). Used for the Thunderlord's "allies are immune to Chain Lightning".

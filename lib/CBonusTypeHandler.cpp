@@ -22,7 +22,9 @@
 #include "modding/IdentifierStorage.h"
 #include "spells/CSpellHandler.h"
 #include "texts/CGeneralTextHandler.h"
+#include "texts/MetaString.h"
 #include "json/JsonUtils.h"
+#include "bonuses/Bonus.h"
 
 VCMI_LIB_NAMESPACE_BEGIN
 
@@ -76,6 +78,14 @@ std::string CBonusTypeHandler::bonusToString(const std::shared_ptr<Bonus> & bonu
 	const CBonusType & bt = *bonusTypes.at(vstd::to_underlying(bonus->type));
 	if(bt.hidden)
 		return "";
+
+	// LotS: an aura (a bonus that spreads to other units) shows its own description, if the mod gave one
+	if(bonus->propagator && !bonus->description.empty())
+	{
+		std::string own = bonus->description.toString();
+		if(!own.empty() && own != "PLACEHOLDER")
+			return own;
+	}
 
 	std::string textID = bt.getDescriptionTextID();
 	std::string text = LIBRARY->generaltexth->translate(textID);
