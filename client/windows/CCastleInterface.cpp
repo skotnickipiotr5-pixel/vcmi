@@ -1851,6 +1851,13 @@ CHallInterface::CHallInterface(const CGTownInstance * Town):
 	title = std::make_shared<CLabel>(399, 12, FONT_MEDIUM, ETextAlignment::CENTER, Colors::WHITE, town->getTown()->buildings.at(BuildingID(town->hallLevel()+BuildingID::VILLAGE_HALL))->getNameTranslated());
 	exit = std::make_shared<CButton>(Point(748, 556), AnimationPath::builtin("TPMAGE1.DEF"), CButton::tooltip(LIBRARY->generaltexth->hcommands[8]), [&](){close();}, EShortcut::GLOBAL_RETURN);
 
+	// LotS: a row that got a slot for the 8th-level dwelling shows the frames of a 4-slot row of the background
+	// (some backgrounds have frames painted for the original layout). Rows are 104 px apart; the right margin is
+	// left out, where some backgrounds draw arrows joining alternative dwellings.
+	const auto & info = town->getTown()->clientInfo;
+	if(info.lotsHallRowFixed >= 0 && info.lotsHallRowSource >= 0)
+		lotsRowFrames = std::make_shared<CPicture>(background->getSurface(), Rect(0, 30 + 104 * info.lotsHallRowSource, 769, 104), 0, 30 + 104 * info.lotsHallRowFixed);
+
 	auto & boxList = town->getTown()->clientInfo.hallSlots;
 	boxes.resize(boxList.size());
 	for(size_t row=0; row<boxList.size(); row++) //for each row

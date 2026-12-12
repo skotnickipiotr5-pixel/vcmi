@@ -1005,6 +1005,18 @@ void CTownHandler::lotsFinalizeTopLevelDwellings()
 				if(rows[r].size() < 4)
 				{
 					rows[r].push_back({BuildingID(BuildingID::DWELL_LVL_8)});
+					if(rows[r].size() == 4)
+					{
+						// frames of a 4-slot row to draw over this one: the nearest row below, else above
+						for(size_t s = r + 1; s < rows.size() && town.clientInfo.lotsHallRowSource < 0; ++s)
+							if(rows[s].size() == 4)
+								town.clientInfo.lotsHallRowSource = static_cast<int>(s);
+						for(size_t s = r; s-- > 0 && town.clientInfo.lotsHallRowSource < 0;)
+							if(rows[s].size() == 4)
+								town.clientInfo.lotsHallRowSource = static_cast<int>(s);
+						if(town.clientInfo.lotsHallRowSource >= 0)
+							town.clientInfo.lotsHallRowFixed = static_cast<int>(r);
+					}
 					break;
 				}
 			}

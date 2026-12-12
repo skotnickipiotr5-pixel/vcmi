@@ -35,3 +35,4 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - A town that has no town-screen picture for that dwelling draws it in place of the grail, one layer above it.
 - A town whose hall icons have no frame for that dwelling shows the grail icon with the creature's small portrait (hall, build window, fort window).
 - Together these let a mod add an 8th-level dwelling to any town with only the creature, the building's name and cost, and the flag.
+- Hall backgrounds with frames painted for the original layout: when the hall gets one more slot for the 8th-level dwelling, the window draws the frames of the nearest 4-slot row of the same background over that row. The row and its source row are stored as `lotsHallRowFixed` / `lotsHallRowSource` in the town's client info.

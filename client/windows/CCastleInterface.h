@@ -298,6 +298,7 @@ class CHallInterface : public CStatusbarWindow
 	const CGTownInstance * town;
 
 	std::vector<std::vector<std::shared_ptr<CBuildingBox>>> boxes;
+	std::shared_ptr<CPicture> lotsRowFrames;
 	std::shared_ptr<CLabel> title;
 	std::shared_ptr<CMinorResDataBar> resdatabar;
 	std::shared_ptr<CButton> exit;
