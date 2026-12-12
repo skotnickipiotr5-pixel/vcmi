@@ -225,12 +225,15 @@ bool BattleActionProcessor::doWalkAction(const CBattleInfoCallback & battle, con
 
 	processBattleEventTriggers(battle, CombatEventType::BEFORE_MOVE, stack, nullptr);
 
+	BattleHex lotsWalkStart = stack->getPosition();
 	auto movementResult = moveStack(battle, ba.stackNumber, target.at(0).hexValue); //move
 	if (movementResult.invalidRequest)
 	{
 		gameHandler->complain("Stack failed movement!");
 		return false;
 	}
+	if(stack->getPosition() != lotsWalkStart)
+		lotsBurrowEmerge(battle, stack);
 	processBattleEventTriggers(battle, CombatEventType::AFTER_MOVE, stack, nullptr);
 	return true;
 }
@@ -346,6 +349,9 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 		return true;
 	}
 
+	if(stack->getPosition() != startingPos)
+		lotsBurrowEmerge(battle, stack);
+
 	if(destinationStack && stack->unitId() == destinationStack->unitId()) //we should just move, it will be handled by following check
 	{
 		destinationStack = nullptr;
@@ -381,6 +387,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 
 	bool ferocityApplied = false;
 	int32_t defenderInitialQuantity = destinationStack->getCount();
+	int64_t lotsDefenderHealthBefore = destinationStack->getAvailableHealth();
 
 	BonusList attackerBonusesToRemove = *stack->getAllBonuses(Bonus::untilAfterAttackSequence);	//they need to be gathered here since bonuses with this duration added during attack (like blind) should not be removed
 	BonusList defenderBonusesToRemove = *destinationStack->getAllBonuses(Bonus::untilAfterAttackSequence);
@@ -445,6 +452,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 	removeBonuses(battle, destinationStack, defenderBonusesToRemove);
 
 	lotsTrample(battle, stack, destinationStack, lotsPath);
+	lotsMeleeAfterAttack(battle, stack, destinationStack, lotsDefenderHealthBefore);
 	lotsAfterAttack(battle, stack, destinationStack, defenderInitialQuantity);
 	lotsHitClone(battle, destinationStack);
 	return true;
@@ -1677,6 +1685,172 @@ void BattleActionProcessor::handleAfterAttackCasting(const CBattleInfoCallback &
 	}
 }
 
+// LotS: LOTS_HUNGER - every hit taken: +val% damage until its next attack, up to addInfo%
+void BattleActionProcessor::lotsHunger(const CBattleInfoCallback & battle, const CStack * unit) const
+{
+	auto hunger = unit->getBonus(Selector::type()(BonusType::LOTS_HUNGER));
+	if(!hunger)
+		return;
+	int cap = hunger->parameters ? hunger->parameters->toNumber() : 60;
+	int current = 0;
+	for(const auto & bonus : *unit->getBonusesOfType(BonusType::GENERAL_DAMAGE_PREMY))
+		if((bonus->duration & BonusDuration::UNTIL_OWN_ATTACK) && bonus->source == BonusSource::OTHER && bonus->sid == BonusSourceID(BonusCustomSource::lotsHunger))
+			current += bonus->val;
+	int add = std::min(hunger->val, cap - current);
+	if(add <= 0)
+		return;
+	SetStackEffect sse;
+	sse.battleID = battle.getBattle()->getBattleID();
+	Bonus boost(BonusDuration::UNTIL_OWN_ATTACK, BonusType::GENERAL_DAMAGE_PREMY, BonusSource::OTHER, add, BonusSourceID(BonusCustomSource::lotsHunger));
+	sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{boost});
+	gameHandler->sendAndApply(sse);
+}
+
+// LotS: helper - damage of the unit's attack on the victim, val% of it
+int64_t BattleActionProcessor::lotsPartialDamage(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * victim, int percent) const
+{
+	BattleAttackInfo bai(attacker, victim, 0, false);
+	auto range = battle.calculateDmgRange(bai);
+	return battle.getBattle()->getActualDamage(range.damage, attacker->getCount(), gameHandler->getRandomGenerator()) * percent / 100;
+}
+
+// LotS: deals damage to several stacks at once (no retaliation)
+void BattleActionProcessor::lotsInjure(const CBattleInfoCallback & battle, const CStack * attacker, const std::vector<std::pair<const CStack *, int64_t>> & victims) const
+{
+	StacksInjured injured;
+	injured.battleID = battle.getBattle()->getBattleID();
+	for(const auto & [victim, damage] : victims)
+	{
+		if(!victim || !victim->alive() || damage <= 0)
+			continue;
+		BattleStackAttacked bsa;
+		bsa.damageAmount = damage;
+		bsa.stackAttacked = victim->unitId();
+		bsa.attackerID = attacker ? attacker->unitId() : -1;
+		CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), victim->acquireState());
+		injured.stacks.push_back(bsa);
+	}
+	if(!injured.stacks.empty())
+		gameHandler->sendAndApply(injured);
+}
+
+void BattleActionProcessor::lotsLog(const CBattleInfoCallback & battle, const CStack * unit, const std::string & textID) const
+{
+	BattleLogMessage message;
+	message.battleID = battle.getBattle()->getBattleID();
+	MetaString text;
+	text.appendTextID(textID);
+	unit->addNameReplacement(text);
+	message.lines.push_back(text);
+	gameHandler->sendAndApply(message);
+}
+
+// LotS: LOTS_BURROW_EMERGE - after moving, enemies around the unit take val% of its damage and cannot retaliate for a turn
+void BattleActionProcessor::lotsBurrowEmerge(const CBattleInfoCallback & battle, const CStack * stack)
+{
+	if(!stack || !stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_BURROW_EMERGE))
+		return;
+	std::vector<std::pair<const CStack *, int64_t>> victims;
+	SetStackEffect sse;
+	sse.battleID = battle.getBattle()->getBattleID();
+	for(const auto & hex : stack->getSurroundingHexes())
+	{
+		const CStack * unit = battle.battleGetStackByPos(hex);
+		if(!unit || unit->unitSide() == stack->unitSide() || unit->isTurret())
+			continue;
+		bool seen = false;
+		for(const auto & v : victims)
+			seen = seen || v.first == unit;
+		if(seen)
+			continue;
+		victims.emplace_back(unit, lotsPartialDamage(battle, stack, unit, stack->valOfBonuses(BonusType::LOTS_BURROW_EMERGE)));
+		Bonus noRetaliation(BonusDuration::N_TURNS, BonusType::NO_RETALIATION, BonusSource::OTHER, 0, BonusSourceID());
+		noRetaliation.turnsRemain = 1;
+		sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{noRetaliation});
+	}
+	if(victims.empty())
+		return;
+	lotsInjure(battle, stack, victims);
+	gameHandler->sendAndApply(sse);
+	lotsLog(battle, stack, "vcmi.lotsBattle.emerge");
+}
+
+// LotS: abilities of melee attacks: swallow, tail swipe, acid blood, spawn on death (the defender's)
+void BattleActionProcessor::lotsMeleeAfterAttack(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, int64_t targetHealthBefore)
+{
+	if(!stack || !target)
+		return;
+
+	// T-Rex: a weak enough stack is swallowed whole
+	if(stack->alive() && target->alive() && stack->hasBonusOfType(BonusType::LOTS_SWALLOW)
+		&& target->getAvailableHealth() < static_cast<int64_t>(stack->getMaxHealth()))
+	{
+		int64_t swallowed = target->getAvailableHealth();
+		lotsInjure(battle, stack, {{target, swallowed}});
+		const int32_t lost = static_cast<int32_t>(stack->getMaxHealth()) - stack->getFirstHPleft();
+		if(lost > 0)
+		{
+			BattleTriggerEffect bte;
+			bte.battleID = battle.getBattle()->getBattleID();
+			bte.stackID = stack->unitId();
+			bte.effect = BonusType::HP_REGENERATION;
+			bte.val = static_cast<int32_t>(std::min<int64_t>(lost, swallowed));
+			gameHandler->sendAndApply(bte);
+		}
+		lotsLog(battle, stack, "vcmi.lotsBattle.swallow");
+	}
+
+	// T-Rex: the tail hits enemies right behind it
+	if(stack->alive() && stack->hasBonusOfType(BonusType::LOTS_TAIL_SWIPE))
+	{
+		BattleHex rear = stack->doubleWide() ? stack->occupiedHex() : stack->getPosition();
+		auto back = stack->unitSide() == BattleSide::ATTACKER ? BattleHex::LEFT : BattleHex::RIGHT;
+		auto backUp = stack->unitSide() == BattleSide::ATTACKER ? BattleHex::TOP_LEFT : BattleHex::TOP_RIGHT;
+		auto backDown = stack->unitSide() == BattleSide::ATTACKER ? BattleHex::BOTTOM_LEFT : BattleHex::BOTTOM_RIGHT;
+		std::vector<std::pair<const CStack *, int64_t>> victims;
+		for(auto dir : {back, backUp, backDown})
+		{
+			BattleHex hex = rear.cloneInDirection(dir, false);
+			if(!hex.isValid())
+				continue;
+			const CStack * unit = battle.battleGetStackByPos(hex);
+			if(!unit || unit->unitSide() == stack->unitSide() || unit == target || unit->isTurret())
+				continue;
+			bool seen = false;
+			for(const auto & v : victims)
+				seen = seen || v.first == unit;
+			if(!seen)
+				victims.emplace_back(unit, lotsPartialDamage(battle, stack, unit, stack->valOfBonuses(BonusType::LOTS_TAIL_SWIPE)));
+		}
+		if(!victims.empty())
+		{
+			lotsInjure(battle, stack, victims);
+			lotsLog(battle, stack, "vcmi.lotsBattle.tail");
+		}
+	}
+
+	// Deep Worm: acid blood burns the melee attacker
+	if(stack->alive() && target->hasBonusOfType(BonusType::LOTS_ACID_BLOOD))
+	{
+		auto acid = target->getBonus(Selector::type()(BonusType::LOTS_ACID_BLOOD));
+		int64_t dealt = targetHealthBefore - (target->alive() ? target->getAvailableHealth() : 0);
+		if(acid && dealt > 0)
+		{
+			lotsInjure(battle, target, {{stack, dealt * acid->val / 100}});
+			int defenseLoss = acid->parameters ? acid->parameters->toNumber() : 0;
+			if(defenseLoss > 0 && stack->alive())
+			{
+				SetStackEffect sse;
+				sse.battleID = battle.getBattle()->getBattleID();
+				Bonus corroded(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, -defenseLoss, BonusSourceID(), BonusSubtypeID(PrimarySkill::DEFENSE));
+				sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{corroded});
+				gameHandler->sendAndApply(sse);
+			}
+			lotsLog(battle, target, "vcmi.lotsBattle.acid");
+		}
+	}
+}
+
 // LotS: LOTS_TRAMPLE - every enemy stack next to the path of the charge (except the target) takes val% of the damage
 void BattleActionProcessor::lotsTrample(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, const BattleHexArray & path)
 {
@@ -1876,6 +2050,32 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		chill.turnsRemain = 2;
 		sse.toAdd.emplace_back(target->unitId(), std::vector<Bonus>{chill});
 		gameHandler->sendAndApply(sse);
+	}
+
+	// Deep Worm: killed worms leave smaller worms
+	if(target->hasBonusOfType(BonusType::LOTS_SPAWN_ON_DEATH) && targetCountBefore > target->getCount() && !target->isClone())
+	{
+		auto spawn = target->getBonus(Selector::type()(BonusType::LOTS_SPAWN_ON_DEATH));
+		int32_t amount = (targetCountBefore - target->getCount()) * spawn->val / 100;
+		CreatureID spawnType = spawn->subtype.as<CreatureID>();
+		BattleHex near = target->alive() ? target->getPosition() : target->getPosition();
+		BattleHex hex = battle.getAvailableHex(spawnType, target->unitSide(), near.toInt());
+		if(amount > 0 && hex.isValid())
+		{
+			battle::UnitInfo info;
+			info.id = battle.battleNextUnitId();
+			info.count = amount;
+			info.type = spawnType;
+			info.side = target->unitSide();
+			info.position = hex;
+			info.summoned = true;
+			BattleUnitsChanged add;
+			add.battleID = battleID;
+			add.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
+			info.save(add.changedStacks.back().data);
+			gameHandler->sendAndApply(add);
+			lotsLog(battle, target, "vcmi.lotsBattle.spawn");
+		}
 	}
 
 	// Sasquatch: the target cannot retaliate for one turn
@@ -2083,6 +2283,8 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 		bsa.damageAmount = battle.getBattle()->getActualDamage(range.damage, attackerState->getCount(), gameHandler->getRandomGenerator());
 		lotsAbsorbHit(battle, def, bsa);
 		CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), bai.defender->acquireState()); //calculate casualties
+		if(bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_HUNGER) && !bsa.killed())
+			lotsHunger(battle, def);
 		if(bsa.damageAmount > 0 && attackerState->hasBonusOfType(BonusType::LOTS_SHIELD_FROM_DAMAGE))
 			lotsSetShield(battle, attackerState->unitId(), attackerState->valOfBonuses(BonusType::LOTS_SHIELD)
 				+ bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_SHIELD_FROM_DAMAGE) / 100);

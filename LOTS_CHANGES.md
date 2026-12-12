@@ -129,3 +129,9 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 - `LOTS_TRAMPLE` (val %): `doAttackAction` remembers the path of the charge; `lotsTrample` deals val% of the attacker's damage to every enemy stack next to that path (not the target), battle log `vcmi.lotsBattle.trample`.
 - `LOTS_RUNE` + new spell effect `core:lotsRuneCycle` (`lib/spells/effects/LotsRuneCycle.{h,cpp}`): each cast switches the caster to the next rune (Frost -> Fire -> Stone -> Frost), with its bonuses as spell effects until the next switch: Frost - attacks slow the target by 2 for 2 turns (`lotsAfterAttack`); Fire - +30% damage, -5 Defense; Stone - +50% Defense, -2 Speed. `bonusToString` shows the rune's own description.
 - Used by the Bulwark 8th-level Centamonth Hunter.
+
+## T-Rex and Deep Worm abilities (LotS)
+
+- New bonus types `LOTS_SWALLOW`, `LOTS_TAIL_SWIPE`, `LOTS_HUNGER` (addInfo = cap), `LOTS_BURROW_EMERGE`, `LOTS_ACID_BLOOD` (addInfo = Defense lost), `LOTS_SPAWN_ON_DEATH` (subtype creature, val %); `BonusCustomSource::lotsHunger` (-10).
+- `BattleActionProcessor`: helpers `lotsPartialDamage`, `lotsInjure`, `lotsLog`; `lotsMeleeAfterAttack` (end of `doAttackAction`: swallow, tail swipe, acid blood); `lotsBurrowEmerge` (after the move in `doWalkAction` and `doAttackAction`); `lotsHunger` (an attacked unit, `applyBattleEffects`); spawn on death in `lotsAfterAttack`.
+- `core:timed` gets `"aroundCaster": N`: all enemy units within N hexes of the caster (T-Rex's Roar).

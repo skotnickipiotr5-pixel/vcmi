@@ -228,6 +228,12 @@ class JsonNode;
 	BONUS_NAME(LOTS_STAR_ABSORB) /* LotS: every spell of the enemy hero gives the unit back one spell cast and +val% damage for the battle */ \
 	BONUS_NAME(LOTS_TRAMPLE) /* LotS: enemy stacks next to the path of the unit's charge take val% of its damage */ \
 	BONUS_NAME(LOTS_RUNE) /* LotS: active rune of the unit (val 1 Frost, 2 Fire, 3 Stone), set by the effect core:lotsRuneCycle */ \
+	BONUS_NAME(LOTS_SWALLOW) /* LotS: an attacked stack with less total health than one creature of this unit is swallowed whole; the unit heals */ \
+	BONUS_NAME(LOTS_TAIL_SWIPE) /* LotS: a melee attack also hits enemies right behind the unit for val% of its damage */ \
+	BONUS_NAME(LOTS_HUNGER) /* LotS: every hit taken gives +val% damage to its next attack, up to addInfo% */ \
+	BONUS_NAME(LOTS_BURROW_EMERGE) /* LotS: after moving, enemies next to the unit take val% of its damage and cannot retaliate for one turn */ \
+	BONUS_NAME(LOTS_ACID_BLOOD) /* LotS: a melee attacker takes val% of the damage it dealt and loses addInfo Defense for the battle */ \
+	BONUS_NAME(LOTS_SPAWN_ON_DEATH) /* LotS: for every creature of the stack killed by an attack, val/100 creatures of the subtype are summoned */ \
 
 	/* end of list */
 

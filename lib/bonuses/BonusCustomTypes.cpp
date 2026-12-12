@@ -46,6 +46,7 @@ const BonusCustomSubtype BonusCustomSubtype::movementFlying(-1);
 const BonusCustomSubtype BonusCustomSubtype::movementTeleporting(1);
 
 const BonusCustomSource BonusCustomSource::undeadMoraleDebuff(-2);
+const BonusCustomSource BonusCustomSource::lotsHunger(-10);
 
 BonusCustomSubtype BonusCustomSubtype::spellLevel(int level)
 {

@@ -82,5 +82,16 @@
 	"vcmi.lotsRune.frost": "{Frost Rune}\nIts attacks slow the target by 2 until the end of the target's next turn.",
 	"vcmi.lotsRune.fire": "{Fire Rune}\n+30% damage, -5 Defense.",
 	"vcmi.lotsRune.stone": "{Stone Rune}\n+50% Defense, -2 Speed.",
-	"core.bonus.LOTS_TRAMPLE.description": "{Trample}\nEnemy stacks next to the path of its charge take ${val}% of its damage."
+	"core.bonus.LOTS_TRAMPLE.description": "{Trample}\nEnemy stacks next to the path of its charge take ${val}% of its damage.",
+	"vcmi.lotsBattle.emerge": "%s bursts out of the ground!",
+	"vcmi.lotsBattle.swallow": "%s swallows the stack whole!",
+	"vcmi.lotsBattle.tail": "%s sweeps its tail.",
+	"vcmi.lotsBattle.acid": "The acid blood of %s burns the attacker.",
+	"vcmi.lotsBattle.spawn": "Smaller worms crawl out of the fallen %s.",
+	"core.bonus.LOTS_SWALLOW.description": "{Swallow}\nAn attacked stack with less total health than one of these creatures is swallowed whole; the unit heals.",
+	"core.bonus.LOTS_TAIL_SWIPE.description": "{Tail swipe}\nIts melee attacks also hit enemies right behind it for ${val}% damage.",
+	"core.bonus.LOTS_HUNGER.description": "{Predator's hunger}\nEvery hit it takes gives +${val}% damage to its next attack.",
+	"core.bonus.LOTS_BURROW_EMERGE.description": "{Burrow}\nAfter moving it bursts out of the ground: adjacent enemies take ${val}% of its damage and cannot retaliate for a turn.",
+	"core.bonus.LOTS_ACID_BLOOD.description": "{Acid blood}\nA melee attacker takes ${val}% of the damage it dealt and loses Defense for the battle.",
+	"core.bonus.LOTS_SPAWN_ON_DEATH.description": "{Spawn}\nKilled creatures of this stack leave ${subtype.creature}."
 }

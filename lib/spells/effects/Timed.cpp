@@ -110,6 +110,26 @@ EffectTarget Timed::transformTarget(const Mechanics * m, const Target & aimPoint
 			result.emplace_back(casterUnit);
 		return result;
 	}
+	if(aroundCaster > 0)
+	{
+		EffectTarget result;
+		const battle::Unit * casterUnit = m->battle()->battleGetUnitByID(m->caster->getCasterUnitId());
+		if(!casterUnit)
+			return result;
+		auto units = m->battle()->battleGetUnitsIf([casterUnit, this](const battle::Unit * unit)
+		{
+			if(!unit->alive() || unit->isGhost() || unit->unitSide() == casterUnit->unitSide())
+				return false;
+			for(const auto & a : unit->getHexes())
+				for(const auto & b : casterUnit->getHexes())
+					if(BattleHex::getDistance(a, b) <= aroundCaster)
+						return true;
+			return false;
+		});
+		for(const auto * unit : units)
+			result.emplace_back(unit);
+		return result;
+	}
 	return UnitEffect::transformTarget(m, aimPoint, spellTarget);
 }
 
@@ -262,6 +282,7 @@ void Timed::serializeJsonUnitEffect(JsonSerializeFormat & handler)
 	assert(!handler.saving);
 	handler.serializeBool("cumulative", cumulative, false);
 	handler.serializeBool("self", self, false);
+	handler.serializeInt("aroundCaster", aroundCaster, 0);
 	{
 		auto guard = handler.enterStruct("bonus");
 		const JsonNode & data = handler.getCurrent();

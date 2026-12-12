@@ -28,6 +28,7 @@ class Timed : public UnitEffect
 public:
 	bool cumulative = false;
 	bool self = false; // LotS: the effect works on the casting unit itself (e.g. the Gynosphinx's own berserk)
+	int aroundCaster = 0; // LotS: the effect works on all enemy units within this distance of the caster (T-Rex's roar)
 
 	EffectTarget transformTarget(const Mechanics * m, const Target & aimPoint, const Target & spellTarget) const override;
 	std::vector<std::shared_ptr<Bonus>> bonus;

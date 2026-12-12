@@ -66,6 +66,12 @@ class BattleActionProcessor : boost::noncopyable
 
 	// damage, drain life & fire shield; returns amount of drained life
 	void lotsRandomSpellAfterShot(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target);
+	void lotsHunger(const CBattleInfoCallback & battle, const CStack * unit) const;
+	int64_t lotsPartialDamage(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * victim, int percent) const;
+	void lotsInjure(const CBattleInfoCallback & battle, const CStack * attacker, const std::vector<std::pair<const CStack *, int64_t>> & victims) const;
+	void lotsLog(const CBattleInfoCallback & battle, const CStack * unit, const std::string & textID) const;
+	void lotsBurrowEmerge(const CBattleInfoCallback & battle, const CStack * stack);
+	void lotsMeleeAfterAttack(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, int64_t targetHealthBefore);
 	void lotsTrample(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, const BattleHexArray & path);
 	void lotsAfterAttack(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, int32_t targetCountBefore);
 	void lotsStarAbsorb(const CBattleInfoCallback & battle, BattleSide casterSide);
