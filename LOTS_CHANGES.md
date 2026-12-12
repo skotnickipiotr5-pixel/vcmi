@@ -146,3 +146,10 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 ## Shadow dodge: LOTS_EVADE (LotS)
 
 - `LOTS_EVADE` (val %): in `lotsAbsorbHit`, an attack on the unit deals no damage with val% chance (battle log `vcmi.lotsBattle.evade`). Used by the Nevermore 8th-level Shadow Lord.
+
+## Bleeding by the LotS rules (LotS)
+
+- New built-in bonus types `LOTS_BLEEDING` (val = accumulated bleeding), `LOTS_BLOODLESS`, `LOTS_FLESH_MARK` (the Cetatea town-tweaks part used to define these three itself; now it only configures them), `LOTS_INFLICT_BLEED` (val %), `LOTS_DOUBLE_ATTACK_BLEEDING`, `LOTS_STRIKE_ALL_BLEEDING` (val %), `LOTS_CHAIN_ATTACK` (val jumps), `LOTS_BLEED_FIRE`; `BonusCustomSource::lotsBleed` (-11).
+- `lotsAddBleed` / `lotsClearBleed`: every hit of a unit with `LOTS_INFLICT_BLEED` adds val% of the damage to the target's bleeding (living units or units with `LOTS_FLESH_MARK`, never `LOTS_BLOODLESS`), refreshed to 5 turns, with -1 morale.
+- `makeBattleActionImpl`: when a bleeding unit moves, attacks, shoots or casts, it takes the whole accumulated bleeding and the bleeding ends; defending ends it without damage (LotS).
+- `doAttackAction`: `LOTS_DOUBLE_ATTACK_BLEEDING` - one more attack against a bleeding target (Dire Wolf). `lotsAfterAttack`: chain attack, burning blood, strike all bleeding (Infernal Witch, Demon Rider, Arbiter, Proxy).

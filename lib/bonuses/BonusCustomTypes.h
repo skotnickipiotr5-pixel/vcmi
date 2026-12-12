@@ -25,6 +25,7 @@ public:
 
 	static const BonusCustomSource undeadMoraleDebuff; // -2
 	static const BonusCustomSource lotsHunger; // -10, LotS: hunger of the T-Rex
+	static const BonusCustomSource lotsBleed; // -11, LotS: bleeding
 };
 
 class DLL_LINKAGE BonusCustomSubtype : public StaticIdentifier<BonusCustomSubtype>

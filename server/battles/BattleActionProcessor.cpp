@@ -374,6 +374,8 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 
 	//attack
 	int totalAttacks = stack->getTotalAttacks(false);
+	if(stack->hasBonusOfType(BonusType::LOTS_DOUBLE_ATTACK_BLEEDING) && destinationStack->hasBonusOfType(BonusType::LOTS_BLEEDING))
+		totalAttacks += 1; // LotS: Dire Wolf
 
 	//TODO: move to CUnitState
 	const auto * attackingHero = battle.battleGetFightingHero(ba.side);
@@ -855,6 +857,24 @@ bool BattleActionProcessor::makeBattleActionImpl(const CBattleInfoCallback & bat
 	}
 
 	bool result = dispatchBattleAction(battle, ba);
+
+	// LotS: bleeding - acting (move, attack, shot, creature spell) deals the accumulated bleeding, defending stops it
+	if(result && stack && stack->alive() && stack->hasBonusOfType(BonusType::LOTS_BLEEDING))
+	{
+		if(ba.actionType == EActionType::DEFEND)
+			lotsClearBleed(battle, stack);
+		else if(ba.actionType == EActionType::WALK || ba.actionType == EActionType::WALK_AND_ATTACK
+			|| ba.actionType == EActionType::SHOOT || ba.actionType == EActionType::MONSTER_SPELL)
+		{
+			int64_t bleed = stack->valOfBonuses(BonusType::LOTS_BLEEDING);
+			lotsClearBleed(battle, stack);
+			if(bleed > 0)
+			{
+				lotsInjure(battle, nullptr, {{stack, bleed}});
+				lotsLog(battle, stack, "vcmi.lotsBattle.bleed");
+			}
+		}
+	}
 
 	// LotS: LOTS_STORM_ON_ACTION - after its actions the unit casts its storm at its marked hex
 	if(result && stack && (ba.actionType == EActionType::WALK || ba.actionType == EActionType::WALK_AND_ATTACK
@@ -1691,6 +1711,40 @@ void BattleActionProcessor::handleAfterAttackCasting(const CBattleInfoCallback &
 	}
 }
 
+// LotS: bleeding (LotS rules) - the bleeding damage adds up; it is dealt when the unit acts, defending stops it,
+// it lasts 5 turns. The unit also has -1 morale while bleeding.
+void BattleActionProcessor::lotsAddBleed(const CBattleInfoCallback & battle, const CStack * unit, int64_t amount) const
+{
+	if(!unit || !unit->alive() || amount <= 0 || unit->hasBonusOfType(BonusType::LOTS_BLOODLESS))
+		return;
+	if(!unit->isLiving() && !unit->hasBonusOfType(BonusType::LOTS_FLESH_MARK))
+		return;
+	int64_t pool = unit->valOfBonuses(BonusType::LOTS_BLEEDING) + amount;
+	lotsClearBleed(battle, unit);
+	SetStackEffect sse;
+	sse.battleID = battle.getBattle()->getBattleID();
+	const BonusSourceID source(BonusCustomSource::lotsBleed);
+	Bonus bleeding(BonusDuration::N_TURNS, BonusType::LOTS_BLEEDING, BonusSource::OTHER, static_cast<si32>(std::min<int64_t>(pool, 1000000000)), source);
+	bleeding.turnsRemain = 5;
+	Bonus fear(BonusDuration::N_TURNS, BonusType::MORALE, BonusSource::OTHER, -1, source);
+	fear.turnsRemain = 5;
+	sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{bleeding, fear});
+	gameHandler->sendAndApply(sse);
+}
+
+void BattleActionProcessor::lotsClearBleed(const CBattleInfoCallback & battle, const CStack * unit) const
+{
+	std::vector<Bonus> old;
+	for(const auto & bonus : *unit->getBonuses(Selector::source(BonusSource::OTHER, BonusSourceID(BonusCustomSource::lotsBleed))))
+		old.push_back(*bonus);
+	if(old.empty())
+		return;
+	SetStackEffect sse;
+	sse.battleID = battle.getBattle()->getBattleID();
+	sse.toRemove.emplace_back(unit->unitId(), old);
+	gameHandler->sendAndApply(sse);
+}
+
 // LotS: LOTS_HUNGER - every hit taken: +val% damage until its next attack, up to addInfo%
 void BattleActionProcessor::lotsHunger(const CBattleInfoCallback & battle, const CStack * unit) const
 {
@@ -1989,6 +2043,68 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 			const CStack * joiner = battle.battleGetStackByID(unit->unitId());
 			if(joiner && target->alive() && joiner->canShoot() && battle.battleCanShoot(joiner, target->getPosition()))
 				makeAttack(battle, joiner, target, 0, target->getPosition(), false, true, false);
+		}
+	}
+
+	// Infernal Witch: the attack jumps to more enemy stacks, halving the damage each time
+	std::vector<const CStack *> lotsHit = {target};
+	if(stack->alive() && stack->hasBonusOfType(BonusType::LOTS_CHAIN_ATTACK))
+	{
+		const CStack * last = target;
+		int percent = 100;
+		for(int jump = 0; jump < stack->valOfBonuses(BonusType::LOTS_CHAIN_ATTACK); ++jump)
+		{
+			percent /= 2;
+			const CStack * next = nullptr;
+			int best = 1000;
+			for(const auto * unit : battle.battleGetUnitsIf([stack](const battle::Unit * u) { return u->alive() && !u->isGhost() && !u->isTurret() && u->unitSide() != stack->unitSide(); }))
+			{
+				const CStack * candidate = battle.battleGetStackByID(unit->unitId());
+				if(!candidate || vstd::contains(lotsHit, candidate))
+					continue;
+				int distance = BattleHex::getDistance(candidate->getPosition(), last->getPosition());
+				if(distance < best)
+				{
+					best = distance;
+					next = candidate;
+				}
+			}
+			if(!next || percent <= 0)
+				break;
+			lotsInjure(battle, stack, {{next, lotsPartialDamage(battle, stack, next, percent)}});
+			lotsHit.push_back(next);
+			last = next;
+		}
+	}
+
+	// Demon Rider, Infernal Witch: bleeding targets of the attack take fire damage equal to their bleeding
+	if(stack->hasBonusOfType(BonusType::LOTS_BLEED_FIRE))
+	{
+		std::vector<std::pair<const CStack *, int64_t>> burned;
+		for(const auto * unit : lotsHit)
+			if(unit->alive() && unit->hasBonusOfType(BonusType::LOTS_BLEEDING))
+				burned.emplace_back(unit, unit->valOfBonuses(BonusType::LOTS_BLEEDING));
+		if(!burned.empty())
+		{
+			lotsInjure(battle, stack, burned);
+			lotsLog(battle, stack, "vcmi.lotsBattle.bleedFire");
+		}
+	}
+
+	// Arbiter, Proxy: all other bleeding enemies take val% of its damage
+	if(stack->alive() && stack->hasBonusOfType(BonusType::LOTS_STRIKE_ALL_BLEEDING))
+	{
+		std::vector<std::pair<const CStack *, int64_t>> victims;
+		for(const auto * unit : battle.battleGetUnitsIf([stack](const battle::Unit * u) { return u->alive() && u->unitSide() != stack->unitSide() && u->hasBonusOfType(BonusType::LOTS_BLEEDING); }))
+		{
+			const CStack * victim = battle.battleGetStackByID(unit->unitId());
+			if(victim && victim != target)
+				victims.emplace_back(victim, lotsPartialDamage(battle, stack, victim, stack->valOfBonuses(BonusType::LOTS_STRIKE_ALL_BLEEDING)));
+		}
+		if(!victims.empty())
+		{
+			lotsInjure(battle, stack, victims);
+			lotsLog(battle, stack, "vcmi.lotsBattle.strikeBleeding");
 		}
 	}
 
@@ -2388,6 +2504,8 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 		CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), bai.defender->acquireState()); //calculate casualties
 		if(bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_HUNGER) && !bsa.killed())
 			lotsHunger(battle, def);
+		if(bsa.damageAmount > 0 && !bsa.killed() && attackerState->hasBonusOfType(BonusType::LOTS_INFLICT_BLEED))
+			lotsAddBleed(battle, def, bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_INFLICT_BLEED) / 100);
 		if(bsa.damageAmount > 0 && attackerState->hasBonusOfType(BonusType::LOTS_SHIELD_FROM_DAMAGE))
 			lotsSetShield(battle, attackerState->unitId(), attackerState->valOfBonuses(BonusType::LOTS_SHIELD)
 				+ bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_SHIELD_FROM_DAMAGE) / 100);

@@ -100,5 +100,14 @@
 	"core.bonus.LOTS_STORM_ON_ACTION.description": "{Blizzard}\nAfter each of its actions it strikes the chosen place with ${subtype.spell}, hitting only enemies.",
 	"core.bonus.LOTS_JOINS_ALLY_ATTACKS.description": "{Resonance}\nWhenever an allied stack attacks, it shoots the same target.",
 	"vcmi.lotsBattle.evade": "The attack hits only the shadow of %s.",
-	"core.bonus.LOTS_EVADE.description": "{Shadow dodge}\n${val}% chance that an attack hits only its shadow and deals no damage."
+	"core.bonus.LOTS_EVADE.description": "{Shadow dodge}\n${val}% chance that an attack hits only its shadow and deals no damage.",
+	"vcmi.lotsBattle.bleed": "%s loses blood.",
+	"vcmi.lotsBattle.bleedFire": "The blood of the wounded ignites at the touch of %s!",
+	"vcmi.lotsBattle.strikeBleeding": "%s strikes all the bleeding enemies.",
+	"core.bonus.LOTS_BLEEDING.description": "{Bleeding}\nWhen this unit acts (moves, attacks, shoots or casts) it loses ${val} health. Defending stops the bleeding. Lasts 5 rounds, -1 morale.",
+	"core.bonus.LOTS_INFLICT_BLEED.description": "{Bleeding wounds}\nIts attacks make living targets bleed for ${val}% of the damage dealt.",
+	"core.bonus.LOTS_DOUBLE_ATTACK_BLEEDING.description": "{Blood frenzy}\nAttacks twice when attacking a bleeding enemy.",
+	"core.bonus.LOTS_STRIKE_ALL_BLEEDING.description": "{Judgement of blood}\nWhen attacking, all other bleeding enemies take ${val}% of its damage.",
+	"core.bonus.LOTS_CHAIN_ATTACK.description": "{Chain attack}\nThe attack jumps to ${val} more enemy stacks, each jump dealing half damage.",
+	"core.bonus.LOTS_BLEED_FIRE.description": "{Burning blood}\nBleeding targets of its attack take extra fire damage equal to their bleeding."
 }

@@ -68,6 +68,8 @@ class BattleActionProcessor : boost::noncopyable
 	void lotsPrecisionShot(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target);
 	void lotsStormOnAction(const CBattleInfoCallback & battle, const CStack * stack);
 	void lotsRandomSpellAfterShot(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target);
+	void lotsAddBleed(const CBattleInfoCallback & battle, const CStack * unit, int64_t amount) const;
+	void lotsClearBleed(const CBattleInfoCallback & battle, const CStack * unit) const;
 	void lotsHunger(const CBattleInfoCallback & battle, const CStack * unit) const;
 	int64_t lotsPartialDamage(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * victim, int percent) const;
 	void lotsInjure(const CBattleInfoCallback & battle, const CStack * attacker, const std::vector<std::pair<const CStack *, int64_t>> & victims) const;

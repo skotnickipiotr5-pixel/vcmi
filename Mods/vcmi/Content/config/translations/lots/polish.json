@@ -100,5 +100,14 @@
 	"core.bonus.LOTS_STORM_ON_ACTION.description": "{Zamieć}\nPo każdej swojej akcji uderza w wybrane miejsce czarem ${subtype.spell}, raniąc tylko wrogów.",
 	"core.bonus.LOTS_JOINS_ALLY_ATTACKS.description": "{Rezonans}\nGdy sojuszniczy oddział atakuje, strzela w ten sam cel.",
 	"vcmi.lotsBattle.evade": "Atak trafia tylko w cień: %s.",
-	"core.bonus.LOTS_EVADE.description": "{Unik w cieniu}\n${val}% szans, że atak trafi tylko w cień i nie zada obrażeń."
+	"core.bonus.LOTS_EVADE.description": "{Unik w cieniu}\n${val}% szans, że atak trafi tylko w cień i nie zada obrażeń.",
+	"vcmi.lotsBattle.bleed": "%s traci krew.",
+	"vcmi.lotsBattle.bleedFire": "Krew rannych zapala się od dotyku: %s!",
+	"vcmi.lotsBattle.strikeBleeding": "%s uderza we wszystkich krwawiących wrogów.",
+	"core.bonus.LOTS_BLEEDING.description": "{Krwawienie}\nGdy ta jednostka działa (rusza się, atakuje, strzela lub czaruje), traci ${val} życia. Obrona zatrzymuje krwawienie. Trwa 5 rund, -1 do morale.",
+	"core.bonus.LOTS_INFLICT_BLEED.description": "{Krwawiące rany}\nJej ataki wywołują u żywych celów krwawienie równe ${val}% zadanych obrażeń.",
+	"core.bonus.LOTS_DOUBLE_ATTACK_BLEEDING.description": "{Szał krwi}\nAtakuje dwa razy, gdy atakuje krwawiącego wroga.",
+	"core.bonus.LOTS_STRIKE_ALL_BLEEDING.description": "{Sąd krwi}\nAtakując, zadaje wszystkim innym krwawiącym wrogom ${val}% swoich obrażeń.",
+	"core.bonus.LOTS_CHAIN_ATTACK.description": "{Atak łańcuchowy}\nAtak przeskakuje na ${val} kolejne oddziały wroga, za każdym razem z połową obrażeń.",
+	"core.bonus.LOTS_BLEED_FIRE.description": "{Płonąca krew}\nKrwawiące cele jej ataku otrzymują dodatkowe obrażenia od ognia równe ich krwawieniu."
 }

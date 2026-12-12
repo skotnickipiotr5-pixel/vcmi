@@ -239,6 +239,14 @@ class JsonNode;
 	BONUS_NAME(LOTS_STORM_ON_ACTION) /* LotS: after each of its actions the unit casts the spell of the subtype (level val) at its marked hex */ \
 	BONUS_NAME(LOTS_JOINS_ALLY_ATTACKS) /* LotS: whenever an allied stack attacks, the unit shoots the same target */ \
 	BONUS_NAME(LOTS_EVADE) /* LotS: val% chance that an attack on the unit deals no damage */ \
+	BONUS_NAME(LOTS_BLEEDING) /* LotS: the unit bleeds; val = accumulated bleeding damage, dealt when the unit acts */ \
+	BONUS_NAME(LOTS_BLOODLESS) /* LotS: the unit cannot bleed */ \
+	BONUS_NAME(LOTS_FLESH_MARK) /* LotS: the unit can bleed although it is not living */ \
+	BONUS_NAME(LOTS_INFLICT_BLEED) /* LotS: the unit's attacks make living targets bleed for val% of the damage dealt */ \
+	BONUS_NAME(LOTS_DOUBLE_ATTACK_BLEEDING) /* LotS: attacks twice when attacking a bleeding enemy */ \
+	BONUS_NAME(LOTS_STRIKE_ALL_BLEEDING) /* LotS: when attacking, all other bleeding enemies take val% of its damage */ \
+	BONUS_NAME(LOTS_CHAIN_ATTACK) /* LotS: the attack jumps to val more enemy stacks, each jump halving the damage */ \
+	BONUS_NAME(LOTS_BLEED_FIRE) /* LotS: bleeding targets of its attack take extra fire damage equal to their bleeding */ \
 
 	/* end of list */
 
