@@ -46,7 +46,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 
 - Cathedral (done 2026-12-12, level8 `cathedral` sub, TOWN_LINEUPS in the build script: Couatls/Sextons with LotS stats and abilities, Wrathful Chastener = LotS Chastener as an exclusive alternative upgrade, building dwellingUp2Lvl7): tiers 1-3 as in VCMI; tiers 4-5 as in LotS; tier 6 as in VCMI; tier 7 as in VCMI plus an alternative upgrade that works like the LotS tier 7 (recoloured graphics); level 8 as in LotS.
 - Preserve: town 100% as in VCMI; level 8 as in LotS.
-- Ruins:
+- Ruins (done 2026-12-12, level8 `ruins` sub; Gar'kangtua stats to approve; other towns wait until the user has tested the build):
   - tier 1 as in LotS, but its ability can be used only once per battle;
   - tiers 2-3 as in LotS;
   - tiers 4-5 as in VCMI (tier 5 has two creatures to choose from); the Peryton keeps its VCMI place but gets its LotS abilities;
