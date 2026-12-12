@@ -20,3 +20,8 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
   class (left click: current class, right click: class points table).
 - Ten secondary skill slots, scroll bar when the hero knows more.
 - No commander button; the five misc artifact slots are placed in the LotS grid.
+
+## 8th-level growth limit
+- Creatures of level 8 and above grow by at most 1 per week in towns, whatever buildings the town has (citadel, castle, grail, external dwellings, Statue of Legion). The town growth tooltip shows the limit as its own line.
+- The weekly growth bonuses ("week of …", double growth) also cannot raise it above 1. Creatures not recruited stay in the dwelling as usual.
+- Code: `LOTS_TOP_LEVEL` / `LOTS_TOP_LEVEL_GROWTH` in `lib/mapObjects/CGTownInstance.h`, `CGTownInstance::getGrowthInfo`, `NewTurnProcessor::generateTownGrowth`.

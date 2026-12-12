@@ -187,6 +187,16 @@ GrowthInfo CGTownInstance::getGrowthInfo(int level) const
 	if(hasBuilt(BuildingID::GRAIL)) //grail - +50% to ALL (so far added) growth
 		ret.entries.emplace_back(subID, BuildingID::GRAIL, ret.totalGrowth() / 2);
 
+	// LotS: creatures of level 8 and above grow by at most one per week, whatever buildings the town has
+	if(creature->getLevel() >= LOTS_TOP_LEVEL)
+	{
+		int sum = 0;
+		for(const auto & entry : ret.entries)
+			sum += entry.count;
+		if(sum > LOTS_TOP_LEVEL_GROWTH)
+			ret.entries.emplace_back(LOTS_TOP_LEVEL_GROWTH - sum, "\n" + LIBRARY->generaltexth->translate("vcmi.lotsTown.topLevelGrowthLimit"));
+	}
+
 	return ret;
 }
 

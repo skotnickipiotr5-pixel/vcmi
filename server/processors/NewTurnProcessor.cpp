@@ -319,11 +319,16 @@ SetAvailableCreatures NewTurnProcessor::generateTownGrowth(const CGTownInstance 
 		if (!player.isValidPlayer())
 			creatureGrowth /= 2;
 
+		// LotS: top-level creatures grow by at most one per week, special weeks included
+		const bool lotsTopLevel = cre->getLevel() >= LOTS_TOP_LEVEL;
+		if (lotsTopLevel)
+			creatureGrowth = std::min<uint32_t>(creatureGrowth, LOTS_TOP_LEVEL_GROWTH);
+
 		uint32_t resultingCreatures = 0;
 
 		if (weekType == EWeekType::PLAGUE)
 			resultingCreatures = creaturesBefore / 2;
-		else if (weekType == EWeekType::DOUBLE_GROWTH && vstd::contains(t->creatures.at(k).second, creatureWeek))
+		else if (!lotsTopLevel && weekType == EWeekType::DOUBLE_GROWTH && vstd::contains(t->creatures.at(k).second, creatureWeek))
 			resultingCreatures = (creaturesBefore + creatureGrowth) * 2;
 		else
 			resultingCreatures = creaturesBefore + creatureGrowth;
