@@ -18,6 +18,7 @@
 #include "../lib/gameState/CGameState.h"
 #include "../lib/mapObjects/CGHeroInstance.h"
 #include "../lib/networkPacks/PacksForClient.h"
+#include "../lib/networkPacks/StackLocation.h"
 #include "../lib/spells/CSpellHandler.h"
 
 #include <vstd/RNG.h>
