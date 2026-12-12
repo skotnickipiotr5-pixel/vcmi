@@ -128,7 +128,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - All mods active in the current launcher must work in the fork; inactive ones stay off (the fork uses the same user data folder and mod settings, so this holds automatically; check each new engine change against the preset).
 - Heroes-o-pedia: add a full section on the advanced classes (what each class does, how it is reached, its abilities).
 - Bleeding (all creatures with any bleed, light or heavy, from any mod): damage works by the LotS rules. Need the exact LotS formula; likely engine.
-- Kasztel (Bastion/Kasztel, Polish name "Kasztel"; check which mod):
+- Cetatea (the user calls it "Kasztel"):
   - tier 1 as in LotS;
   - tiers 2-7 as in VCMI;
   - plus an alternative level-7 dwelling (mutually exclusive) with the LotS tier 7 creatures;
@@ -160,3 +160,4 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - the Jumpers are removed from the game entirely;
   - the Hydraulic Dragon already exists in one of the installed mods (it was in another town/version before); move it to level 8 of Farriery.
 - If a town's hall has no free slot for the 8th-level dwelling, tell the user before changing anything (the user decides what to move, as with Inferno's Cages).
+- Nevermore: level 8 = Lord Cieni (Lord of Shadows), an existing VCMI creature; find it in the installed mods.
