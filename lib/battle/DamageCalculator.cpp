@@ -571,7 +571,8 @@ DamageEstimation DamageCalculator::calculateDmgRange() const
 
 	for (auto & factor : defenseFactors)
 	{
-		assert(factor >= 0.0);
+		// LotS: a negative reduction (e.g. Mark of Hell) makes the unit take more damage
+		assert(factor >= -10.0);
 		defenseFactorTotal *= (1 - std::min(1.0, factor));
 	}
 

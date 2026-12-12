@@ -195,6 +195,14 @@ bool BattleActionProcessor::doDefendAction(const CBattleInfoCallback & battle, c
 	buffer.push_back(tagBonus);
 
 	sse.toUpdate.emplace_back(ba.stackNumber, buffer);
+
+	// LotS: defending gives back charges of LOTS_HIT_SHIELD
+	int lotsRestore = std::min(stack->valOfBonuses(BonusType::LOTS_HIT_SHIELD_DEFEND), stack->valOfBonuses(BonusType::LOTS_HIT_SHIELD_USED));
+	if(lotsRestore > 0)
+	{
+		Bonus restored(BonusDuration::ONE_BATTLE, BonusType::LOTS_HIT_SHIELD_USED, BonusSource::OTHER, -lotsRestore, BonusSourceID());
+		sse.toAdd.emplace_back(ba.stackNumber, std::vector<Bonus>{restored});
+	}
 	gameHandler->sendAndApply(sse);
 
 	BattleLogMessage message;
@@ -1554,6 +1562,33 @@ void BattleActionProcessor::handleAfterAttackCasting(const CBattleInfoCallback &
 	}
 }
 
+// LotS: LOTS_HIT_SHIELD - the first hits of a battle deal no damage; every absorbed hit uses one charge
+void BattleActionProcessor::lotsAbsorbHit(const CBattleInfoCallback & battle, const CStack * def, BattleStackAttacked & bsa) const
+{
+	if(bsa.damageAmount <= 0 || !def->hasBonusOfType(BonusType::LOTS_HIT_SHIELD))
+		return;
+	int charges = def->valOfBonuses(BonusType::LOTS_HIT_SHIELD) - def->valOfBonuses(BonusType::LOTS_HIT_SHIELD_USED);
+	if(charges <= 0)
+		return;
+
+	bsa.damageAmount = 0;
+
+	SetStackEffect sse;
+	sse.battleID = battle.getBattle()->getBattleID();
+	Bonus used(BonusDuration::ONE_BATTLE, BonusType::LOTS_HIT_SHIELD_USED, BonusSource::OTHER, 1, BonusSourceID());
+	sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{used});
+	gameHandler->sendAndApply(sse);
+
+	BattleLogMessage message;
+	message.battleID = battle.getBattle()->getBattleID();
+	MetaString text;
+	text.appendTextID("vcmi.lotsBattle.hitShield");
+	def->addNameReplacement(text);
+	text.replaceNumber(charges - 1);
+	message.lines.push_back(text);
+	gameHandler->sendAndApply(message);
+}
+
 void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battle, BattleAttack & bat, std::shared_ptr<battle::CUnitState> attackerState, FireShieldInfo & fireShield, const CStack * def, battle::HealInfo & healInfo, int distance, bool secondary) const
 {
 	BattleStackAttacked bsa;
@@ -1572,6 +1607,7 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 
 		auto range = battle.calculateDmgRange(bai);
 		bsa.damageAmount = battle.getBattle()->getActualDamage(range.damage, attackerState->getCount(), gameHandler->getRandomGenerator());
+		lotsAbsorbHit(battle, def, bsa);
 		CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), bai.defender->acquireState()); //calculate casualties
 	}
 

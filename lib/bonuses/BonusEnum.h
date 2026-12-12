@@ -204,6 +204,9 @@ class JsonNode;
 	BONUS_NAME(DEITYOFFIRE) /* Controls special week */ \
 	BONUS_NAME(ON_COMBAT_EVENT) /* Allows triggering various effects on combat events */ \
 	BONUS_NAME(LONG_WEAPON) /* melee attack from one hex away (attacker-empty-victim), without retaliation */ \
+	BONUS_NAME(LOTS_HIT_SHIELD) /* LotS: the unit takes no damage from its first val hits (attacks) in a battle */ \
+	BONUS_NAME(LOTS_HIT_SHIELD_DEFEND) /* LotS: defending gives back val charges of LOTS_HIT_SHIELD */ \
+	BONUS_NAME(LOTS_HIT_SHIELD_USED) /* LotS, internal: used charges of LOTS_HIT_SHIELD (negative values give charges back) */ \
 
 	/* end of list */
 

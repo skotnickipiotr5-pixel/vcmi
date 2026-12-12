@@ -61,9 +61,21 @@ void LotsVolley::apply(ServerCallback * server, const Mechanics * m, const Effec
 	// damage per hit unit; a unit hit several times takes the sum at once
 	std::map<uint32_t, int64_t> damage;
 	std::vector<uint32_t> order;
-	for(int i = 0; i < shots; ++i)
+	std::vector<const battle::Unit *> victims;
+	if(area)
 	{
-		const battle::Unit * victim = enemies[server->getRNG()->nextInt(0, static_cast<int>(enemies.size()) - 1)];
+		for(const auto & t : target)
+			if(t.unitValue && t.unitValue->alive() && t.unitValue->unitSide() != shooter->unitSide()
+				&& !vstd::contains(victims, t.unitValue))
+				victims.push_back(t.unitValue);
+	}
+	else
+	{
+		for(int i = 0; i < shots; ++i)
+			victims.push_back(enemies[server->getRNG()->nextInt(0, static_cast<int>(enemies.size()) - 1)]);
+	}
+	for(const battle::Unit * victim : victims)
+	{
 		BattleAttackInfo bai(shooter, victim, 0, true);
 		DamageEstimation estimation = m->battle()->calculateDmgRange(bai);
 		int64_t dealt = server->getRNG()->nextInt64(estimation.damage.min, std::max(estimation.damage.min, estimation.damage.max));
@@ -92,6 +104,7 @@ void LotsVolley::apply(ServerCallback * server, const Mechanics * m, const Effec
 void LotsVolley::serializeJsonUnitEffect(JsonSerializeFormat & handler)
 {
 	handler.serializeInt("shots", shots, 5);
+	handler.serializeBool("area", area, false);
 }
 
 }

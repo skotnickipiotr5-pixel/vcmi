@@ -405,7 +405,8 @@
 							"ignoreImmunity" : { "type" : "boolean" },
 							"chainLength" : { "type" : "number" },
 							"chainFactor" : { "type" : "number" },
-							"shots" : { "type" : "number" }
+							"shots" : { "type" : "number" },
+							"area" : { "type" : "boolean" }
 						},
 						"additionalProperties" : false
 					}

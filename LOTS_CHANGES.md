@@ -51,3 +51,18 @@ Content (graphics, creatures, texts of the LotS mod) stays in the `legacy-of-the
 ## Aura descriptions (LotS)
 
 - `lib/CBonusTypeHandler.cpp` `bonusToString`: a bonus with a propagator (an aura) that has its own `description` shows that text in the creature window instead of the generic text of its bonus type ("PLACEHOLDER" is ignored). Used for the Thunderlord's "allies are immune to Chain Lightning".
+
+## Ignored hits: LOTS_HIT_SHIELD (LotS)
+
+- New bonus types at the end of `BonusEnum.h` (and in `config/bonuses.json`): `LOTS_HIT_SHIELD` (val: hits per battle that deal no damage), `LOTS_HIT_SHIELD_DEFEND` (val: charges given back when the unit defends), `LOTS_HIT_SHIELD_USED` (hidden, internal: used charges; negative values give charges back).
+- `server/battles/BattleActionProcessor.cpp`: `lotsAbsorbHit` (called in `applyBattleEffects`) sets the damage of an attack to 0 while charges are left, adds one used charge (SetStackEffect) and writes a battle log line (`vcmi.lotsBattle.hitShield`); `doDefendAction` gives back charges.
+- Texts in `Mods/vcmi/Content/config/translations/lots/{english,polish}.json`.
+- Used by the Fortress 8th-level Crypted (3 hits, 2 charges back per defend).
+
+## Negative damage reduction (LotS)
+
+- `lib/battle/DamageCalculator.cpp`: a negative defence factor (e.g. `GENERAL_DAMAGE_REDUCTION` -25) is allowed and means extra damage taken. Used by the Inferno 8th-level Lord of Hell's Mark of Hell (+25% damage taken for 3 turns).
+
+## core:lotsVolley area mode
+
+- `"area": true`: every enemy unit in the area of the spell takes one shot of the caster (allies are never hit). Used by the Conflux 8th-level Oracle (any hex, radius 3).

@@ -19,6 +19,7 @@ namespace effects
 
 /// LotS: the casting unit fires "shots" ranged attacks at random enemy units (one unit can be hit several times).
 /// The chosen target only lets the player aim the ability; the shots ignore it.
+/// With "area": true, every enemy unit in the area of the spell (its range around the chosen hex) takes one shot.
 /// Each shot deals the damage of a normal shot of the caster at that unit (no retaliation).
 class LotsVolley : public UnitEffect
 {
@@ -31,6 +32,8 @@ protected:
 
 private:
 	int shots = 5;
+	/// area mode: every enemy unit in the area of the spell takes one shot instead
+	bool area = false;
 };
 
 }

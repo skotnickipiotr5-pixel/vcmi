@@ -537,6 +537,19 @@
 	{
 	},
 
+	"LOTS_HIT_SHIELD":
+	{
+	},
+
+	"LOTS_HIT_SHIELD_DEFEND":
+	{
+	},
+
+	"LOTS_HIT_SHIELD_USED":
+	{
+		"hidden": true
+	},
+
 	"PRISM_HEX_ATTACK_BREATH":
 	{
 	},
