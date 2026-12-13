@@ -294,6 +294,8 @@ class JsonNode;
 	BONUS_NAME(LOTS_DEATH_MARKED) /* LotS, internal: Death Mark - melee attackers of the other side heal val% of the damage they deal */ \
 	BONUS_NAME(LOTS_CORPSE_EXPLOSION) /* LotS: an enemy stack annihilated by its attack explodes: enemies next to it take val% of its health */ \
 	BONUS_NAME(LOTS_SUMMON_WHEN_HIT) /* LotS: when hit, summons val/100 creatures (subtype) per own creature next to itself; one random bonus of this type */ \
+	BONUS_NAME(LOTS_DESTROY_CORPSES) /* LotS: enemy stacks annihilated by its attacks cannot be resurrected */ \
+	BONUS_NAME(LOTS_CORPSE_DESTROYED) /* LotS, internal: the corpse of the unit was destroyed - no resurrection */ \
 	BONUS_NAME(LOTS_WHIP_STRIKE) /* LotS: casting the spell (subtype), the unit walks up to the allied target and strikes it without damage (Whipper) */ \
 	BONUS_NAME(LOTS_SPELL_MIN_COUNT) /* LotS: the unit can cast the spell (subtype) only when its stack has at least val creatures */ \
 

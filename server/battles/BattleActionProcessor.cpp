@@ -2505,6 +2505,18 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		}
 	}
 
+	// LotS: LOTS_DESTROY_CORPSES (Reapers) - the annihilated stack cannot be resurrected
+	if(!target->alive() && target->unitSide() != stack->unitSide() && stack->hasBonusOfType(BonusType::LOTS_DESTROY_CORPSES)
+		&& !target->hasBonusOfType(BonusType::LOTS_CORPSE_DESTROYED))
+	{
+		SetStackEffect sse;
+		sse.battleID = battleID;
+		Bonus destroyed(BonusDuration::ONE_BATTLE, BonusType::LOTS_CORPSE_DESTROYED, BonusSource::OTHER, 1, BonusSourceID());
+		sse.toAdd.emplace_back(target->unitId(), std::vector<Bonus>{destroyed});
+		gameHandler->sendAndApply(sse);
+		lotsLog(battle, target, "vcmi.lotsBattle.corpseDestroyed");
+	}
+
 	// LotS: LOTS_SUMMON_WHEN_HIT (Bone / Ghost Golems) - the hit unit summons undead next to itself
 	if(target->alive() && targetCountBefore > 0 && target->hasBonusOfType(BonusType::LOTS_SUMMON_WHEN_HIT))
 	{

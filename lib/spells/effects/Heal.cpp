@@ -84,6 +84,10 @@ bool Heal::isValidTarget(const Mechanics * m, const battle::Unit * unit) const
 			return false;
 	}
 
+	// LotS: LOTS_CORPSE_DESTROYED - a destroyed corpse cannot be resurrected
+	if(unit->isDead() && unit->hasBonusOfType(BonusType::LOTS_CORPSE_DESTROYED))
+		return false;
+
 	if(unit->isDead())
 	{
 		//check if alive unit blocks resurrection

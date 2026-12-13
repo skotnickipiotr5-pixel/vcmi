@@ -845,6 +845,15 @@
 	{
 	},
 
+	"LOTS_DESTROY_CORPSES":
+	{
+	},
+
+	"LOTS_CORPSE_DESTROYED":
+	{
+		"hidden": true
+	},
+
 	"LOTS_WHIP_STRIKE":
 	{
 	},

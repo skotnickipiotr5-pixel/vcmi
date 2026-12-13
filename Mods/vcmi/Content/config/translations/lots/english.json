@@ -176,5 +176,7 @@
 	"core.bonus.LOTS_SUMMON_WHEN_HIT.description": "{Summoning}\nWhen hit, summons undead next to itself: ${subtype.creature}.",
 	"vcmi.lotsBattle.deathMark": "%s is marked with the Death Mark.",
 	"vcmi.lotsBattle.corpseExplosion": "The corpses of %s explode.",
-	"vcmi.lotsBattle.summonWhenHit": "%s summons the undead."
+	"vcmi.lotsBattle.summonWhenHit": "%s summons the undead.",
+	"core.bonus.LOTS_DESTROY_CORPSES.description": "{Reaping}\nDestroys the corpses of the stacks it annihilates: they cannot be resurrected.",
+	"vcmi.lotsBattle.corpseDestroyed": "The corpses of %s are destroyed."
 }

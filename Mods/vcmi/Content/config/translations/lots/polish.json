@@ -176,5 +176,7 @@
 	"core.bonus.LOTS_SUMMON_WHEN_HIT.description": "{Przyzwanie}\nPo trafieniu przyzywa obok siebie nieumarłych: ${subtype.creature}.",
 	"vcmi.lotsBattle.deathMark": "%s zostaje naznaczony znakiem śmierci.",
 	"vcmi.lotsBattle.corpseExplosion": "Zwłoki %s wybuchają.",
-	"vcmi.lotsBattle.summonWhenHit": "%s przyzywa nieumarłych."
+	"vcmi.lotsBattle.summonWhenHit": "%s przyzywa nieumarłych.",
+	"core.bonus.LOTS_DESTROY_CORPSES.description": "{Żniwo}\nNiszczy ciała zabitych przez siebie oddziałów: nie można ich wskrzesić.",
+	"vcmi.lotsBattle.corpseDestroyed": "Ciała %s zostają zniszczone."
 }
