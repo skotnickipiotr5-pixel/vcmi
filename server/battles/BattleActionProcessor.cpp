@@ -155,6 +155,7 @@ void BattleActionProcessor::lotsEchoHeroSpell(const CBattleInfoCallback & battle
 		spells::detail::ProblemImpl problem;
 		if(!mechanics->canBeCastAt(target, problem))
 			continue;
+		lotsAnimation(battle, stack, BonusType::LOTS_ECHO_HERO_SPELL, BattleHex());
 		lotsLog(battle, stack, "vcmi.lotsBattle.echoSpell");
 		parameters.cast(gameHandler->spellcastEnvironment(), target);
 	}
@@ -489,6 +490,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 	lotsTrample(battle, stack, destinationStack, lotsPath);
 	lotsMeleeAfterAttack(battle, stack, destinationStack, lotsDefenderHealthBefore);
 	lotsAfterAttack(battle, stack, destinationStack, defenderInitialQuantity);
+	lotsBombard(battle, stack, destinationStack, false);
 	lotsChasten(battle, stack, destinationStack);
 	lotsSwampOnHit(battle, stack, destinationStack);
 	lotsHitClone(battle, destinationStack);
@@ -609,6 +611,7 @@ bool BattleActionProcessor::doShootAction(const CBattleInfoCallback & battle, co
 	removeBonuses(battle, destinationStack, defenderBonusesToRemove);
 
 	lotsAfterAttack(battle, stack, destinationStack, lotsDefenderCount);
+	lotsBombard(battle, stack, destinationStack, true);
 	lotsDispelOnShot(battle, stack, destinationStack);
 	lotsJoinAdjacentShot(battle, stack, destinationStack);
 	lotsRandomSpellAfterShot(battle, stack, destinationStack);
@@ -2030,6 +2033,20 @@ void BattleActionProcessor::lotsInjure(const CBattleInfoCallback & battle, const
 		gameHandler->sendAndApply(injured);
 }
 
+// LotS: plays the animation of an ability (sprites/lotsAbilities/<bonus type>.def) on the unit or on a hex
+void BattleActionProcessor::lotsAnimation(const CBattleInfoCallback & battle, const CStack * unit, BonusType ability, BattleHex hex) const
+{
+	if(!unit)
+		return;
+	BattleTriggerEffect bte;
+	bte.battleID = battle.getBattle()->getBattleID();
+	bte.stackID = unit->unitId();
+	bte.effect = BonusType::LOTS_ANIMATION;
+	bte.val = static_cast<int>(ability);
+	bte.additionalInfo = hex.isValid() ? hex.toInt() + 1 : 0;
+	gameHandler->sendAndApply(bte);
+}
+
 void BattleActionProcessor::lotsLog(const CBattleInfoCallback & battle, const CStack * unit, const std::string & textID) const
 {
 	BattleLogMessage message;
@@ -2500,6 +2517,7 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		}
 		if(damage > 0)
 		{
+			lotsAnimation(battle, stack, BonusType::LOTS_CORPSE_EXPLOSION, target->getPosition());
 			lotsLog(battle, target, "vcmi.lotsBattle.corpseExplosion");
 			lotsInjure(battle, stack, victims);
 		}
@@ -2545,6 +2563,7 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 				add.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
 				info.save(add.changedStacks.back().data);
 				gameHandler->sendAndApply(add);
+				lotsAnimation(battle, target, BonusType::LOTS_SUMMON_WHEN_HIT, BattleHex());
 				lotsLog(battle, target, "vcmi.lotsBattle.summonWhenHit");
 			}
 		}
@@ -2928,6 +2947,53 @@ void BattleActionProcessor::lotsMoveClone(const CBattleInfoCallback & battle, co
 	lotsLog(battle, stack, "vcmi.lotsBattle.moveClone");
 }
 
+// LotS: LOTS_BOMBARD (Stingers / Demolishers, shots) and LOTS_ROW_BOMBARD (Dreadnoughts / Juggernauts, melee):
+// enemies around the target, or in its row(s), take a fixed damage per creature of the attacker
+void BattleActionProcessor::lotsBombard(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, bool shot)
+{
+	if(!stack || !target || stack->getCount() <= 0)
+		return;
+	const bool area = shot && stack->hasBonusOfType(BonusType::LOTS_BOMBARD);
+	const bool row = !shot && stack->hasBonusOfType(BonusType::LOTS_ROW_BOMBARD);
+	if(!area && !row)
+		return;
+	int rows = 0;
+	int64_t perCreature = 0;
+	if(area)
+		perCreature = stack->valOfBonuses(BonusType::LOTS_BOMBARD);
+	else
+	{
+		auto bonus = stack->getBonus(Selector::type()(BonusType::LOTS_ROW_BOMBARD));
+		perCreature = bonus->val;
+		rows = bonus->parameters ? std::max(0, bonus->parameters->toNumber()) : 0;
+	}
+	const int64_t damage = perCreature * stack->getCount();
+	const BattleHex center = target->getPosition();
+	std::vector<std::pair<const CStack *, int64_t>> victims;
+	for(const auto * unit : battle.battleGetAllStacks(false))
+	{
+		if(!unit->alive() || unit->unitId() == target->unitId() || unit->unitSide() == stack->unitSide() || unit->isTurret())
+			continue;
+		bool hit = false;
+		for(const auto & hex : unit->getHexes())
+		{
+			if(area ? BattleHex::getDistance(hex, center) <= 2 : std::abs(hex.getY() - center.getY()) <= rows)
+				hit = true;
+		}
+		if(hit)
+			victims.emplace_back(unit, damage);
+	}
+	if(damage > 0 && !victims.empty())
+	{
+		const BonusType kind = area ? BonusType::LOTS_BOMBARD : BonusType::LOTS_ROW_BOMBARD;
+		lotsAnimation(battle, stack, kind, center);
+		for(const auto & victim : victims)
+			lotsAnimation(battle, stack, kind, victim.first->getPosition());
+		lotsLog(battle, stack, "vcmi.lotsBattle.bombard");
+		lotsInjure(battle, stack, victims);
+	}
+}
+
 // LotS: LOTS_HIT_SHIELD - the first hits of a battle deal no damage; every absorbed hit uses one charge
 void BattleActionProcessor::lotsSetShield(const CBattleInfoCallback & battle, uint32_t unitId, int64_t points) const
 {
@@ -2971,6 +3037,7 @@ void BattleActionProcessor::lotsAbsorbHit(const CBattleInfoCallback & battle, co
 		&& gameHandler->getRandomGenerator().nextInt(1, 100) <= def->valOfBonuses(BonusType::LOTS_EVADE))
 	{
 		bsa.damageAmount = 0;
+		lotsAnimation(battle, def, BonusType::LOTS_EVADE, BattleHex());
 		lotsLog(battle, def, "vcmi.lotsBattle.evade");
 		return;
 	}
@@ -3070,6 +3137,17 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 		if(bat.shot() && attackerState->hasBonusOfType(BonusType::LOTS_POINT_BLANK)
 			&& BattleHex::getDistance(attackerState->getPosition(), def->getPosition()) <= 4)
 			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_POINT_BLANK) / 100;
+		// LotS: LOTS_ARROW_SHIELD_AURA (Forge shieldmen) - less damage from shots for the unit and its neighbours
+		if(bat.shot())
+		{
+			int shield = def->valOfBonuses(BonusType::LOTS_ARROW_SHIELD_AURA);
+			for(const auto * one : battle.battleAdjacentUnits(def))
+				if(one->unitSide() == def->unitSide() && one->alive())
+					vstd::amax(shield, one->valOfBonuses(BonusType::LOTS_ARROW_SHIELD_AURA));
+			vstd::abetween(shield, 0, 100);
+			if(shield > 0)
+				bsa.damageAmount -= bsa.damageAmount * shield / 100;
+		}
 		// LotS: LOTS_LONG_SHOT - shots deal +val% damage per hex of distance
 		if(bat.shot() && attackerState->hasBonusOfType(BonusType::LOTS_LONG_SHOT))
 			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_LONG_SHOT)
@@ -3080,7 +3158,10 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 		{
 			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_REVENGE) / 100;
 			if(const CStack * avenger = battle.battleGetStackByID(attackerState->unitId(), false))
+			{
+				lotsAnimation(battle, avenger, BonusType::LOTS_REVENGE, def->getPosition());
 				lotsLog(battle, avenger, "vcmi.lotsBattle.revenge");
+			}
 		}
 		// LotS: LOTS_STORE_DAMAGE - the stored damage is added to its next melee strike
 		if(!secondary && !bat.shot() && !bat.counter() && attackerState->hasBonusOfType(BonusType::LOTS_STORED_DAMAGE))

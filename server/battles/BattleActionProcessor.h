@@ -82,6 +82,7 @@ class BattleActionProcessor : boost::noncopyable
 	int64_t lotsPartialDamage(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * victim, int percent) const;
 	void lotsInjure(const CBattleInfoCallback & battle, const CStack * attacker, const std::vector<std::pair<const CStack *, int64_t>> & victims) const;
 	void lotsLog(const CBattleInfoCallback & battle, const CStack * unit, const std::string & textID) const;
+	void lotsAnimation(const CBattleInfoCallback & battle, const CStack * unit, BonusType ability, BattleHex hex) const;
 	void lotsBurrowEmerge(const CBattleInfoCallback & battle, const CStack * stack);
 	void lotsMeleeAfterAttack(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, int64_t targetHealthBefore);
 	void lotsTrample(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, const BattleHexArray & path);
@@ -89,6 +90,7 @@ class BattleActionProcessor : boost::noncopyable
 	void lotsStarAbsorb(const CBattleInfoCallback & battle, BattleSide casterSide);
 	void lotsSpellEmpower(const CBattleInfoCallback & battle);
 	void lotsHitClone(const CBattleInfoCallback & battle, const CStack * stack);
+	void lotsBombard(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, bool shot);
 	void lotsMoveClone(const CBattleInfoCallback & battle, const CStack * stack, BattleHex startHex);
 	void lotsEchoHeroSpell(const CBattleInfoCallback & battle, const BattleAction & ba, const CSpell * spell);
 	void lotsSetShield(const CBattleInfoCallback & battle, uint32_t unitId, int64_t points) const;

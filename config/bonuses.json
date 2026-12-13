@@ -854,6 +854,23 @@
 		"hidden": true
 	},
 
+	"LOTS_ARROW_SHIELD_AURA":
+	{
+	},
+
+	"LOTS_BOMBARD":
+	{
+	},
+
+	"LOTS_ROW_BOMBARD":
+	{
+	},
+
+	"LOTS_ANIMATION":
+	{
+		"hidden": true
+	},
+
 	"LOTS_WHIP_STRIKE":
 	{
 	},

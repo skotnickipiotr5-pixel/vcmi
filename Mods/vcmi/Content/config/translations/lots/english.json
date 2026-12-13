@@ -178,5 +178,9 @@
 	"vcmi.lotsBattle.corpseExplosion": "The corpses of %s explode.",
 	"vcmi.lotsBattle.summonWhenHit": "%s summons the undead.",
 	"core.bonus.LOTS_DESTROY_CORPSES.description": "{Reaping}\nDestroys the corpses of the stacks it annihilates: they cannot be resurrected.",
-	"vcmi.lotsBattle.corpseDestroyed": "The corpses of %s are destroyed."
+	"vcmi.lotsBattle.corpseDestroyed": "The corpses of %s are destroyed.",
+	"core.bonus.LOTS_ARROW_SHIELD_AURA.description": "{Great Shield}\nThe unit and adjacent allies take ${val}% less damage from shots.",
+	"core.bonus.LOTS_BOMBARD.description": "{Bombard}\nIts shots also deal ${val} damage per creature to enemies within 2 hexes of the target.",
+	"core.bonus.LOTS_ROW_BOMBARD.description": "{Line barrage}\nIts attacks also deal ${val} damage per creature to enemies in the target's row.",
+	"vcmi.lotsBattle.bombard": "%s bombards the area around its target."
 }

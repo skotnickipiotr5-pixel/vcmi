@@ -147,7 +147,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 5 as in LotS, with the LotS model;
   - tiers 6-7 as in LotS, abilities and models;
   - level 8 as in LotS; third versions become neutral (see above).
-- Forge ("Porcz"; the plain Forge, not Forge 2000):
+- Forge ("Porcz"; the plain Forge, not Forge 2000) [done 2026-12-13]:
   - every creature except tier 1 is non-living;
   - tier 1 as in VCMI plus new ability "Great Shield": the unit and adjacent allies take 30% less ranged damage (adjacent aura: needs a working adjacency limiter, engine);
   - tiers 2-4 as in VCMI; the upgraded Biomutant gets the LotS repair ability;
@@ -180,3 +180,4 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - Tartarus: LotS level 5 (Frost/Deadly Spawn), Arachnids level 6, Gelugons level 7, Beelzebub level 8. Building names/pictures of levels 5-7 still the old ones.
 - Tower: Cloud Temple (Giants/Titans/Colossi) or Dragon Factory (Drake/Dragon Golems, Dragolems) exclusive on level 7, LotS Titan on level 8. Stronghold: Cyclops Cave or Ziggurat (Couatls) exclusive on level 6, Mega Dragon on level 8. Fortress (Tears of Ashan 2 layout: level 5 Gorgons or Trolls, 6 Wyverns, 7 Hydras): Crypted on level 8. Built on Tears of Ashan 2 without the town-tweaks toa2-tower/-stronghold/-fortress parts (off in the user's launcher).
 - Abyss: abKrakken; Fairy: flugel (New Creatures); Farriery: falv7up only. Stats of the VCMI 8th-level creatures still to balance (T-Rex 24/27 250 HP is weak).
+- LotS ability animations (user, 2026-12-13): every ability ported from LotS should play its LotS animation where LotS has one (engine: LOTS_ANIMATION + sprites/lotsAbilities/<BONUS>.def). Done for the abilities of 2026-12-13 (Asylum, Death Valley, Forge); still to add for the earlier ones.

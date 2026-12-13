@@ -236,3 +236,14 @@ Used by the LotS Seashell Pile of the Abyss.
 - `LOTS_CORPSE_EXPLOSION` (val %): in `lotsAfterAttack`, an enemy stack annihilated by the unit's attack deals val% of its health (count before the attack x max HP) to the units of its side next to it (Blood Reaper, alternative upgrade of the Reapers).
 - `LOTS_SUMMON_WHEN_HIT` (creature subtype, val = summoned per 100 own creatures): when hit, one random bonus of the type summons its creatures on the nearest free hex (Spectral Golem, alternative upgrade of the Bone Golems). Creature subtype parsed in `JsonBonus`.
 - `LOTS_DESTROY_CORPSES` / internal `LOTS_CORPSE_DESTROYED`: an enemy stack annihilated by the unit's attack gets the mark; `Heal::isValidTarget` refuses marked dead units (no resurrection or Animate Dead). Blood Reaper (explosion lowered to 25% by the user).
+
+## Forge (LotS): LOTS_ARROW_SHIELD_AURA, LOTS_BOMBARD, LOTS_ROW_BOMBARD
+
+- `LOTS_ARROW_SHIELD_AURA` (val %): shots at the unit or at an ally next to it deal val% less damage (Forge tier 1 Great Shield, 30%).
+- `LOTS_BOMBARD` (val per creature): after a shot, `lotsBombard` deals val x count to enemies within 2 hexes of the target (Stingers / Demolishers, 10).
+- `LOTS_ROW_BOMBARD` (val per creature, addInfo rows above/below): after a melee attack, val x count to enemies in the target's row(s) (Dreadnought line / Juggernaut three lines, 30).
+
+## LotS ability animations: LOTS_ANIMATION
+
+- `lotsAnimation(battle, unit, ability, hex)` sends a `BattleTriggerEffect` with effect `LOTS_ANIMATION` (val = the ability's bonus type, additionalInfo = hex + 1); the game state ignores it, the client (`BattleEffectsController`) plays `sprites/lotsAbilities/<BONUS_TYPE>.def` (and the sound of the same name, if any) when a mod provides it.
+- Used for LOTS_EVADE, LOTS_REVENGE, LOTS_CORPSE_EXPLOSION, LOTS_SUMMON_WHEN_HIT, LOTS_ECHO_HERO_SPELL, LOTS_BOMBARD, LOTS_ROW_BOMBARD; the level8 mod ships the LotS effect defs under these names.

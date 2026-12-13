@@ -29,6 +29,8 @@
 #include "../../lib/battle/BattleAction.h"
 #include "../../lib/battle/CPlayerBattleCallback.h"
 #include "../../lib/filesystem/ResourcePath.h"
+#include "../../lib/filesystem/Filesystem.h"
+#include "../../lib/CBonusTypeHandler.h"
 #include "../../lib/json/JsonUtils.h"
 #include "../../lib/networkPacks/PacksForClientBattle.h"
 #include "../../lib/texts/CGeneralTextHandler.h"
@@ -80,6 +82,20 @@ void BattleEffectsController::battleTriggerEffect(const BattleTriggerEffect & bt
 		case BonusType::FEARFUL:
 			displayEffect(EBattleEffect::FEAR, AudioPath::builtin("FEAR"), stack->getPosition(), 0.5);
 			break;
+		case BonusType::LOTS_ANIMATION:
+		{
+			// LotS: the animation of an ability, sprites/lotsAbilities/<bonus type>.def (when a mod provides it)
+			const std::string & name = LIBRARY->bth->bonusToString(static_cast<BonusType>(bte.val));
+			AnimationPath anim = AnimationPath::builtin("lotsAbilities/" + name);
+			if(!CResourceHandler::get()->existsResource(anim.addPrefix("SPRITES/")))
+				return;
+			BattleHex hex = bte.additionalInfo > 0 ? BattleHex(bte.additionalInfo - 1) : stack->getPosition();
+			AudioPath sound = AudioPath::builtin("lotsAbilities/" + name);
+			if(CResourceHandler::get()->existsResource(sound))
+				ENGINE->sound().playSound(sound);
+			owner.stacksController->addNewAnim(new EffectAnimation(owner, anim, hex));
+			break;
+		}
 		case BonusType::MORALE:
 		{
 			std::string hlp = LIBRARY->generaltexth->allTexts[33];

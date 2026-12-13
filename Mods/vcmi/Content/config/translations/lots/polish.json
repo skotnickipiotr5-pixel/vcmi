@@ -178,5 +178,9 @@
 	"vcmi.lotsBattle.corpseExplosion": "Zwłoki %s wybuchają.",
 	"vcmi.lotsBattle.summonWhenHit": "%s przyzywa nieumarłych.",
 	"core.bonus.LOTS_DESTROY_CORPSES.description": "{Żniwo}\nNiszczy ciała zabitych przez siebie oddziałów: nie można ich wskrzesić.",
-	"vcmi.lotsBattle.corpseDestroyed": "Ciała %s zostają zniszczone."
+	"vcmi.lotsBattle.corpseDestroyed": "Ciała %s zostają zniszczone.",
+	"core.bonus.LOTS_ARROW_SHIELD_AURA.description": "{Wielka Tarcza}\nJednostka i sąsiadujący sojusznicy otrzymują o ${val}% mniej obrażeń od strzałów.",
+	"core.bonus.LOTS_BOMBARD.description": "{Bombardowanie}\nStrzał zadaje dodatkowo ${val} obrażeń za każdą jednostkę wrogom w promieniu 2 pól od celu.",
+	"core.bonus.LOTS_ROW_BOMBARD.description": "{Ostrzał linii}\nAtak zadaje dodatkowo ${val} obrażeń za każdą jednostkę wrogom w rzędzie celu.",
+	"vcmi.lotsBattle.bombard": "%s bombarduje okolicę celu."
 }

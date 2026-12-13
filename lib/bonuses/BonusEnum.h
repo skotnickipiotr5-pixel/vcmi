@@ -296,6 +296,10 @@ class JsonNode;
 	BONUS_NAME(LOTS_SUMMON_WHEN_HIT) /* LotS: when hit, summons val/100 creatures (subtype) per own creature next to itself; one random bonus of this type */ \
 	BONUS_NAME(LOTS_DESTROY_CORPSES) /* LotS: enemy stacks annihilated by its attacks cannot be resurrected */ \
 	BONUS_NAME(LOTS_CORPSE_DESTROYED) /* LotS, internal: the corpse of the unit was destroyed - no resurrection */ \
+	BONUS_NAME(LOTS_ARROW_SHIELD_AURA) /* LotS: the unit and adjacent allies take val% less damage from shots (strongest aura counts) */ \
+	BONUS_NAME(LOTS_BOMBARD) /* LotS: its shots also deal val damage per creature to enemies within 2 hexes of the target */ \
+	BONUS_NAME(LOTS_ROW_BOMBARD) /* LotS: its melee attacks also deal val damage per creature to enemies in the target's row (addInfo: rows above and below) */ \
+	BONUS_NAME(LOTS_ANIMATION) /* LotS, internal: BattleTriggerEffect playing the animation of a LotS ability (val: its bonus type, additionalInfo: hex + 1) */ \
 	BONUS_NAME(LOTS_WHIP_STRIKE) /* LotS: casting the spell (subtype), the unit walks up to the allied target and strikes it without damage (Whipper) */ \
 	BONUS_NAME(LOTS_SPELL_MIN_COUNT) /* LotS: the unit can cast the spell (subtype) only when its stack has at least val creatures */ \
 
