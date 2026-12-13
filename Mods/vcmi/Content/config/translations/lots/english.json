@@ -169,5 +169,12 @@
 	"core.bonus.LOTS_ECHO_HERO_SPELL.description": "{Spell echo}\nWhenever its hero casts a spell, the unit casts it too (expert level).",
 	"vcmi.lotsBattle.echoSpell": "%s echoes the hero's spell.",
 	"vcmi.lotsBattle.moveClone": "%s leaves a clone behind.",
-	"vcmi.lotsBattle.revenge": "%s takes revenge with double damage."
+	"vcmi.lotsBattle.revenge": "%s takes revenge with double damage.",
+	"core.bonus.LOTS_DEATH_MARK.description": "{Death Mark}\nTargets hit by its shots are marked for ${val} rounds: allies attacking them in melee drain life from them.",
+	"core.bonus.LOTS_DEATH_MARKED.description": "{Marked}\nEnemies attacking this unit in melee heal ${val}% of the damage they deal.",
+	"core.bonus.LOTS_CORPSE_EXPLOSION.description": "{Corpse explosion}\nAn enemy stack it annihilates explodes: enemies next to it lose ${val}% of its health.",
+	"core.bonus.LOTS_SUMMON_WHEN_HIT.description": "{Summoning}\nWhen hit, summons undead next to itself: ${subtype.creature}.",
+	"vcmi.lotsBattle.deathMark": "%s is marked with the Death Mark.",
+	"vcmi.lotsBattle.corpseExplosion": "The corpses of %s explode.",
+	"vcmi.lotsBattle.summonWhenHit": "%s summons the undead."
 }

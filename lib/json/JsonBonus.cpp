@@ -130,6 +130,7 @@ static void loadBonusSubtype(BonusSubtypeID & subtype, BonusType type, const Jso
 		case BonusType::LOTS_SUMMONS_JOIN_ATTACK:
 		case BonusType::LOTS_ANUBIS_MARK:
 		case BonusType::LOTS_ANUBIS_MARKED:
+		case BonusType::LOTS_SUMMON_WHEN_HIT:
 		{
 			LIBRARY->identifiers()->requestIdentifier( "creature", node, [&subtype](int32_t identifier)
 			{

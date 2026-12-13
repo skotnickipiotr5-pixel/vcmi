@@ -2485,6 +2485,59 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		gameHandler->sendAndApply(sse);
 	}
 
+	// LotS: LOTS_CORPSE_EXPLOSION (Grim Reaper) - an annihilated enemy stack explodes and hurts the units around it
+	if(!target->alive() && !target->isClone() && targetCountBefore > 0 && target->unitSide() != stack->unitSide()
+		&& stack->hasBonusOfType(BonusType::LOTS_CORPSE_EXPLOSION))
+	{
+		int64_t damage = static_cast<int64_t>(targetCountBefore) * target->getMaxHealth() * stack->valOfBonuses(BonusType::LOTS_CORPSE_EXPLOSION) / 100;
+		std::vector<std::pair<const CStack *, int64_t>> victims;
+		std::set<uint32_t> seen;
+		for(const auto & hex : target->getSurroundingHexes())
+		{
+			const CStack * unit = battle.battleGetStackByPos(hex, true);
+			if(unit && unit->unitSide() == target->unitSide() && unit->unitId() != target->unitId() && seen.insert(unit->unitId()).second)
+				victims.emplace_back(unit, damage);
+		}
+		if(damage > 0)
+		{
+			lotsLog(battle, target, "vcmi.lotsBattle.corpseExplosion");
+			lotsInjure(battle, stack, victims);
+		}
+	}
+
+	// LotS: LOTS_SUMMON_WHEN_HIT (Bone / Ghost Golems) - the hit unit summons undead next to itself
+	if(target->alive() && targetCountBefore > 0 && target->hasBonusOfType(BonusType::LOTS_SUMMON_WHEN_HIT))
+	{
+		auto options = target->getBonusesOfType(BonusType::LOTS_SUMMON_WHEN_HIT);
+		std::vector<std::shared_ptr<const Bonus>> valid;
+		for(const auto & bonus : *options)
+			if(bonus->subtype.as<CreatureID>().hasValue() && bonus->val > 0)
+				valid.push_back(bonus);
+		if(!valid.empty())
+		{
+			const auto & chosen = valid[gameHandler->getRandomGenerator().nextInt(0, static_cast<int>(valid.size()) - 1)];
+			CreatureID summonType = chosen->subtype.as<CreatureID>();
+			int32_t amount = std::max(1, target->getCount() * chosen->val / 100);
+			BattleHex hex = battle.getAvailableHex(summonType, target->unitSide(), target->getPosition().toInt());
+			if(hex.isValid())
+			{
+				battle::UnitInfo info;
+				info.id = battle.battleNextUnitId();
+				info.count = amount;
+				info.type = summonType;
+				info.side = target->unitSide();
+				info.position = hex;
+				info.summoned = true;
+				BattleUnitsChanged add;
+				add.battleID = battleID;
+				add.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
+				info.save(add.changedStacks.back().data);
+				gameHandler->sendAndApply(add);
+				lotsLog(battle, target, "vcmi.lotsBattle.summonWhenHit");
+			}
+		}
+	}
+
 	// Deep Worm: killed worms leave smaller worms
 	if(target->hasBonusOfType(BonusType::LOTS_SPAWN_ON_DEATH) && targetCountBefore > target->getCount() && !target->isClone())
 	{
@@ -3100,6 +3153,26 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 		if(bsa.damageAmount > 0 && attackerState->hasBonusOfType(BonusType::LOTS_SHIELD_FROM_DAMAGE))
 			lotsSetShield(battle, attackerState->unitId(), attackerState->valOfBonuses(BonusType::LOTS_SHIELD)
 				+ bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_SHIELD_FROM_DAMAGE) / 100);
+	}
+
+	// LotS: LOTS_DEATH_MARKED - melee attackers of the marked unit drain life from it (resurrecting)
+	if(!bat.shot() && bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_DEATH_MARKED) && attackerState->unitSide() != def->unitSide()
+		&& attackerState->getTotalHealth() != attackerState->getAvailableHealth())
+	{
+		int64_t toHeal = bsa.damageAmount * def->valOfBonuses(BonusType::LOTS_DEATH_MARKED) / 100;
+		healInfo += attackerState->heal(toHeal, EHealLevel::RESURRECT, EHealPower::PERMANENT);
+	}
+	// LotS: LOTS_DEATH_MARK - its shots mark the target
+	if(bat.shot() && !secondary && !bsa.killed() && attackerState->hasBonusOfType(BonusType::LOTS_DEATH_MARK))
+	{
+		lotsRemoveBonuses(battle, def, Selector::type()(BonusType::LOTS_DEATH_MARKED));
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		Bonus mark(BonusDuration::N_TURNS, BonusType::LOTS_DEATH_MARKED, BonusSource::OTHER, 50, BonusSourceID());
+		mark.turnsRemain = std::max(1, attackerState->valOfBonuses(BonusType::LOTS_DEATH_MARK));
+		sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{mark});
+		gameHandler->sendAndApply(sse);
+		lotsLog(battle, def, "vcmi.lotsBattle.deathMark");
 	}
 
 	//life drain handling

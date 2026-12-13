@@ -290,6 +290,10 @@ class JsonNode;
 	BONUS_NAME(LOTS_REVENGE_TARGET) /* LotS, internal: the enemy unit of LOTS_REVENGE (val = unit id + 1) */ \
 	BONUS_NAME(LOTS_RESISTANCE_DRAIN) /* LotS: adjacent enemy units have val points less magic resistance */ \
 	BONUS_NAME(LOTS_ECHO_HERO_SPELL) /* LotS: whenever its hero casts a spell, the unit casts it too (expert, power from CREATURE_SPELL_POWER) */ \
+	BONUS_NAME(LOTS_DEATH_MARK) /* LotS: its shots put a Death Mark on the target for val rounds (allied melee attackers drain life from it) */ \
+	BONUS_NAME(LOTS_DEATH_MARKED) /* LotS, internal: Death Mark - melee attackers of the other side heal val% of the damage they deal */ \
+	BONUS_NAME(LOTS_CORPSE_EXPLOSION) /* LotS: an enemy stack annihilated by its attack explodes: enemies next to it take val% of its health */ \
+	BONUS_NAME(LOTS_SUMMON_WHEN_HIT) /* LotS: when hit, summons val/100 creatures (subtype) per own creature next to itself; one random bonus of this type */ \
 	BONUS_NAME(LOTS_WHIP_STRIKE) /* LotS: casting the spell (subtype), the unit walks up to the allied target and strikes it without damage (Whipper) */ \
 	BONUS_NAME(LOTS_SPELL_MIN_COUNT) /* LotS: the unit can cast the spell (subtype) only when its stack has at least val creatures */ \
 

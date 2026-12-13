@@ -169,5 +169,12 @@
 	"core.bonus.LOTS_ECHO_HERO_SPELL.description": "{Echo czaru}\nGdy bohater rzuci czar, jednostka rzuca go również (poziom ekspercki).",
 	"vcmi.lotsBattle.echoSpell": "%s powtarza czar bohatera.",
 	"vcmi.lotsBattle.moveClone": "%s zostawia za sobą klona.",
-	"vcmi.lotsBattle.revenge": "%s mści się, zadając podwójne obrażenia."
+	"vcmi.lotsBattle.revenge": "%s mści się, zadając podwójne obrażenia.",
+	"core.bonus.LOTS_DEATH_MARK.description": "{Znak śmierci}\nTrafione strzałem cele są naznaczone na ${val} rundy: sojusznicy atakujący je wręcz wysysają z nich życie.",
+	"core.bonus.LOTS_DEATH_MARKED.description": "{Naznaczony}\nWrogowie atakujący tę jednostkę wręcz leczą się o ${val}% zadanych obrażeń.",
+	"core.bonus.LOTS_CORPSE_EXPLOSION.description": "{Wybuch zwłok}\nZniszczony przez nią oddział wroga wybucha: sąsiadujący z nim wrogowie tracą ${val}% jego zdrowia.",
+	"core.bonus.LOTS_SUMMON_WHEN_HIT.description": "{Przyzwanie}\nPo trafieniu przyzywa obok siebie nieumarłych: ${subtype.creature}.",
+	"vcmi.lotsBattle.deathMark": "%s zostaje naznaczony znakiem śmierci.",
+	"vcmi.lotsBattle.corpseExplosion": "Zwłoki %s wybuchają.",
+	"vcmi.lotsBattle.summonWhenHit": "%s przyzywa nieumarłych."
 }

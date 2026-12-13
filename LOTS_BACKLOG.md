@@ -102,7 +102,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tiers 6 and 7 use the models of VCMI's tiers 5 and 6 (moved up one level);
   - level 8 = "lodowi baronowie" (Ice Barons, model of VCMI's tier 7);
   - stats and abilities of tiers 6-8 still to be discussed.
-- Death Valley:
+- Death Valley [done 2026-12-13; alternative stats to approve]:
   - tiers 1-3 as in VCMI;
   - tier 4 as in VCMI, plus an alternative upgrade working as in LotS (slightly recoloured);
   - tier 5 as in LotS;

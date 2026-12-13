@@ -229,3 +229,9 @@ Used by the LotS Seashell Pile of the Abyss.
 - `LOTS_REVENGE` (val %) / internal `LOTS_REVENGE_TARGET` (unit id + 1): the unit remembers the last enemy that hit it and deals +val% damage to it (Nightmares, 100%).
 - `LOTS_RESISTANCE_DRAIN` (val points): `CStack::magicResistance` subtracts the strongest adjacent enemy drain (Night / Shadow Mages, 40 / 80).
 - `LOTS_ECHO_HERO_SPELL`: after a hero spell, `lotsEchoHeroSpell` casts it again from every such allied unit (expert, `AbilityCaster`, power from `CREATURE_SPELL_POWER`); not Teleport or Clone.
+
+## Death Valley (LotS): LOTS_DEATH_MARK, LOTS_CORPSE_EXPLOSION, LOTS_SUMMON_WHEN_HIT
+
+- `LOTS_DEATH_MARK` (val rounds) / `LOTS_DEATH_MARKED` (val %): its shots mark the target; melee attackers from the other side heal (resurrecting) 50% of the damage they deal to it (Necromancers on the Death Valley witch models).
+- `LOTS_CORPSE_EXPLOSION` (val %): in `lotsAfterAttack`, an enemy stack annihilated by the unit's attack deals val% of its health (count before the attack x max HP) to the units of its side next to it (Blood Reaper, alternative upgrade of the Reapers).
+- `LOTS_SUMMON_WHEN_HIT` (creature subtype, val = summoned per 100 own creatures): when hit, one random bonus of the type summons its creatures on the nearest free hex (Spectral Golem, alternative upgrade of the Bone Golems). Creature subtype parsed in `JsonBonus`.
