@@ -9,6 +9,7 @@
 #pragma once
 
 #include "Effect.h"
+#include "../../constants/EntityIdentifiers.h"
 
 VCMI_LIB_NAMESPACE_BEGIN
 
