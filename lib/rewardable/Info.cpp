@@ -104,7 +104,9 @@ void Rewardable::Info::init(const JsonNode & objectConfig, const std::string & o
 	}
 
 	loadString(parameters["onSelectMessage"], TextIdentifier(objectName, "onSelect"));
-	loadString(parameters["lotsForgetSkill"]["message"], TextIdentifier(objectName, "lotsForgetSkill"));
+	// LotS: only when the object has the parameter - reading it through operator[] would add it to every object
+	if(parameters.Struct().count("lotsForgetSkill"))
+		loadString(parameters["lotsForgetSkill"]["message"], TextIdentifier(objectName, "lotsForgetSkill"));
 	loadString(parameters["description"], TextIdentifier(objectName, "description"));
 	loadString(parameters["notVisitedTooltip"], TextIdentifier(objectName, "notVisitedText"));
 	loadString(parameters["visitedTooltip"], TextIdentifier(objectName, "visitedTooltip"));
@@ -443,7 +445,7 @@ void Rewardable::Info::configureObject(Rewardable::Configuration & object, IGame
 	configureVariables(object, gameRandomizer, cb, parameters["variables"]);
 
 	configureRewards(object, gameRandomizer, cb, parameters["rewards"], Rewardable::EEventType::EVENT_FIRST_VISIT, "rewards");
-	if(!parameters["lotsForgetSkill"].isNull())
+	if(parameters.Struct().count("lotsForgetSkill") && !parameters["lotsForgetSkill"].isNull())
 	{
 		// LotS (Torture Room): one option per secondary skill, offered only if the hero has that skill
 		const JsonNode & forget = parameters["lotsForgetSkill"];

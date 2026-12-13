@@ -200,3 +200,6 @@ Used by the LotS Seashell Pile of the Abyss.
 ## Fix: subtypes of LotS bonuses
 - `lib/json/JsonBonus.cpp` (`loadBonusSubtype`): the LotS bonuses that take a spell (LOTS_BURROW_EMERGE, LOTS_CHASTEN, LOTS_DISPEL_ON_SHOT, LOTS_SHOOT_ON_MOVE, LOTS_SPELL_CASTS_LIMIT/USED, LOTS_STORM_ON_ACTION, LOTS_SWAMP_AROUND_MOVE/START, LOTS_SWAMP_ON_HIT, LOTS_RANDOM_SPELL_AFTER_SHOT) or a creature (LOTS_SPAWN_ON_DEATH, LOTS_SUMMONS_JOIN_ATTACK) as subtype read it now; before, the subtype was dropped ("does not supports subtypes") and the server crashed on spell -1 (Deep Worm).
 - `server/battles/BattleActionProcessor.cpp`, `BattleFlowProcessor.cpp`: an invalid spell or creature subtype is skipped instead of being used.
+
+## Fix: Torture Room options on every rewardable object
+- `lib/rewardable/Info.cpp`: `lotsForgetSkill` was read with `operator[]`, which added the key to every rewardable object, so each of them (map objects and town buildings, e.g. the Magic Coral) offered "forget a skill" options. It is now read only when the object has it.
