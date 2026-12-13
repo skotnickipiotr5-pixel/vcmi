@@ -76,7 +76,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 6 as in VCMI;
   - tier 7 as in LotS;
   - level 8 = Latawica, working as in LotS.
-- Pavilion:
+- Pavilion (done 2026-12-13, level8 `pavilion` sub; Divine Anubis stats to approve):
   - tiers 1-2 as in LotS;
   - tier 3 as in VCMI;
   - tier 4 as in LotS;
@@ -84,7 +84,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 6 as in LotS;
   - tier 7: both the VCMI and the LotS version as alternatives; the alternative upgrade uses the extra VCMI model "Anubiańscy Mistrzowie Ostrzy" (Anubian Blade Masters);
   - level 8 as in LotS.
-- Highlands (mod `highlands-town`, Polish "Warownia"):
+- Highlands (mod `highlands-town`, Polish "Warownia"; done 2026-12-13, level8 `highlands` sub):
   - tier 1 as in LotS;
   - tier 2 as in VCMI;
   - tier 3 as in LotS;
@@ -93,7 +93,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 6 as in VCMI, plus an alternative dwelling (mutually exclusive) that gives the LotS tier 6 creatures with their own LotS model;
   - tier 7 as in VCMI;
   - level 8 as in LotS.
-- Tartarus:
+- Tartarus (tiers 1-3 done 2026-12-13, level8 `tartarus` sub; the Uroxes use the Frozen Tower picture):
   - tier 1 as in LotS, abilities and model;
   - tier 2: both versions as alternative dwellings - aurochs ("uroksy") or ice golems;
   - tier 3 as in LotS, but its ability works once per battle and only if the stack has at least 10 creatures;
