@@ -122,5 +122,14 @@
 	"core.bonus.LOTS_GROUNDS_TARGET.description": "{Grounding}\nIts melee attacks take the flying ability from the target until the end of the battle.",
 	"core.bonus.LOTS_GROUNDED.description": "{Grounded}\nCannot fly until the end of the battle.",
 	"core.bonus.LOTS_SWAMP_ON_HIT.description": "{Sand swamp}\nAfter its melee attack, a sand swamp appears on ${val} free hexes next to the target.",
-	"vcmi.lotsBattle.stoneSkin": "%s takes the stored damage."
+	"vcmi.lotsBattle.stoneSkin": "%s takes the stored damage.",
+	"core.bonus.LOTS_ABSORB_ADJACENT.description": "{Shell guard}\nTakes the damage of attacks and shots aimed at adjacent allies.",
+	"core.bonus.LOTS_ACT_TWICE.description": "{Swift}\nActs twice per round.",
+	"core.bonus.LOTS_ACTED_TWICE.description": "{Second action used}\nHas already acted twice this round.",
+	"core.bonus.LOTS_JOIN_ADJACENT_SHOT.description": "{Joint volley}\nShoots together with adjacent allied shooters.",
+	"core.bonus.LOTS_SHOOT_ON_MOVE.description": "{Storm volley}\nAfter moving, shoots the enemy designated with ${subtype.spell}, or a random enemy.",
+	"core.bonus.LOTS_DESIGNATED.description": "{Designated target}\nThe Storm Aurelia shoots it whenever it moves.",
+	"core.bonus.LOTS_SWAMP_AROUND_START.description": "{Swamp lair}\nAt the start of the battle, a swamp surrounds it.",
+	"core.bonus.LOTS_SWAMP_AROUND_MOVE.description": "{Swamp trail}\nAfter moving or attacking, a swamp surrounds it.",
+	"vcmi.lotsBattle.absorbAdjacent": "%s takes the blow for its ally!"
 }

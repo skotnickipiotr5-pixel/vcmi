@@ -24,6 +24,7 @@
 #include "../../lib/mapObjects/CGTownInstance.h"
 #include "../../lib/networkPacks/PacksForClientBattle.h"
 #include "../../lib/networkPacks/SetStackEffect.h"
+#include "../../lib/spells/AbilityCaster.h"
 #include "../../lib/spells/BonusCaster.h"
 #include "../../lib/spells/CSpellHandler.h"
 #include "../../lib/spells/ISpellMechanics.h"
@@ -237,6 +238,26 @@ void BattleFlowProcessor::onTacticsEnded(const CBattleInfoCallback & battle)
 	{
 		trySummonGuardians(battle, stack);
 		stackEnchantedTrigger(battle, stack);
+	}
+
+	// LotS: LOTS_SWAMP_AROUND_START - the unit casts a swamp spell on the free hexes around itself (Sea Snake)
+	for (const CStack * stack : initialStacks)
+	{
+		if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_SWAMP_AROUND_START))
+			continue;
+		const CSpell * spell = stack->getBonus(Selector::type()(BonusType::LOTS_SWAMP_AROUND_START))->subtype.as<SpellID>().toSpell();
+		if(!spell)
+			continue;
+		for(const auto & hex : stack->getSurroundingHexes())
+		{
+			if(!hex.isAvailable() || battle.battleGetUnitByPos(hex, true) || !battle.battleGetAllObstaclesOnPos(hex, false).empty())
+				continue;
+			spells::AbilityCaster caster(stack, 1);
+			spells::Target spellTarget;
+			spellTarget.emplace_back(hex);
+			spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
+			parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
+		}
 	}
 
 	castOpeningSpells(battle);
@@ -814,6 +835,21 @@ void BattleFlowProcessor::onActionMade(const CBattleInfoCallback & battle, const
 			for(const auto & bonus : *actedStack->getBonusesOfType(BonusType::LOTS_EXTRA_TURN))
 				remove.push_back(*bonus);
 			sse.toRemove.emplace_back(actedStack->unitId(), remove);
+			gameHandler->sendAndApply(sse);
+			setActiveStack(battle, actedStack, BattleUnitTurnReason::MORALE);
+			return;
+		}
+
+		// LotS: LOTS_ACT_TWICE - a second action each round (after a move, attack, shot or creature spell)
+		if(actedStack->alive() && actedStack->hasBonusOfType(BonusType::LOTS_ACT_TWICE) && !actedStack->hasBonusOfType(BonusType::LOTS_ACTED_TWICE)
+			&& (ba.actionType == EActionType::WALK || ba.actionType == EActionType::WALK_AND_ATTACK || ba.actionType == EActionType::SHOOT
+				|| ba.actionType == EActionType::MONSTER_SPELL))
+		{
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			Bonus used(BonusDuration::N_TURNS, BonusType::LOTS_ACTED_TWICE, BonusSource::OTHER, 1, BonusSourceID());
+			used.turnsRemain = 1;
+			sse.toAdd.emplace_back(actedStack->unitId(), std::vector<Bonus>{used});
 			gameHandler->sendAndApply(sse);
 			setActiveStack(battle, actedStack, BattleUnitTurnReason::MORALE);
 			return;

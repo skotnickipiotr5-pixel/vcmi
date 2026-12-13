@@ -122,5 +122,14 @@
 	"core.bonus.LOTS_GROUNDS_TARGET.description": "{Ściągnięcie na ziemię}\nJej ataki wręcz odbierają celowi zdolność latania do końca bitwy.",
 	"core.bonus.LOTS_GROUNDED.description": "{Uziemiony}\nNie może latać do końca bitwy.",
 	"core.bonus.LOTS_SWAMP_ON_HIT.description": "{Piaskowe bagno}\nPo jej ataku wręcz na ${val} wolnych polach obok celu powstaje piaskowe bagno.",
-	"vcmi.lotsBattle.stoneSkin": "%s otrzymuje zebrane obrażenia."
+	"vcmi.lotsBattle.stoneSkin": "%s otrzymuje zebrane obrażenia.",
+	"core.bonus.LOTS_ABSORB_ADJACENT.description": "{Osłona pancerza}\nPrzyjmuje na siebie obrażenia z ataków i strzałów wymierzonych w sąsiednich sojuszników.",
+	"core.bonus.LOTS_ACT_TWICE.description": "{Zwinność}\nDziała dwa razy na rundę.",
+	"core.bonus.LOTS_ACTED_TWICE.description": "{Druga akcja wykorzystana}\nW tej rundzie działała już dwa razy.",
+	"core.bonus.LOTS_JOIN_ADJACENT_SHOT.description": "{Wspólna salwa}\nStrzela razem z sąsiednimi sojuszniczymi strzelcami.",
+	"core.bonus.LOTS_SHOOT_ON_MOVE.description": "{Burzowa salwa}\nPo ruchu strzela do wroga wskazanego zdolnością ${subtype.spell} albo do losowego wroga.",
+	"core.bonus.LOTS_DESIGNATED.description": "{Wskazany cel}\nBurzowa Aurelia strzela do niego za każdym razem, gdy się porusza.",
+	"core.bonus.LOTS_SWAMP_AROUND_START.description": "{Bagienne legowisko}\nNa początku bitwy otacza ją bagno.",
+	"core.bonus.LOTS_SWAMP_AROUND_MOVE.description": "{Bagienny ślad}\nPo ruchu lub ataku otacza ją bagno.",
+	"vcmi.lotsBattle.absorbAdjacent": "%s przyjmuje cios za sojusznika!"
 }

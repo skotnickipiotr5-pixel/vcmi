@@ -577,6 +577,7 @@ bool BattleActionProcessor::doShootAction(const CBattleInfoCallback & battle, co
 
 	lotsAfterAttack(battle, stack, destinationStack, lotsDefenderCount);
 	lotsDispelOnShot(battle, stack, destinationStack);
+	lotsJoinAdjacentShot(battle, stack, destinationStack);
 	lotsRandomSpellAfterShot(battle, stack, destinationStack);
 	lotsPrecisionShot(battle, stack, destinationStack);
 	lotsHitClone(battle, destinationStack);
@@ -859,6 +860,14 @@ bool BattleActionProcessor::makeBattleActionImpl(const CBattleInfoCallback & bat
 		gameHandler->sendAndApply(startAction);
 	}
 
+	// LotS: LOTS_SHOOT_ON_MOVE - only one designated target: designating again moves it
+	if(stack && ba.actionType == EActionType::MONSTER_SPELL && stack->hasBonusOfType(BonusType::LOTS_SHOOT_ON_MOVE, BonusSubtypeID(ba.spell)))
+	{
+		for(const auto * unit : battle.battleGetAllStacks(false))
+			if(unit->hasBonusOfType(BonusType::LOTS_DESIGNATED) && unit->unitSide() != stack->unitSide())
+				lotsRemoveBonuses(battle, unit, Selector::type()(BonusType::LOTS_DESIGNATED));
+	}
+
 	// LotS: LOTS_CHASTEN - only one enemy can carry the mark: casting the mark spell again moves it
 	if(stack && ba.actionType == EActionType::MONSTER_SPELL && stack->hasBonusOfType(BonusType::LOTS_CHASTEN, BonusSubtypeID(ba.spell)))
 	{
@@ -886,6 +895,13 @@ bool BattleActionProcessor::makeBattleActionImpl(const CBattleInfoCallback & bat
 			}
 		}
 	}
+
+	// LotS: LOTS_SHOOT_ON_MOVE and LOTS_SWAMP_AROUND_MOVE
+	if(result && stack && stack->alive() && ba.actionType == EActionType::WALK && stack->hasBonusOfType(BonusType::LOTS_SHOOT_ON_MOVE))
+		lotsShootOnMove(battle, stack);
+	if(result && stack && stack->alive() && (ba.actionType == EActionType::WALK || ba.actionType == EActionType::WALK_AND_ATTACK)
+		&& stack->hasBonusOfType(BonusType::LOTS_SWAMP_AROUND_MOVE))
+		lotsCastAround(battle, stack, stack, stack->getBonus(Selector::type()(BonusType::LOTS_SWAMP_AROUND_MOVE))->subtype.as<SpellID>(), -1);
 
 	// LotS: LOTS_STONE_SKIN - the stored damage is taken when the unit acts (val% of it when it defends)
 	if(result && stack && stack->alive() && stack->hasBonusOfType(BonusType::LOTS_STONE_STORED)
@@ -1822,27 +1838,72 @@ void BattleActionProcessor::lotsSwampOnHit(const CBattleInfoCallback & battle, c
 	if(!attacker || !target || !attacker->alive() || !attacker->hasBonusOfType(BonusType::LOTS_SWAMP_ON_HIT))
 		return;
 	auto bonus = attacker->getBonus(Selector::type()(BonusType::LOTS_SWAMP_ON_HIT));
-	const CSpell * spell = bonus->subtype.as<SpellID>().toSpell();
-	if(!spell)
+	lotsCastAround(battle, attacker, target, bonus->subtype.as<SpellID>(), bonus->val);
+}
+
+// LotS: casts a location spell (e.g. a sand swamp) on up to count random free hexes around a unit (count < 0: all of them)
+void BattleActionProcessor::lotsCastAround(const CBattleInfoCallback & battle, const CStack * caster, const CStack * center, SpellID spellID, int count) const
+{
+	const CSpell * spell = spellID.toSpell();
+	if(!spell || !caster || !center)
 		return;
 	std::vector<BattleHex> free;
-	for(const auto & hex : target->getSurroundingHexes())
+	for(const auto & hex : center->getSurroundingHexes())
 	{
 		if(!hex.isAvailable() || battle.battleGetUnitByPos(hex, true) || !battle.battleGetAllObstaclesOnPos(hex, false).empty())
 			continue;
 		free.push_back(hex);
 	}
 	auto & rng = gameHandler->getRandomGenerator();
-	for(int i = 0; i < bonus->val && !free.empty(); ++i)
+	if(count < 0)
+		count = static_cast<int>(free.size());
+	for(int i = 0; i < count && !free.empty(); ++i)
 	{
 		int index = rng.nextInt(0, static_cast<int>(free.size()) - 1);
 		BattleHex hex = free[index];
 		free.erase(free.begin() + index);
-		spells::AbilityCaster caster(attacker, 1);
+		spells::AbilityCaster abilityCaster(caster, 1);
 		spells::Target spellTarget;
 		spellTarget.emplace_back(hex);
-		spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
+		spells::BattleCast parameters(&battle, &abilityCaster, spells::Mode::PASSIVE, spell);
 		parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
+	}
+}
+
+// LotS (Storm Aurelia): after a move without attack, shoots the enemy it designated, or a random one
+void BattleActionProcessor::lotsShootOnMove(const CBattleInfoCallback & battle, const CStack * stack)
+{
+	if(!stack || !stack->alive() || !stack->canShoot())
+		return;
+	std::vector<const CStack *> targets;
+	const CStack * designated = nullptr;
+	for(const auto * unit : battle.battleGetAllStacks(false))
+	{
+		if(!unit->alive() || unit->unitSide() == stack->unitSide() || unit->isTurret() || !battle.battleCanShoot(stack, unit->getPosition()))
+			continue;
+		targets.push_back(unit);
+		if(unit->hasBonusOfType(BonusType::LOTS_DESIGNATED))
+			designated = unit;
+	}
+	if(targets.empty())
+		return;
+	const CStack * target = designated ? designated : targets[gameHandler->getRandomGenerator().nextInt(0, static_cast<int>(targets.size()) - 1)];
+	makeAttack(battle, stack, target, 0, target->getPosition(), false, true, false);
+}
+
+// LotS (Aurelia): when an allied unit shoots, the adjacent units with LOTS_JOIN_ADJACENT_SHOT shoot the same target
+void BattleActionProcessor::lotsJoinAdjacentShot(const CBattleInfoCallback & battle, const CStack * shooter, const CStack * target)
+{
+	if(!shooter || !target || !target->alive())
+		return;
+	for(const auto & hex : shooter->getSurroundingHexes())
+	{
+		const auto * unit = battle.battleGetUnitByPos(hex, true);
+		if(!unit || unit->unitSide() != shooter->unitSide() || unit->unitId() == shooter->unitId() || !unit->hasBonusOfType(BonusType::LOTS_JOIN_ADJACENT_SHOT))
+			continue;
+		const CStack * joiner = battle.battleGetStackByID(unit->unitId());
+		if(joiner && target->alive() && joiner->canShoot() && battle.battleCanShoot(joiner, target->getPosition()))
+			makeAttack(battle, joiner, target, 0, target->getPosition(), false, true, false);
 	}
 }
 
@@ -2613,6 +2674,24 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 				lotsRemoveBonuses(battle, attackerStack, Selector::type()(BonusType::LOTS_STORED_DAMAGE));
 		}
 		lotsAbsorbHit(battle, def, bsa);
+		// LotS: LOTS_ABSORB_ADJACENT - an adjacent allied unit with it takes the damage instead (Crabs)
+		if(bsa.damageAmount > 0 && !def->hasBonusOfType(BonusType::LOTS_ABSORB_ADJACENT))
+		{
+			for(const auto & hex : def->getSurroundingHexes())
+			{
+				const auto * unit = battle.battleGetUnitByPos(hex, true);
+				if(!unit || unit->unitSide() != def->unitSide() || unit->unitId() == def->unitId() || !unit->hasBonusOfType(BonusType::LOTS_ABSORB_ADJACENT))
+					continue;
+				if(const CStack * guard = battle.battleGetStackByID(unit->unitId()))
+				{
+					const CStack * attackerStack = battle.battleGetStackByID(attackerState->unitId(), false);
+					lotsInjure(battle, attackerStack, {{guard, static_cast<int64_t>(bsa.damageAmount)}});
+					lotsLog(battle, guard, "vcmi.lotsBattle.absorbAdjacent");
+					bsa.damageAmount = 0;
+					break;
+				}
+			}
+		}
 		// LotS: LOTS_STONE_SKIN - the damage is stored, the unit takes it when it acts
 		if(bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_STONE_SKIN))
 		{

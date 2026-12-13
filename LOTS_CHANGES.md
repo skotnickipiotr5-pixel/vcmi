@@ -173,3 +173,11 @@ Zamolxes' Treasure.
 - `LOTS_GROUNDS_TARGET` / `LOTS_GROUNDED`: melee hits take the flying ability for the battle; grounded units walk (`ReachabilityInfo`, `CBattleInfoCallback`, server move, client cursor).
 - `LOTS_SWAMP_ON_HIT` (val, subtype spell): after its melee attack the spell (a sand swamp obstacle) is cast on val random free hexes next to the target (Peryton).
 - Spell effect `core:lotsSwampStep` (`lib/spells/effects/LotsSwampStep.*`): the caster moves to a chosen free hex holding an obstacle of one of the `swamps` spells (Wendigo).
+
+## Abyss creature abilities (2026-12-13)
+
+- `LOTS_ABSORB_ADJACENT`: physical damage dealt to an adjacent ally is taken by this unit instead (Crabs).
+- `LOTS_ACT_TWICE` / `LOTS_ACTED_TWICE`: a second action each round after a move, attack, shot or creature spell (Hippocampus; `BattleFlowProcessor::onActionMade`).
+- `LOTS_JOIN_ADJACENT_SHOT`: when an adjacent ally shoots, this unit shoots the same target (Aurelias).
+- `LOTS_SHOOT_ON_MOVE` (subtype = designate spell) / `LOTS_DESIGNATED`: after a move without attack, shoots the designated or a random enemy (Storm Aurelia).
+- `LOTS_SWAMP_AROUND_START` / `LOTS_SWAMP_AROUND_MOVE` (subtype spell): a swamp spell on the free hexes around the unit at battle start (`BattleFlowProcessor::onTacticsEnded`) or after its move/attack (Sea Snake, Aphroditois). `lotsCastAround` is shared with `LOTS_SWAMP_ON_HIT`.

@@ -758,6 +758,38 @@
 	{
 	},
 
+	"LOTS_ABSORB_ADJACENT":
+	{
+	},
+
+	"LOTS_ACT_TWICE":
+	{
+	},
+
+	"LOTS_ACTED_TWICE":
+	{
+	},
+
+	"LOTS_JOIN_ADJACENT_SHOT":
+	{
+	},
+
+	"LOTS_SHOOT_ON_MOVE":
+	{
+	},
+
+	"LOTS_DESIGNATED":
+	{
+	},
+
+	"LOTS_SWAMP_AROUND_START":
+	{
+	},
+
+	"LOTS_SWAMP_AROUND_MOVE":
+	{
+	},
+
 	"PRISM_HEX_ATTACK_BREATH":
 	{
 	},

@@ -258,6 +258,14 @@ class JsonNode;
 	BONUS_NAME(LOTS_GROUNDS_TARGET) /* LotS: its melee attacks take the flying ability from the target for the battle */ \
 	BONUS_NAME(LOTS_GROUNDED) /* LotS: the unit cannot fly */ \
 	BONUS_NAME(LOTS_SWAMP_ON_HIT) /* LotS: after its melee attack, casts spell (subtype) on val random free hexes next to the target */ \
+	BONUS_NAME(LOTS_ABSORB_ADJACENT) /* LotS: physical damage dealt to adjacent allies is taken by this unit instead */ \
+	BONUS_NAME(LOTS_ACT_TWICE) /* LotS: the unit acts twice per round (after a move, attack, shot or creature spell) */ \
+	BONUS_NAME(LOTS_ACTED_TWICE) /* LotS, internal: the second action of LOTS_ACT_TWICE was used this round */ \
+	BONUS_NAME(LOTS_JOIN_ADJACENT_SHOT) /* LotS: when an adjacent allied unit shoots, this unit shoots the same target */ \
+	BONUS_NAME(LOTS_SHOOT_ON_MOVE) /* LotS: after a move without attack, shoots the designated (spell subtype) or a random enemy */ \
+	BONUS_NAME(LOTS_DESIGNATED) /* LotS: the unit is the designated target of LOTS_SHOOT_ON_MOVE */ \
+	BONUS_NAME(LOTS_SWAMP_AROUND_START) /* LotS: at the start of the battle, casts spell (subtype) on the free hexes around itself */ \
+	BONUS_NAME(LOTS_SWAMP_AROUND_MOVE) /* LotS: after a move or attack, casts spell (subtype) on the free hexes around itself */ \
 
 	/* end of list */
 
