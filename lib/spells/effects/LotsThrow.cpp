@@ -102,7 +102,10 @@ bool LotsThrow::applicable(Problem & problem, const Mechanics * m, const EffectT
 		const battle::Unit * caster = m->battle()->battleGetUnitByID(m->caster->getCasterUnitId());
 		if(!caster || !ally->alive() || ally->unitId() == caster->unitId() || ally->unitSide() != caster->unitSide()
 			|| ally->doubleWide() || ally->hasBonusOfType(BonusType::SIEGE_WEAPON) || ally->isTurret()
-			|| !caster->getSurroundingHexes().contains(ally->getPosition()))
+			|| (!caster->getSurroundingHexes().contains(ally->getPosition())
+				// LotS: with LOTS_WHIP_STRIKE the Volot first walks up to the ally (it must reach it this turn)
+				&& !(caster->hasBonusOfType(BonusType::LOTS_WHIP_STRIKE, BonusSubtypeID(m->getSpellId()))
+					&& m->battle()->lotsApproachHex(caster, ally).isValid())))
 			return m->adaptProblem(ESpellCastProblem::WRONG_SPELL_TARGET, problem);
 		return true;
 	}
