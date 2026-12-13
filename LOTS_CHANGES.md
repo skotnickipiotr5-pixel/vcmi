@@ -218,3 +218,4 @@ Used by the LotS Seashell Pile of the Abyss.
   - `LOTS_ACT_AGAIN_WHEN_WHIPPED` (Ammuts, spell subtype): when an ally casts that spell on it (Whip), it acts at once (`BattleFlowProcessor::onActionMade`).
   - `LOTS_SPELL_MIN_COUNT` (Ice Furies, spell subtype): the spell needs a stack of at least val creatures (`BattleSpellMechanics`).
 - Town hall: `"lotsHallRowFrames": {"row": sourceRow}` (0-based) draws more rows with the frames of another background row (`CTown::ClientInfo::lotsHallRowCopies`, `CHallInterface`, schema `faction.json`).
+- `LOTS_WHIP_STRIKE` (Whipper, Overseer; spell subtype): casting the spell (Whip), the unit first walks up to the allied target (`CBattleInfoCallback::lotsApproachHex`: a hex next to it reachable this turn; the spell can't be cast at an ally it can't reach, `BattleSpellMechanics::canBeCastAt`) and strikes it without damage (`BattleAttack` with 0 damage, `doUnitSpellAction`), then the spell works.

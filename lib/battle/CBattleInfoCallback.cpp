@@ -937,6 +937,42 @@ bool CBattleInfoCallback::battleCanShoot(const battle::Unit * attacker) const
 	return attacker->canShootBlocked() || !battleIsUnitBlocked(attacker);
 }
 
+BattleHex CBattleInfoCallback::lotsApproachHex(const battle::Unit * unit, const battle::Unit * target) const
+{
+	if(!unit || !target)
+		return BattleHex();
+	auto adjacentAt = [unit, target](const BattleHex & pos)
+	{
+		for(const auto & mine : battle::Unit::getHexes(pos, unit->doubleWide(), unit->unitSide()))
+			for(const auto & theirs : target->getHexes())
+				if(BattleHex::getDistance(mine, theirs) == 1)
+					return true;
+		return false;
+	};
+	if(adjacentAt(unit->getPosition()))
+		return unit->getPosition();
+
+	auto reach = getReachability(unit);
+	const int range = unit->getMovementRange(0);
+	BattleHex best;
+	int bestDistance = std::numeric_limits<int>::max();
+	for(int i = 0; i < GameConstants::BFIELD_SIZE; ++i)
+	{
+		BattleHex pos(i);
+		if(!pos.isAvailable() || !reach.isReachable(pos))
+			continue;
+		const int distance = static_cast<int>(reach.distances[pos.toInt()]);
+		if(distance > range || distance >= bestDistance)
+			continue;
+		if(adjacentAt(pos))
+		{
+			best = pos;
+			bestDistance = distance;
+		}
+	}
+	return best;
+}
+
 bool CBattleInfoCallback::battleCanTargetEmptyHex(const battle::Unit * attacker) const
 {
 	RETURN_IF_NOT_BATTLE(false);

@@ -121,6 +121,8 @@ public:
 	bool battleCanShoot(const battle::Unit * attacker) const; //determines if stack with given ID shoot in principle
 	bool isLongWeaponAttack(const battle::Unit * attacker, const battle::Unit * defender) const;
 	bool battleIsUnitBlocked(const battle::Unit * unit) const; //returns true if there is neighboring enemy stack
+	/// LotS: where the unit can stand next to the target this turn (its own position if it already does), invalid if nowhere
+	BattleHex lotsApproachHex(const battle::Unit * unit, const battle::Unit * target) const;
 	battle::Units battleAdjacentUnits(const battle::Unit * unit) const;
 
 	DamageEstimation calculateDmgRange(const BattleAttackInfo & info) const;

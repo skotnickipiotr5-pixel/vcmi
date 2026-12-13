@@ -305,6 +305,15 @@ bool BattleSpellMechanics::canBeCastAt(const Target & target, Problem & problem)
 	if(!canCastAtTarget(mainTarget))
 		return false;
 
+	// LotS: LOTS_WHIP_STRIKE - the unit walks up to the target to strike it, so it must be able to reach it this turn
+	if(mode == Mode::CREATURE_ACTIVE && mainTarget)
+	{
+		const auto * casterUnit = dynamic_cast<const battle::Unit *>(caster);
+		if(casterUnit && casterUnit->hasBonusOfType(BonusType::LOTS_WHIP_STRIKE, BonusSubtypeID(getSpellId()))
+			&& !battle()->lotsApproachHex(casterUnit, mainTarget).isValid())
+			return false;
+	}
+
 	if (!getSpell()->canCastOnSelf() && !getSpell()->canCastOnlyOnSelf())
 	{
 		if(mainTarget && mainTarget == caster)

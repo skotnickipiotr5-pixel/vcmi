@@ -686,6 +686,37 @@ bool BattleActionProcessor::doUnitSpellAction(const CBattleInfoCallback & battle
 		gameHandler->sendAndApply(used);
 	}
 
+	// LotS: LOTS_WHIP_STRIKE - the unit walks up to the allied target and strikes it (no damage) before the spell works
+	if(stack->hasBonusOfType(BonusType::LOTS_WHIP_STRIKE, BonusSubtypeID(spellID)) && !target.empty())
+	{
+		const battle::Unit * subject = target[0].unitValue ? target[0].unitValue : battle.battleGetUnitByPos(target[0].hexValue, true);
+		const CStack * whipped = subject ? battle.battleGetStackByID(subject->unitId()) : nullptr;
+		BattleHex stand = whipped ? battle.lotsApproachHex(stack, whipped) : BattleHex();
+		if(!stand.isValid())
+		{
+			gameHandler->complain("The unit cannot reach its target!");
+			return false;
+		}
+		if(stand != stack->getPosition())
+			moveStack(battle, stack->unitId(), stand);
+		if(stack->alive() && whipped->alive() && stack->getPosition() == stand)
+		{
+			BattleAttack bat;
+			bat.battleID = battle.getBattle()->getBattleID();
+			bat.stackAttacking = stack->unitId();
+			bat.tile = whipped->getPosition();
+			BattleStackAttacked bsa;
+			bsa.stackAttacked = whipped->unitId();
+			bsa.attackerID = stack->unitId();
+			bsa.damageAmount = 0;
+			CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), whipped->acquireState());
+			bat.bsa.push_back(bsa);
+			gameHandler->sendAndApply(bat);
+		}
+		if(!stack->alive() || !whipped->alive())
+			return true;
+	}
+
 	parameters.cast(gameHandler->spellcastEnvironment(), target);
 
 	processBattleEventTriggers(battle, CombatEventType::UNIT_SPELLCAST, stack, nullptr);
