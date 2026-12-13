@@ -128,6 +128,8 @@ static void loadBonusSubtype(BonusSubtypeID & subtype, BonusType type, const Jso
 		case BonusType::DEITYOFFIRE:
 		case BonusType::LOTS_SPAWN_ON_DEATH: // LotS: creature subtypes
 		case BonusType::LOTS_SUMMONS_JOIN_ATTACK:
+		case BonusType::LOTS_ANUBIS_MARK:
+		case BonusType::LOTS_ANUBIS_MARKED:
 		{
 			LIBRARY->identifiers()->requestIdentifier( "creature", node, [&subtype](int32_t identifier)
 			{
@@ -169,6 +171,10 @@ static void loadBonusSubtype(BonusSubtypeID & subtype, BonusType type, const Jso
 		case BonusType::LOTS_SWAMP_AROUND_START:
 		case BonusType::LOTS_SWAMP_ON_HIT:
 		case BonusType::LOTS_RANDOM_SPELL_AFTER_SHOT:
+		case BonusType::LOTS_ALLY_SPELL_ON_SHOT:
+		case BonusType::LOTS_SPELL_WHEN_HIT:
+		case BonusType::LOTS_ACT_AGAIN_WHEN_WHIPPED:
+		case BonusType::LOTS_SPELL_MIN_COUNT:
 		{
 			LIBRARY->identifiers()->requestIdentifier( "spell", node, [&subtype](int32_t identifier)
 			{

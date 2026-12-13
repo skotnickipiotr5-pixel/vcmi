@@ -203,3 +203,18 @@ Used by the LotS Seashell Pile of the Abyss.
 
 ## Fix: Torture Room options on every rewardable object
 - `lib/rewardable/Info.cpp`: `lotsForgetSkill` was read with `operator[]`, which added the key to every rewardable object, so each of them (map objects and town buildings, e.g. the Magic Coral) offered "forget a skill" options. It is now read only when the object has it.
+
+## Pavilion, Highlands, Tartarus abilities (2026-12-13)
+- `lib/bonuses/BonusEnum.h`, `config/bonuses.json`, `lib/json/JsonBonus.cpp` (subtypes), translations: new bonuses
+  - `LOTS_RUNE_OF_FLAME` / `LOTS_FLAME_RUNE_MARK` (Einherjar): its attack marks the target for 2 rounds (val per creature); an enemy hitting the marked unit damages the units around it.
+  - `LOTS_RUNE_OF_LIGHTNING` / `LOTS_LIGHTNING_RUNE_MARK` (Rune Priests): the same, the extra damage goes to the marked unit.
+  - `LOTS_ANUBIS_MARK` / `LOTS_ANUBIS_MARKED` (Divine Anubis, creature subtype): a marked stack annihilated by its enemies rises as that creature (by health) on their side.
+  - `LOTS_ALLY_SPELL_ON_SHOT` (Priestesses, spell subtype): after a shot, val% chance to cast the spell on every ally.
+  - `LOTS_BLOCK_ROW_SHOOTING` (Sphinxes): enemies within val rows cannot shoot (`CBattleInfoCallback::battleCanShoot`).
+  - `LOTS_GUARD_STANCE` (Mountain Guard): +val defense from the start of combat (`BattleFlowProcessor::onTacticsEnded`, custom source `lotsGuard` -14) until the unit attacks.
+  - `LOTS_DEFEND_BLOCK` / `LOTS_BLOCK_NEXT_ATTACK` (Bizmoth): after defending, the next attack deals no damage (`doDefendAction`, `lotsAbsorbHit`).
+  - `LOTS_SPELL_WHEN_HIT` (Owls, spell subtype): when hit, casts the spell on itself.
+  - `LOTS_TELEPORT_TO_SHOOTER` (Silence): when shot, moves next to the shooter.
+  - `LOTS_ACT_AGAIN_WHEN_WHIPPED` (Ammuts, spell subtype): when an ally casts that spell on it (Whip), it acts at once (`BattleFlowProcessor::onActionMade`).
+  - `LOTS_SPELL_MIN_COUNT` (Ice Furies, spell subtype): the spell needs a stack of at least val creatures (`BattleSpellMechanics`).
+- Town hall: `"lotsHallRowFrames": {"row": sourceRow}` (0-based) draws more rows with the frames of another background row (`CTown::ClientInfo::lotsHallRowCopies`, `CHallInterface`, schema `faction.json`).

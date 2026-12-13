@@ -101,6 +101,8 @@ public:
 		/// the hall draws over it (backgrounds with frames painted for the original layout), -1 if none
 		int lotsHallRowFixed = -1;
 		int lotsHallRowSource = -1;
+		/// LotS: more rows drawn with the frames of another row ("lotsHallRowFrames": {"target row": source row}, 0-based)
+		std::map<int, int> lotsHallRowCopies;
 
 		/// list of town screen structures.
 		/// NOTE: index in vector is meaningless. Vector used instead of list for a bit faster access

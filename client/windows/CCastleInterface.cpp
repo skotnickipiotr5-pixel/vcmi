@@ -1906,6 +1906,8 @@ CHallInterface::CHallInterface(const CGTownInstance * Town):
 	const auto & info = town->getTown()->clientInfo;
 	if(info.lotsHallRowFixed >= 0 && info.lotsHallRowSource >= 0)
 		lotsRowFrames = std::make_shared<CPicture>(background->getSurface(), Rect(0, 30 + 104 * info.lotsHallRowSource, 769, 104), 0, 30 + 104 * info.lotsHallRowFixed);
+	for(const auto & [row, from] : info.lotsHallRowCopies)
+		lotsMoreRowFrames.push_back(std::make_shared<CPicture>(background->getSurface(), Rect(0, 30 + 104 * from, 769, 104), 0, 30 + 104 * row));
 
 	auto & boxList = town->getTown()->clientInfo.hallSlots;
 	boxes.resize(boxList.size());

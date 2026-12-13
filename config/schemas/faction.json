@@ -110,6 +110,11 @@
 						"items" : { "type" : "string" }
 					}
 				},
+				"lotsHallRowFrames" : {
+					"type" : "object",
+					"description" : "LotS: hall rows drawn with the frames of another row of the background (target row: source row, 0-based)",
+					"additionalProperties" : { "type" : "number" }
+				},
 				"hallSlots" : {
 					"type" : "array",
 					"description" : "Description of town hall",

@@ -630,6 +630,9 @@ void CTownHandler::loadClientData(CTown &town, const JsonNode & source) const
 	loadStringOrVector(info.guildWindow, source["guildWindow"], ImagePath::fromJson);
 
 	loadTownHall(town,   source["hallSlots"]);
+	if(source["lotsHallRowFrames"].isStruct())
+		for(const auto & [row, from] : source["lotsHallRowFrames"].Struct())
+			info.lotsHallRowCopies[std::stoi(row)] = static_cast<int>(from.Integer());
 	loadStructures(town, source["structures"]);
 	loadSiegeScreen(town, source["siege"]);
 }

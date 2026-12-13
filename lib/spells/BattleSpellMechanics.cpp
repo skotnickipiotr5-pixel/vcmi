@@ -210,6 +210,10 @@ bool BattleSpellMechanics::canBeCast(Problem & problem) const
 			&& casterUnit->valOfBonuses(BonusType::LOTS_SPELL_CASTS_USED, BonusSubtypeID(owner->getId()))
 				>= casterUnit->valOfBonuses(BonusType::LOTS_SPELL_CASTS_LIMIT, BonusSubtypeID(owner->getId())))
 			genProblem = ESpellCastProblem::NOT_ENOUGH_MANA;
+		// LotS: LOTS_SPELL_MIN_COUNT - only a stack of at least val creatures can cast the spell
+		if(casterUnit && casterUnit->hasBonusOfType(BonusType::LOTS_SPELL_MIN_COUNT, BonusSubtypeID(owner->getId()))
+			&& casterUnit->getCount() < casterUnit->valOfBonuses(BonusType::LOTS_SPELL_MIN_COUNT, BonusSubtypeID(owner->getId())))
+			genProblem = ESpellCastProblem::NOT_ENOUGH_MANA;
 	}
 
 	if(genProblem != ESpellCastProblem::OK)

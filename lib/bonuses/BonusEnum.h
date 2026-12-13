@@ -267,6 +267,21 @@ class JsonNode;
 	BONUS_NAME(LOTS_SWAMP_AROUND_START) /* LotS: at the start of the battle, casts spell (subtype) on the free hexes around itself */ \
 	BONUS_NAME(LOTS_SWAMP_AROUND_MOVE) /* LotS: after a move or attack, casts spell (subtype) on the free hexes around itself */ \
 	BONUS_NAME(LOTS_MIN_LUCK) /* LotS: luck is never lower than val (also on cursed ground) */ \
+	BONUS_NAME(LOTS_RUNE_OF_FLAME) /* LotS: its attacks mark the target with the Rune of Flame for 2 rounds (val damage per creature); hitting the marked unit damages the units around it */ \
+	BONUS_NAME(LOTS_RUNE_OF_LIGHTNING) /* LotS: its attacks mark the target with the Rune of Lightning for 2 rounds (val damage per creature); hitting the marked unit deals that damage again */ \
+	BONUS_NAME(LOTS_FLAME_RUNE_MARK) /* LotS, internal: Rune of Flame on the unit (val damage) */ \
+	BONUS_NAME(LOTS_LIGHTNING_RUNE_MARK) /* LotS, internal: Rune of Lightning on the unit (val damage) */ \
+	BONUS_NAME(LOTS_ANUBIS_MARK) /* LotS: its attacks mark the target; a marked stack that is annihilated rises as the creature (subtype) on the marker's side */ \
+	BONUS_NAME(LOTS_ANUBIS_MARKED) /* LotS, internal: Anubis mark (subtype: the creature it rises as) */ \
+	BONUS_NAME(LOTS_ALLY_SPELL_ON_SHOT) /* LotS: after a shot, val% chance to cast the spell (subtype) on every allied unit */ \
+	BONUS_NAME(LOTS_BLOCK_ROW_SHOOTING) /* LotS: enemies standing within val rows of the unit (0: the same row) cannot shoot */ \
+	BONUS_NAME(LOTS_GUARD_STANCE) /* LotS: +val defense from the start of combat until the unit attacks */ \
+	BONUS_NAME(LOTS_DEFEND_BLOCK) /* LotS: after defending, the next attack on the unit deals no damage */ \
+	BONUS_NAME(LOTS_BLOCK_NEXT_ATTACK) /* LotS, internal: the next attack on the unit deals no damage */ \
+	BONUS_NAME(LOTS_SPELL_WHEN_HIT) /* LotS: when hit, the unit casts the spell (subtype) on itself */ \
+	BONUS_NAME(LOTS_TELEPORT_TO_SHOOTER) /* LotS: when shot, the unit moves next to the shooter */ \
+	BONUS_NAME(LOTS_ACT_AGAIN_WHEN_WHIPPED) /* LotS: when an ally casts the spell (subtype) on the unit, the unit acts at once */ \
+	BONUS_NAME(LOTS_SPELL_MIN_COUNT) /* LotS: the unit can cast the spell (subtype) only when its stack has at least val creatures */ \
 
 	/* end of list */
 

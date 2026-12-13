@@ -277,6 +277,13 @@ bool BattleActionProcessor::doDefendAction(const CBattleInfoCallback & battle, c
 
 	sse.toUpdate.emplace_back(ba.stackNumber, buffer);
 
+	// LotS: LOTS_DEFEND_BLOCK - after defending the next attack on the unit deals no damage
+	if(stack->hasBonusOfType(BonusType::LOTS_DEFEND_BLOCK) && !stack->hasBonusOfType(BonusType::LOTS_BLOCK_NEXT_ATTACK))
+	{
+		Bonus block(BonusDuration::ONE_BATTLE, BonusType::LOTS_BLOCK_NEXT_ATTACK, BonusSource::OTHER, 1, BonusSourceID());
+		sse.toAdd.emplace_back(ba.stackNumber, std::vector<Bonus>{block});
+	}
+
 	// LotS: defending gives back charges of LOTS_HIT_SHIELD
 	int lotsRestore = std::min(stack->valOfBonuses(BonusType::LOTS_HIT_SHIELD_DEFEND), stack->valOfBonuses(BonusType::LOTS_HIT_SHIELD_USED));
 	if(lotsRestore > 0)
@@ -580,6 +587,8 @@ bool BattleActionProcessor::doShootAction(const CBattleInfoCallback & battle, co
 	lotsJoinAdjacentShot(battle, stack, destinationStack);
 	lotsRandomSpellAfterShot(battle, stack, destinationStack);
 	lotsPrecisionShot(battle, stack, destinationStack);
+	lotsAllySpellOnShot(battle, stack);
+	lotsTeleportToShooter(battle, stack, destinationStack);
 	lotsHitClone(battle, destinationStack);
 	return true;
 }
@@ -2160,6 +2169,31 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		return;
 	const auto battleID = battle.getBattle()->getBattleID();
 
+	lotsRunesAndMarks(battle, stack, target, targetCountBefore);
+
+	// LotS: LOTS_GUARD_STANCE - the defense of the stance is gone once the unit attacks
+	if(stack->alive())
+		lotsRemoveBonuses(battle, stack, Selector::source(BonusSource::OTHER, BonusSourceID(BonusCustomSource::lotsGuard)));
+
+	// LotS: LOTS_SPELL_WHEN_HIT - the hit unit casts its spell on itself (Owl: Haste)
+	if(target->alive() && target->hasBonusOfType(BonusType::LOTS_SPELL_WHEN_HIT))
+	{
+		for(const auto & bonus : *target->getBonusesOfType(BonusType::LOTS_SPELL_WHEN_HIT))
+		{
+			SpellID spellID = bonus->subtype.as<SpellID>();
+			if(!spellID.hasValue())
+				continue;
+			const CSpell * spell = spellID.toSpell();
+			spells::AbilityCaster caster(target, std::max(1, bonus->val));
+			spells::Target spellTarget;
+			spellTarget.emplace_back(target);
+			spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
+			auto m = spell->battleMechanics(&parameters);
+			if(m->canBeCastAt(spellTarget))
+				parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
+		}
+	}
+
 	// Moon Slayer: all allied shooters shoot the target too
 	if(stack->alive() && target->alive() && stack->hasBonusOfType(BonusType::LOTS_ALLIED_VOLLEY))
 	{
@@ -2429,6 +2463,156 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 }
 
 // LotS: LOTS_PRECISION_KILL - each shot also kills val% of the shooters' count in target creatures
+// LotS: runes of Flame and Lightning (Highlands) and the mark of Anubis (Pavilion)
+void BattleActionProcessor::lotsRunesAndMarks(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, int32_t targetCountBefore)
+{
+	const auto battleID = battle.getBattle()->getBattleID();
+
+	// a marked unit hit by its enemies: the Rune of Lightning deals its damage again, the Rune of Flame burns the units around
+	if(target->alive() && stack->unitSide() != target->unitSide())
+	{
+		int64_t lightning = target->valOfBonuses(BonusType::LOTS_LIGHTNING_RUNE_MARK);
+		if(lightning > 0)
+		{
+			lotsInjure(battle, stack, {{target, lightning}});
+			lotsLog(battle, target, "vcmi.lotsBattle.lightningRune");
+		}
+		int64_t flame = target->valOfBonuses(BonusType::LOTS_FLAME_RUNE_MARK);
+		if(flame > 0)
+		{
+			std::vector<std::pair<const CStack *, int64_t>> victims;
+			for(const auto * unit : battle.battleAdjacentUnits(target))
+			{
+				const CStack * near = battle.battleGetStackByID(unit->unitId());
+				if(near && near->alive() && near->unitSide() == target->unitSide() && near->unitId() != target->unitId())
+					victims.emplace_back(near, flame);
+			}
+			if(!victims.empty())
+			{
+				lotsInjure(battle, stack, victims);
+				lotsLog(battle, target, "vcmi.lotsBattle.flameRune");
+			}
+		}
+	}
+
+	// the attacker inscribes its rune or mark (2 rounds; a new rune replaces the old one)
+	if(stack->alive() && target->alive() && stack->unitSide() != target->unitSide())
+	{
+		auto inscribe = [&](BonusType runeType, BonusType markType)
+		{
+			int perCreature = stack->valOfBonuses(runeType);
+			if(perCreature <= 0)
+				return;
+			lotsRemoveBonuses(battle, target, Selector::type()(markType));
+			SetStackEffect sse;
+			sse.battleID = battleID;
+			Bonus mark(BonusDuration::N_TURNS, markType, BonusSource::OTHER, perCreature * stack->getCount(), BonusSourceID());
+			mark.turnsRemain = 2;
+			sse.toAdd.emplace_back(target->unitId(), std::vector<Bonus>{mark});
+			gameHandler->sendAndApply(sse);
+		};
+		inscribe(BonusType::LOTS_RUNE_OF_FLAME, BonusType::LOTS_FLAME_RUNE_MARK);
+		inscribe(BonusType::LOTS_RUNE_OF_LIGHTNING, BonusType::LOTS_LIGHTNING_RUNE_MARK);
+
+		if(stack->hasBonusOfType(BonusType::LOTS_ANUBIS_MARK) && !target->hasBonusOfType(BonusType::LOTS_ANUBIS_MARKED)
+			&& !target->hasBonusOfType(BonusType::SIEGE_WEAPON))
+		{
+			SetStackEffect sse;
+			sse.battleID = battleID;
+			Bonus mark(BonusDuration::ONE_BATTLE, BonusType::LOTS_ANUBIS_MARKED, BonusSource::OTHER, 1, BonusSourceID(),
+				stack->getBonus(Selector::type()(BonusType::LOTS_ANUBIS_MARK))->subtype);
+			sse.toAdd.emplace_back(target->unitId(), std::vector<Bonus>{mark});
+			gameHandler->sendAndApply(sse);
+			lotsLog(battle, target, "vcmi.lotsBattle.anubisMark");
+		}
+	}
+
+	// a marked stack annihilated by its enemies rises as mummies (by health) on their side
+	if(!target->alive() && targetCountBefore > 0 && target->hasBonusOfType(BonusType::LOTS_ANUBIS_MARKED) && !target->isClone()
+		&& stack->unitSide() != target->unitSide())
+	{
+		CreatureID riseAs = target->getBonus(Selector::type()(BonusType::LOTS_ANUBIS_MARKED))->subtype.as<CreatureID>();
+		if(!riseAs.hasValue())
+			return;
+		int64_t health = static_cast<int64_t>(targetCountBefore) * target->getMaxHealth();
+		int32_t count = static_cast<int32_t>(std::max<int64_t>(1, health / std::max<int32_t>(1, riseAs.toCreature()->getMaxHealth())));
+		BattleHex hex = battle.getAvailableHex(riseAs, stack->unitSide(), target->getPosition().toInt());
+		if(!hex.isValid())
+			return;
+		battle::UnitInfo info;
+		info.id = battle.battleNextUnitId();
+		info.count = count;
+		info.type = riseAs;
+		info.side = stack->unitSide();
+		info.position = hex;
+		info.summoned = true;
+		BattleUnitsChanged add;
+		add.battleID = battleID;
+		add.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
+		info.save(add.changedStacks.back().data);
+		gameHandler->sendAndApply(add);
+		lotsLog(battle, target, "vcmi.lotsBattle.anubisRise");
+	}
+}
+
+// LotS: LOTS_ALLY_SPELL_ON_SHOT - after a shot, a chance to cast the spell on every allied unit (Priestess: Cure, Shield)
+void BattleActionProcessor::lotsAllySpellOnShot(const CBattleInfoCallback & battle, const CStack * stack)
+{
+	if(!stack || !stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_ALLY_SPELL_ON_SHOT))
+		return;
+	for(const auto & bonus : *stack->getBonusesOfType(BonusType::LOTS_ALLY_SPELL_ON_SHOT))
+	{
+		SpellID spellID = bonus->subtype.as<SpellID>();
+		if(!spellID.hasValue() || gameHandler->getRandomGenerator().nextInt(1, 100) > bonus->val)
+			continue;
+		const CSpell * spell = spellID.toSpell();
+		auto allies = battle.battleGetUnitsIf([stack](const battle::Unit * unit)
+		{
+			return unit->alive() && unit->unitSide() == stack->unitSide() && !unit->isTurret();
+		});
+		for(const auto * ally : allies)
+		{
+			spells::AbilityCaster caster(stack, 3);
+			spells::Target spellTarget;
+			spellTarget.emplace_back(ally);
+			spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
+			parameters.setSpellLevel(1);
+			auto m = spell->battleMechanics(&parameters);
+			if(m->canBeCastAt(spellTarget))
+				parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
+		}
+		lotsLog(battle, stack, "vcmi.lotsBattle.allySpell");
+	}
+}
+
+// LotS: LOTS_TELEPORT_TO_SHOOTER - a shot unit moves next to the shooter (Silence)
+void BattleActionProcessor::lotsTeleportToShooter(const CBattleInfoCallback & battle, const CStack * shooter, const CStack * target)
+{
+	if(!shooter || !target || !shooter->alive() || !target->alive() || !target->hasBonusOfType(BonusType::LOTS_TELEPORT_TO_SHOOTER))
+		return;
+	BattleHex destination;
+	for(const auto & hex : shooter->getSurroundingHexes())
+	{
+		if(!hex.isAvailable())
+			continue;
+		BattleHex found = battle.getAvailableHex(target->creatureId(), target->unitSide(), hex.toInt());
+		if(found.isValid() && BattleHex::getDistance(found, shooter->getPosition()) <= 2)
+		{
+			destination = found;
+			break;
+		}
+	}
+	if(!destination.isValid() || destination == target->getPosition())
+		return;
+	BattleStackMoved move;
+	move.battleID = battle.getBattle()->getBattleID();
+	move.stack = target->unitId();
+	move.tilesToMove.insert(destination);
+	move.teleporting = true;
+	gameHandler->sendAndApply(move);
+	lotsLog(battle, target, "vcmi.lotsBattle.teleportToShooter");
+}
+
 void BattleActionProcessor::lotsPrecisionShot(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target)
 {
 	if(!stack || !target || !stack->alive() || !target->alive() || !stack->hasBonusOfType(BonusType::LOTS_PRECISION_KILL))
@@ -2597,6 +2781,15 @@ void BattleActionProcessor::lotsSetShield(const CBattleInfoCallback & battle, ui
 
 void BattleActionProcessor::lotsAbsorbHit(const CBattleInfoCallback & battle, const CStack * def, BattleStackAttacked & bsa) const
 {
+	// LotS: LOTS_BLOCK_NEXT_ATTACK (after LOTS_DEFEND_BLOCK) - the attack is withstood
+	if(bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_BLOCK_NEXT_ATTACK))
+	{
+		bsa.damageAmount = 0;
+		lotsRemoveBonuses(battle, def, Selector::type()(BonusType::LOTS_BLOCK_NEXT_ATTACK));
+		lotsLog(battle, def, "vcmi.lotsBattle.blockAttack");
+		return;
+	}
+
 	// LotS: LOTS_EVADE - the attack hits only a shadow
 	if(bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_EVADE)
 		&& gameHandler->getRandomGenerator().nextInt(1, 100) <= def->valOfBonuses(BonusType::LOTS_EVADE))

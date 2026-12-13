@@ -18,6 +18,7 @@
 #include "../../lib/CStack.h"
 #include "../../lib/battle/CBattleInfoCallback.h"
 #include "../../lib/battle/IBattleState.h"
+#include "../../lib/bonuses/BonusCustomTypes.h"
 #include "../../lib/bonuses/BonusParameters.h"
 #include "../../lib/callback/GameRandomizer.h"
 #include "../../lib/entities/building/TownFortifications.h"
@@ -238,6 +239,19 @@ void BattleFlowProcessor::onTacticsEnded(const CBattleInfoCallback & battle)
 	{
 		trySummonGuardians(battle, stack);
 		stackEnchantedTrigger(battle, stack);
+	}
+
+	// LotS: LOTS_GUARD_STANCE - extra defense from the start of combat until the unit attacks (Mountain Guard)
+	for (const CStack * stack : initialStacks)
+	{
+		if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_GUARD_STANCE))
+			continue;
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		Bonus stance(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, stack->valOfBonuses(BonusType::LOTS_GUARD_STANCE),
+			BonusSourceID(BonusCustomSource::lotsGuard), BonusSubtypeID(PrimarySkill::DEFENSE));
+		sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{stance});
+		gameHandler->sendAndApply(sse);
 	}
 
 	// LotS: LOTS_SWAMP_AROUND_START - the unit casts a swamp spell on the free hexes around itself (Sea Snake)
@@ -828,6 +842,23 @@ void BattleFlowProcessor::onActionMade(const CBattleInfoCallback & battle, const
 	{
 		assert(activeStack != nullptr);
 		assert(actedStack != nullptr);
+
+		// LotS: LOTS_ACT_AGAIN_WHEN_WHIPPED - the unit an ally cast the whip spell on acts at once (Ammut)
+		if(ba.actionType == EActionType::MONSTER_SPELL && ba.spell.hasValue())
+		{
+			auto targets = ba.getTarget(&battle);
+			const battle::Unit * whipped = targets.empty() ? nullptr : targets.front().unitValue;
+			if(!whipped && !targets.empty())
+				whipped = battle.battleGetUnitByPos(targets.front().hexValue, true);
+			const CStack * whippedStack = whipped ? battle.battleGetStackByID(whipped->unitId()) : nullptr;
+			if(whippedStack && whippedStack->alive() && whippedStack->unitId() != actedStack->unitId()
+				&& whippedStack->unitSide() == actedStack->unitSide()
+				&& whippedStack->hasBonusOfType(BonusType::LOTS_ACT_AGAIN_WHEN_WHIPPED, BonusSubtypeID(ba.spell)))
+			{
+				setActiveStack(battle, whippedStack, BattleUnitTurnReason::MORALE);
+				return;
+			}
+		}
 
 		// LotS: LOTS_EXTRA_TURN (e.g. the Judge after an execution) - the unit acts again
 		if(actedStack->alive() && actedStack->hasBonusOfType(BonusType::LOTS_EXTRA_TURN))

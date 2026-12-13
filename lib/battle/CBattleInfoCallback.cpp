@@ -923,6 +923,17 @@ bool CBattleInfoCallback::battleCanShoot(const battle::Unit * attacker) const
 	if (!attacker->canShoot())
 		return false;
 
+	// LotS: LOTS_BLOCK_ROW_SHOOTING - enemies within val rows of the unit (Sphinx) cannot shoot
+	for(const auto * blocker : battleGetUnitsIf([attacker](const battle::Unit * unit)
+		{
+			return unit->alive() && unit->unitSide() != attacker->unitSide() && unit->hasBonusOfType(BonusType::LOTS_BLOCK_ROW_SHOOTING);
+		}))
+	{
+		int rows = blocker->valOfBonuses(BonusType::LOTS_BLOCK_ROW_SHOOTING);
+		if(std::abs(blocker->getPosition().getY() - attacker->getPosition().getY()) <= rows)
+			return false;
+	}
+
 	return attacker->canShootBlocked() || !battleIsUnitBlocked(attacker);
 }
 
