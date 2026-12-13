@@ -158,5 +158,8 @@
 	"core.bonus.LOTS_SPELL_WHEN_HIT.description": "{Reflex}\nWhen hit, casts ${subtype.spell} on itself.",
 	"core.bonus.LOTS_TELEPORT_TO_SHOOTER.description": "{Silence}\nWhen shot, moves next to the shooter.",
 	"core.bonus.LOTS_ACT_AGAIN_WHEN_WHIPPED.description": "{Under the whip}\nWhen an ally casts ${subtype.spell} on it, the unit acts at once.",
-	"core.bonus.LOTS_SPELL_MIN_COUNT.description": "{Strength in numbers}\nCan cast ${subtype.spell} only while the stack has at least ${val} creatures."
+	"core.bonus.LOTS_SPELL_MIN_COUNT.description": "{Strength in numbers}\nCan cast ${subtype.spell} only while the stack has at least ${val} creatures.",
+	"core.bonus.LOTS_HARDEN.description": "{Hardening}\nEvery hit taken reduces the damage of further hits this round by another ${val}% (up to 100%).",
+	"vcmi.lotsBattle.harden": "%s reduces the next damage received this round by %d%%.",
+	"vcmi.lotsBattle.hardenCut": "%s reduces the damage received by %d%% and the next damage this round by %d%%."
 }

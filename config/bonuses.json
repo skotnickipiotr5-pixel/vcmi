@@ -790,6 +790,15 @@
 	{
 	},
 
+	"LOTS_HARDEN":
+	{
+	},
+
+	"LOTS_HARDENED":
+	{
+		"hidden": true
+	},
+
 	"LOTS_WHIP_STRIKE":
 	{
 	},

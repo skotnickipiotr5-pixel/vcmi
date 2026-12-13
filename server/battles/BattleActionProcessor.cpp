@@ -2852,6 +2852,33 @@ void BattleActionProcessor::lotsAbsorbHit(const CBattleInfoCallback & battle, co
 		}
 	}
 
+	// LotS: LOTS_HARDEN - every hit taken this round makes the next ones weaker (Sapphire/Emerald Dragons)
+	if(bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_HARDEN))
+	{
+		int cut = std::clamp(def->valOfBonuses(BonusType::LOTS_HARDENED), 0, 100);
+		if(cut > 0)
+			bsa.damageAmount -= bsa.damageAmount * cut / 100;
+		int next = std::min(100, cut + def->valOfBonuses(BonusType::LOTS_HARDEN));
+		lotsRemoveBonuses(battle, def, Selector::type()(BonusType::LOTS_HARDENED));
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		Bonus hardened(BonusDuration::N_TURNS, BonusType::LOTS_HARDENED, BonusSource::OTHER, next, BonusSourceID());
+		hardened.turnsRemain = 1;
+		sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{hardened});
+		gameHandler->sendAndApply(sse);
+
+		BattleLogMessage message;
+		message.battleID = battle.getBattle()->getBattleID();
+		MetaString text;
+		text.appendTextID(cut > 0 ? "vcmi.lotsBattle.hardenCut" : "vcmi.lotsBattle.harden");
+		def->addNameReplacement(text);
+		if(cut > 0)
+			text.replaceNumber(cut);
+		text.replaceNumber(next);
+		message.lines.push_back(text);
+		gameHandler->sendAndApply(message);
+	}
+
 	if(bsa.damageAmount <= 0 || !def->hasBonusOfType(BonusType::LOTS_HIT_SHIELD))
 		return;
 	int charges = def->valOfBonuses(BonusType::LOTS_HIT_SHIELD) - def->valOfBonuses(BonusType::LOTS_HIT_SHIELD_USED);

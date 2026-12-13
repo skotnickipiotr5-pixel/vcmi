@@ -158,5 +158,8 @@
 	"core.bonus.LOTS_SPELL_WHEN_HIT.description": "{Odruch}\nPo trafieniu rzuca na siebie czar ${subtype.spell}.",
 	"core.bonus.LOTS_TELEPORT_TO_SHOOTER.description": "{Cisza}\nPo trafieniu strzałem przenosi się obok strzelca.",
 	"core.bonus.LOTS_ACT_AGAIN_WHEN_WHIPPED.description": "{Pod batem}\nGdy sojusznik użyje na nim czaru ${subtype.spell}, jednostka natychmiast wykonuje ruch.",
-	"core.bonus.LOTS_SPELL_MIN_COUNT.description": "{Siła liczby}\nMoże rzucić ${subtype.spell} tylko, gdy oddział liczy co najmniej ${val} jednostek."
+	"core.bonus.LOTS_SPELL_MIN_COUNT.description": "{Siła liczby}\nMoże rzucić ${subtype.spell} tylko, gdy oddział liczy co najmniej ${val} jednostek.",
+	"core.bonus.LOTS_HARDEN.description": "{Twardnienie}\nKażde otrzymane trafienie zmniejsza obrażenia kolejnych w tej rundzie o dodatkowe ${val}% (do 100%).",
+	"vcmi.lotsBattle.harden": "%s zmniejsza następne obrażenia w tej rundzie o %d%%.",
+	"vcmi.lotsBattle.hardenCut": "%s zmniejsza otrzymane obrażenia o %d%%, a następne w tej rundzie o %d%%."
 }

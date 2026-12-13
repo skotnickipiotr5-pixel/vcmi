@@ -281,6 +281,8 @@ class JsonNode;
 	BONUS_NAME(LOTS_SPELL_WHEN_HIT) /* LotS: when hit, the unit casts the spell (subtype) on itself */ \
 	BONUS_NAME(LOTS_TELEPORT_TO_SHOOTER) /* LotS: when shot, the unit moves next to the shooter */ \
 	BONUS_NAME(LOTS_ACT_AGAIN_WHEN_WHIPPED) /* LotS: when an ally casts the spell (subtype) on the unit, the unit acts at once */ \
+	BONUS_NAME(LOTS_HARDEN) /* LotS: every hit taken reduces the damage of further hits this round by val% more (up to 100%) */ \
+	BONUS_NAME(LOTS_HARDENED) /* LotS, internal: current damage reduction of LOTS_HARDEN this round (val %) */ \
 	BONUS_NAME(LOTS_WHIP_STRIKE) /* LotS: casting the spell (subtype), the unit walks up to the allied target and strikes it without damage (Whipper) */ \
 	BONUS_NAME(LOTS_SPELL_MIN_COUNT) /* LotS: the unit can cast the spell (subtype) only when its stack has at least val creatures */ \
 
