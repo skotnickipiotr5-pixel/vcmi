@@ -161,5 +161,13 @@
 	"core.bonus.LOTS_SPELL_MIN_COUNT.description": "{Siła liczby}\nMoże rzucić ${subtype.spell} tylko, gdy oddział liczy co najmniej ${val} jednostek.",
 	"core.bonus.LOTS_HARDEN.description": "{Twardnienie}\nKażde otrzymane trafienie zmniejsza obrażenia kolejnych w tej rundzie o dodatkowe ${val}% (do 100%).",
 	"vcmi.lotsBattle.harden": "%s zmniejsza następne obrażenia w tej rundzie o %d%%.",
-	"vcmi.lotsBattle.hardenCut": "%s zmniejsza otrzymane obrażenia o %d%%, a następne w tej rundzie o %d%%."
+	"vcmi.lotsBattle.hardenCut": "%s zmniejsza otrzymane obrażenia o %d%%, a następne w tej rundzie o %d%%.",
+	"core.bonus.LOTS_LONG_SHOT.description": "{Daleki strzał}\nStrzały zadają o ${val}% więcej obrażeń za każde pole odległości od celu.",
+	"core.bonus.LOTS_MOVE_CLONE.description": "{Zjawa}\nPo ruchu zostawia klona na polu, z którego wyruszył (najwyżej ${val} razy w bitwie).",
+	"core.bonus.LOTS_REVENGE.description": "{Zemsta}\nZadaje o ${val}% więcej obrażeń wrogowi, który ostatnio go zaatakował.",
+	"core.bonus.LOTS_RESISTANCE_DRAIN.description": "{Wysysanie odporności}\nSąsiadujący wrogowie mają odporność na magię mniejszą o ${val} pkt. procentowych.",
+	"core.bonus.LOTS_ECHO_HERO_SPELL.description": "{Echo czaru}\nGdy bohater rzuci czar, jednostka rzuca go również (poziom ekspercki).",
+	"vcmi.lotsBattle.echoSpell": "%s powtarza czar bohatera.",
+	"vcmi.lotsBattle.moveClone": "%s zostawia za sobą klona.",
+	"vcmi.lotsBattle.revenge": "%s mści się, zadając podwójne obrażenia."
 }

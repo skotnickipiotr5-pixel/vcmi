@@ -109,7 +109,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 6: two alternatives, one as in LotS, one as in VCMI;
   - tier 7: two alternatives, one as in LotS, one as in VCMI;
   - level 8 = the LotS dragon of this town.
-- Asylum (Azyl):
+- Asylum (Azyl) [done 2026-12-13]:
   - every creature of the faction: morale always neutral and immune to mind spells;
   - tiers 1-2 as in VCMI;
   - tier 3 as in LotS (same model);

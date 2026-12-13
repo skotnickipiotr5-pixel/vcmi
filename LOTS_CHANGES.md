@@ -221,3 +221,11 @@ Used by the LotS Seashell Pile of the Abyss.
 - `LOTS_WHIP_STRIKE` (Whipper, Overseer; spell subtype): casting the spell (Whip), the unit first walks up to the allied target (`CBattleInfoCallback::lotsApproachHex`: a hex next to it reachable this turn; the spell can't be cast at an ally it can't reach, `BattleSpellMechanics::canBeCastAt`) and strikes it without damage (`BattleAttack` with 0 damage, `doUnitSpellAction`), then the spell works.
 - `lib/spells/effects/LotsThrow.cpp`: with `LOTS_WHIP_STRIKE` for the throw spell, the Volot doesn't need the ally next to it: it walks up to it (reachable this turn), swings at it without damage, then throws it.
 - `LOTS_HARDEN` (val %) / internal `LOTS_HARDENED`: in `lotsAbsorbHit`, every hit taken cuts the damage of further hits in the same round by val% more (up to 100%); battle log `vcmi.lotsBattle.harden` / `hardenCut`. Grove crystal dragons (LotS Sapphire / Emerald Dragon ability).
+
+## Asylum (LotS): LOTS_LONG_SHOT, LOTS_MOVE_CLONE, LOTS_REVENGE, LOTS_RESISTANCE_DRAIN, LOTS_ECHO_HERO_SPELL
+
+- `LOTS_LONG_SHOT` (val %): shots deal +val% damage per hex of distance (Phantom Hunters, 5%).
+- `LOTS_MOVE_CLONE` (val = limit per battle, 0 none) / internal `LOTS_MOVE_CLONE_USED`: after a walk or walk-and-attack, `lotsMoveClone` puts a clone (dies from any damage) on the hex the unit left (Apparitions, 2 per battle).
+- `LOTS_REVENGE` (val %) / internal `LOTS_REVENGE_TARGET` (unit id + 1): the unit remembers the last enemy that hit it and deals +val% damage to it (Nightmares, 100%).
+- `LOTS_RESISTANCE_DRAIN` (val points): `CStack::magicResistance` subtracts the strongest adjacent enemy drain (Night / Shadow Mages, 40 / 80).
+- `LOTS_ECHO_HERO_SPELL`: after a hero spell, `lotsEchoHeroSpell` casts it again from every such allied unit (expert, `AbilityCaster`, power from `CREATURE_SPELL_POWER`); not Teleport or Clone.

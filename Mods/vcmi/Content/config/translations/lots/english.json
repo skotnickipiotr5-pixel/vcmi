@@ -161,5 +161,13 @@
 	"core.bonus.LOTS_SPELL_MIN_COUNT.description": "{Strength in numbers}\nCan cast ${subtype.spell} only while the stack has at least ${val} creatures.",
 	"core.bonus.LOTS_HARDEN.description": "{Hardening}\nEvery hit taken reduces the damage of further hits this round by another ${val}% (up to 100%).",
 	"vcmi.lotsBattle.harden": "%s reduces the next damage received this round by %d%%.",
-	"vcmi.lotsBattle.hardenCut": "%s reduces the damage received by %d%% and the next damage this round by %d%%."
+	"vcmi.lotsBattle.hardenCut": "%s reduces the damage received by %d%% and the next damage this round by %d%%.",
+	"core.bonus.LOTS_LONG_SHOT.description": "{Long shot}\nShots deal ${val}% more damage for every hex of distance to the target.",
+	"core.bonus.LOTS_MOVE_CLONE.description": "{Apparition}\nAfter moving, leaves a clone on the hex it left (at most ${val} times per battle).",
+	"core.bonus.LOTS_REVENGE.description": "{Revenge}\nDeals ${val}% more damage to the enemy that attacked it most recently.",
+	"core.bonus.LOTS_RESISTANCE_DRAIN.description": "{Resistance drain}\nAdjacent enemies have ${val} percentage points less magic resistance.",
+	"core.bonus.LOTS_ECHO_HERO_SPELL.description": "{Spell echo}\nWhenever its hero casts a spell, the unit casts it too (expert level).",
+	"vcmi.lotsBattle.echoSpell": "%s echoes the hero's spell.",
+	"vcmi.lotsBattle.moveClone": "%s leaves a clone behind.",
+	"vcmi.lotsBattle.revenge": "%s takes revenge with double damage."
 }

@@ -130,8 +130,34 @@ bool BattleActionProcessor::doHeroSpellAction(const CBattleInfoCallback & battle
 	gameHandler->useChargeBasedSpell(h->id, ba.spell);
 	lotsSpellEmpower(battle);
 	lotsStarAbsorb(battle, ba.side);
+	lotsEchoHeroSpell(battle, ba, s);
 
 	return true;
+}
+
+// LotS: LOTS_ECHO_HERO_SPELL (Night / Shadow Mages) - the units cast the spell of their hero too, at expert level
+void BattleActionProcessor::lotsEchoHeroSpell(const CBattleInfoCallback & battle, const BattleAction & ba, const CSpell * spell)
+{
+	if(!spell || spell->getId() == SpellID::TELEPORT || spell->getId() == SpellID::CLONE)
+		return;
+	const auto target = ba.getTarget(&battle);
+	auto casters = battle.battleGetStacksIf([&ba](const CStack * unit)
+	{
+		return unit->alive() && !unit->isClone() && unit->unitSide() == ba.side && unit->hasBonusOfType(BonusType::LOTS_ECHO_HERO_SPELL);
+	});
+	for(const auto * stack : casters)
+	{
+		if(!stack->alive())
+			continue;
+		spells::AbilityCaster caster(stack, 3);
+		spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
+		auto mechanics = spell->battleMechanics(&parameters);
+		spells::detail::ProblemImpl problem;
+		if(!mechanics->canBeCastAt(target, problem))
+			continue;
+		lotsLog(battle, stack, "vcmi.lotsBattle.echoSpell");
+		parameters.cast(gameHandler->spellcastEnvironment(), target);
+	}
 }
 
 // LotS: LOTS_STAR_ABSORB - a spell of the enemy hero gives the unit back one spell cast (up to its normal number)
@@ -916,7 +942,13 @@ bool BattleActionProcessor::makeBattleActionImpl(const CBattleInfoCallback & bat
 				lotsRemoveBonuses(battle, unit, Selector::type()(BonusType::LOTS_CHASTENED));
 	}
 
+	const BattleHex lotsStartHex = stack ? stack->getPosition() : BattleHex::INVALID;
 	bool result = dispatchBattleAction(battle, ba);
+
+	// LotS: LOTS_MOVE_CLONE - a clone stays on the hex the unit left
+	if(result && stack && (ba.actionType == EActionType::WALK || ba.actionType == EActionType::WALK_AND_ATTACK)
+		&& stack->hasBonusOfType(BonusType::LOTS_MOVE_CLONE) && !stack->isClone())
+		lotsMoveClone(battle, stack, lotsStartHex);
 
 	// LotS: bleeding - acting (move, attack, shot, creature spell) deals the accumulated bleeding, defending stops it
 	if(result && stack && stack->alive() && stack->hasBonusOfType(BonusType::LOTS_BLEEDING))
@@ -2783,6 +2815,54 @@ void BattleActionProcessor::lotsHitClone(const CBattleInfoCallback & battle, con
 	gameHandler->sendAndApply(message);
 }
 
+void BattleActionProcessor::lotsMoveClone(const CBattleInfoCallback & battle, const CStack * stack, BattleHex startHex)
+{
+	if(!startHex.isValid() || stack->getPosition() == startHex || battle.battleGetUnitByPos(startHex, true))
+		return;
+	int limit = stack->valOfBonuses(BonusType::LOTS_MOVE_CLONE);
+	int used = stack->valOfBonuses(BonusType::LOTS_MOVE_CLONE_USED);
+	if(limit > 0 && used >= limit)
+		return;
+
+	const auto battleID = battle.getBattle()->getBattleID();
+	if(limit > 0)
+	{
+		SetStackEffect count;
+		count.battleID = battleID;
+		Bonus usedTag(BonusDuration::ONE_BATTLE, BonusType::LOTS_MOVE_CLONE_USED, BonusSource::OTHER, 1, BonusSourceID());
+		count.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{usedTag});
+		gameHandler->sendAndApply(count);
+	}
+
+	// the clone (dies from any damage, disappears after the battle)
+	auto unitId = battle.battleNextUnitId();
+	battle::UnitInfo info;
+	info.id = unitId;
+	info.count = std::max(1, stack->getCount());
+	info.type = stack->creatureId();
+	info.side = stack->unitSide();
+	info.position = startHex;
+	info.summoned = true;
+
+	BattleUnitsChanged add;
+	add.battleID = battleID;
+	add.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
+	info.save(add.changedStacks.back().data);
+	gameHandler->sendAndApply(add);
+
+	if(const auto * cloneUnit = battle.battleGetUnitByID(unitId))
+	{
+		BattleUnitsChanged flags;
+		flags.battleID = battleID;
+		auto cloneState = cloneUnit->acquireState();
+		cloneState->cloned = true;
+		flags.changedStacks.emplace_back(cloneState->unitId(), UnitChanges::EOperation::RESET_STATE);
+		cloneState->save(flags.changedStacks.back().data);
+		gameHandler->sendAndApply(flags);
+	}
+	lotsLog(battle, stack, "vcmi.lotsBattle.moveClone");
+}
+
 // LotS: LOTS_HIT_SHIELD - the first hits of a battle deal no damage; every absorbed hit uses one charge
 void BattleActionProcessor::lotsSetShield(const CBattleInfoCallback & battle, uint32_t unitId, int64_t points) const
 {
@@ -2925,6 +3005,18 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 		if(bat.shot() && attackerState->hasBonusOfType(BonusType::LOTS_POINT_BLANK)
 			&& BattleHex::getDistance(attackerState->getPosition(), def->getPosition()) <= 4)
 			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_POINT_BLANK) / 100;
+		// LotS: LOTS_LONG_SHOT - shots deal +val% damage per hex of distance
+		if(bat.shot() && attackerState->hasBonusOfType(BonusType::LOTS_LONG_SHOT))
+			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_LONG_SHOT)
+				* BattleHex::getDistance(attackerState->getPosition(), def->getPosition()) / 100;
+		// LotS: LOTS_REVENGE - more damage against the enemy that hit the unit most recently
+		if(attackerState->hasBonusOfType(BonusType::LOTS_REVENGE)
+			&& attackerState->valOfBonuses(BonusType::LOTS_REVENGE_TARGET) == static_cast<int>(def->unitId()) + 1)
+		{
+			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_REVENGE) / 100;
+			if(const CStack * avenger = battle.battleGetStackByID(attackerState->unitId(), false))
+				lotsLog(battle, avenger, "vcmi.lotsBattle.revenge");
+		}
 		// LotS: LOTS_STORE_DAMAGE - the stored damage is added to its next melee strike
 		if(!secondary && !bat.shot() && !bat.counter() && attackerState->hasBonusOfType(BonusType::LOTS_STORED_DAMAGE))
 		{
@@ -2975,6 +3067,18 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 			gameHandler->sendAndApply(sse);
 		}
 		CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), bai.defender->acquireState()); //calculate casualties
+		// LotS: LOTS_REVENGE - the unit remembers the enemy that hit it
+		if(!bsa.killed() && def->hasBonusOfType(BonusType::LOTS_REVENGE) && attackerState->unitSide() != def->unitSide()
+			&& def->valOfBonuses(BonusType::LOTS_REVENGE_TARGET) != static_cast<int>(attackerState->unitId()) + 1)
+		{
+			lotsRemoveBonuses(battle, def, Selector::type()(BonusType::LOTS_REVENGE_TARGET));
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			Bonus mark(BonusDuration::ONE_BATTLE, BonusType::LOTS_REVENGE_TARGET, BonusSource::OTHER,
+				static_cast<int>(attackerState->unitId()) + 1, BonusSourceID());
+			sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{mark});
+			gameHandler->sendAndApply(sse);
+		}
 		if(bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_HUNGER) && !bsa.killed())
 			lotsHunger(battle, def);
 		if(bsa.damageAmount > 0 && !bsa.killed() && def->hasBonusOfType(BonusType::LOTS_STORE_DAMAGE))

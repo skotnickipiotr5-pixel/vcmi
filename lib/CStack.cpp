@@ -100,6 +100,14 @@ si32 CStack::magicResistance() const
 		if(one->unitOwner() == owner)
 			vstd::amax(auraBonus, one->valOfBonuses(BonusType::SPELL_RESISTANCE_AURA)); //max value
 	}
+	// LotS: LOTS_RESISTANCE_DRAIN - adjacent enemy units lower the magic resistance (strongest one counts)
+	si32 drain = 0;
+	for(const auto * one : battle->battleAdjacentUnits(this))
+	{
+		if(one->unitSide() != unitSide())
+			vstd::amax(drain, one->valOfBonuses(BonusType::LOTS_RESISTANCE_DRAIN));
+	}
+	magicResistance -= drain;
 	vstd::abetween(auraBonus, 0, 100);
 	vstd::abetween(magicResistance, 0, 100);
 	float castChance = (100 - magicResistance) * (100 - auraBonus)/100.0;

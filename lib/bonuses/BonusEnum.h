@@ -283,6 +283,13 @@ class JsonNode;
 	BONUS_NAME(LOTS_ACT_AGAIN_WHEN_WHIPPED) /* LotS: when an ally casts the spell (subtype) on the unit, the unit acts at once */ \
 	BONUS_NAME(LOTS_HARDEN) /* LotS: every hit taken reduces the damage of further hits this round by val% more (up to 100%) */ \
 	BONUS_NAME(LOTS_HARDENED) /* LotS, internal: current damage reduction of LOTS_HARDEN this round (val %) */ \
+	BONUS_NAME(LOTS_LONG_SHOT) /* LotS: its shots deal +val% damage per hex of distance to the target */ \
+	BONUS_NAME(LOTS_MOVE_CLONE) /* LotS: when the unit moves, it leaves a clone on its starting hex; at most val times per battle (0: no limit) */ \
+	BONUS_NAME(LOTS_MOVE_CLONE_USED) /* LotS, internal: clones left by LOTS_MOVE_CLONE in this battle */ \
+	BONUS_NAME(LOTS_REVENGE) /* LotS: +val% damage against the enemy unit that hit it most recently */ \
+	BONUS_NAME(LOTS_REVENGE_TARGET) /* LotS, internal: the enemy unit of LOTS_REVENGE (val = unit id + 1) */ \
+	BONUS_NAME(LOTS_RESISTANCE_DRAIN) /* LotS: adjacent enemy units have val points less magic resistance */ \
+	BONUS_NAME(LOTS_ECHO_HERO_SPELL) /* LotS: whenever its hero casts a spell, the unit casts it too (expert, power from CREATURE_SPELL_POWER) */ \
 	BONUS_NAME(LOTS_WHIP_STRIKE) /* LotS: casting the spell (subtype), the unit walks up to the allied target and strikes it without damage (Whipper) */ \
 	BONUS_NAME(LOTS_SPELL_MIN_COUNT) /* LotS: the unit can cast the spell (subtype) only when its stack has at least val creatures */ \
 

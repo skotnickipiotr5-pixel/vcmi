@@ -799,6 +799,36 @@
 		"hidden": true
 	},
 
+	"LOTS_LONG_SHOT":
+	{
+	},
+
+	"LOTS_MOVE_CLONE":
+	{
+	},
+
+	"LOTS_MOVE_CLONE_USED":
+	{
+		"hidden": true
+	},
+
+	"LOTS_REVENGE":
+	{
+	},
+
+	"LOTS_REVENGE_TARGET":
+	{
+		"hidden": true
+	},
+
+	"LOTS_RESISTANCE_DRAIN":
+	{
+	},
+
+	"LOTS_ECHO_HERO_SPELL":
+	{
+	},
+
 	"LOTS_WHIP_STRIKE":
 	{
 	},
