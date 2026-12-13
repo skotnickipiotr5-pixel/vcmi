@@ -126,6 +126,8 @@ static void loadBonusSubtype(BonusSubtypeID & subtype, BonusType type, const Jso
 		case BonusType::MANUAL_CONTROL:
 		case BonusType::SKELETON_TRANSFORMER_TARGET:
 		case BonusType::DEITYOFFIRE:
+		case BonusType::LOTS_SPAWN_ON_DEATH: // LotS: creature subtypes
+		case BonusType::LOTS_SUMMONS_JOIN_ATTACK:
 		{
 			LIBRARY->identifiers()->requestIdentifier( "creature", node, [&subtype](int32_t identifier)
 			{
@@ -156,6 +158,17 @@ static void loadBonusSubtype(BonusSubtypeID & subtype, BonusType type, const Jso
 		case BonusType::MORE_DAMAGE_FROM_SPELL:
 		case BonusType::ADJACENT_SPELLCASTER:
 		case BonusType::NOT_ACTIVE:
+		case BonusType::LOTS_BURROW_EMERGE: // LotS: spell subtypes
+		case BonusType::LOTS_CHASTEN:
+		case BonusType::LOTS_DISPEL_ON_SHOT:
+		case BonusType::LOTS_SHOOT_ON_MOVE:
+		case BonusType::LOTS_SPELL_CASTS_LIMIT:
+		case BonusType::LOTS_SPELL_CASTS_USED:
+		case BonusType::LOTS_STORM_ON_ACTION:
+		case BonusType::LOTS_SWAMP_AROUND_MOVE:
+		case BonusType::LOTS_SWAMP_AROUND_START:
+		case BonusType::LOTS_SWAMP_ON_HIT:
+		case BonusType::LOTS_RANDOM_SPELL_AFTER_SHOT:
 		{
 			LIBRARY->identifiers()->requestIdentifier( "spell", node, [&subtype](int32_t identifier)
 			{

@@ -1844,8 +1844,10 @@ void BattleActionProcessor::lotsSwampOnHit(const CBattleInfoCallback & battle, c
 // LotS: casts a location spell (e.g. a sand swamp) on up to count random free hexes around a unit (count < 0: all of them)
 void BattleActionProcessor::lotsCastAround(const CBattleInfoCallback & battle, const CStack * caster, const CStack * center, SpellID spellID, int count) const
 {
+	if(!spellID.hasValue() || !caster || !center)
+		return;
 	const CSpell * spell = spellID.toSpell();
-	if(!spell || !caster || !center)
+	if(!spell)
 		return;
 	std::vector<BattleHex> free;
 	for(const auto & hex : center->getSurroundingHexes())
@@ -2392,8 +2394,10 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		auto spawn = target->getBonus(Selector::type()(BonusType::LOTS_SPAWN_ON_DEATH));
 		int32_t amount = (targetCountBefore - target->getCount()) * spawn->val / 100;
 		CreatureID spawnType = spawn->subtype.as<CreatureID>();
+		if(!spawnType.hasValue())
+			amount = 0;
 		BattleHex near = target->alive() ? target->getPosition() : target->getPosition();
-		BattleHex hex = battle.getAvailableHex(spawnType, target->unitSide(), near.toInt());
+		BattleHex hex = amount > 0 ? battle.getAvailableHex(spawnType, target->unitSide(), near.toInt()) : BattleHex();
 		if(amount > 0 && hex.isValid())
 		{
 			battle::UnitInfo info;
@@ -2450,6 +2454,8 @@ void BattleActionProcessor::lotsStormOnAction(const CBattleInfoCallback & battle
 	if(!hex.isValid())
 		return;
 	auto bonus = stack->getBonus(Selector::type()(BonusType::LOTS_STORM_ON_ACTION));
+	if(!bonus || !bonus->subtype.as<SpellID>().hasValue())
+		return;
 	const CSpell * spell = bonus->subtype.as<SpellID>().toSpell();
 	if(!spell)
 		return;
@@ -2471,6 +2477,8 @@ void BattleActionProcessor::lotsRandomSpellAfterShot(const CBattleInfoCallback &
 	if(bonuses->empty())
 		return;
 	auto bonus = (*bonuses)[gameHandler->getRandomGenerator().nextInt(0, static_cast<int>(bonuses->size()) - 1)];
+	if(!bonus->subtype.as<SpellID>().hasValue())
+		return;
 	const CSpell * spell = bonus->subtype.as<SpellID>().toSpell();
 	if(!spell)
 		return;

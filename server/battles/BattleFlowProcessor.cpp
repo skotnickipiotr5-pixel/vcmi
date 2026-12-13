@@ -245,7 +245,10 @@ void BattleFlowProcessor::onTacticsEnded(const CBattleInfoCallback & battle)
 	{
 		if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_SWAMP_AROUND_START))
 			continue;
-		const CSpell * spell = stack->getBonus(Selector::type()(BonusType::LOTS_SWAMP_AROUND_START))->subtype.as<SpellID>().toSpell();
+		SpellID swampSpell = stack->getBonus(Selector::type()(BonusType::LOTS_SWAMP_AROUND_START))->subtype.as<SpellID>();
+		if(!swampSpell.hasValue())
+			continue;
+		const CSpell * spell = swampSpell.toSpell();
 		if(!spell)
 			continue;
 		for(const auto & hex : stack->getSurroundingHexes())
