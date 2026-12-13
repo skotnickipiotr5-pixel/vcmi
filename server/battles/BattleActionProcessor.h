@@ -90,6 +90,7 @@ class BattleActionProcessor : boost::noncopyable
 	void lotsStarAbsorb(const CBattleInfoCallback & battle, BattleSide casterSide);
 	void lotsSpellEmpower(const CBattleInfoCallback & battle);
 	void lotsHitClone(const CBattleInfoCallback & battle, const CStack * stack);
+	void lotsDoubleRetaliation(const CBattleInfoCallback & battle, const CStack * retaliator, const CStack * attacker);
 	void lotsBombard(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, bool shot);
 	void lotsMoveClone(const CBattleInfoCallback & battle, const CStack * stack, BattleHex startHex);
 	void lotsEchoHeroSpell(const CBattleInfoCallback & battle, const BattleAction & ba, const CSpell * spell);

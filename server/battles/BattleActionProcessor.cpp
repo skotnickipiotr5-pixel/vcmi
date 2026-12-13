@@ -434,6 +434,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 		if(i == 0 && firstStrike && destinationStack->ableToRetaliate() && (!stack->hasBonusOfType(BonusType::BLOCKS_RETALIATION) || destinationStack->hasBonusOfType(BonusType::LOTS_IGNORES_RETALIATION_BLOCK)) && !stack->isInvincible() && !longWeaponAttack)
 		{
 			makeAttack(battle, destinationStack, stack, 0, stack->getPosition(), true, false, true);
+			lotsDoubleRetaliation(battle, destinationStack, stack);
 		}
 
 		//move can cause death, eg. by walking into the moat, first strike can cause death or paralysis/petrification
@@ -464,6 +465,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 			&& destinationStack->ableToRetaliate())
 		{
 			makeAttack(battle, destinationStack, stack, 0, stack->getPosition(), true, false, true);
+			lotsDoubleRetaliation(battle, destinationStack, stack);
 		}
 	}
 
@@ -2031,6 +2033,15 @@ void BattleActionProcessor::lotsInjure(const CBattleInfoCallback & battle, const
 	}
 	if(!injured.stacks.empty())
 		gameHandler->sendAndApply(injured);
+}
+
+// LotS: LOTS_DOUBLE_RETALIATION (Dragon Turtle) - the retaliating unit strikes the attacker a second time
+void BattleActionProcessor::lotsDoubleRetaliation(const CBattleInfoCallback & battle, const CStack * retaliator, const CStack * attacker)
+{
+	if(!retaliator || !attacker || !retaliator->alive() || !attacker->alive() || !retaliator->hasBonusOfType(BonusType::LOTS_DOUBLE_RETALIATION)
+		|| retaliator->hasBonusOfType(BonusType::NOT_ACTIVE) || attacker->isInvincible())
+		return;
+	makeAttack(battle, retaliator, attacker, 0, attacker->getPosition(), false, false, true);
 }
 
 // LotS: plays the animation of an ability (sprites/lotsAbilities/<bonus type>.def) on the unit or on a hex

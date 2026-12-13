@@ -182,5 +182,6 @@
 	"core.bonus.LOTS_ARROW_SHIELD_AURA.description": "{Great Shield}\nThe unit and adjacent allies take ${val}% less damage from shots.",
 	"core.bonus.LOTS_BOMBARD.description": "{Bombard}\nIts shots also deal ${val} damage per creature to enemies within 2 hexes of the target.",
 	"core.bonus.LOTS_ROW_BOMBARD.description": "{Line barrage}\nIts attacks also deal ${val} damage per creature to enemies in the target's row.",
-	"vcmi.lotsBattle.bombard": "%s bombards the area around its target."
+	"vcmi.lotsBattle.bombard": "%s bombards the area around its target.",
+	"core.bonus.LOTS_DOUBLE_RETALIATION.description": "{Double retaliation}\nIts retaliation strikes the attacker twice."
 }

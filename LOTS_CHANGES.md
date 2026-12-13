@@ -247,3 +247,7 @@ Used by the LotS Seashell Pile of the Abyss.
 
 - `lotsAnimation(battle, unit, ability, hex)` sends a `BattleTriggerEffect` with effect `LOTS_ANIMATION` (val = the ability's bonus type, additionalInfo = hex + 1); the game state ignores it, the client (`BattleEffectsController`) plays `sprites/lotsAbilities/<BONUS_TYPE>.def` (and the sound of the same name, if any) when a mod provides it.
 - Used for LOTS_EVADE, LOTS_REVENGE, LOTS_CORPSE_EXPLOSION, LOTS_SUMMON_WHEN_HIT, LOTS_ECHO_HERO_SPELL, LOTS_BOMBARD, LOTS_ROW_BOMBARD; the level8 mod ships the LotS effect defs under these names.
+
+## Haven (LotS): LOTS_DOUBLE_RETALIATION
+
+- `LOTS_DOUBLE_RETALIATION`: after its retaliation (also a first-strike one) the unit strikes the attacker a second time (`lotsDoubleRetaliation`, as a counter: no retaliation back). Dragon Turtle, together with UNLIMITED_RETALIATIONS; Giant Turtle gets ADDITIONAL_RETALIATION 1. Divers / Deep Ones: speed doubled in a swamp (STACKS_SPEED 100% with a terrain limiter). Rat Grenadier (Neutral Rats Demo graphics, copied) is an alternative upgrade of the Diver.

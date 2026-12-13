@@ -300,6 +300,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_BOMBARD) /* LotS: its shots also deal val damage per creature to enemies within 2 hexes of the target */ \
 	BONUS_NAME(LOTS_ROW_BOMBARD) /* LotS: its melee attacks also deal val damage per creature to enemies in the target's row (addInfo: rows above and below) */ \
 	BONUS_NAME(LOTS_ANIMATION) /* LotS, internal: BattleTriggerEffect playing the animation of a LotS ability (val: its bonus type, additionalInfo: hex + 1) */ \
+	BONUS_NAME(LOTS_DOUBLE_RETALIATION) /* LotS: its retaliation strikes the attacker twice */ \
 	BONUS_NAME(LOTS_WHIP_STRIKE) /* LotS: casting the spell (subtype), the unit walks up to the allied target and strikes it without damage (Whipper) */ \
 	BONUS_NAME(LOTS_SPELL_MIN_COUNT) /* LotS: the unit can cast the spell (subtype) only when its stack has at least val creatures */ \
 

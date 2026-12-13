@@ -182,5 +182,6 @@
 	"core.bonus.LOTS_ARROW_SHIELD_AURA.description": "{Wielka Tarcza}\nJednostka i sąsiadujący sojusznicy otrzymują o ${val}% mniej obrażeń od strzałów.",
 	"core.bonus.LOTS_BOMBARD.description": "{Bombardowanie}\nStrzał zadaje dodatkowo ${val} obrażeń za każdą jednostkę wrogom w promieniu 2 pól od celu.",
 	"core.bonus.LOTS_ROW_BOMBARD.description": "{Ostrzał linii}\nAtak zadaje dodatkowo ${val} obrażeń za każdą jednostkę wrogom w rzędzie celu.",
-	"vcmi.lotsBattle.bombard": "%s bombarduje okolicę celu."
+	"vcmi.lotsBattle.bombard": "%s bombarduje okolicę celu.",
+	"core.bonus.LOTS_DOUBLE_RETALIATION.description": "{Podwójny odwet}\nKontratakując, uderza atakującego dwa razy."
 }

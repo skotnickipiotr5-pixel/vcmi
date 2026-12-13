@@ -59,7 +59,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tiers 5-6 as in VCMI;
   - tier 7 as in LotS, but the sand fields it creates around itself last only 2 rounds;
   - level 8 = Deep Worm (see above).
-- Haven (Przystań, pirate town, not Cove):
+- Haven (Przystań, pirate town, not Cove) [done 2026-12-13; Rat Grenadier stats to approve]:
   - tier 1 as in VCMI (rat model);
   - tier 2: LotS abilities on the rat-man model, plus an alternative upgrade "rat-man bombardier" (model already in VCMI);
   - clarified 2026-12-13: with the "Replace: Haven Alternative T1 and T2" submod of Fixes and Spices (keep it), tier 1 shows as Battle Rats (rats) and tier 2 (havC03 Diver / havC04 Deep One) as Wererat / Wererat Ragers (rat-men). Tier 2 gets the LotS abilities with these models; the Neutral Rats "Rat Grenadier" model becomes an alternative upgrade of the tier-2 Wererat (same cost as the Rager, stats close, table for approval).
