@@ -309,6 +309,8 @@ void CTownHandler::loadBuilding(CTown * town, const std::string & stringID, cons
 	}
 
 	ret->manualHeroVisit = source["manualHeroVisit"].Bool();
+	ret->lotsRandomResource = source["lotsRandomResource"].Integer();
+	ret->lotsSummonHero = source["lotsSummonHero"].Bool();
 	ret->upgradeReplacesBonuses = source["upgradeReplacesBonuses"].Bool();
 
 	const JsonNode & fortifications = source["fortifications"];

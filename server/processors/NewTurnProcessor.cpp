@@ -255,6 +255,20 @@ ResourceSet NewTurnProcessor::generatePlayerIncome(PlayerColor playerID, bool ne
 	for (const auto * obj :	state.getOwnedObjects())
 		incomeHandicapped += obj->asOwnable()->dailyIncome();
 
+	// LotS: buildings that give random resources each day (e.g. the Seashell Pile of the Abyss)
+	for(const auto & town : state.getTowns())
+	{
+		for(const auto & buildingID : town->getBuildings())
+		{
+			auto it = town->getTown()->buildings.find(buildingID);
+			if(it == town->getTown()->buildings.end() || it->second->lotsRandomResource <= 0)
+				continue;
+			static const std::array<EGameResID, 6> rares = {EGameResID::WOOD, EGameResID::MERCURY, EGameResID::ORE, EGameResID::SULFUR, EGameResID::CRYSTAL, EGameResID::GEMS};
+			for(int i = 0; i < it->second->lotsRandomResource; ++i)
+				incomeHandicapped[rares[gameHandler->getRandomGenerator().nextInt(0, 5)]] += 1;
+		}
+	}
+
 	if (!state.isHuman())
 	{
 		// Initialize bonuses for different resources

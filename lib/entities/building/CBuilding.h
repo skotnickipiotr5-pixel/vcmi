@@ -47,6 +47,8 @@ public:
 	BuildingSubID::EBuildingSubID subId; /// subtype for special buildings, -1 = the building is not special
 	bool upgradeReplacesBonuses = false;
 	bool manualHeroVisit = false;
+	bool lotsSummonHero = false; ///< LotS: clicking the building teleports a chosen own hero (not on a boat) into the town
+	int lotsRandomResource = 0; ///< LotS: the town gets this many random resources (not gold) each day
 	BonusList buildingBonuses;
 	MapObjectID mapObjectLikeBonuses;
 

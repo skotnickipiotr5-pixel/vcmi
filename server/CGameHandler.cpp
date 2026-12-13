@@ -1129,6 +1129,32 @@ bool CGameHandler::teleportHero(ObjectInstanceID hid, ObjectInstanceID dstid, ui
 	if (!h || !t)
 		COMPLAIN_RET("Invalid call to teleportHero!");
 
+	// LotS: source 2 - a lotsSummonHero building in the destination town pulls the hero in from the adventure map
+	if (source == 2)
+	{
+		bool hasSummoner = false;
+		for(const auto & b : t->getBuildings())
+			if(t->getTown()->buildings.count(b) && t->getTown()->buildings.at(b)->lotsSummonHero)
+				hasSummoner = true;
+
+		if(h->getOwner() != t->getOwner())
+			COMPLAIN_RET("Cannot summon hero to another player's town");
+		if(!hasSummoner)
+			COMPLAIN_RET("Town has no building that can summon heroes");
+		if(t->getVisitingHero())
+			COMPLAIN_RET("Town already has a visiting hero");
+		if(h->inBoat())
+			COMPLAIN_RET("Hero on a boat cannot be summoned");
+		if(h->isGarrisoned())
+			COMPLAIN_RET("Garrisoned hero cannot be summoned");
+		if(h->getVisitedTown() == t)
+			COMPLAIN_RET("Hero is already in this town");
+
+		int3 pos = h->convertFromVisitablePos(t->visitablePos());
+		moveHero(hid, pos, EMovementMode::CASTLE_GATE);
+		return true;
+	}
+
 	const CGTownInstance *from = h->getVisitedTown();
 	if (((h->getOwner() != t->getOwner())
 		&& complain("Cannot teleport hero to another player"))

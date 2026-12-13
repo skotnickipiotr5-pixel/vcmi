@@ -60,6 +60,14 @@
 			"description" : "If set to true, this building will replace all bonuses from base building, leaving only bonuses defined by this building",
 			"type" : "boolean"
 		},
+		"lotsSummonHero" : {
+			"type" : "boolean",
+			"description" : "LotS: clicking the building teleports a chosen own hero (not on a boat) into the town"
+		},
+		"lotsRandomResource" : {
+			"type" : "number",
+			"description" : "LotS: the town gets this many random resources (not gold) each day"
+		},
 		"manualHeroVisit" : {
 			"description" : "If set to true, this building will not automatically activate on new day or on entering town and needs to be activated manually on click",
 			"type" : "boolean"

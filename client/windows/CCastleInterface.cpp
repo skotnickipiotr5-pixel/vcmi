@@ -971,6 +971,16 @@ bool CCastleBuildings::buildingTryActivateCustomUI(BuildingID buildingToTest, Bu
 		}
 	}
 
+	if (b->lotsSummonHero)
+	{
+		if (GAME->interface()->makingTurn && town->getOwner() == GAME->interface()->playerID)
+		{
+			enterLotsSummonHero(buildingToTest);
+			return true;
+		}
+		return false;
+	}
+
 	if (town->rewardableBuildings.count(buildingToTest) && town->getTown()->buildings.at(buildingToTest)->manualHeroVisit)
 	{
 		enterRewardable(buildingToTest);
@@ -1148,6 +1158,45 @@ void CCastleBuildings::enterCastleGate(BuildingID building)
 		GAME->interface()->castleInt->castleTeleport(availableTowns[index]);
 	}, 0, images);
 	wnd->onPopup = [availableTowns](int index) { CRClickPopup::createAndPush(GAME->interface()->cb->getObjInstance(ObjectInstanceID(availableTowns[index])), ENGINE->getCursorPosition()); };
+	ENGINE->windows().pushWindow(wnd);
+}
+
+void CCastleBuildings::enterLotsSummonHero(BuildingID building)
+{
+	if (town->getVisitingHero())
+	{
+		GAME->interface()->showInfoDialog(LIBRARY->generaltexth->translate("vcmi.lotsTown.summonHero.occupied"));
+		return;
+	}
+
+	std::vector<int> heroIds;
+	for(const auto * h : GAME->interface()->localState->getWanderingHeroes())
+	{
+		if(h->inBoat() || h->isGarrisoned() || h->getVisitedTown() == town)
+			continue;
+		heroIds.push_back(h->id.getNum());
+	}
+
+	if(heroIds.empty())
+	{
+		GAME->interface()->showInfoDialog(LIBRARY->generaltexth->translate("vcmi.lotsTown.summonHero.none"));
+		return;
+	}
+
+	const CGTownInstance * destTown = town;
+	auto icon = std::make_shared<CAnimImage>(town->getTown()->clientInfo.buildingsIcons, building.getNum());
+	auto wnd = std::make_shared<CObjectListWindow>(heroIds, icon,
+		LIBRARY->generaltexth->translate("vcmi.lotsTown.summonHero.title"),
+		LIBRARY->generaltexth->translate("vcmi.lotsTown.summonHero.description"),
+		[heroIds, destTown](int index)
+		{
+			const auto * hero = GAME->interface()->cb->getHero(ObjectInstanceID(heroIds[index]));
+			if(!hero)
+				return;
+			GAME->interface()->cb->teleportHero(hero, destTown, 2);
+			GAME->interface()->localState->erasePath(hero);
+		}, 0);
+	wnd->onPopup = [heroIds](int index) { CRClickPopup::createAndPush(GAME->interface()->cb->getObjInstance(ObjectInstanceID(heroIds[index])), ENGINE->getCursorPosition()); };
 	ENGINE->windows().pushWindow(wnd);
 }
 

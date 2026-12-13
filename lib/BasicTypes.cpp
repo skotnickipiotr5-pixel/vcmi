@@ -114,16 +114,19 @@ int AFactionMember::luckValAndBonusList(TConstBonusListPtr & bonusList) const
 		return maxGoodLuck;
 	}
 
+	// LotS: LOTS_MIN_LUCK - luck never drops below val, even where luck is disabled
+	int32_t minLuck = getBonusBearer()->valOfBonuses(BonusType::LOTS_MIN_LUCK);
+
 	if(getBonusBearer()->hasBonusOfType(BonusType::NO_LUCK))
 	{
 		if(bonusList && !bonusList->empty())
 			bonusList = std::make_shared<const BonusList>();
-		return 0;
+		return std::clamp<int32_t>(minLuck, 0, maxGoodLuck);
 	}
 
 	bonusList = getBonusBearer()->getBonusesOfType(BonusType::LUCK);
 
-	return std::clamp(bonusList->totalValue(), maxBadLuck, maxGoodLuck);
+	return std::clamp(std::max(bonusList->totalValue(), minLuck), maxBadLuck, maxGoodLuck);
 }
 
 int AFactionMember::moraleVal() const

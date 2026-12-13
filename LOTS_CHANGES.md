@@ -181,3 +181,18 @@ Zamolxes' Treasure.
 - `LOTS_JOIN_ADJACENT_SHOT`: when an adjacent ally shoots, this unit shoots the same target (Aurelias).
 - `LOTS_SHOOT_ON_MOVE` (subtype = designate spell) / `LOTS_DESIGNATED`: after a move without attack, shoots the designated or a random enemy (Storm Aurelia).
 - `LOTS_SWAMP_AROUND_START` / `LOTS_SWAMP_AROUND_MOVE` (subtype spell): a swamp spell on the free hexes around the unit at battle start (`BattleFlowProcessor::onTacticsEnded`) or after its move/attack (Sea Snake, Aphroditois). `lotsCastAround` is shared with `LOTS_SWAMP_ON_HIT`.
+
+## Building: random resources each day (`lotsRandomResource`)
+
+`CBuilding::lotsRandomResource` (town building JSON `"lotsRandomResource": N`, schema `townBuilding.json`): the town's owner
+gets N random resources (wood, mercury, ore, sulfur, crystal or gems) each day (`NewTurnProcessor::generatePlayerIncome`).
+Used by the LotS Seashell Pile of the Abyss.
+
+## Building: summon a hero (`lotsSummonHero`)
+- `lib/entities/building/CBuilding.h`, `CTownHandler.cpp`, `config/schemas/townBuilding.json`: building flag `"lotsSummonHero": true`.
+- `client/windows/CCastleInterface.cpp`: clicking such a building opens a list of the player's heroes (not on a boat, not garrisoned, not already in the town); the chosen one is teleported into the town. The town must have no visiting hero.
+- `lib/callback/CCallback.*`: `teleportHero` takes an optional `source`; source 2 = LotS summon.
+- `server/CGameHandler.cpp` (`teleportHero`): checks for source 2 (owner, building, empty visiting slot, no boat, no garrison) and moves the hero like the Castle Gate.
+
+## Bonus: `LOTS_MIN_LUCK`
+- `lib/BasicTypes.cpp` (`luckValAndBonusList`): luck is never lower than `val`, also where luck is disabled (cursed ground). Used for the Leprechauns (Fairy).

@@ -266,6 +266,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_DESIGNATED) /* LotS: the unit is the designated target of LOTS_SHOOT_ON_MOVE */ \
 	BONUS_NAME(LOTS_SWAMP_AROUND_START) /* LotS: at the start of the battle, casts spell (subtype) on the free hexes around itself */ \
 	BONUS_NAME(LOTS_SWAMP_AROUND_MOVE) /* LotS: after a move or attack, casts spell (subtype) on the free hexes around itself */ \
+	BONUS_NAME(LOTS_MIN_LUCK) /* LotS: luck is never lower than val (also on cursed ground) */ \
 
 	/* end of list */
 
