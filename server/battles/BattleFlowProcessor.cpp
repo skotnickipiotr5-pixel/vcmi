@@ -308,6 +308,44 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 		if(stack->alive() && !isFirstRound)
 			stackEnchantedTrigger(battle, stack);
 	}
+
+	// LotS: LOTS_ROUND_SPELL_ALLIES (Blue / White Dragons, "divine energy") - every round the unit casts its spells
+	// on the adjacent allied units
+	for(const auto * stack : battle.battleGetAllStacks(false))
+	{
+		if(!stack->alive() || stack->isClone() || !stack->hasBonusOfType(BonusType::LOTS_ROUND_SPELL_ALLIES))
+			continue;
+		std::vector<const battle::Unit *> allies;
+		for(const auto * unit : battle.battleAdjacentUnits(stack))
+			if(unit->alive() && unit->unitSide() == stack->unitSide() && unit->unitId() != stack->unitId())
+				allies.push_back(unit);
+		if(allies.empty())
+			continue;
+		BattleTriggerEffect bte;
+		bte.battleID = battle.getBattle()->getBattleID();
+		bte.stackID = stack->unitId();
+		bte.effect = BonusType::LOTS_ANIMATION;
+		bte.val = static_cast<int>(BonusType::LOTS_ROUND_SPELL_ALLIES);
+		bte.additionalInfo = 0;
+		gameHandler->sendAndApply(bte);
+		auto bonuses = stack->getBonusesOfType(BonusType::LOTS_ROUND_SPELL_ALLIES);
+		for(const auto & bonus : *bonuses)
+		{
+			const CSpell * spell = bonus->subtype.as<SpellID>().hasValue() ? bonus->subtype.as<SpellID>().toSpell() : nullptr;
+			if(!spell)
+				continue;
+			for(const auto * ally : allies)
+			{
+				if(!ally->alive())
+					continue;
+				spells::AbilityCaster caster(stack, std::clamp(bonus->val, 0, 3));
+				spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
+				spells::Target target;
+				target.emplace_back(ally);
+				parameters.cast(gameHandler->spellcastEnvironment(), target);
+			}
+		}
+	}
 }
 
 const CStack * BattleFlowProcessor::getNextStack(const CBattleInfoCallback & battle)

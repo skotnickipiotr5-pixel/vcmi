@@ -29,6 +29,7 @@ public:
 	static const BonusCustomSource lotsStore; // -12, LotS: stored damage
 	static const BonusCustomSource lotsStone; // -13, LotS: stone skin
 	static const BonusCustomSource lotsGuard; // -14, LotS: guard stance
+	static const BonusCustomSource lotsSunder; // -15, LotS: Defense lowered by LOTS_SUNDER
 };
 
 class DLL_LINKAGE BonusCustomSubtype : public StaticIdentifier<BonusCustomSubtype>

@@ -251,3 +251,9 @@ Used by the LotS Seashell Pile of the Abyss.
 ## Haven (LotS): LOTS_DOUBLE_RETALIATION
 
 - `LOTS_DOUBLE_RETALIATION`: after its retaliation (also a first-strike one) the unit strikes the attacker a second time (`lotsDoubleRetaliation`, as a counter: no retaliation back). Dragon Turtle, together with UNLIMITED_RETALIATIONS; Giant Turtle gets ADDITIONAL_RETALIATION 1. Divers / Deep Ones: speed doubled in a swamp (STACKS_SPEED 100% with a terrain limiter). Rat Grenadier (Neutral Rats Demo graphics, copied) is an alternative upgrade of the Diver.
+
+## Sanctuary / Ostoja (LotS): LOTS_SUNDER, LOTS_ROUND_SPELL_ALLIES, LOTS_ATTACK_SPELL_ENEMIES
+
+- `LOTS_SUNDER` (val): in `lotsAfterAttack` the target loses val Defense until the end of the battle, cumulative (one PRIMARY_SKILL bonus with the custom source `lotsSunder` (-15), replaced by the sum). Mace Soldiers (Dhuta, now tier 3): 2 / 4.
+- `LOTS_ROUND_SPELL_ALLIES` (spell subtype, val = level): at the start of every round (`BattleFlowProcessor::startNextRound`) the unit casts each such spell on every adjacent ally (Blue / White Dragons: Anti-Magic, Prayer, Haste).
+- `LOTS_ATTACK_SPELL_ENEMIES` (spell subtype, val = level): after its attack, the spells on every enemy next to it (White Dragon: Curse, Weakness, Slow). Both parsed as spell subtypes in `JsonBonus`, both with LotS animations (`LOTS_ANIMATION`).

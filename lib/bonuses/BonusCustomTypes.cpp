@@ -51,6 +51,7 @@ const BonusCustomSource BonusCustomSource::lotsBleed(-11);
 const BonusCustomSource BonusCustomSource::lotsStore(-12);
 const BonusCustomSource BonusCustomSource::lotsStone(-13);
 const BonusCustomSource BonusCustomSource::lotsGuard(-14);
+const BonusCustomSource BonusCustomSource::lotsSunder(-15);
 
 BonusCustomSubtype BonusCustomSubtype::spellLevel(int level)
 {

@@ -141,7 +141,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   - tier 6 as in VCMI, with its model;
   - tier 7: the crystal dragon (level 7 in VCMI, level 6 in LotS) stays on level 7 with its VCMI model, but gets its LotS abilities;
   - level 8 as in LotS.
-- Sanctuary (Ostoja) creatures:
+- Sanctuary (Ostoja) creatures [done 2026-12-14]:
   - tiers 1-2 as in VCMI;
   - tiers 3 and 4 swap places to match LotS (LotS: tier 3 "Maid Soldiers" = VCMI's club-wielding bears, tier 4 Martial Artists = VCMI's cultivators): new tier 3 works as in LotS, new tier 4 (cultivators) keeps its own VCMI abilities;
   - tier 5 as in LotS, with the LotS model;

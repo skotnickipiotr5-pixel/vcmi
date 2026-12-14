@@ -2534,6 +2534,54 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		}
 	}
 
+	// LotS: LOTS_SUNDER (Mace Soldiers) - the target loses Defense for the rest of the battle (cumulative)
+	if(target->alive() && target->unitSide() != stack->unitSide() && stack->hasBonusOfType(BonusType::LOTS_SUNDER))
+	{
+		auto sunderSelector = Selector::source(BonusSource::OTHER, BonusSourceID(BonusCustomSource::lotsSunder));
+		int lowered = 0;
+		for(const auto & old : *target->getBonuses(sunderSelector))
+			lowered += old->val;
+		lowered -= stack->valOfBonuses(BonusType::LOTS_SUNDER);
+		lotsRemoveBonuses(battle, target, sunderSelector);
+		SetStackEffect sse;
+		sse.battleID = battleID;
+		Bonus sunder(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, lowered,
+			BonusSourceID(BonusCustomSource::lotsSunder), BonusSubtypeID(PrimarySkill::DEFENSE));
+		sse.toAdd.emplace_back(target->unitId(), std::vector<Bonus>{sunder});
+		gameHandler->sendAndApply(sse);
+		lotsLog(battle, target, "vcmi.lotsBattle.sunder");
+	}
+
+	// LotS: LOTS_ATTACK_SPELL_ENEMIES (White Dragon, "corrupt energy") - spells on the enemies next to the attacker
+	if(stack->alive() && stack->hasBonusOfType(BonusType::LOTS_ATTACK_SPELL_ENEMIES))
+	{
+		std::vector<const battle::Unit *> enemies;
+		for(const auto * unit : battle.battleAdjacentUnits(stack))
+			if(unit->alive() && unit->unitSide() != stack->unitSide())
+				enemies.push_back(unit);
+		if(!enemies.empty())
+		{
+			lotsAnimation(battle, stack, BonusType::LOTS_ATTACK_SPELL_ENEMIES, BattleHex());
+			auto bonuses = stack->getBonusesOfType(BonusType::LOTS_ATTACK_SPELL_ENEMIES);
+			for(const auto & bonus : *bonuses)
+			{
+				const CSpell * spell = bonus->subtype.as<SpellID>().hasValue() ? bonus->subtype.as<SpellID>().toSpell() : nullptr;
+				if(!spell)
+					continue;
+				for(const auto * enemy : enemies)
+				{
+					if(!enemy->alive())
+						continue;
+					spells::AbilityCaster caster(stack, std::clamp(bonus->val, 0, 3));
+					spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
+					spells::Target spellTarget;
+					spellTarget.emplace_back(enemy);
+					parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
+				}
+			}
+		}
+	}
+
 	// LotS: LOTS_DESTROY_CORPSES (Reapers) - the annihilated stack cannot be resurrected
 	if(!target->alive() && target->unitSide() != stack->unitSide() && stack->hasBonusOfType(BonusType::LOTS_DESTROY_CORPSES)
 		&& !target->hasBonusOfType(BonusType::LOTS_CORPSE_DESTROYED))

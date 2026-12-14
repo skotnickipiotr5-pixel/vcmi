@@ -165,6 +165,8 @@ static void loadBonusSubtype(BonusSubtypeID & subtype, BonusType type, const Jso
 		case BonusType::LOTS_CHASTEN:
 		case BonusType::LOTS_DISPEL_ON_SHOT:
 		case BonusType::LOTS_SHOOT_ON_MOVE:
+		case BonusType::LOTS_ROUND_SPELL_ALLIES:
+		case BonusType::LOTS_ATTACK_SPELL_ENEMIES:
 		case BonusType::LOTS_SPELL_CASTS_LIMIT:
 		case BonusType::LOTS_SPELL_CASTS_USED:
 		case BonusType::LOTS_STORM_ON_ACTION:

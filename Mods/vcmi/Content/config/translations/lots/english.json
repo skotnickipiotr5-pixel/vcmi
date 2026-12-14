@@ -183,5 +183,9 @@
 	"core.bonus.LOTS_BOMBARD.description": "{Bombard}\nIts shots also deal ${val} damage per creature to enemies within 2 hexes of the target.",
 	"core.bonus.LOTS_ROW_BOMBARD.description": "{Line barrage}\nIts attacks also deal ${val} damage per creature to enemies in the target's row.",
 	"vcmi.lotsBattle.bombard": "%s bombards the area around its target.",
-	"core.bonus.LOTS_DOUBLE_RETALIATION.description": "{Double retaliation}\nIts retaliation strikes the attacker twice."
+	"core.bonus.LOTS_DOUBLE_RETALIATION.description": "{Double retaliation}\nIts retaliation strikes the attacker twice.",
+	"core.bonus.LOTS_SUNDER.description": "{Sunder}\nEvery attack lowers the target's Defense by ${val} until the end of the battle.",
+	"core.bonus.LOTS_ROUND_SPELL_ALLIES.description": "{Divine energy}\nAt the start of every round casts ${subtype.spell} on the adjacent allies.",
+	"core.bonus.LOTS_ATTACK_SPELL_ENEMIES.description": "{Corrupt energy}\nAfter attacking casts ${subtype.spell} on the adjacent enemies.",
+	"vcmi.lotsBattle.sunder": "The Defense of %s is lowered."
 }

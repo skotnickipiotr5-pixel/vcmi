@@ -183,5 +183,9 @@
 	"core.bonus.LOTS_BOMBARD.description": "{Bombardowanie}\nStrzał zadaje dodatkowo ${val} obrażeń za każdą jednostkę wrogom w promieniu 2 pól od celu.",
 	"core.bonus.LOTS_ROW_BOMBARD.description": "{Ostrzał linii}\nAtak zadaje dodatkowo ${val} obrażeń za każdą jednostkę wrogom w rzędzie celu.",
 	"vcmi.lotsBattle.bombard": "%s bombarduje okolicę celu.",
-	"core.bonus.LOTS_DOUBLE_RETALIATION.description": "{Podwójny odwet}\nKontratakując, uderza atakującego dwa razy."
+	"core.bonus.LOTS_DOUBLE_RETALIATION.description": "{Podwójny odwet}\nKontratakując, uderza atakującego dwa razy.",
+	"core.bonus.LOTS_SUNDER.description": "{Miażdżenie pancerza}\nKażdy atak trwale obniża obronę celu o ${val} do końca bitwy.",
+	"core.bonus.LOTS_ROUND_SPELL_ALLIES.description": "{Boska energia}\nNa początku każdej rundy rzuca ${subtype.spell} na sąsiadujących sojuszników.",
+	"core.bonus.LOTS_ATTACK_SPELL_ENEMIES.description": "{Skażona energia}\nPo ataku rzuca ${subtype.spell} na sąsiadujących wrogów.",
+	"vcmi.lotsBattle.sunder": "Obrona %s zostaje osłabiona."
 }
