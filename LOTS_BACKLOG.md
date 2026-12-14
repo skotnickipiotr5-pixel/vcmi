@@ -181,3 +181,5 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - Tower: Cloud Temple (Giants/Titans/Colossi) or Dragon Factory (Drake/Dragon Golems, Dragolems) exclusive on level 7, LotS Titan on level 8. Stronghold: Cyclops Cave or Ziggurat (Couatls) exclusive on level 6, Mega Dragon on level 8. Fortress (Tears of Ashan 2 layout: level 5 Gorgons or Trolls, 6 Wyverns, 7 Hydras): Crypted on level 8. Built on Tears of Ashan 2 without the town-tweaks toa2-tower/-stronghold/-fortress parts (off in the user's launcher).
 - Abyss: abKrakken; Fairy: flugel (New Creatures); Farriery: falv7up only. Stats of the VCMI 8th-level creatures still to balance (T-Rex 24/27 250 HP is weak).
 - LotS ability animations (user, 2026-12-13): every ability ported from LotS should play its LotS animation where LotS has one (engine: LOTS_ANIMATION + sprites/lotsAbilities/<BONUS>.def). Done for the abilities of 2026-12-13 (Asylum, Death Valley, Forge); still to add for the earlier ones.
+
+- Big list of fixes and new abilities from the user, 2026-12-14: see LOTS_TODO_2026-12-14.md (start on Friday 2026-12-18, together with the remaining towns; one build at the end).
