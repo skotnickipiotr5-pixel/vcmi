@@ -270,3 +270,8 @@ Used by the LotS Seashell Pile of the Abyss.
 - LOTS_SWAMP_AROUND_MOVE: not in the tactics phase.
 - `LotsShieldTransfer`: battle log line with the points given (diagnosis of the Thetis transfer).
 - Mod: Blood Reaper 2-hex and retaliated; Ocean Worm retaliated; Colossus immune to its own lightning; Leprechauns +1 LUCK (Leprechaun min. luck 2); Divine Anubis marks by hand (free ability "Mark of Anubis").
+
+## Batch 2026-12-18 (2): unit changes from the list
+- New bonus LOTS_SPELL_SCHOOL_HEAL (subtype spell school): damage spells of that school heal and resurrect the unit by their unreduced damage instead (`lib/spells/effects/Damage.cpp`, also counted as a valid target). Shiny Salamander.
+- New bonus LOTS_PLANT: marker of plant units (the fire/water modifiers are hidden SPELL_DAMAGE_REDUCTION bonuses).
+- Mod: Salamander only immune to fire damage; plants (Dendroids, Mandrakes, Vines, Treebeard, Kremlin trees, Cetatea evil trees); Elder Dragon no spell damage; Wererat Rager disease 20%; Storm Aurelia without the storm volley; Phantom Hunter without full-range shot; Shade/Banshee 20% evade; Spectral Golem 200 HP; Grave Beast without Rotting Bite; Kremlin upgraded Leshiy/Baba Yaga +10 HP; Cradle tier 2 upgrade renamed.

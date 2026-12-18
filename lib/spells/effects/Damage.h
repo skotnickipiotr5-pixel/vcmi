@@ -34,6 +34,7 @@ protected:
 	void serializeJsonUnitEffect(JsonSerializeFormat & handler) override final;
 
 	int64_t damageForTarget(size_t targetIndex, const Mechanics * m, const battle::Unit * target) const;
+	bool lotsSchoolHeal(ServerCallback * server, const Mechanics * m, const battle::Unit * unit) const;
 
 	virtual void describeEffect(std::vector<MetaString> & log, const Mechanics * m, const battle::Unit * firstTarget, uint32_t kills, int64_t damage, bool multiple) const;
 

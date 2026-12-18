@@ -189,5 +189,8 @@
 	"core.bonus.LOTS_ATTACK_SPELL_ENEMIES.description": "{Corrupt energy}\nAfter attacking casts ${subtype.spell} on the adjacent enemies.",
 	"vcmi.lotsBattle.sunder": "The Defense of %s is lowered.",
 	"vcmi.lotsBattle.emergeStunned": "%s is stunned and will not retaliate this turn.",
-	"vcmi.lotsBattle.shieldTransfer": "%s gives %d shield points: %s now has %d shield points."
+	"vcmi.lotsBattle.shieldTransfer": "%s gives %d shield points: %s now has %d shield points.",
+	"vcmi.lotsBattle.schoolHeal": "%s absorbs the fire: regains %d health (%d resurrected).",
+	"core.bonus.LOTS_SPELL_SCHOOL_HEAL.description": "{Fire Absorption}\nFire spells don't hurt this unit; they heal it and resurrect the fallen by the damage they would deal (not over the starting count).",
+	"core.bonus.LOTS_PLANT.description": "{Plant}\nTakes +50% damage from fire spells and -50% from water spells."
 }

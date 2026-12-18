@@ -189,5 +189,8 @@
 	"core.bonus.LOTS_ATTACK_SPELL_ENEMIES.description": "{Skażona energia}\nPo ataku rzuca ${subtype.spell} na sąsiadujących wrogów.",
 	"vcmi.lotsBattle.sunder": "Obrona %s zostaje osłabiona.",
 	"vcmi.lotsBattle.emergeStunned": "%s zostaje ogłuszony i nie odda ciosu w tej turze.",
-	"vcmi.lotsBattle.shieldTransfer": "%s przekazuje %d pkt tarczy: %s ma teraz %d pkt tarczy."
+	"vcmi.lotsBattle.shieldTransfer": "%s przekazuje %d pkt tarczy: %s ma teraz %d pkt tarczy.",
+	"vcmi.lotsBattle.schoolHeal": "%s pochłania ogień: odzyskuje %d pkt życia (wskrzeszono %d).",
+	"core.bonus.LOTS_SPELL_SCHOOL_HEAL.description": "{Pochłanianie ognia}\nZaklęcia ognia nie ranią tej jednostki, lecz leczą ją i wskrzeszają poległych o tyle punktów życia, ile zadałyby obrażeń (nie ponad początkową liczebność).",
+	"core.bonus.LOTS_PLANT.description": "{Jednostka roślinna}\nOtrzymuje +50% obrażeń od zaklęć ognia i -50% od zaklęć wody."
 }

@@ -306,6 +306,8 @@ class JsonNode;
 	BONUS_NAME(LOTS_ATTACK_SPELL_ENEMIES) /* LotS: after attacking casts spell (subtype) on the enemies adjacent to itself; val: spell level */ \
 	BONUS_NAME(LOTS_WHIP_STRIKE) /* LotS: casting the spell (subtype), the unit walks up to the allied target and strikes it without damage (Whipper) */ \
 	BONUS_NAME(LOTS_SPELL_MIN_COUNT) /* LotS: the unit can cast the spell (subtype) only when its stack has at least val creatures */ \
+	BONUS_NAME(LOTS_SPELL_SCHOOL_HEAL) /* LotS: damage spells of the school (subtype) heal and resurrect the unit by the damage instead (Shiny Salamander) */ \
+	BONUS_NAME(LOTS_PLANT) /* LotS: plant unit, only a marker with its description; the +50% fire / -50% water spell damage are separate hidden SPELL_DAMAGE_REDUCTION bonuses */ \
 
 	/* end of list */
 

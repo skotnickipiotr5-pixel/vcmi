@@ -16,6 +16,7 @@
 
 #include "../../CStack.h"
 #include "../../battle/IBattleState.h"
+#include "../../battle/CUnitState.h"
 #include "../../battle/CBattleInfoCallback.h"
 #include "../../networkPacks/PacksForClientBattle.h"
 #include "../../texts/CGeneralTextHandler.h"
@@ -51,6 +52,12 @@ void Damage::apply(ServerCallback * server, const Mechanics * m, const EffectTar
 	for(const auto & t : target)
 	{
 		const battle::Unit * unit = t.unitValue;
+		// LotS: LOTS_SPELL_SCHOOL_HEAL - a damage spell of that school heals (and resurrects) the unit by its damage
+		if(unit && unit->alive() && lotsSchoolHeal(server, m, unit))
+		{
+			targetIndex++;
+			continue;
+		}
 		if(unit && unit->alive())
 		{
 			BattleStackAttacked bsa;
@@ -84,6 +91,49 @@ void Damage::apply(ServerCallback * server, const Mechanics * m, const EffectTar
 
 	if(!blm.lines.empty())
 		server->apply(blm);
+}
+
+bool Damage::lotsSchoolHeal(ServerCallback * server, const Mechanics * m, const battle::Unit * unit) const
+{
+	if(!unit->hasBonusOfType(BonusType::LOTS_SPELL_SCHOOL_HEAL))
+		return false;
+	bool matches = false;
+	for(const auto & bonus : *unit->getBonusesOfType(BonusType::LOTS_SPELL_SCHOOL_HEAL))
+	{
+		auto school = bonus->subtype.as<SpellSchool>();
+		if(school == SpellSchool::ANY || m->getSpell()->hasSchool(school))
+			matches = true;
+	}
+	if(!matches)
+		return false;
+
+	// the damage the spell would deal without any reduction
+	int64_t amount = std::max<int64_t>(0, m->getEffectValue());
+	if(amount <= 0)
+		return true;
+	auto state = unit->acquire();
+	HealInfo healed = state->heal(amount, EHealLevel::RESURRECT, EHealPower::PERMANENT);
+	if(healed.healedHealthPoints > 0)
+	{
+		BattleUnitsChanged pack;
+		pack.battleID = m->battle()->getBattle()->getBattleID();
+		UnitChanges info(state->unitId(), UnitChanges::EOperation::RESET_STATE);
+		info.healthDelta = healed.healedHealthPoints;
+		state->save(info.data);
+		pack.changedStacks.push_back(info);
+		server->apply(pack);
+
+		BattleLogMessage blm;
+		blm.battleID = m->battle()->getBattle()->getBattleID();
+		MetaString text;
+		text.appendTextID("vcmi.lotsBattle.schoolHeal");
+		unit->addNameReplacement(text);
+		text.replaceNumber(healed.healedHealthPoints);
+		text.replaceNumber(healed.resurrectedCount);
+		blm.lines.push_back(text);
+		server->apply(blm);
+	}
+	return true;
 }
 
 SpellEffectValue Damage::getHealthChange(const Mechanics * m, const EffectTarget & spellTarget) const
@@ -122,6 +172,14 @@ bool Damage::isReceptive(const Mechanics * m, const battle::Unit * unit) const
 {
 	if(!UnitEffect::isReceptive(m, unit))
 		return false;
+
+	// LotS: such a spell heals the unit, so it is a valid target (LOTS_SPELL_SCHOOL_HEAL)
+	for(const auto & bonus : *unit->getBonusBearer()->getBonusesOfType(BonusType::LOTS_SPELL_SCHOOL_HEAL))
+	{
+		auto school = bonus->subtype.as<SpellSchool>();
+		if(school == SpellSchool::ANY || m->getSpell()->hasSchool(school))
+			return true;
+	}
 
 	bool isImmune = m->getSpell()->isMagical() && (unit->getBonusBearer()->valOfBonuses(BonusType::SPELL_DAMAGE_REDUCTION, BonusSubtypeID(SpellSchool::ANY)) >= 100); //General spell damage immunity
 	//elemental immunity for damage
