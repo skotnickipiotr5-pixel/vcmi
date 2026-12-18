@@ -3014,6 +3014,8 @@ void BattleActionProcessor::lotsMoveClone(const CBattleInfoCallback & battle, co
 {
 	if(!startHex.isValid() || stack->getPosition() == startHex || battle.battleGetUnitByPos(startHex, true))
 		return;
+	if(battle.battleTacticDist()) // no clone left behind in the tactics phase
+		return;
 	int limit = stack->valOfBonuses(BonusType::LOTS_MOVE_CLONE);
 	int used = stack->valOfBonuses(BonusType::LOTS_MOVE_CLONE_USED);
 	if(limit > 0 && used >= limit)

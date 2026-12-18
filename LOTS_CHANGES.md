@@ -278,3 +278,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - LOTS_ATTACK_ANIMATION (internal value of a LOTS_ANIMATION trigger): the client plays the unit's melee attack at another unit. Used by the thrown ally (`LotsThrow`) and the Beelzebub pull (`LotsPull`); their prayer animation removed from the mod.
 - LOTS_SUMMON_WHEN_HIT: the summoning animation plays first, on the hex where the units appear.
 - Mod: ability spells get icons (frames of the original SpellInt by a similar spell); Spectral Golem 2-hex.
+- LOTS_MOVE_CLONE: no clone in the tactics phase.
