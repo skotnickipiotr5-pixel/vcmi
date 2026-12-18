@@ -275,3 +275,6 @@ Used by the LotS Seashell Pile of the Abyss.
 - New bonus LOTS_SPELL_SCHOOL_HEAL (subtype spell school): damage spells of that school heal and resurrect the unit by their unreduced damage instead (`lib/spells/effects/Damage.cpp`, also counted as a valid target). Shiny Salamander.
 - New bonus LOTS_PLANT: marker of plant units (the fire/water modifiers are hidden SPELL_DAMAGE_REDUCTION bonuses).
 - Mod: Salamander only immune to fire damage; plants (Dendroids, Mandrakes, Vines, Treebeard, Kremlin trees, Cetatea evil trees); Elder Dragon no spell damage; Wererat Rager disease 20%; Storm Aurelia without the storm volley; Phantom Hunter without full-range shot; Shade/Banshee 20% evade; Spectral Golem 200 HP; Grave Beast without Rotting Bite; Kremlin upgraded Leshiy/Baba Yaga +10 HP; Cradle tier 2 upgrade renamed.
+- LOTS_ATTACK_ANIMATION (internal value of a LOTS_ANIMATION trigger): the client plays the unit's melee attack at another unit. Used by the thrown ally (`LotsThrow`) and the Beelzebub pull (`LotsPull`); their prayer animation removed from the mod.
+- LOTS_SUMMON_WHEN_HIT: the summoning animation plays first, on the hex where the units appear.
+- Mod: ability spells get icons (frames of the original SpellInt by a similar spell); Spectral Golem 2-hex.

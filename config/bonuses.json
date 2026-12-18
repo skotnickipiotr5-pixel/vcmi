@@ -903,6 +903,11 @@
 	{
 	},
 
+	"LOTS_ATTACK_ANIMATION":
+	{
+		"hidden": true
+	},
+
 	"LOTS_MIN_LUCK":
 	{
 	},

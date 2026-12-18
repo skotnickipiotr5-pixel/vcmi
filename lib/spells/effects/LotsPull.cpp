@@ -63,6 +63,15 @@ void LotsPull::apply(ServerCallback * server, const Mechanics * m, const EffectT
 
 		BattleAttackInfo bai(caster, moved, 0, false);
 		DamageEstimation estimation = m->battle()->calculateDmgRange(bai);
+		// the Beelzebub's own attack animation at the pulled enemy (LOTS_ANIMATION, played by the LotS client)
+		BattleTriggerEffect strike;
+		strike.battleID = m->battle()->getBattle()->getBattleID();
+		strike.stackID = caster->unitId();
+		strike.effect = BonusType::LOTS_ANIMATION;
+		strike.val = static_cast<int>(BonusType::LOTS_ATTACK_ANIMATION);
+		strike.additionalInfo = moved->unitId() + 1;
+		server->apply(strike);
+
 		StacksInjured injured;
 		injured.battleID = m->battle()->getBattle()->getBattleID();
 		BattleStackAttacked bsa;

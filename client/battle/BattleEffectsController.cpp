@@ -84,6 +84,14 @@ void BattleEffectsController::battleTriggerEffect(const BattleTriggerEffect & bt
 			break;
 		case BonusType::LOTS_ANIMATION:
 		{
+			// LotS: a unit strikes another one outside of a normal attack (thrown ally): its melee attack animation
+			if(bte.val == static_cast<int>(BonusType::LOTS_ATTACK_ANIMATION))
+			{
+				const CStack * victim = owner.getBattle()->battleGetStackByID(bte.additionalInfo - 1);
+				if(victim)
+					owner.stacksController->addNewAnim(new MeleeAttackAnimation(owner, stack, victim->getPosition(), victim, false));
+				break;
+			}
 			// LotS: the animation of an ability, sprites/lotsAbilities/<bonus type>.def (when a mod provides it)
 			const std::string & name = LIBRARY->bth->bonusToString(static_cast<BonusType>(bte.val));
 			AnimationPath anim = AnimationPath::builtin("lotsAbilities/" + name);

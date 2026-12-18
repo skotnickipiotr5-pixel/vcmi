@@ -183,6 +183,15 @@ void LotsThrow::apply(ServerCallback * server, const Mechanics * m, const Effect
 	int64_t damage = server->getRNG()->nextInt64(estimation.damage.min, std::max(estimation.damage.min, estimation.damage.max));
 	damage = damage * (100 + bonus) / 100;
 
+	// the thrown unit's own attack animation at the enemy (LOTS_ANIMATION, played by the LotS client)
+	BattleTriggerEffect strike;
+	strike.battleID = battleID;
+	strike.stackID = thrown->unitId();
+	strike.effect = BonusType::LOTS_ANIMATION;
+	strike.val = static_cast<int>(BonusType::LOTS_ATTACK_ANIMATION);
+	strike.additionalInfo = victim->unitId() + 1;
+	server->apply(strike);
+
 	StacksInjured injured;
 	injured.battleID = battleID;
 	BattleStackAttacked bsa;

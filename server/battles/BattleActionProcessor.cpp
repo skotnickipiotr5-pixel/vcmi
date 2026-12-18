@@ -2644,6 +2644,8 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 				hex = BattleHex();
 			if(hex.isValid())
 			{
+				// the summoning animation first (where they appear), then the units fade in
+				lotsAnimation(battle, target, BonusType::LOTS_SUMMON_WHEN_HIT, hex);
 				battle::UnitInfo info;
 				info.id = battle.battleNextUnitId();
 				info.count = amount;
@@ -2656,12 +2658,11 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 				add.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
 				info.save(add.changedStacks.back().data);
 				gameHandler->sendAndApply(add);
-{
-	StacksInjured lotsFakeEvent; // forces the client to show the new unit (as after Transmutation)
-	lotsFakeEvent.battleID = battle.getBattle()->getBattleID();
-	gameHandler->sendAndApply(lotsFakeEvent);
-}
-				lotsAnimation(battle, target, BonusType::LOTS_SUMMON_WHEN_HIT, BattleHex());
+				{
+					StacksInjured lotsFakeEvent; // forces the client to show the new unit (as after Transmutation)
+					lotsFakeEvent.battleID = battle.getBattle()->getBattleID();
+					gameHandler->sendAndApply(lotsFakeEvent);
+				}
 				lotsLog(battle, target, "vcmi.lotsBattle.summonWhenHit");
 			}
 		}
