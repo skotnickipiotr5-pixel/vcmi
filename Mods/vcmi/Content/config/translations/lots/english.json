@@ -187,5 +187,7 @@
 	"core.bonus.LOTS_SUNDER.description": "{Sunder}\nEvery attack lowers the target's Defense by ${val} until the end of the battle.",
 	"core.bonus.LOTS_ROUND_SPELL_ALLIES.description": "{Divine energy}\nAt the start of every round casts ${subtype.spell} on the adjacent allies.",
 	"core.bonus.LOTS_ATTACK_SPELL_ENEMIES.description": "{Corrupt energy}\nAfter attacking casts ${subtype.spell} on the adjacent enemies.",
-	"vcmi.lotsBattle.sunder": "The Defense of %s is lowered."
+	"vcmi.lotsBattle.sunder": "The Defense of %s is lowered.",
+	"vcmi.lotsBattle.emergeStunned": "%s is stunned and will not retaliate this turn.",
+	"vcmi.lotsBattle.shieldTransfer": "%s gives %d shield points: %s now has %d shield points."
 }

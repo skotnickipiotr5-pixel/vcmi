@@ -66,6 +66,18 @@ void LotsShieldTransfer::apply(ServerCallback * server, const Mechanics * m, con
 		Bonus shield(BonusDuration::ONE_BATTLE, BonusType::LOTS_SHIELD, BonusSource::OTHER, static_cast<si32>(std::min<int64_t>(total, 1000000000)), BonusSourceID());
 		add.toAdd.emplace_back(receiver->unitId(), std::vector<Bonus>{shield});
 		server->apply(add);
+
+		// battle log line: what was given and to whom (also helps to see whether the transfer happened)
+		BattleLogMessage message;
+		message.battleID = m->battle()->getBattle()->getBattleID();
+		MetaString text;
+		text.appendTextID("vcmi.lotsBattle.shieldTransfer");
+		caster->addNameReplacement(text);
+		text.replaceNumber(points);
+		receiver->addNameReplacement(text);
+		text.replaceNumber(total);
+		message.lines.push_back(text);
+		server->apply(message);
 		break;
 	}
 }

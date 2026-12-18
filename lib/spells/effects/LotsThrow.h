@@ -34,7 +34,10 @@ protected:
 
 private:
 	int bonus = 25; /// extra damage of the throw, %
-	const battle::Unit * landing(const Mechanics * m, const battle::Unit * ally, const battle::Unit * enemy, BattleHex & destination) const;
+	/// the enemy struck by the throw aimed at `aim` (an enemy, or a free hex next to one: the landing hex chosen like
+	/// an attack direction), its landing hex in `destination`; nullptr when the throw is not possible
+	const battle::Unit * landing(const Mechanics * m, const battle::Unit * ally, const BattleHex & aim, BattleHex & destination) const;
+	bool allyInReach(const Mechanics * m, const battle::Unit * caster, const battle::Unit * ally) const;
 };
 
 }

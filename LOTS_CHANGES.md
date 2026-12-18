@@ -257,3 +257,16 @@ Used by the LotS Seashell Pile of the Abyss.
 - `LOTS_SUNDER` (val): in `lotsAfterAttack` the target loses val Defense until the end of the battle, cumulative (one PRIMARY_SKILL bonus with the custom source `lotsSunder` (-15), replaced by the sum). Mace Soldiers (Dhuta, now tier 3): 2 / 4.
 - `LOTS_ROUND_SPELL_ALLIES` (spell subtype, val = level): at the start of every round (`BattleFlowProcessor::startNextRound`) the unit casts each such spell on every adjacent ally (Blue / White Dragons: Anti-Magic, Prayer, Haste).
 - `LOTS_ATTACK_SPELL_ENEMIES` (spell subtype, val = level): after its attack, the spells on every enemy next to it (White Dragon: Curse, Weakness, Slow). Both parsed as spell subtypes in `JsonBonus`, both with LotS animations (`LOTS_ANIMATION`).
+
+## Batch 2026-12-18: enemy spells, invisible units, bug fixes
+- AI: on the user's machine `combatEnemyAI` changed StupidAI -> BattleAI (StupidAI never casts spells).
+- `client/battle/BattleInterface.cpp` (`waitForAnimations`): staged animations that never got their event are run instead of dropped (units added by abilities stayed invisible).
+- Server: an empty `StacksInjured` after units are added by LotS abilities (clones, golem summons, corpse removal), as VCMI's Transmutation does, so the client fades them in.
+- Clones: Evil Sorceress clone lasts 5 turns, Mrzonka (move) clone lasts until damaged (CLONE marker bonus).
+- LOTS_SUMMON_WHEN_HIT: the summons appear on a free hex next to the golem.
+- LOTS_DESTROY_CORPSES: the destroyed corpse is removed from the battlefield.
+- `LotsThrow`: two-click throw also with a non-adjacent ally (whip walk-up); clicking a hex next to an enemy throws from that side.
+- LOTS_BURROW_EMERGE: each stunned unit gets an animation and its own log line.
+- LOTS_SWAMP_AROUND_MOVE: not in the tactics phase.
+- `LotsShieldTransfer`: battle log line with the points given (diagnosis of the Thetis transfer).
+- Mod: Blood Reaper 2-hex and retaliated; Ocean Worm retaliated; Colossus immune to its own lightning; Leprechauns +1 LUCK (Leprechaun min. luck 2); Divine Anubis marks by hand (free ability "Mark of Anubis").

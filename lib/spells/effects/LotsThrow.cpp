@@ -61,30 +61,68 @@ bool LotsThrow::applicable(Problem & problem, const Mechanics * m) const
 	return UnitEffect::applicable(problem, m);
 }
 
-// the hex where the thrown ally lands (next to the enemy), or nullptr if the throw is not possible
-const battle::Unit * LotsThrow::landing(const Mechanics * m, const battle::Unit * ally, const battle::Unit * enemy, BattleHex & destination) const
+// the ally must stand next to the caster, or (LOTS_WHIP_STRIKE) be reachable by the caster this turn
+bool LotsThrow::allyInReach(const Mechanics * m, const battle::Unit * caster, const battle::Unit * ally) const
+{
+	if(caster->getSurroundingHexes().contains(ally->getPosition()))
+		return true;
+	return caster->hasBonusOfType(BonusType::LOTS_WHIP_STRIKE, BonusSubtypeID(m->getSpellId()))
+		&& m->battle()->lotsApproachHex(caster, ally).isValid();
+}
+
+const battle::Unit * LotsThrow::landing(const Mechanics * m, const battle::Unit * ally, const BattleHex & aim, BattleHex & destination) const
 {
 	const battle::Unit * caster = m->battle()->battleGetUnitByID(m->caster->getCasterUnitId());
-	if(!caster || !ally || !enemy || !ally->alive() || !enemy->alive())
+	if(!caster || !ally || !ally->alive() || !aim.isValid())
 		return nullptr;
-	if(ally->unitId() == caster->unitId() || ally->unitSide() != caster->unitSide() || enemy->unitSide() == caster->unitSide())
+	if(ally->unitId() == caster->unitId() || ally->unitSide() != caster->unitSide())
 		return nullptr;
 	if(ally->doubleWide() || ally->hasBonusOfType(BonusType::SIEGE_WEAPON) || ally->isTurret())
 		return nullptr;
-	if(!caster->getSurroundingHexes().contains(ally->getPosition()))
-		return nullptr; // only a unit standing next to the caster
+	if(!allyInReach(m, caster, ally))
+		return nullptr;
 
-	if(enemy->getSurroundingHexes().contains(ally->getPosition()))
+	auto freeFor = [m, ally](const BattleHex & hex)
 	{
-		destination = ally->getPosition();
-		return ally;
-	}
-	for(const auto & hex : enemy->getSurroundingHexes())
+		const battle::Unit * there = m->battle()->battleGetUnitByPos(hex);
+		return hex.isValid() && hex.isAvailable() && (!there || there->unitId() == ally->unitId())
+			&& (there || m->battle()->getAccessibility().accessible(hex, ally));
+	};
+
+	const battle::Unit * enemy = m->battle()->battleGetUnitByPos(aim);
+	if(enemy && enemy->alive() && enemy->unitSide() != caster->unitSide())
 	{
-		if(hex.isValid() && hex.isAvailable() && !m->battle()->battleGetUnitByPos(hex) && m->battle()->getAccessibility().accessible(hex, ally))
+		// an enemy clicked: land on the free hex next to it nearest to the ally
+		if(enemy->getSurroundingHexes().contains(ally->getPosition()))
 		{
-			destination = hex;
-			return ally;
+			destination = ally->getPosition();
+			return enemy;
+		}
+		int best = std::numeric_limits<int>::max();
+		for(const auto & hex : enemy->getSurroundingHexes())
+		{
+			if(!freeFor(hex))
+				continue;
+			int distance = BattleHex::getDistance(hex, ally->getPosition());
+			if(distance < best)
+			{
+				best = distance;
+				destination = hex;
+			}
+		}
+		return best == std::numeric_limits<int>::max() ? nullptr : enemy;
+	}
+
+	// a free hex next to an enemy clicked: the ally lands there (the direction of the attack) and strikes that enemy
+	if(!freeFor(aim))
+		return nullptr;
+	for(const auto & hex : aim.getNeighbouringTiles())
+	{
+		const battle::Unit * near = m->battle()->battleGetUnitByPos(hex);
+		if(near && near->alive() && near->unitSide() != caster->unitSide())
+		{
+			destination = aim;
+			return near;
 		}
 	}
 	return nullptr;
@@ -102,17 +140,13 @@ bool LotsThrow::applicable(Problem & problem, const Mechanics * m, const EffectT
 		const battle::Unit * caster = m->battle()->battleGetUnitByID(m->caster->getCasterUnitId());
 		if(!caster || !ally->alive() || ally->unitId() == caster->unitId() || ally->unitSide() != caster->unitSide()
 			|| ally->doubleWide() || ally->hasBonusOfType(BonusType::SIEGE_WEAPON) || ally->isTurret()
-			|| (!caster->getSurroundingHexes().contains(ally->getPosition())
-				// LotS: with LOTS_WHIP_STRIKE the Volot first walks up to the ally (it must reach it this turn)
-				&& !(caster->hasBonusOfType(BonusType::LOTS_WHIP_STRIKE, BonusSubtypeID(m->getSpellId()))
-					&& m->battle()->lotsApproachHex(caster, ally).isValid())))
+			|| !allyInReach(m, caster, ally))
 			return m->adaptProblem(ESpellCastProblem::WRONG_SPELL_TARGET, problem);
 		return true;
 	}
 
-	const battle::Unit * enemy = m->battle()->battleGetUnitByPos(target[1].hexValue);
 	BattleHex destination;
-	if(!landing(m, target[0].unitValue, enemy, destination))
+	if(!landing(m, ally, target[1].hexValue, destination))
 		return m->adaptProblem(ESpellCastProblem::WRONG_SPELL_TARGET, problem);
 	return true;
 }
@@ -123,9 +157,9 @@ void LotsThrow::apply(ServerCallback * server, const Mechanics * m, const Effect
 		return;
 	const battle::Unit * caster = m->battle()->battleGetUnitByID(m->caster->getCasterUnitId());
 	const battle::Unit * ally = target[0].unitValue;
-	const battle::Unit * enemy = m->battle()->battleGetUnitByPos(target[1].hexValue);
 	BattleHex destination;
-	if(!caster || !landing(m, ally, enemy, destination))
+	const battle::Unit * enemy = caster ? landing(m, ally, target[1].hexValue, destination) : nullptr;
+	if(!enemy)
 		return;
 
 	const auto battleID = m->battle()->getBattle()->getBattleID();

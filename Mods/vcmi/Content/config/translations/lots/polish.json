@@ -187,5 +187,7 @@
 	"core.bonus.LOTS_SUNDER.description": "{Miażdżenie pancerza}\nKażdy atak trwale obniża obronę celu o ${val} do końca bitwy.",
 	"core.bonus.LOTS_ROUND_SPELL_ALLIES.description": "{Boska energia}\nNa początku każdej rundy rzuca ${subtype.spell} na sąsiadujących sojuszników.",
 	"core.bonus.LOTS_ATTACK_SPELL_ENEMIES.description": "{Skażona energia}\nPo ataku rzuca ${subtype.spell} na sąsiadujących wrogów.",
-	"vcmi.lotsBattle.sunder": "Obrona %s zostaje osłabiona."
+	"vcmi.lotsBattle.sunder": "Obrona %s zostaje osłabiona.",
+	"vcmi.lotsBattle.emergeStunned": "%s zostaje ogłuszony i nie odda ciosu w tej turze.",
+	"vcmi.lotsBattle.shieldTransfer": "%s przekazuje %d pkt tarczy: %s ma teraz %d pkt tarczy."
 }

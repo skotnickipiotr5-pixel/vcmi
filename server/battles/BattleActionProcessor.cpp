@@ -977,7 +977,7 @@ bool BattleActionProcessor::makeBattleActionImpl(const CBattleInfoCallback & bat
 	if(result && stack && stack->alive() && ba.actionType == EActionType::WALK && stack->hasBonusOfType(BonusType::LOTS_SHOOT_ON_MOVE))
 		lotsShootOnMove(battle, stack);
 	if(result && stack && stack->alive() && (ba.actionType == EActionType::WALK || ba.actionType == EActionType::WALK_AND_ATTACK)
-		&& stack->hasBonusOfType(BonusType::LOTS_SWAMP_AROUND_MOVE))
+		&& stack->hasBonusOfType(BonusType::LOTS_SWAMP_AROUND_MOVE) && !battle.battleTacticDist()) // not in the tactics phase
 		lotsCastAround(battle, stack, stack, stack->getBonus(Selector::type()(BonusType::LOTS_SWAMP_AROUND_MOVE))->subtype.as<SpellID>(), -1);
 
 	// LotS: LOTS_STONE_SKIN - the stored damage is taken when the unit acts (val% of it when it defends)
@@ -2117,6 +2117,7 @@ void BattleActionProcessor::lotsBurrowEmerge(const CBattleInfoCallback & battle,
 	{
 		SetStackEffect sse;
 		sse.battleID = battle.getBattle()->getBattleID();
+		std::vector<const CStack *> stunned;
 		for(const auto & v : victims)
 		{
 			if(!v.first->alive() || gameHandler->getRandomGenerator().nextInt(1, 100) > stunChance)
@@ -2124,11 +2125,17 @@ void BattleActionProcessor::lotsBurrowEmerge(const CBattleInfoCallback & battle,
 			Bonus stun(BonusDuration::N_TURNS, BonusType::NO_RETALIATION, BonusSource::OTHER, 0, BonusSourceID());
 			stun.turnsRemain = 1;
 			sse.toAdd.emplace_back(v.first->unitId(), std::vector<Bonus>{stun});
+			stunned.push_back(v.first);
 		}
 		if(!sse.toAdd.empty())
 		{
 			gameHandler->sendAndApply(sse);
-			lotsLog(battle, stack, "vcmi.lotsBattle.emergeStun");
+			// shown on each stunned unit (the effect itself, no retaliation, has no icon of its own)
+			for(const auto * unit : stunned)
+			{
+				lotsAnimation(battle, unit, BonusType::LOTS_BURROW_EMERGE, BattleHex());
+				lotsLog(battle, unit, "vcmi.lotsBattle.emergeStunned");
+			}
 		}
 	}
 }
@@ -2592,6 +2599,15 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		sse.toAdd.emplace_back(target->unitId(), std::vector<Bonus>{destroyed});
 		gameHandler->sendAndApply(sse);
 		lotsLog(battle, target, "vcmi.lotsBattle.corpseDestroyed");
+
+		// the corpse disappears from the battlefield (as after Transmutation; the losses still count)
+		BattleUnitsChanged removeCorpse;
+		removeCorpse.battleID = battleID;
+		removeCorpse.changedStacks.emplace_back(target->unitId(), UnitChanges::EOperation::REMOVE);
+		gameHandler->sendAndApply(removeCorpse);
+		StacksInjured fakeEvent; // forces the client to play the pending animations
+		fakeEvent.battleID = battleID;
+		gameHandler->sendAndApply(fakeEvent);
 	}
 
 	// LotS: LOTS_SUMMON_WHEN_HIT (Bone / Ghost Golems) - the hit unit summons undead next to itself
@@ -2607,7 +2623,25 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 			const auto & chosen = valid[gameHandler->getRandomGenerator().nextInt(0, static_cast<int>(valid.size()) - 1)];
 			CreatureID summonType = chosen->subtype.as<CreatureID>();
 			int32_t amount = std::max(1, target->getCount() * chosen->val / 100);
-			BattleHex hex = battle.getAvailableHex(summonType, target->unitSide(), target->getPosition().toInt());
+			// on a free hex next to the hit unit, else the nearest free one
+			BattleHex hex;
+			const bool wide = summonType.toCreature()->isDoubleWide();
+			for(const auto & near : target->getSurroundingHexes())
+			{
+				bool free = near.isAvailable();
+				for(const auto & part : battle::Unit::getHexes(near, wide, target->unitSide()))
+					if(!part.isAvailable() || battle.battleGetUnitByPos(part, true) || !battle.battleGetAllObstaclesOnPos(part, true).empty())
+						free = false;
+				if(free)
+				{
+					hex = near;
+					break;
+				}
+			}
+			if(!hex.isValid())
+				hex = battle.getAvailableHex(summonType, target->unitSide(), target->getPosition().toInt());
+			if(hex.isValid() && battle.battleGetUnitByPos(hex, true))
+				hex = BattleHex();
 			if(hex.isValid())
 			{
 				battle::UnitInfo info;
@@ -2622,6 +2656,11 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 				add.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
 				info.save(add.changedStacks.back().data);
 				gameHandler->sendAndApply(add);
+{
+	StacksInjured lotsFakeEvent; // forces the client to show the new unit (as after Transmutation)
+	lotsFakeEvent.battleID = battle.getBattle()->getBattleID();
+	gameHandler->sendAndApply(lotsFakeEvent);
+}
 				lotsAnimation(battle, target, BonusType::LOTS_SUMMON_WHEN_HIT, BattleHex());
 				lotsLog(battle, target, "vcmi.lotsBattle.summonWhenHit");
 			}
@@ -2947,6 +2986,14 @@ void BattleActionProcessor::lotsHitClone(const CBattleInfoCallback & battle, con
 		flags.changedStacks.emplace_back(cloneState->unitId(), UnitChanges::EOperation::RESET_STATE);
 		cloneState->save(flags.changedStacks.back().data);
 		gameHandler->sendAndApply(flags);
+
+		// LotS: the clone of the Evil Sorceress stays 5 rounds (a clone without the marker vanishes after one)
+		SetStackEffect lifetime;
+		lifetime.battleID = battleID;
+		Bonus marker(BonusDuration::N_TURNS, BonusType::NONE, BonusSource::SPELL_EFFECT, 0, BonusSourceID(SpellID(SpellID::CLONE)));
+		marker.turnsRemain = 5;
+		lifetime.toAdd.emplace_back(cloneState->unitId(), std::vector<Bonus>{marker});
+		gameHandler->sendAndApply(lifetime);
 	}
 
 	BattleLogMessage message;
@@ -2956,6 +3003,10 @@ void BattleActionProcessor::lotsHitClone(const CBattleInfoCallback & battle, con
 	stack->addNameReplacement(text);
 	message.lines.push_back(text);
 	gameHandler->sendAndApply(message);
+
+	StacksInjured fakeEvent; // forces the client to show the clone (as after Transmutation)
+	fakeEvent.battleID = battleID;
+	gameHandler->sendAndApply(fakeEvent);
 }
 
 void BattleActionProcessor::lotsMoveClone(const CBattleInfoCallback & battle, const CStack * stack, BattleHex startHex)
@@ -3002,7 +3053,19 @@ void BattleActionProcessor::lotsMoveClone(const CBattleInfoCallback & battle, co
 		flags.changedStacks.emplace_back(cloneState->unitId(), UnitChanges::EOperation::RESET_STATE);
 		cloneState->save(flags.changedStacks.back().data);
 		gameHandler->sendAndApply(flags);
+
+		// LotS: the clone of the Apparitions stays until it takes damage (clones die from any damage)
+		SetStackEffect lifetime;
+		lifetime.battleID = battleID;
+		Bonus marker(BonusDuration::ONE_BATTLE, BonusType::NONE, BonusSource::SPELL_EFFECT, 0, BonusSourceID(SpellID(SpellID::CLONE)));
+		lifetime.toAdd.emplace_back(cloneState->unitId(), std::vector<Bonus>{marker});
+		gameHandler->sendAndApply(lifetime);
 	}
+{
+	StacksInjured lotsFakeEvent; // forces the client to show the new unit (as after Transmutation)
+	lotsFakeEvent.battleID = battle.getBattle()->getBattleID();
+	gameHandler->sendAndApply(lotsFakeEvent);
+}
 	lotsLog(battle, stack, "vcmi.lotsBattle.moveClone");
 }
 

@@ -839,13 +839,13 @@ void BattleInterface::waitForAnimations()
 		ongoingAnimationsState.waitWhileBusy();
 	}
 
-	assert(!hasAnimations());
-	assert(awaitingEvents.empty());
-
+	// LotS: units added outside an attack or a spell (LotS clones, summons) stage their fade-in for a HIT event that
+	// never comes; run such leftover events now instead of dropping them, otherwise the units stay invisible
 	if (!awaitingEvents.empty())
 	{
-		logGlobal->error("Wait for animations finished but we still have awaiting events!");
-		awaitingEvents.clear();
+		logGlobal->debug("Wait for animations finished with awaiting events, running them now");
+		while(!awaitingEvents.empty())
+			executeStagedAnimations();
 	}
 }
 
