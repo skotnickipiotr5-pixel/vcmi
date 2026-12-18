@@ -112,7 +112,7 @@ bool Damage::lotsSchoolHeal(ServerCallback * server, const Mechanics * m, const 
 	if(amount <= 0)
 		return true;
 	auto state = unit->acquire();
-	HealInfo healed = state->heal(amount, EHealLevel::RESURRECT, EHealPower::PERMANENT);
+	auto healed = state->heal(amount, EHealLevel::RESURRECT, EHealPower::PERMANENT);
 	if(healed.healedHealthPoints > 0)
 	{
 		BattleUnitsChanged pack;
