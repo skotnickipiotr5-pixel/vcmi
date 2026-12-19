@@ -20,6 +20,10 @@ class CSelector;
 struct BattleAttackInfo;
 struct DamageRange;
 struct DamageEstimation;
+namespace battle
+{
+class Unit;
+}
 
 class DLL_LINKAGE DamageCalculator
 {
