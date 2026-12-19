@@ -192,5 +192,20 @@
 	"vcmi.lotsBattle.shieldTransfer": "%s gives %d shield points: %s now has %d shield points.",
 	"vcmi.lotsBattle.schoolHeal": "%s absorbs the fire: regains %d health (%d resurrected).",
 	"core.bonus.LOTS_SPELL_SCHOOL_HEAL.description": "{Fire Absorption}\nFire spells don't hurt this unit; they heal it and resurrect the fallen by the damage they would deal (not over the starting count).",
-	"core.bonus.LOTS_PLANT.description": "{Plant}\nTakes +50% damage from fire spells and -50% from water spells."
+	"core.bonus.LOTS_PLANT.description": "{Plant}\nTakes +50% damage from fire spells and -50% from water spells.",
+	"core.bonus.LOTS_BACKSTAB.description": "{Backstab}\nA melee attack in the target's back (the side it does not face) deals ${val}% more damage.",
+	"core.bonus.LOTS_GIANT_SLAYER.description": "{Giant Slayer}\nDeals ${val}% more damage to 2-hex units.",
+	"core.bonus.LOTS_HUNT_MOVED.description": "{Hunt}\nDeals ${val}% more damage to units that moved to another hex this round.",
+	"core.bonus.LOTS_HORNED_IMPETUS.description": "{Horned Impetus}\nAfter moving at least 3 hexes before attacking: ${val}% more damage and ignores ${val}% of the target's Defense.",
+	"core.bonus.LOTS_LONE_PREDATOR.description": "{Lone Predator}\n+${val} Attack while no ally stands next to it.",
+	"core.bonus.LOTS_AVENGER.description": "{Avenger}\nDeals ${val}% more damage to units that attacked one of its allies in this battle.",
+	"core.bonus.LOTS_SPEED_WHEN_SHOT.description": "{Burst}\nAfter damage from a shooter: +${val} Speed for the next round.",
+	"core.bonus.LOTS_RAGE_WHEN_ATTACKED.description": "{Fury}\nThe first time it is attacked in a battle: +${val} Speed until the battle ends.",
+	"core.bonus.LOTS_RANDOM_MODULE.description": "{Battle Modules}\nAt the start of every round a random module: assault (Attack), protection (Defense) or mobility (Speed).",
+	"core.bonus.LOTS_KNOCKBACK.description": "{Knockback}\n${val}% chance that its shot pushes the target 1 hex back (if the hex is free).",
+	"core.bonus.LOTS_STEAL_SPEED.description": "{Speed Theft}\nIts melee attack takes ${val} Speed from the target until the battle ends and gives it to itself.",
+	"vcmi.lotsBattle.knockback": "%s is knocked back.",
+	"vcmi.lotsBattle.moduleAssault": "%s: assault module (+Attack this round).",
+	"vcmi.lotsBattle.moduleProtection": "%s: protection module (+Defense this round).",
+	"vcmi.lotsBattle.moduleMobility": "%s: mobility module (+Speed this round)."
 }

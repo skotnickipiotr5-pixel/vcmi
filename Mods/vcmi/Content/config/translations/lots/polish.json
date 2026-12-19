@@ -192,5 +192,20 @@
 	"vcmi.lotsBattle.shieldTransfer": "%s przekazuje %d pkt tarczy: %s ma teraz %d pkt tarczy.",
 	"vcmi.lotsBattle.schoolHeal": "%s pochłania ogień: odzyskuje %d pkt życia (wskrzeszono %d).",
 	"core.bonus.LOTS_SPELL_SCHOOL_HEAL.description": "{Pochłanianie ognia}\nZaklęcia ognia nie ranią tej jednostki, lecz leczą ją i wskrzeszają poległych o tyle punktów życia, ile zadałyby obrażeń (nie ponad początkową liczebność).",
-	"core.bonus.LOTS_PLANT.description": "{Jednostka roślinna}\nOtrzymuje +50% obrażeń od zaklęć ognia i -50% od zaklęć wody."
+	"core.bonus.LOTS_PLANT.description": "{Jednostka roślinna}\nOtrzymuje +50% obrażeń od zaklęć ognia i -50% od zaklęć wody.",
+	"core.bonus.LOTS_BACKSTAB.description": "{Cios w plecy}\nAtak wręcz w plecy celu (od strony, w którą nie jest zwrócony) zadaje ${val}% więcej obrażeń.",
+	"core.bonus.LOTS_GIANT_SLAYER.description": "{Zabójca olbrzymów}\nZadaje ${val}% więcej obrażeń jednostkom zajmującym 2 pola.",
+	"core.bonus.LOTS_HUNT_MOVED.description": "{Łowy}\nZadaje ${val}% więcej obrażeń jednostkom, które w tej rundzie przeszły na inne pole.",
+	"core.bonus.LOTS_HORNED_IMPETUS.description": "{Rogaty impet}\nJeśli przed atakiem przejdzie co najmniej 3 pola, zadaje ${val}% więcej obrażeń i ignoruje ${val}% obrony celu.",
+	"core.bonus.LOTS_LONE_PREDATOR.description": "{Samotny drapieżnik}\n+${val} do ataku, gdy obok nie stoi żaden sojusznik.",
+	"core.bonus.LOTS_AVENGER.description": "{Mściciel}\nZadaje ${val}% więcej obrażeń jednostkom, które w tej bitwie zaatakowały któregoś z jego sojuszników.",
+	"core.bonus.LOTS_SPEED_WHEN_SHOT.description": "{Zryw}\nPo otrzymaniu obrażeń od strzelca: +${val} do szybkości na następną rundę.",
+	"core.bonus.LOTS_RAGE_WHEN_ATTACKED.description": "{Wściekłość}\nGdy zostanie zaatakowany pierwszy raz w bitwie: +${val} do szybkości do końca bitwy.",
+	"core.bonus.LOTS_RANDOM_MODULE.description": "{Moduły bojowe}\nNa początku każdej rundy losuje moduł: szturmowy (atak), ochronny (obrona) lub mobilności (szybkość).",
+	"core.bonus.LOTS_KNOCKBACK.description": "{Odrzut}\n${val}% szans, że strzał odrzuci cel o 1 pole do tyłu (jeśli pole jest wolne).",
+	"core.bonus.LOTS_STEAL_SPEED.description": "{Kradzież szybkości}\nAtak wręcz zabiera celowi ${val} szybkości do końca bitwy i dodaje je atakującemu.",
+	"vcmi.lotsBattle.knockback": "%s zostaje odrzucony do tyłu.",
+	"vcmi.lotsBattle.moduleAssault": "%s: moduł szturmowy (+atak w tej rundzie).",
+	"vcmi.lotsBattle.moduleProtection": "%s: moduł ochronny (+obrona w tej rundzie).",
+	"vcmi.lotsBattle.moduleMobility": "%s: moduł mobilności (+szybkość w tej rundzie)."
 }

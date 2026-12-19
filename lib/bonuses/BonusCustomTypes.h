@@ -30,6 +30,9 @@ public:
 	static const BonusCustomSource lotsStone; // -13, LotS: stone skin
 	static const BonusCustomSource lotsGuard; // -14, LotS: guard stance
 	static const BonusCustomSource lotsSunder; // -15, LotS: Defense lowered by LOTS_SUNDER
+	static const BonusCustomSource lotsBurst; // -16, LotS: Speed of LOTS_SPEED_WHEN_SHOT
+	static const BonusCustomSource lotsModule; // -17, LotS: the module of LOTS_RANDOM_MODULE
+	static const BonusCustomSource lotsSpeedTheft; // -18, LotS: Speed taken or gained by LOTS_STEAL_SPEED
 };
 
 class DLL_LINKAGE BonusCustomSubtype : public StaticIdentifier<BonusCustomSubtype>

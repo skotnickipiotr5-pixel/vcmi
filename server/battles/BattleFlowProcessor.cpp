@@ -311,6 +311,32 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 			stackEnchantedTrigger(battle, stack);
 	}
 
+	// LotS: LOTS_RANDOM_MODULE (Dalek) - every round a random module for this round: +3*val Attack, +3*val Defense
+	// or +2*val Speed
+	for(const auto * stack : battle.battleGetAllStacks(false))
+	{
+		if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_RANDOM_MODULE))
+			continue;
+		const int mult = std::max(1, stack->valOfBonuses(BonusType::LOTS_RANDOM_MODULE));
+		const int roll = gameHandler->getRandomGenerator().nextInt(0, 2);
+		Bonus module = roll == 2
+			? Bonus(BonusDuration::N_TURNS, BonusType::STACKS_SPEED, BonusSource::OTHER, 2 * mult, BonusSourceID(BonusCustomSource::lotsModule))
+			: Bonus(BonusDuration::N_TURNS, BonusType::PRIMARY_SKILL, BonusSource::OTHER, 3 * mult, BonusSourceID(BonusCustomSource::lotsModule),
+				BonusSubtypeID(roll == 0 ? PrimarySkill::ATTACK : PrimarySkill::DEFENSE));
+		module.turnsRemain = 1;
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{module});
+		gameHandler->sendAndApply(sse);
+		BattleLogMessage blm;
+		blm.battleID = battle.getBattle()->getBattleID();
+		MetaString text;
+		text.appendTextID(roll == 0 ? "vcmi.lotsBattle.moduleAssault" : roll == 1 ? "vcmi.lotsBattle.moduleProtection" : "vcmi.lotsBattle.moduleMobility");
+		stack->addNameReplacement(text);
+		blm.lines.push_back(text);
+		gameHandler->sendAndApply(blm);
+	}
+
 	// LotS: LOTS_ROUND_SPELL_ALLIES (Blue / White Dragons, "divine energy") - every round the unit casts its spells
 	// on the adjacent allied units
 	for(const auto * stack : battle.battleGetAllStacks(false))

@@ -280,3 +280,10 @@ Used by the LotS Seashell Pile of the Abyss.
 - Mod: ability spells get icons (frames of the original SpellInt by a similar spell); Spectral Golem 2-hex.
 - LOTS_MOVE_CLONE: no clone in the tactics phase.
 - ENCHANTED also triggers in the first round (an effect cast at the battle start with 1 turn has expired by then): Preserve wolves' Pack from round 1.
+
+## Batch 2026-12-19: new abilities (engine)
+- LOTS_BACKSTAB (DamageCalculator, as VULNERABLE_FROM_BACK sees "from back"): Grove Scout / Assassin +50%.
+- LOTS_GIANT_SLAYER (vs 2-hex), LOTS_HUNT_MOVED (vs units with LOTS_MOVED_THIS_ROUND, given after a move that changed the hex), LOTS_HORNED_IMPETUS (charge >= 3 hexes: +val% damage and ignores val% Defense), LOTS_AVENGER (vs units with LOTS_ATTACKED_SIDE of the attacker's side), LOTS_LONE_PREDATOR (+val Attack without adjacent allies): `DamageCalculator`.
+- `lotsAfterAttackMore` (after melee and shots): LOTS_ATTACKED_SIDE marks, LOTS_SPEED_WHEN_SHOT (+Speed 2 turns, custom source lotsBurst), LOTS_RAGE_WHEN_ATTACKED (+Speed for the battle, once), LOTS_STEAL_SPEED (melee, -val/+val Speed for the battle, custom source lotsSpeedTheft), LOTS_KNOCKBACK (shot, val% chance, 1-hex target teleported to the free neighbour farthest from the shooter).
+- LOTS_RANDOM_MODULE (BattleFlowProcessor::startNextRound): every round +3*val Attack, +3*val Defense or +2*val Speed for the round (custom source lotsModule), with a battle log line.
+- Mod: Grand Elf knockback 10%; Orc Berserker giant slayer 100% + fury 2; Assault Griffin avenger 20% + burst 2 (retaliated); Black Gorgon impetus 20 (no jousting); ToA2 Fire Hound hunt 50%; Frost / Deadly Spawn steal 2 Speed; White Tiger lone predator 3; Daleks random module (x1 / x2, no life drain); Giant Crab binds the attacked unit (spell Bind).

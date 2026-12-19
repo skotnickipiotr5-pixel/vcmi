@@ -308,6 +308,20 @@ class JsonNode;
 	BONUS_NAME(LOTS_SPELL_MIN_COUNT) /* LotS: the unit can cast the spell (subtype) only when its stack has at least val creatures */ \
 	BONUS_NAME(LOTS_SPELL_SCHOOL_HEAL) /* LotS: damage spells of the school (subtype) heal and resurrect the unit by the damage instead (Shiny Salamander) */ \
 	BONUS_NAME(LOTS_ATTACK_ANIMATION) /* LotS, internal: value of a LOTS_ANIMATION trigger, the unit plays its melee attack at the unit additionalInfo-1 */ \
+	BONUS_NAME(LOTS_BACKSTAB) /* LotS: melee attacks in the target's back (the side it does not face) deal val% more damage */ \
+	BONUS_NAME(LOTS_GIANT_SLAYER) /* LotS: melee and ranged attacks on 2-hex units deal val% more damage */ \
+	BONUS_NAME(LOTS_HUNT_MOVED) /* LotS: attacks on units that moved to another hex this round deal val% more damage */ \
+	BONUS_NAME(LOTS_MOVED_THIS_ROUND) /* LotS: internal: the unit moved to another hex this round */ \
+	BONUS_NAME(LOTS_HORNED_IMPETUS) /* LotS: after moving at least 3 hexes before a melee attack: val% more damage and ignores val% of the target's Defense */ \
+	BONUS_NAME(LOTS_LONE_PREDATOR) /* LotS: +val Attack while no allied unit stands next to it */ \
+	BONUS_NAME(LOTS_AVENGER) /* LotS: val% more damage to units that attacked one of its allies in this battle */ \
+	BONUS_NAME(LOTS_ATTACKED_SIDE) /* LotS: internal: the unit attacked a unit of side val in this battle */ \
+	BONUS_NAME(LOTS_SPEED_WHEN_SHOT) /* LotS: after taking damage from a shooter: +val Speed for the next round */ \
+	BONUS_NAME(LOTS_RAGE_WHEN_ATTACKED) /* LotS: the first time it is attacked in a battle: +val Speed until the battle ends */ \
+	BONUS_NAME(LOTS_RAGE_USED) /* LotS: internal: LOTS_RAGE_WHEN_ATTACKED was used */ \
+	BONUS_NAME(LOTS_RANDOM_MODULE) /* LotS: each round a random module: +3*val Attack, +3*val Defense or +2*val Speed */ \
+	BONUS_NAME(LOTS_KNOCKBACK) /* LotS: val% chance that its shot pushes the target 1 hex back (if the hex is free) */ \
+	BONUS_NAME(LOTS_STEAL_SPEED) /* LotS: its melee attack takes val Speed from the target (until the end of the battle) and gives it to itself */ \
 	BONUS_NAME(LOTS_PLANT) /* LotS: plant unit, only a marker with its description; the +50% fire / -50% water spell damage are separate hidden SPELL_DAMAGE_REDUCTION bonuses */ \
 
 	/* end of list */

@@ -55,6 +55,9 @@ class DLL_LINKAGE DamageCalculator
 	double getAttackRevengeFactor() const;
 	double getAttackFromBackFactor() const;
 	double getAttackLotsBerserkFactor() const;
+	double getAttackLotsBackstabFactor() const;
+	double getAttackLotsHuntersFactor() const;
+	int getActorAttackLotsLone() const;
 
 	double getDefenseSkillFactor() const;
 	double getDefenseArmorerFactor() const;

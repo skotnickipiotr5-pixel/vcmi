@@ -52,6 +52,9 @@ const BonusCustomSource BonusCustomSource::lotsStore(-12);
 const BonusCustomSource BonusCustomSource::lotsStone(-13);
 const BonusCustomSource BonusCustomSource::lotsGuard(-14);
 const BonusCustomSource BonusCustomSource::lotsSunder(-15);
+const BonusCustomSource BonusCustomSource::lotsBurst(-16);
+const BonusCustomSource BonusCustomSource::lotsModule(-17);
+const BonusCustomSource BonusCustomSource::lotsSpeedTheft(-18);
 
 BonusCustomSubtype BonusCustomSubtype::spellLevel(int level)
 {

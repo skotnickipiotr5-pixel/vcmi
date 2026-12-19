@@ -137,7 +137,19 @@ int DamageCalculator::getActorAttackBase() const
 
 int DamageCalculator::getActorAttackEffective() const
 {
-	return getActorAttackBase() + getActorAttackSlayer() + getActorAttackIgnored();
+	return getActorAttackBase() + getActorAttackSlayer() + getActorAttackIgnored() + getActorAttackLotsLone();
+}
+
+// LotS: LOTS_LONE_PREDATOR - more Attack while no allied unit stands next to it
+int DamageCalculator::getActorAttackLotsLone() const
+{
+	int value = info.attacker->valOfBonuses(BonusType::LOTS_LONE_PREDATOR);
+	if(value == 0)
+		return 0;
+	for(const auto * unit : callback.battleAdjacentUnits(info.attacker))
+		if(unit->alive() && unit->unitSide() == info.attacker->unitSide() && unit->unitId() != info.attacker->unitId())
+			return 0;
+	return value;
 }
 
 int DamageCalculator::getActorAttackIgnored() const
@@ -198,6 +210,9 @@ int DamageCalculator::getTargetDefenseEffective() const
 int DamageCalculator::getTargetDefenseIgnored() const
 {
 	double multDefenceReduction = battleBonusValue(info.attacker, Selector::type()(BonusType::ENEMY_DEFENCE_REDUCTION)) / 100.0;
+	// LotS: LOTS_HORNED_IMPETUS also ignores that much of the Defense after moving at least 3 hexes
+	if(!info.shooting && info.chargeDistance >= 3)
+		multDefenceReduction += info.attacker->valOfBonuses(BonusType::LOTS_HORNED_IMPETUS) / 100.0;
 
 	if(multDefenceReduction > 0)
 	{
@@ -485,6 +500,44 @@ double DamageCalculator::getAttackLotsBerserkFactor() const
 	return 0.0;
 }
 
+// LotS: LOTS_BACKSTAB - a melee attack in the target's back (as VULNERABLE_FROM_BACK sees it) deals val% more
+double DamageCalculator::getAttackLotsBackstabFactor() const
+{
+	int value = info.attacker->valOfBonuses(BonusType::LOTS_BACKSTAB);
+	if(value != 0 && !info.shooting && callback.isToReverse(info.attacker, info.defender, info.attackerPos, info.defenderPos))
+		return value / 100.0;
+	return 0.0;
+}
+
+// LotS: other damage bonuses of single units (see LOTS_CHANGES.md)
+double DamageCalculator::getAttackLotsHuntersFactor() const
+{
+	double factor = 0.0;
+	// LOTS_GIANT_SLAYER: against 2-hex units
+	if(info.defender->doubleWide())
+		factor += info.attacker->valOfBonuses(BonusType::LOTS_GIANT_SLAYER) / 100.0;
+	// LOTS_HUNT_MOVED: against units that moved to another hex this round
+	if(info.defender->hasBonusOfType(BonusType::LOTS_MOVED_THIS_ROUND))
+		factor += info.attacker->valOfBonuses(BonusType::LOTS_HUNT_MOVED) / 100.0;
+	// LOTS_HORNED_IMPETUS: a melee attack after moving at least 3 hexes
+	if(!info.shooting && info.chargeDistance >= 3)
+		factor += info.attacker->valOfBonuses(BonusType::LOTS_HORNED_IMPETUS) / 100.0;
+	// LOTS_AVENGER: against units that attacked one of its allies in this battle
+	int avenger = info.attacker->valOfBonuses(BonusType::LOTS_AVENGER);
+	if(avenger)
+	{
+		for(const auto & mark : *info.defender->getBonusesOfType(BonusType::LOTS_ATTACKED_SIDE))
+		{
+			if(mark->val == static_cast<int>(info.attacker->unitSide()))
+			{
+				factor += avenger / 100.0;
+				break;
+			}
+		}
+	}
+	return factor;
+}
+
 std::vector<double> DamageCalculator::getAttackFactors() const
 {
 	return {
@@ -499,7 +552,9 @@ std::vector<double> DamageCalculator::getAttackFactors() const
 		getAttackHateCreatureFactor(),
 		getAttackHateTraitFactor(),
 		getAttackRevengeFactor(),
-		getAttackLotsBerserkFactor()
+		getAttackLotsBerserkFactor(),
+		getAttackLotsBackstabFactor(),
+		getAttackLotsHuntersFactor()
 	};
 }
 

@@ -492,6 +492,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 	lotsTrample(battle, stack, destinationStack, lotsPath);
 	lotsMeleeAfterAttack(battle, stack, destinationStack, lotsDefenderHealthBefore);
 	lotsAfterAttack(battle, stack, destinationStack, defenderInitialQuantity);
+	lotsAfterAttackMore(battle, stack, destinationStack, false);
 	lotsBombard(battle, stack, destinationStack, false);
 	lotsChasten(battle, stack, destinationStack);
 	lotsSwampOnHit(battle, stack, destinationStack);
@@ -613,6 +614,7 @@ bool BattleActionProcessor::doShootAction(const CBattleInfoCallback & battle, co
 	removeBonuses(battle, destinationStack, defenderBonusesToRemove);
 
 	lotsAfterAttack(battle, stack, destinationStack, lotsDefenderCount);
+	lotsAfterAttackMore(battle, stack, destinationStack, true);
 	lotsBombard(battle, stack, destinationStack, true);
 	lotsDispelOnShot(battle, stack, destinationStack);
 	lotsJoinAdjacentShot(battle, stack, destinationStack);
@@ -949,6 +951,18 @@ bool BattleActionProcessor::makeBattleActionImpl(const CBattleInfoCallback & bat
 
 	const BattleHex lotsStartHex = stack ? stack->getPosition() : BattleHex::INVALID;
 	bool result = dispatchBattleAction(battle, ba);
+
+	// LotS: LOTS_MOVED_THIS_ROUND - the unit moved to another hex this round (for LOTS_HUNT_MOVED)
+	if(result && stack && stack->alive() && lotsStartHex.isValid() && stack->getPosition() != lotsStartHex
+		&& !stack->hasBonusOfType(BonusType::LOTS_MOVED_THIS_ROUND))
+	{
+		Bonus moved(BonusDuration::N_TURNS, BonusType::LOTS_MOVED_THIS_ROUND, BonusSource::OTHER, 0, BonusSourceID());
+		moved.turnsRemain = 1;
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{moved});
+		gameHandler->sendAndApply(sse);
+	}
 
 	// LotS: LOTS_MOVE_CLONE - a clone stays on the hex the unit left
 	if(result && stack && (ba.actionType == EActionType::WALK || ba.actionType == EActionType::WALK_AND_ATTACK)
@@ -2261,6 +2275,95 @@ void BattleActionProcessor::lotsTrample(const CBattleInfoCallback & battle, cons
 }
 
 // LotS: abilities that work after the whole attack sequence of an attacker
+// LotS: abilities after any attack of the batch of 19.12 (LOTS_CHANGES.md)
+void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, bool ranged)
+{
+	if(!stack || !target)
+		return;
+	const auto battleID = battle.getBattle()->getBattleID();
+	auto give = [&](const CStack * unit, const Bonus & bonus)
+	{
+		SetStackEffect sse;
+		sse.battleID = battleID;
+		sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{bonus});
+		gameHandler->sendAndApply(sse);
+	};
+
+	// LOTS_ATTACKED_SIDE: who attacked a unit of which side (for LOTS_AVENGER)
+	if(stack->alive())
+	{
+		const int side = static_cast<int>(target->unitSide());
+		bool marked = false;
+		for(const auto & mark : *stack->getBonusesOfType(BonusType::LOTS_ATTACKED_SIDE))
+			marked = marked || mark->val == side;
+		if(!marked)
+			give(stack, Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_ATTACKED_SIDE, BonusSource::OTHER, side, BonusSourceID()));
+	}
+
+	// LOTS_SPEED_WHEN_SHOT: hit by a shooter - more Speed for the next round (not stacking)
+	if(ranged && target->alive() && target->hasBonusOfType(BonusType::LOTS_SPEED_WHEN_SHOT)
+		&& !target->hasBonusFrom(BonusSource::OTHER, BonusSourceID(BonusCustomSource::lotsBurst)))
+	{
+		Bonus burst(BonusDuration::N_TURNS, BonusType::STACKS_SPEED, BonusSource::OTHER,
+			target->valOfBonuses(BonusType::LOTS_SPEED_WHEN_SHOT), BonusSourceID(BonusCustomSource::lotsBurst));
+		burst.turnsRemain = 2; // the rest of this round and the next one
+		give(target, burst);
+	}
+
+	// LOTS_RAGE_WHEN_ATTACKED: the first time it is attacked - more Speed until the battle ends
+	if(target->alive() && target->hasBonusOfType(BonusType::LOTS_RAGE_WHEN_ATTACKED) && !target->hasBonusOfType(BonusType::LOTS_RAGE_USED))
+	{
+		give(target, Bonus(BonusDuration::ONE_BATTLE, BonusType::STACKS_SPEED, BonusSource::OTHER,
+			target->valOfBonuses(BonusType::LOTS_RAGE_WHEN_ATTACKED), BonusSourceID()));
+		give(target, Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_RAGE_USED, BonusSource::OTHER, 0, BonusSourceID()));
+	}
+
+	// LOTS_STEAL_SPEED: a melee attack takes Speed from the target for the rest of the battle
+	if(!ranged && stack->alive() && target->alive() && stack->hasBonusOfType(BonusType::LOTS_STEAL_SPEED))
+	{
+		int amount = std::min<int>(stack->valOfBonuses(BonusType::LOTS_STEAL_SPEED), std::max(0, static_cast<int>(target->getMovementRange()) - 1));
+		if(amount > 0)
+		{
+			give(target, Bonus(BonusDuration::ONE_BATTLE, BonusType::STACKS_SPEED, BonusSource::OTHER, -amount,
+				BonusSourceID(BonusCustomSource::lotsSpeedTheft)));
+			give(stack, Bonus(BonusDuration::ONE_BATTLE, BonusType::STACKS_SPEED, BonusSource::OTHER, amount,
+				BonusSourceID(BonusCustomSource::lotsSpeedTheft)));
+		}
+	}
+
+	// LOTS_KNOCKBACK: a shot may push a 1-hex target one hex away from the shooter
+	if(ranged && stack->alive() && target->alive() && !target->doubleWide() && stack->hasBonusOfType(BonusType::LOTS_KNOCKBACK)
+		&& gameHandler->getRandomGenerator().nextInt(1, 100) <= stack->valOfBonuses(BonusType::LOTS_KNOCKBACK))
+	{
+		const BattleHex from = target->getPosition();
+		const int distance = BattleHex::getDistance(stack->getPosition(), from);
+		BattleHex best = BattleHex::INVALID;
+		int bestDistance = distance;
+		auto accessibility = battle.getAccessibility(target);
+		for(const auto & hex : from.getNeighbouringTiles())
+		{
+			if(!hex.isAvailable() || battle.battleGetUnitByPos(hex, true) || !accessibility.accessible(hex, target))
+				continue;
+			int d = BattleHex::getDistance(stack->getPosition(), hex);
+			if(d > bestDistance)
+			{
+				bestDistance = d;
+				best = hex;
+			}
+		}
+		if(best.isValid())
+		{
+			BattleStackMoved move;
+			move.battleID = battleID;
+			move.stack = target->unitId();
+			move.tilesToMove.insert(best);
+			move.teleporting = true;
+			gameHandler->sendAndApply(move);
+			lotsLog(battle, target, "vcmi.lotsBattle.knockback");
+		}
+	}
+}
+
 void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, int32_t targetCountBefore)
 {
 	if(!stack || !target)

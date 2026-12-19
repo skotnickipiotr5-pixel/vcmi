@@ -903,6 +903,65 @@
 	{
 	},
 
+	"LOTS_GIANT_SLAYER":
+	{
+	},
+
+	"LOTS_HUNT_MOVED":
+	{
+	},
+
+	"LOTS_MOVED_THIS_ROUND":
+	{
+		"hidden": true
+	},
+
+	"LOTS_HORNED_IMPETUS":
+	{
+	},
+
+	"LOTS_LONE_PREDATOR":
+	{
+	},
+
+	"LOTS_AVENGER":
+	{
+	},
+
+	"LOTS_ATTACKED_SIDE":
+	{
+		"hidden": true
+	},
+
+	"LOTS_SPEED_WHEN_SHOT":
+	{
+	},
+
+	"LOTS_RAGE_WHEN_ATTACKED":
+	{
+	},
+
+	"LOTS_RAGE_USED":
+	{
+		"hidden": true
+	},
+
+	"LOTS_RANDOM_MODULE":
+	{
+	},
+
+	"LOTS_KNOCKBACK":
+	{
+	},
+
+	"LOTS_STEAL_SPEED":
+	{
+	},
+
+	"LOTS_BACKSTAB":
+	{
+	},
+
 	"LOTS_ATTACK_ANIMATION":
 	{
 		"hidden": true
