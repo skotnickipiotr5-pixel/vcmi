@@ -309,7 +309,8 @@ bool BattleSpellMechanics::canBeCastAt(const Target & target, Problem & problem)
 	if(mode == Mode::CREATURE_ACTIVE && mainTarget)
 	{
 		const auto * casterUnit = dynamic_cast<const battle::Unit *>(caster);
-		if(casterUnit && casterUnit->hasBonusOfType(BonusType::LOTS_WHIP_STRIKE, BonusSubtypeID(getSpellId()))
+		if(casterUnit && (casterUnit->hasBonusOfType(BonusType::LOTS_WHIP_STRIKE, BonusSubtypeID(getSpellId()))
+				|| casterUnit->hasBonusOfType(BonusType::LOTS_APPROACH_CAST, BonusSubtypeID(getSpellId())))
 			&& !battle()->lotsApproachHex(casterUnit, mainTarget).isValid())
 			return false;
 	}

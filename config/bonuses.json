@@ -966,6 +966,11 @@
 	{
 	},
 
+	"LOTS_APPROACH_CAST":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_CHAMPION_CHARGE":
 	{
 	},
