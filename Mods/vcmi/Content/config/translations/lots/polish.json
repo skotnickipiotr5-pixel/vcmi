@@ -204,6 +204,7 @@
 	"core.bonus.LOTS_RANDOM_MODULE.description": "{Moduły bojowe}\nNa początku każdej rundy losuje moduł: szturmowy (atak), ochronny (obrona) lub mobilności (szybkość).",
 	"core.bonus.LOTS_KNOCKBACK.description": "{Odrzut}\n${val}% szans, że strzał odrzuci cel o 1 pole do tyłu (jeśli pole jest wolne).",
 	"core.bonus.LOTS_STEAL_SPEED.description": "{Kradzież szybkości}\nAtak wręcz zabiera celowi ${val} szybkości do końca bitwy i dodaje je atakującemu.",
+	"core.bonus.LOTS_MOAT_WALKER.description": "{Brodzenie w fosie}\nWejście do fosy podczas oblężenia nie kończy ruchu tej jednostki.",
 	"vcmi.lotsBattle.knockback": "%s zostaje odrzucony do tyłu.",
 	"vcmi.lotsBattle.moduleAssault": "%s: moduł szturmowy (+atak w tej rundzie).",
 	"vcmi.lotsBattle.moduleProtection": "%s: moduł ochronny (+obrona w tej rundzie).",

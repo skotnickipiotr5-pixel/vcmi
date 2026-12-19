@@ -852,8 +852,11 @@ bool CBattleInfoCallback::battleCanAttackHex(const BattleHexArray & availableHex
 		//if the movement ends in an obstacle, check if the obstacle allows attacking from that position
 		if (attacker->getPosition() != fromHex)
 		{
+			const bool lotsMoatWalker = attacker->hasBonusOfType(BonusType::LOTS_MOAT_WALKER);
 			for (const auto & obstacle : battleGetAllObstacles())
 			{
+				if (lotsMoatWalker && obstacle->obstacleType == CObstacleInstance::MOAT)
+					continue;
 				if (obstacle->getStoppingTile().contains(fromHex))
 					return false;
 				if (attacker->doubleWide() && obstacle->getStoppingTile().contains(attacker->occupiedHex(fromHex)))
@@ -1288,6 +1291,10 @@ bool CBattleInfoCallback::handleObstacleTriggersForUnit(SpellCastEnvironment & s
 	bool movementStopped = false;
 	for(auto & obstacle : getAllAffectedObstaclesByStack(&unit, passed))
 	{
+		// LotS: a moat walker goes on through the moat, hurt by it only once on the way
+		if(obstacle->obstacleType == CObstacleInstance::MOAT && unit.hasBonusOfType(BonusType::LOTS_MOAT_WALKER)
+			&& vstd::contains_if(obstacle->getAffectedTiles(), [&passed](const BattleHex & h){ return passed.contains(h); }))
+			continue;
 		//helper info
 		const SpellCreatedObstacle * spellObstacle = dynamic_cast<const SpellCreatedObstacle *>(obstacle.get());
 
@@ -1336,7 +1343,8 @@ bool CBattleInfoCallback::handleObstacleTriggersForUnit(SpellCastEnvironment & s
 		if(!unit.alive())
 			return false;
 
-		if(obstacle->stopsMovement())
+		if(obstacle->stopsMovement()
+			&& !(obstacle->obstacleType == CObstacleInstance::MOAT && unit.hasBonusOfType(BonusType::LOTS_MOAT_WALKER)))
 			movementStopped = true;
 	}
 
@@ -1450,7 +1458,7 @@ ReachabilityInfo CBattleInfoCallback::makeBFS(const AccessibilityInfo & accessib
 	if(!params.startPosition.isValid()) //if got call for arrow turrets
 		return ret;
 
-	const BattleHexArray obstacles = getStoppers(params.perspective);
+	const BattleHexArray obstacles = getStoppers(params.perspective, params.ignoreMoat);
 	auto checkParams = params;
 	checkParams.ignoreKnownAccessible = true; //Ignore starting hexes obstacles
 
@@ -1529,7 +1537,7 @@ bool CBattleInfoCallback::isInObstacle(
 	return false;
 }
 
-BattleHexArray CBattleInfoCallback::getStoppers(BattleSide whichSidePerspective) const
+BattleHexArray CBattleInfoCallback::getStoppers(BattleSide whichSidePerspective, bool ignoreMoat) const
 {
 	BattleHexArray ret;
 	RETURN_IF_NOT_BATTLE(ret);
@@ -1537,6 +1545,8 @@ BattleHexArray CBattleInfoCallback::getStoppers(BattleSide whichSidePerspective)
 	for(auto &oi : battleGetAllObstacles(whichSidePerspective))
 	{
 		if(!battleIsObstacleVisibleForSide(*oi, whichSidePerspective))
+			continue;
+		if(ignoreMoat && oi->obstacleType == CObstacleInstance::MOAT)
 			continue;
 
 		for(const auto & hex : oi->getStoppingTile())

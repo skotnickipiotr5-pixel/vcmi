@@ -204,6 +204,7 @@
 	"core.bonus.LOTS_RANDOM_MODULE.description": "{Battle Modules}\nAt the start of every round a random module: assault (Attack), protection (Defense) or mobility (Speed).",
 	"core.bonus.LOTS_KNOCKBACK.description": "{Knockback}\n${val}% chance that its shot pushes the target 1 hex back (if the hex is free).",
 	"core.bonus.LOTS_STEAL_SPEED.description": "{Speed Theft}\nIts melee attack takes ${val} Speed from the target until the battle ends and gives it to itself.",
+	"core.bonus.LOTS_MOAT_WALKER.description": "{Moat Walker}\nEntering the castle moat does not end its movement.",
 	"vcmi.lotsBattle.knockback": "%s is knocked back.",
 	"vcmi.lotsBattle.moduleAssault": "%s: assault module (+Attack this round).",
 	"vcmi.lotsBattle.moduleProtection": "%s: protection module (+Defense this round).",
