@@ -181,6 +181,7 @@ static void loadBonusSubtype(BonusSubtypeID & subtype, BonusType type, const Jso
 		case BonusType::LOTS_SPELL_MIN_COUNT:
 		case BonusType::LOTS_WHIP_STRIKE:
 		case BonusType::LOTS_APPROACH_CAST:
+		case BonusType::LOTS_CAST_USES_SHOT:
 		{
 			LIBRARY->identifiers()->requestIdentifier( "spell", node, [&subtype](int32_t identifier)
 			{

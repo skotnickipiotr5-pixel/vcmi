@@ -762,6 +762,18 @@ bool BattleActionProcessor::doUnitSpellAction(const CBattleInfoCallback & battle
 			return true;
 	}
 
+	// LotS: LOTS_CAST_USES_SHOT - the volley uses one shot
+	if(stack->hasBonusOfType(BonusType::LOTS_CAST_USES_SHOT, BonusSubtypeID(spellID)))
+	{
+		auto state = stack->acquireState();
+		state->shots.use();
+		BattleUnitsChanged changes;
+		changes.battleID = battle.getBattle()->getBattleID();
+		changes.changedStacks.emplace_back(state->unitId(), UnitChanges::EOperation::RESET_STATE);
+		state->save(changes.changedStacks.back().data);
+		gameHandler->sendAndApply(changes);
+	}
+
 	parameters.cast(gameHandler->spellcastEnvironment(), target);
 
 	processBattleEventTriggers(battle, CombatEventType::UNIT_SPELLCAST, stack, nullptr);

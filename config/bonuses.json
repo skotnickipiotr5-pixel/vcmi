@@ -966,6 +966,11 @@
 	{
 	},
 
+	"LOTS_CAST_USES_SHOT":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_APPROACH_CAST":
 	{
 		"hidden" : true

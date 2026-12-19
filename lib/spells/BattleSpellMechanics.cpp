@@ -315,6 +315,15 @@ bool BattleSpellMechanics::canBeCastAt(const Target & target, Problem & problem)
 			return false;
 	}
 
+	// LotS: LOTS_CAST_USES_SHOT - the volley is a shot: it needs ammunition and a free shooter (no enemy next to it)
+	if(mode == Mode::CREATURE_ACTIVE)
+	{
+		const auto * casterUnit = dynamic_cast<const battle::Unit *>(caster);
+		if(casterUnit && casterUnit->hasBonusOfType(BonusType::LOTS_CAST_USES_SHOT, BonusSubtypeID(getSpellId()))
+			&& (!casterUnit->canShoot() || battle()->battleIsUnitBlocked(casterUnit)))
+			return false;
+	}
+
 	if (!getSpell()->canCastOnSelf() && !getSpell()->canCastOnlyOnSelf())
 	{
 		if(mainTarget && mainTarget == caster)
