@@ -2190,6 +2190,23 @@ void BattleActionProcessor::lotsMeleeAfterAttack(const CBattleInfoCallback & bat
 	{
 		int64_t swallowed = target->getAvailableHealth();
 		lotsInjure(battle, stack, {{target, swallowed}});
+		// the swallowed stack leaves no corpse (item 44)
+		if(!target->alive())
+		{
+			const auto battleID = battle.getBattle()->getBattleID();
+			SetStackEffect sse;
+			sse.battleID = battleID;
+			Bonus destroyed(BonusDuration::ONE_BATTLE, BonusType::LOTS_CORPSE_DESTROYED, BonusSource::OTHER, 1, BonusSourceID());
+			sse.toAdd.emplace_back(target->unitId(), std::vector<Bonus>{destroyed});
+			gameHandler->sendAndApply(sse);
+			BattleUnitsChanged removeCorpse;
+			removeCorpse.battleID = battleID;
+			removeCorpse.changedStacks.emplace_back(target->unitId(), UnitChanges::EOperation::REMOVE);
+			gameHandler->sendAndApply(removeCorpse);
+			StacksInjured fakeEvent; // forces the client to play the pending animations
+			fakeEvent.battleID = battleID;
+			gameHandler->sendAndApply(fakeEvent);
+		}
 		const int32_t lost = static_cast<int32_t>(stack->getMaxHealth()) - stack->getFirstHPleft();
 		if(lost > 0)
 		{
