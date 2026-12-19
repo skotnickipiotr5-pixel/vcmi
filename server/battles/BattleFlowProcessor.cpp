@@ -403,6 +403,24 @@ const CStack * BattleFlowProcessor::getNextStack(const CBattleInfoCallback & bat
 		if(stack->hasBonusOfType(BonusType::HP_REGENERATION))
 			bte.val = std::min(lostHealth, stack->valOfBonuses(BonusType::HP_REGENERATION));
 
+		// LotS: LOTS_REGEN_RESURRECT - the regeneration beyond the first unit's health brings units back
+		if(stack->hasBonusOfType(BonusType::HP_REGENERATION) && stack->hasBonusOfType(BonusType::LOTS_REGEN_RESURRECT))
+		{
+			auto state = stack->acquire();
+			auto healed = state->heal(stack->valOfBonuses(BonusType::HP_REGENERATION), EHealLevel::RESURRECT, EHealPower::PERMANENT);
+			if(healed.healedHealthPoints > 0)
+			{
+				BattleUnitsChanged pack;
+				pack.battleID = battle.getBattle()->getBattleID();
+				UnitChanges info(state->unitId(), UnitChanges::EOperation::RESET_STATE);
+				info.healthDelta = healed.healedHealthPoints;
+				state->save(info.data);
+				pack.changedStacks.push_back(info);
+				gameHandler->sendAndApply(pack);
+			}
+			bte.val = 0;
+		}
+
 		if(bte.val) // anything to heal
 			gameHandler->sendAndApply(bte);
 	}

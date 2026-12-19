@@ -33,6 +33,7 @@ public:
 	static const BonusCustomSource lotsBurst; // -16, LotS: Speed of LOTS_SPEED_WHEN_SHOT
 	static const BonusCustomSource lotsModule; // -17, LotS: the module of LOTS_RANDOM_MODULE
 	static const BonusCustomSource lotsSpeedTheft; // -18, LotS: Speed taken or gained by LOTS_STEAL_SPEED
+	static const BonusCustomSource lotsPincers; // -19, LotS: the hold of LOTS_PINCERS
 };
 
 class DLL_LINKAGE BonusCustomSubtype : public StaticIdentifier<BonusCustomSubtype>

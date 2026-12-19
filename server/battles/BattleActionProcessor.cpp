@@ -2349,6 +2349,29 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 			give(stack, Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_ATTACKED_SIDE, BonusSource::OTHER, side, BonusSourceID()));
 	}
 
+	// LOTS_PINCERS: the crab and its target hold each other (BIND_EFFECT naming the other unit: it ends when that
+	// unit is dead or no longer adjacent, checked when the unit gets its turn)
+	if(!ranged && stack->alive() && target->alive() && stack->hasBonusOfType(BonusType::LOTS_PINCERS)
+		&& stack->unitSide() != target->unitSide())
+	{
+		bool held = false;
+		for(const auto & b : *target->getBonusesOfType(BonusType::BIND_EFFECT))
+			held = held || (b->parameters && b->parameters->toNumber() == static_cast<int>(stack->unitId()));
+		if(!held)
+		{
+			auto hold = [&](const CStack * unit, const CStack * other)
+			{
+				Bonus bind(BonusDuration::ONE_BATTLE, BonusType::BIND_EFFECT, BonusSource::OTHER, 0,
+					BonusSourceID(BonusCustomSource::lotsPincers));
+				bind.parameters = std::make_shared<BonusParameters>(static_cast<int32_t>(other->unitId()));
+				give(unit, bind);
+			};
+			hold(target, stack);
+			hold(stack, target);
+			lotsLog(battle, stack, "vcmi.lotsBattle.pincers");
+		}
+	}
+
 	// LOTS_SHELL_HARDEN: every attack on the unit gives Defense until its next turn (bonuses of source OTHER add up)
 	if(target->alive() && target->hasBonusOfType(BonusType::LOTS_SHELL_HARDEN) && stack->unitSide() != target->unitSide())
 		give(target, Bonus(BonusDuration::STACK_GETS_TURN, BonusType::PRIMARY_SKILL, BonusSource::OTHER,
