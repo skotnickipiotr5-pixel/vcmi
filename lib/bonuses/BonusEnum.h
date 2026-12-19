@@ -340,6 +340,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_ROUND_SUMMON) /* LotS: every addInfo rounds (default 2) summons creatures (subtype) next to itself, val% of its count (at least 1) */ \
 	BONUS_NAME(LOTS_STEAL_BUFFS) /* LotS: its attacks take the positive spell effects from the target and give them to itself */ \
 	BONUS_NAME(LOTS_RETALIATE_SHOOTERS) /* LotS: when shot by an enemy within its movement range, it strikes back (uses its retaliation) */ \
+	BONUS_NAME(LOTS_SUMMONED_TODAY) /* LotS, internal (player): the town with id val already summoned a hero today */ \
 	BONUS_NAME(LOTS_MOAT_WALKER) /* LotS: entering the castle moat does not end its movement */ \
 
 	/* end of list */

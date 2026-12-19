@@ -1149,9 +1149,18 @@ bool CGameHandler::teleportHero(ObjectInstanceID hid, ObjectInstanceID dstid, ui
 			COMPLAIN_RET("Garrisoned hero cannot be summoned");
 		if(h->getVisitedTown() == t)
 			COMPLAIN_RET("Hero is already in this town");
+		const auto * playerState = gameInfo().getPlayerState(t->getOwner());
+		if(playerState)
+			for(const auto & b : *playerState->getBonusesOfType(BonusType::LOTS_SUMMONED_TODAY))
+				if(b->val == t->id.getNum())
+					COMPLAIN_RET("This town already summoned a hero today");
 
 		int3 pos = h->convertFromVisitablePos(t->visitablePos());
 		moveHero(hid, pos, EMovementMode::CASTLE_GATE);
+		// once per day for each town
+		GiveBonus summoned(GiveBonus::ETarget::PLAYER, t->getOwner(),
+			Bonus(BonusDuration::ONE_DAY, BonusType::LOTS_SUMMONED_TODAY, BonusSource::OTHER, t->id.getNum(), BonusSourceID()));
+		sendAndApply(summoned);
 		return true;
 	}
 

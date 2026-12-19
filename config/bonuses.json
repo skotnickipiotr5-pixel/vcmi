@@ -966,6 +966,11 @@
 	{
 	},
 
+	"LOTS_SUMMONED_TODAY":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_ROUND_SUMMON":
 	{
 	},
