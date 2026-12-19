@@ -32,6 +32,8 @@
 #include "../../lib/spells/CSpellHandler.h"
 #include "../../lib/lots/LotsSkillRules.h"
 #include "../../lib/networkPacks/PacksForClient.h"
+#include "../../lib/mapObjects/army/CStackInstance.h"
+#include "../../lib/entities/faction/CFaction.h"
 
 #include <boost/lexical_cast.hpp>
 
@@ -600,6 +602,27 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 			continue;
 		const bool heroWon = winnerHero && winnerHasUnitsLeft && finishingBattle->winnerId != id;
 		gameHandler->lotsScoutingFightFinished(heroWon ? winnerHero : nullptr, id);
+	}
+
+	// LotS fork: LOTS_PLUNDER - after a won battle the plunderers in the winner's army bring gold
+	if(winnerHero && winnerHasUnitsLeft)
+	{
+		int plunder = 0;
+		for(const auto & slot : winnerHero->Slots())
+			if(slot.second && slot.second->getCount() > 0)
+				plunder += slot.second->valOfBonuses(BonusType::LOTS_PLUNDER) * slot.second->getCount();
+		if(plunder > 0)
+		{
+			TResources loot;
+			loot[GameResID::GOLD] = plunder;
+			gameHandler->giveResources(winnerHero->getOwner(), loot);
+			InfoWindow iw;
+			iw.player = winnerHero->getOwner();
+			iw.type = EInfoWindowMode::INFO;
+			iw.text.appendTextID("vcmi.lotsBattle.plunder");
+			iw.components.emplace_back(ComponentType::RESOURCE, GameResID(GameResID::GOLD), plunder);
+			gameHandler->sendAndApply(iw);
+		}
 	}
 
 	// LotS fork: Estates gives extra loot after every won battle

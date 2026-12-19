@@ -20,6 +20,7 @@
 #include "../spells/CSpellHandler.h"
 #include "../IGameSettings.h"
 #include "../GameLibrary.h"
+#include "../entities/faction/CFaction.h"
 
 
 VCMI_LIB_NAMESPACE_BEGIN
@@ -522,6 +523,14 @@ double DamageCalculator::getAttackLotsHuntersFactor() const
 	// LOTS_HORNED_IMPETUS: a melee attack after moving at least 3 hexes
 	if(!info.shooting && info.chargeDistance >= 3)
 		factor += info.attacker->valOfBonuses(BonusType::LOTS_HORNED_IMPETUS) / 100.0;
+	// LOTS_HATE_EVIL: against creatures of evil towns
+	if(int hate = info.attacker->valOfBonuses(BonusType::LOTS_HATE_EVIL))
+	{
+		const auto * creature = info.defender->unitType();
+		const auto faction = creature ? creature->getFactionID() : FactionID::NONE;
+		if(faction.hasValue() && faction.toFaction()->getAlignment() == EAlignment::EVIL)
+			factor += hate / 100.0;
+	}
 	// LOTS_AVENGER: against units that attacked one of its allies in this battle
 	int avenger = info.attacker->valOfBonuses(BonusType::LOTS_AVENGER);
 	if(avenger)
