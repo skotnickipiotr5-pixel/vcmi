@@ -1042,7 +1042,8 @@ void CTownHandler::lotsFinalizeTopLevelDwellings()
 			copy->buildable = nullptr;
 			copy->identifier = "dwellingLvl8";
 			copy->campaignBonus = ImagePath();
-			copy->pos.z += 1; // above the grail, so a click opens the dwelling
+			// same depth as the grail (added after it, so drawn above it): +1 lifted it over buildings the grail
+			// art is meant to stay behind, e.g. the Bulwark castle
 			town.clientInfo.structures.emplace_back(copy);
 		}
 	}
