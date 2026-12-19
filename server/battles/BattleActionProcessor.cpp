@@ -2389,6 +2389,39 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 		}
 	}
 
+	// LOTS_STEAL_BUFFS: the positive spell effects of the target move to the attacker
+	if(stack->alive() && target->alive() && stack->hasBonusOfType(BonusType::LOTS_STEAL_BUFFS) && stack->unitSide() != target->unitSide())
+	{
+		std::map<SpellID, std::vector<Bonus>> stolen;
+		for(const auto & b : *target->getBonuses(Selector::sourceTypeSel(BonusSource::SPELL_EFFECT)))
+		{
+			const SpellID sid = b->sid.as<SpellID>();
+			if(sid.hasValue() && sid.toSpell()->isPositive())
+				stolen[sid].push_back(*b);
+		}
+		if(!stolen.empty())
+		{
+			for(const auto & [sid, bonuses] : stolen)
+			{
+				lotsRemoveBonuses(battle, target, Selector::source(BonusSource::SPELL_EFFECT, BonusSourceID(sid)));
+				SetStackEffect sse;
+				sse.battleID = battle.getBattle()->getBattleID();
+				sse.toAdd.emplace_back(stack->unitId(), bonuses);
+				gameHandler->sendAndApply(sse);
+			}
+			lotsLog(battle, stack, "vcmi.lotsBattle.stealBuffs");
+		}
+	}
+
+	// LOTS_RETALIATE_SHOOTERS: a shot unit strikes back at a shooter within its movement range
+	if(ranged && stack->alive() && target->alive() && target->hasBonusOfType(BonusType::LOTS_RETALIATE_SHOOTERS)
+		&& stack->unitSide() != target->unitSide() && target->ableToRetaliate()
+		&& BattleHex::getDistance(target->getPosition(), stack->getPosition()) <= static_cast<int>(target->getMovementRange()))
+	{
+		lotsLog(battle, target, "vcmi.lotsBattle.shooterStrike");
+		makeAttack(battle, target, stack, 0, stack->getPosition(), false, false, true);
+	}
+
 	// LOTS_SHELL_HARDEN: every attack on the unit gives Defense until its next turn (bonuses of source OTHER add up)
 	if(target->alive() && target->hasBonusOfType(BonusType::LOTS_SHELL_HARDEN) && stack->unitSide() != target->unitSide())
 		give(target, Bonus(BonusDuration::STACK_GETS_TURN, BonusType::PRIMARY_SKILL, BonusSource::OTHER,

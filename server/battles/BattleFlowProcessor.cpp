@@ -337,6 +337,58 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 		gameHandler->sendAndApply(blm);
 	}
 
+	// LotS: LOTS_ROUND_SUMMON (Iris / Aurora) - every few rounds summons creatures next to itself
+	for(const auto * stack : battle.battleGetAllStacks(false))
+	{
+		if(!stack->alive() || stack->isClone() || !stack->hasBonusOfType(BonusType::LOTS_ROUND_SUMMON))
+			continue;
+		auto summon = stack->getBonus(Selector::type()(BonusType::LOTS_ROUND_SUMMON));
+		int period = 2;
+		try
+		{
+			if(summon->parameters)
+				period = std::max(1, summon->parameters->toNumber());
+		}
+		catch(const std::runtime_error &)
+		{
+		}
+		if(battle.battleGetRound() < 1 || battle.battleGetRound() % period != 0)
+			continue;
+		CreatureID creature = summon->subtype.as<CreatureID>();
+		if(!creature.hasValue())
+			continue;
+		const bool big = creature.toCreature()->isDoubleWide();
+		auto accessibility = battle.getAccessibility();
+		for(const auto & hex : stack->getSurroundingHexes())
+		{
+			if(!accessibility.accessible(hex, big, stack->unitSide()))
+				continue;
+			battle::UnitInfo info;
+			info.id = battle.battleNextUnitId();
+			info.count = std::max(1, stack->getCount() * summon->val / 100);
+			info.type = creature;
+			info.side = stack->unitSide();
+			info.position = hex;
+			info.summoned = true;
+			BattleUnitsChanged pack;
+			pack.battleID = battle.getBattle()->getBattleID();
+			pack.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
+			info.save(pack.changedStacks.back().data);
+			gameHandler->sendAndApply(pack);
+			BattleLogMessage blm;
+			blm.battleID = battle.getBattle()->getBattleID();
+			MetaString text;
+			text.appendTextID("vcmi.lotsBattle.summon");
+			stack->addNameReplacement(text);
+			blm.lines.push_back(text);
+			gameHandler->sendAndApply(blm);
+			StacksInjured fakeEvent; // forces the client to play the pending animations
+			fakeEvent.battleID = battle.getBattle()->getBattleID();
+			gameHandler->sendAndApply(fakeEvent);
+			break;
+		}
+	}
+
 	// LotS: LOTS_ROUND_SPELL_ALLIES (Blue / White Dragons, "divine energy") - every round the unit casts its spells
 	// on the adjacent allied units
 	for(const auto * stack : battle.battleGetAllStacks(false))

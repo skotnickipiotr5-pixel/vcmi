@@ -337,6 +337,9 @@ class JsonNode;
 	BONUS_NAME(LOTS_PINCERS) /* LotS: its melee attack locks it and the target in place until one of them dies */ \
 	BONUS_NAME(LOTS_REGEN_RESURRECT) /* LotS: its regeneration beyond the health of the first unit resurrects units of the stack */ \
 	BONUS_NAME(LOTS_CURE_RESURRECT) /* LotS: the Cure spell also resurrects units of this stack */ \
+	BONUS_NAME(LOTS_ROUND_SUMMON) /* LotS: every addInfo rounds (default 2) summons creatures (subtype) next to itself, val% of its count (at least 1) */ \
+	BONUS_NAME(LOTS_STEAL_BUFFS) /* LotS: its attacks take the positive spell effects from the target and give them to itself */ \
+	BONUS_NAME(LOTS_RETALIATE_SHOOTERS) /* LotS: when shot by an enemy within its movement range, it strikes back (uses its retaliation) */ \
 	BONUS_NAME(LOTS_MOAT_WALKER) /* LotS: entering the castle moat does not end its movement */ \
 
 	/* end of list */
