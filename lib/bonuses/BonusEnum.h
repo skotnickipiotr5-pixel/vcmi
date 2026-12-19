@@ -328,6 +328,12 @@ class JsonNode;
 	BONUS_NAME(LOTS_SHARE_DAMAGE) /* LotS: takes val% of the damage dealt to adjacent allies (attacks and spells) */ \
 	BONUS_NAME(LOTS_HATE_EVIL) /* LotS: +val% damage against creatures of evil towns */ \
 	BONUS_NAME(LOTS_PLUNDER) /* LotS: after a won battle every unit of the stack in the winner's army brings val gold */ \
+	BONUS_NAME(LOTS_WEAKNESS_AURA) /* LotS: enemies next to the unit have -val Attack and -val Defense */ \
+	BONUS_NAME(LOTS_SHIELD_WALL) /* LotS: allies next to the unit have +val Defense; the unit itself +val Defense per adjacent ally */ \
+	BONUS_NAME(LOTS_EMPATHY) /* LotS: +val% damage against living units that are not immune to mind spells */ \
+	BONUS_NAME(LOTS_SHELL_HARDEN) /* LotS: every attack on the unit gives it +val Defense until its next turn */ \
+	BONUS_NAME(LOTS_DANCE) /* LotS: after moving: until its next turn val% less melee damage and 2*val% less ranged damage per hex moved */ \
+	BONUS_NAME(LOTS_DANCE_HEXES) /* LotS: internal: hexes moved this turn by a LOTS_DANCE unit */ \
 	BONUS_NAME(LOTS_MOAT_WALKER) /* LotS: entering the castle moat does not end its movement */ \
 
 	/* end of list */

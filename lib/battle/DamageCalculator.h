@@ -58,6 +58,9 @@ class DLL_LINKAGE DamageCalculator
 	double getAttackLotsBackstabFactor() const;
 	double getAttackLotsHuntersFactor() const;
 	int getActorAttackLotsLone() const;
+	int lotsWeaknessAura(const battle::Unit * unit) const;
+	int lotsShieldWall(const battle::Unit * unit) const;
+	double getDefenseLotsDanceFactor() const;
 
 	double getDefenseSkillFactor() const;
 	double getDefenseArmorerFactor() const;

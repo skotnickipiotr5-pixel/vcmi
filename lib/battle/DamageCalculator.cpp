@@ -138,7 +138,33 @@ int DamageCalculator::getActorAttackBase() const
 
 int DamageCalculator::getActorAttackEffective() const
 {
-	return getActorAttackBase() + getActorAttackSlayer() + getActorAttackIgnored() + getActorAttackLotsLone();
+	return getActorAttackBase() + getActorAttackSlayer() + getActorAttackIgnored() + getActorAttackLotsLone()
+		- lotsWeaknessAura(info.attacker);
+}
+
+// LotS: LOTS_WEAKNESS_AURA - the strongest aura of the enemies next to the unit
+int DamageCalculator::lotsWeaknessAura(const battle::Unit * unit) const
+{
+	int aura = 0;
+	for(const auto * other : callback.battleAdjacentUnits(unit))
+		if(other->alive() && other->unitSide() != unit->unitSide())
+			vstd::amax(aura, other->valOfBonuses(BonusType::LOTS_WEAKNESS_AURA));
+	return aura;
+}
+
+// LotS: LOTS_SHIELD_WALL - Defense from an adjacent shield bearer, or per adjacent ally for the bearer itself
+int DamageCalculator::lotsShieldWall(const battle::Unit * unit) const
+{
+	int fromOthers = 0;
+	int allies = 0;
+	for(const auto * other : callback.battleAdjacentUnits(unit))
+	{
+		if(!other->alive() || other->unitSide() != unit->unitSide() || other->unitId() == unit->unitId())
+			continue;
+		allies++;
+		vstd::amax(fromOthers, other->valOfBonuses(BonusType::LOTS_SHIELD_WALL));
+	}
+	return fromOthers + unit->valOfBonuses(BonusType::LOTS_SHIELD_WALL) * allies;
 }
 
 // LotS: LOTS_LONE_PREDATOR - more Attack while no allied unit stands next to it
@@ -205,7 +231,7 @@ int DamageCalculator::getTargetDefenseBase() const
 
 int DamageCalculator::getTargetDefenseEffective() const
 {
-	return getTargetDefenseBase() + getTargetDefenseIgnored();
+	return std::max(0, getTargetDefenseBase() + getTargetDefenseIgnored() - lotsWeaknessAura(info.defender) + lotsShieldWall(info.defender));
 }
 
 int DamageCalculator::getTargetDefenseIgnored() const
@@ -523,6 +549,13 @@ double DamageCalculator::getAttackLotsHuntersFactor() const
 	// LOTS_HORNED_IMPETUS: a melee attack after moving at least 3 hexes
 	if(!info.shooting && info.chargeDistance >= 3)
 		factor += info.attacker->valOfBonuses(BonusType::LOTS_HORNED_IMPETUS) / 100.0;
+	// LOTS_EMPATHY: against living units not immune to mind spells
+	if(int empathy = info.attacker->valOfBonuses(BonusType::LOTS_EMPATHY))
+	{
+		if(!info.defender->hasBonusOfType(BonusType::UNDEAD) && !info.defender->hasBonusOfType(BonusType::NON_LIVING)
+			&& !info.defender->hasBonusOfType(BonusType::SIEGE_WEAPON) && !info.defender->hasBonusOfType(BonusType::MIND_IMMUNITY))
+			factor += empathy / 100.0;
+	}
 	// LOTS_HATE_EVIL: against creatures of evil towns
 	if(int hate = info.attacker->valOfBonuses(BonusType::LOTS_HATE_EVIL))
 	{
@@ -567,6 +600,16 @@ std::vector<double> DamageCalculator::getAttackFactors() const
 	};
 }
 
+// LotS: LOTS_DANCE - less damage for every hex the unit moved in its last turn
+double DamageCalculator::getDefenseLotsDanceFactor() const
+{
+	int hexes = info.defender->valOfBonuses(BonusType::LOTS_DANCE_HEXES);
+	int perHex = info.defender->valOfBonuses(BonusType::LOTS_DANCE);
+	if(hexes <= 0 || perHex <= 0)
+		return 0.0;
+	return std::min(0.9, hexes * perHex * (info.shooting ? 2 : 1) / 100.0);
+}
+
 std::vector<double> DamageCalculator::getDefenseFactors() const
 {
 	return {
@@ -580,7 +623,8 @@ std::vector<double> DamageCalculator::getDefenseFactors() const
 		getDefenseForgetfulnessFactor(),
 		getDefensePetrificationFactor(),
 		getDefenseMagicFactor(),
-		getDefenseMindFactor()
+		getDefenseMindFactor(),
+		getDefenseLotsDanceFactor()
 	};
 }
 

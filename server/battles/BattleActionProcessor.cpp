@@ -973,6 +973,21 @@ bool BattleActionProcessor::makeBattleActionImpl(const CBattleInfoCallback & bat
 		gameHandler->sendAndApply(sse);
 	}
 
+	// LotS: LOTS_DANCE - remember how far the unit moved, until its next turn
+	if(result && stack && stack->alive() && lotsStartHex.isValid() && stack->getPosition() != lotsStartHex
+		&& stack->hasBonusOfType(BonusType::LOTS_DANCE))
+	{
+		int hexes = static_cast<int>(battle.getPath(lotsStartHex, stack->getPosition(), stack).first.size());
+		if(hexes <= 0)
+			hexes = BattleHex::getDistance(lotsStartHex, stack->getPosition());
+		lotsRemoveBonuses(battle, stack, Selector::type()(BonusType::LOTS_DANCE_HEXES));
+		Bonus dance(BonusDuration::STACK_GETS_TURN, BonusType::LOTS_DANCE_HEXES, BonusSource::OTHER, hexes, BonusSourceID());
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{dance});
+		gameHandler->sendAndApply(sse);
+	}
+
 	// LotS: LOTS_MOVE_CLONE - a clone stays on the hex the unit left
 	if(result && stack && (ba.actionType == EActionType::WALK || ba.actionType == EActionType::WALK_AND_ATTACK)
 		&& stack->hasBonusOfType(BonusType::LOTS_MOVE_CLONE) && !stack->isClone())
@@ -2333,6 +2348,11 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 		if(!marked)
 			give(stack, Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_ATTACKED_SIDE, BonusSource::OTHER, side, BonusSourceID()));
 	}
+
+	// LOTS_SHELL_HARDEN: every attack on the unit gives Defense until its next turn (bonuses of source OTHER add up)
+	if(target->alive() && target->hasBonusOfType(BonusType::LOTS_SHELL_HARDEN) && stack->unitSide() != target->unitSide())
+		give(target, Bonus(BonusDuration::STACK_GETS_TURN, BonusType::PRIMARY_SKILL, BonusSource::OTHER,
+			target->valOfBonuses(BonusType::LOTS_SHELL_HARDEN), BonusSourceID(), BonusSubtypeID(PrimarySkill::DEFENSE)));
 
 	// LOTS_SPEED_WHEN_SHOT: hit by a shooter - more Speed for the next round (not stacking)
 	if(ranged && target->alive() && target->hasBonusOfType(BonusType::LOTS_SPEED_WHEN_SHOT)

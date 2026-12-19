@@ -966,6 +966,31 @@
 	{
 	},
 
+	"LOTS_WEAKNESS_AURA":
+	{
+	},
+
+	"LOTS_SHIELD_WALL":
+	{
+	},
+
+	"LOTS_EMPATHY":
+	{
+	},
+
+	"LOTS_SHELL_HARDEN":
+	{
+	},
+
+	"LOTS_DANCE":
+	{
+	},
+
+	"LOTS_DANCE_HEXES":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_HATE_EVIL":
 	{
 	},
