@@ -240,6 +240,9 @@ int DamageCalculator::getTargetDefenseIgnored() const
 	// LotS: LOTS_HORNED_IMPETUS also ignores that much of the Defense after moving at least 3 hexes
 	if(!info.shooting && info.chargeDistance >= 3)
 		multDefenceReduction += info.attacker->valOfBonuses(BonusType::LOTS_HORNED_IMPETUS) / 100.0;
+	// LotS: LOTS_FATE_ARROW - the second shot (marked by LOTS_FATE_ARROW_READY) ignores part of the Defense
+	if(info.shooting && info.attacker->hasBonusOfType(BonusType::LOTS_FATE_ARROW_READY))
+		multDefenceReduction += info.attacker->valOfBonuses(BonusType::LOTS_FATE_ARROW) / 100.0;
 
 	if(multDefenceReduction > 0)
 	{

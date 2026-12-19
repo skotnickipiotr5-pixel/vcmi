@@ -2423,6 +2423,15 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 		makeAttack(battle, target, stack, 0, stack->getPosition(), false, false, true);
 	}
 
+	// LOTS_FATE_ARROW: every second shot; the marker for the next one is toggled after each shot
+	if(ranged && stack->alive() && stack->hasBonusOfType(BonusType::LOTS_FATE_ARROW))
+	{
+		if(stack->hasBonusOfType(BonusType::LOTS_FATE_ARROW_READY))
+			lotsRemoveBonuses(battle, stack, Selector::type()(BonusType::LOTS_FATE_ARROW_READY));
+		else
+			give(stack, Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_FATE_ARROW_READY, BonusSource::OTHER, 1, BonusSourceID()));
+	}
+
 	// LOTS_SHELL_HARDEN: every attack on the unit gives Defense until its next turn (bonuses of source OTHER add up)
 	if(target->alive() && target->hasBonusOfType(BonusType::LOTS_SHELL_HARDEN) && stack->unitSide() != target->unitSide())
 		give(target, Bonus(BonusDuration::STACK_GETS_TURN, BonusType::PRIMARY_SKILL, BonusSource::OTHER,

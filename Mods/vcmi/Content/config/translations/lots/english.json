@@ -229,6 +229,7 @@
 	"vcmi.lotsBattle.stealBuffs": "%s steals the enemy's spells.",
 	"vcmi.lotsBattle.shooterStrike": "%s strikes back at the shooter.",
 	"core.bonus.LOTS_DEVOUR_STRIKES.description": "{Sated}\nAfter devouring a corpse its next attack has ${val} extra strikes.",
+	"core.bonus.LOTS_FATE_ARROW.description": "{Arrow of Fate}\nEvery second shot ignores ${val}% of the target's Defense.",
 	"vcmi.lotsBattle.knockback": "%s is knocked back.",
 	"vcmi.lotsBattle.moduleAssault": "%s: assault module (+Attack this round).",
 	"vcmi.lotsBattle.moduleProtection": "%s: protection module (+Defense this round).",

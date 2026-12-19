@@ -966,6 +966,15 @@
 	{
 	},
 
+	"LOTS_FATE_ARROW":
+	{
+	},
+
+	"LOTS_FATE_ARROW_READY":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_DEVOUR_STRIKES":
 	{
 	},
