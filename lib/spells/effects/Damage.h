@@ -41,6 +41,7 @@ protected:
 private:
 	bool killByPercentage = false;
 	bool killByCount = false;
+	int32_t lotsShotPercent = 0; // LotS: the damage is this % of the casting unit's own shot at the target (Scattered Shot)
 };
 
 }

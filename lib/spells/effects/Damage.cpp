@@ -226,6 +226,7 @@ void Damage::serializeJsonUnitEffect(JsonSerializeFormat & handler)
 {
 	handler.serializeBool("killByPercentage", killByPercentage);
 	handler.serializeBool("killByCount", killByCount);
+	handler.serializeInt("lotsShotPercent", lotsShotPercent);
 }
 
 int64_t Damage::damageForTarget(size_t targetIndex, const Mechanics * m, const battle::Unit * target) const
@@ -240,6 +241,18 @@ int64_t Damage::damageForTarget(size_t targetIndex, const Mechanics * m, const b
 	else if(killByCount)
 	{
 		baseDamage = m->getEffectValue() * target->getMaxHealth();
+	}
+	else if(lotsShotPercent > 0)
+	{
+		// LotS: Scattered Shot - a part of the caster's own ranged damage against this target (average roll)
+		const battle::Unit * shooter = m->battle()->battleGetUnitByID(m->caster->getCasterUnitId());
+		baseDamage = 0;
+		if(shooter)
+		{
+			BattleAttackInfo bai(shooter, target, 0, true);
+			const auto range = m->battle()->calculateDmgRange(bai);
+			baseDamage = (range.damage.min + range.damage.max) / 2 * lotsShotPercent / 100;
+		}
 	}
 	else
 	{
