@@ -459,7 +459,8 @@ const CStack * BattleFlowProcessor::getNextStack(const CBattleInfoCallback & bat
 		if(stack->hasBonusOfType(BonusType::HP_REGENERATION) && stack->hasBonusOfType(BonusType::LOTS_REGEN_RESURRECT))
 		{
 			auto state = stack->acquire();
-			auto healed = state->heal(stack->valOfBonuses(BonusType::HP_REGENERATION), EHealLevel::RESURRECT, EHealPower::PERMANENT);
+			int64_t toHeal = stack->valOfBonuses(BonusType::HP_REGENERATION);
+			auto healed = state->heal(toHeal, EHealLevel::RESURRECT, EHealPower::PERMANENT);
 			if(healed.healedHealthPoints > 0)
 			{
 				BattleUnitsChanged pack;
