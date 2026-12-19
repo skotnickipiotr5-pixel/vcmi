@@ -279,3 +279,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - LOTS_SUMMON_WHEN_HIT: the summoning animation plays first, on the hex where the units appear.
 - Mod: ability spells get icons (frames of the original SpellInt by a similar spell); Spectral Golem 2-hex.
 - LOTS_MOVE_CLONE: no clone in the tactics phase.
+- ENCHANTED also triggers in the first round (an effect cast at the battle start with 1 turn has expired by then): Preserve wolves' Pack from round 1.

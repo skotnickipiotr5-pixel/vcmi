@@ -305,7 +305,9 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 
 	for(const auto * stack : battle.battleGetAllStacks(true))
 	{
-		if(stack->alive() && !isFirstRound)
+		// LotS: also in the first round - an effect cast when the battle starts lasting 1 turn has already expired
+		// here (the Preserve wolves' Pack works from the first round, the user's wish)
+		if(stack->alive())
 			stackEnchantedTrigger(battle, stack);
 	}
 
