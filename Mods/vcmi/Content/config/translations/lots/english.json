@@ -221,6 +221,7 @@
 	"core.bonus.LOTS_PINCERS.description": "{Pincer Grip}\nAfter its melee attack neither it nor the target can move until one of them dies.",
 	"vcmi.lotsBattle.pincers": "%s grips the enemy in its pincers.",
 	"core.bonus.LOTS_REGEN_RESURRECT.description": "{Regrowth}\nRegeneration beyond the health of the first unit resurrects units of the stack.",
+	"core.bonus.LOTS_CURE_RESURRECT.description": "{Fairy Gift}\nThe Cure spell cast on this unit also resurrects its fallen units.",
 	"vcmi.lotsBattle.knockback": "%s is knocked back.",
 	"vcmi.lotsBattle.moduleAssault": "%s: assault module (+Attack this round).",
 	"vcmi.lotsBattle.moduleProtection": "%s: protection module (+Defense this round).",

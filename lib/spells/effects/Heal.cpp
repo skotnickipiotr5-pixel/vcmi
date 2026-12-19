@@ -134,7 +134,11 @@ SpellEffectValue Heal::getHealEffectValue(int64_t value, const Mechanics * m, co
 	if(!newState)
 		newState = unit->acquire();
 	const auto countBeforeHeal = newState->getCount();
-	newState->heal(result.hpDelta, healLevel, healPower);
+	// LotS: LOTS_CURE_RESURRECT (Fairy creatures) - Cure also brings their dead units back, with the same power
+	if(healLevel == EHealLevel::HEAL && m->getSpellId() == SpellID::CURE && unit->hasBonusOfType(BonusType::LOTS_CURE_RESURRECT))
+		newState->heal(result.hpDelta, EHealLevel::RESURRECT, EHealPower::PERMANENT);
+	else
+		newState->heal(result.hpDelta, healLevel, healPower);
 
 	result.unitsDelta = std::max(0, newState->getCount() - countBeforeHeal);
 

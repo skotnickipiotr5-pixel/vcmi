@@ -336,6 +336,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_DANCE_HEXES) /* LotS: internal: hexes moved this turn by a LOTS_DANCE unit */ \
 	BONUS_NAME(LOTS_PINCERS) /* LotS: its melee attack locks it and the target in place until one of them dies */ \
 	BONUS_NAME(LOTS_REGEN_RESURRECT) /* LotS: its regeneration beyond the health of the first unit resurrects units of the stack */ \
+	BONUS_NAME(LOTS_CURE_RESURRECT) /* LotS: the Cure spell also resurrects units of this stack */ \
 	BONUS_NAME(LOTS_MOAT_WALKER) /* LotS: entering the castle moat does not end its movement */ \
 
 	/* end of list */

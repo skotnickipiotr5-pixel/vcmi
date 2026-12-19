@@ -221,6 +221,7 @@
 	"core.bonus.LOTS_PINCERS.description": "{Uścisk szczypiec}\nPo ataku wręcz ani ta jednostka, ani jej cel nie mogą się ruszać, dopóki jedna z nich nie zginie.",
 	"vcmi.lotsBattle.pincers": "%s chwyta wroga w szczypce.",
 	"core.bonus.LOTS_REGEN_RESURRECT.description": "{Odrastanie}\nRegeneracja ponad zdrowie pierwszej jednostki wskrzesza jednostki oddziału.",
+	"core.bonus.LOTS_CURE_RESURRECT.description": "{Dar wróżek}\nZaklęcie Uzdrowienie rzucone na tę jednostkę wskrzesza też jej polegle jednostki.",
 	"vcmi.lotsBattle.knockback": "%s zostaje odrzucony do tyłu.",
 	"vcmi.lotsBattle.moduleAssault": "%s: moduł szturmowy (+atak w tej rundzie).",
 	"vcmi.lotsBattle.moduleProtection": "%s: moduł ochronny (+obrona w tej rundzie).",
