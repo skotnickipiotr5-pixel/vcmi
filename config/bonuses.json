@@ -966,6 +966,27 @@
 	{
 	},
 
+	"LOTS_CHAMPION_CHARGE":
+	{
+	},
+
+	"LOTS_EXECUTIONER":
+	{
+	},
+
+	"LOTS_FIRST_HIT_GUARD":
+	{
+	},
+
+	"LOTS_FIRST_HIT_TAKEN":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_DRAGON_MORALE":
+	{
+	},
+
 	"LOTS_FATE_ARROW":
 	{
 	},

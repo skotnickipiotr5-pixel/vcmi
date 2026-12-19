@@ -254,6 +254,24 @@ void BattleFlowProcessor::onTacticsEnded(const CBattleInfoCallback & battle)
 		gameHandler->sendAndApply(sse);
 	}
 
+	// LotS: LOTS_DRAGON_MORALE - more morale for the battle when the enemy army has a dragon (Dragonslayer)
+	for (const CStack * stack : initialStacks)
+	{
+		if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_DRAGON_MORALE))
+			continue;
+		bool dragon = false;
+		for(const CStack * enemy : initialStacks)
+			dragon = dragon || (enemy->alive() && enemy->unitSide() != stack->unitSide() && enemy->hasBonusOfType(BonusType::DRAGON_NATURE));
+		if(!dragon)
+			continue;
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		Bonus morale(BonusDuration::ONE_BATTLE, BonusType::MORALE, BonusSource::OTHER, stack->valOfBonuses(BonusType::LOTS_DRAGON_MORALE),
+			BonusSourceID(BonusCustomSource::lotsGuard));
+		sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{morale});
+		gameHandler->sendAndApply(sse);
+	}
+
 	// LotS: LOTS_SWAMP_AROUND_START - the unit casts a swamp spell on the free hexes around itself (Sea Snake)
 	for (const CStack * stack : initialStacks)
 	{

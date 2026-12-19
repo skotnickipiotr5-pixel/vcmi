@@ -342,6 +342,11 @@ class JsonNode;
 	BONUS_NAME(LOTS_RETALIATE_SHOOTERS) /* LotS: when shot by an enemy within its movement range, it strikes back (uses its retaliation) */ \
 	BONUS_NAME(LOTS_SUMMONED_TODAY) /* LotS, internal (player): the town with id val already summoned a hero today */ \
 	BONUS_NAME(LOTS_DEVOUR_STRIKES) /* LotS: the next own attack has val extra strikes (corpse devoured) */ \
+	BONUS_NAME(LOTS_CHAMPION_CHARGE) /* LotS: breath attack; units behind (and a 2-hex target hit again) take val% damage */ \
+	BONUS_NAME(LOTS_EXECUTIONER) /* LotS: +val% damage against units with fewer than half of their starting count */ \
+	BONUS_NAME(LOTS_FIRST_HIT_GUARD) /* LotS: the first attack against the unit each round deals val% less damage */ \
+	BONUS_NAME(LOTS_FIRST_HIT_TAKEN) /* LotS, internal: the unit was already attacked this round */ \
+	BONUS_NAME(LOTS_DRAGON_MORALE) /* LotS: +val morale when the enemy army has a dragon */ \
 	BONUS_NAME(LOTS_FATE_ARROW) /* LotS: every second shot ignores val% of the target's Defense */ \
 	BONUS_NAME(LOTS_FATE_ARROW_READY) /* LotS, internal: the next shot is the Arrow of Fate */ \
 	BONUS_NAME(LOTS_MOAT_WALKER) /* LotS: entering the castle moat does not end its movement */ \

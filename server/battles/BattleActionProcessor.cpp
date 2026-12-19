@@ -1411,6 +1411,9 @@ void BattleActionProcessor::makeAttack(const CBattleInfoCallback & battle, const
 			applyBattleEffects(battle, bat, attackerState, fireShield, stack, healInfo, distance, true);
 			removeBonuses(battle, stack, *stack->getAllBonuses(Bonus::UntilTakingIndirectDamage));
 		}
+		// LotS: LOTS_CHAMPION_CHARGE - a 2-hex target attacked head-on is hit a second, weaker time
+		else if(stack == defender && stack->alive() && !bat.shot() && attacker->hasBonusOfType(BonusType::LOTS_CHAMPION_CHARGE))
+			applyBattleEffects(battle, bat, attackerState, fireShield, stack, healInfo, distance, true);
 	}
 
 	if (useCustomAnimation)
@@ -3527,6 +3530,24 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 				lotsAnimation(battle, avenger, BonusType::LOTS_REVENGE, def->getPosition());
 				lotsLog(battle, avenger, "vcmi.lotsBattle.revenge");
 			}
+		}
+		// LotS: LOTS_CHAMPION_CHARGE - the units behind the target take only part of the damage
+		if(secondary && attackerState->hasBonusOfType(BonusType::LOTS_CHAMPION_CHARGE))
+			bsa.damageAmount = bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_CHAMPION_CHARGE) / 100;
+		// LotS: LOTS_EXECUTIONER - more damage against units below half of their starting count
+		if(attackerState->hasBonusOfType(BonusType::LOTS_EXECUTIONER) && def->unitBaseAmount() > 0
+			&& def->getCount() * 2 < def->unitBaseAmount())
+			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_EXECUTIONER) / 100;
+		// LotS: LOTS_FIRST_HIT_GUARD - the first attack on the unit each round is weaker
+		if(!secondary && def->hasBonusOfType(BonusType::LOTS_FIRST_HIT_GUARD) && !def->hasBonusOfType(BonusType::LOTS_FIRST_HIT_TAKEN))
+		{
+			bsa.damageAmount -= bsa.damageAmount * std::min(100, def->valOfBonuses(BonusType::LOTS_FIRST_HIT_GUARD)) / 100;
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			Bonus mark(BonusDuration::N_TURNS, BonusType::LOTS_FIRST_HIT_TAKEN, BonusSource::OTHER, 1, BonusSourceID());
+			mark.turnsRemain = 1;
+			sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{mark});
+			gameHandler->sendAndApply(sse);
 		}
 		// LotS: LOTS_STORE_DAMAGE - the stored damage is added to its next melee strike
 		if(!secondary && !bat.shot() && !bat.counter() && attackerState->hasBonusOfType(BonusType::LOTS_STORED_DAMAGE))
