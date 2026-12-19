@@ -323,6 +323,9 @@ class JsonNode;
 	BONUS_NAME(LOTS_KNOCKBACK) /* LotS: val% chance that its shot pushes the target 1 hex back (if the hex is free) */ \
 	BONUS_NAME(LOTS_STEAL_SPEED) /* LotS: its melee attack takes val Speed from the target (until the end of the battle) and gives it to itself */ \
 	BONUS_NAME(LOTS_PLANT) /* LotS: plant unit, only a marker with its description; the +50% fire / -50% water spell damage are separate hidden SPELL_DAMAGE_REDUCTION bonuses */ \
+	BONUS_NAME(LOTS_DEFEND_GROWTH) /* LotS: every Defend action gives +val Defense until the battle ends */ \
+	BONUS_NAME(LOTS_GUARDIAN_STRIKE) /* LotS: strikes an enemy that attacked in melee an ally adjacent to both of them */ \
+	BONUS_NAME(LOTS_SHARE_DAMAGE) /* LotS: takes val% of the damage dealt to adjacent allies (attacks and spells) */ \
 	BONUS_NAME(LOTS_MOAT_WALKER) /* LotS: entering the castle moat does not end its movement */ \
 
 	/* end of list */

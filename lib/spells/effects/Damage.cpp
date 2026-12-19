@@ -46,6 +46,7 @@ void Damage::apply(ServerCallback * server, const Mechanics * m, const EffectTar
 	const bool describe = server->describeChanges();
 
 	int64_t damageToDisplay = 0;
+	std::map<uint32_t, int64_t> lotsShared; // LotS: LOTS_SHARE_DAMAGE, damage taken over by guards
 	uint32_t killed = 0;
 	bool multiple = false;
 
@@ -62,6 +63,22 @@ void Damage::apply(ServerCallback * server, const Mechanics * m, const EffectTar
 		{
 			BattleStackAttacked bsa;
 			bsa.damageAmount = damageForTarget(targetIndex, m, unit);
+			// LotS: LOTS_SHARE_DAMAGE - an adjacent ally with it takes a part of the spell damage
+			if(bsa.damageAmount > 0)
+			{
+				for(const auto * guard : m->battle()->battleAdjacentUnits(unit))
+				{
+					if(!guard->alive() || guard->unitSide() != unit->unitSide() || guard->unitId() == unit->unitId() || !guard->hasBonusOfType(BonusType::LOTS_SHARE_DAMAGE))
+						continue;
+					int64_t part = bsa.damageAmount * std::min(100, guard->valOfBonuses(BonusType::LOTS_SHARE_DAMAGE)) / 100;
+					if(part > 0)
+					{
+						lotsShared[guard->unitId()] += part;
+						bsa.damageAmount -= part;
+					}
+					break;
+				}
+			}
 			bsa.stackAttacked = unit->unitId();
 			bsa.attackerID = -1;
 			auto newState = unit->acquireState();
@@ -79,6 +96,20 @@ void Damage::apply(ServerCallback * server, const Mechanics * m, const EffectTar
 			stacksInjured.stacks.push_back(bsa);
 		}
 		targetIndex++;
+	}
+
+	for(const auto & [guardId, part] : lotsShared)
+	{
+		const battle::Unit * guard = m->battle()->battleGetUnitByID(guardId);
+		if(!guard || !guard->alive())
+			continue;
+		BattleStackAttacked bsa;
+		bsa.damageAmount = part;
+		bsa.stackAttacked = guardId;
+		bsa.attackerID = -1;
+		auto newState = guard->acquireState();
+		CStack::prepareAttacked(bsa, *server->getRNG(), newState);
+		stacksInjured.stacks.push_back(bsa);
 	}
 
 	if(describe && firstTarget && damageToDisplay > 0)

@@ -304,6 +304,14 @@ bool BattleActionProcessor::doDefendAction(const CBattleInfoCallback & battle, c
 
 	sse.toUpdate.emplace_back(ba.stackNumber, buffer);
 
+	// LotS: LOTS_DEFEND_GROWTH - every Defend gives permanent Defense (bonuses of source OTHER add up)
+	if(stack->hasBonusOfType(BonusType::LOTS_DEFEND_GROWTH))
+	{
+		Bonus growth(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER,
+			stack->valOfBonuses(BonusType::LOTS_DEFEND_GROWTH), BonusSourceID(), BonusSubtypeID(PrimarySkill::DEFENSE));
+		sse.toAdd.emplace_back(ba.stackNumber, std::vector<Bonus>{growth});
+	}
+
 	// LotS: LOTS_DEFEND_BLOCK - after defending the next attack on the unit deals no damage
 	if(stack->hasBonusOfType(BonusType::LOTS_DEFEND_BLOCK) && !stack->hasBonusOfType(BonusType::LOTS_BLOCK_NEXT_ATTACK))
 	{
@@ -493,6 +501,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 	lotsMeleeAfterAttack(battle, stack, destinationStack, lotsDefenderHealthBefore);
 	lotsAfterAttack(battle, stack, destinationStack, defenderInitialQuantity);
 	lotsAfterAttackMore(battle, stack, destinationStack, false);
+	lotsGuardianStrike(battle, stack, destinationStack);
 	lotsBombard(battle, stack, destinationStack, false);
 	lotsChasten(battle, stack, destinationStack);
 	lotsSwampOnHit(battle, stack, destinationStack);
@@ -2276,6 +2285,31 @@ void BattleActionProcessor::lotsTrample(const CBattleInfoCallback & battle, cons
 
 // LotS: abilities that work after the whole attack sequence of an attacker
 // LotS: abilities after any attack of the batch of 19.12 (LOTS_CHANGES.md)
+// LotS: LOTS_GUARDIAN_STRIKE - allies next to both the attacked unit and its attacker strike the attacker (no limit)
+void BattleActionProcessor::lotsGuardianStrike(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * target)
+{
+	if(!attacker || !target || attacker->unitSide() == target->unitSide())
+		return;
+	std::vector<uint32_t> guards;
+	for(const auto * unit : battle.battleAdjacentUnits(target))
+		if(unit->alive() && unit->unitSide() == target->unitSide() && unit->unitId() != target->unitId()
+			&& unit->hasBonusOfType(BonusType::LOTS_GUARDIAN_STRIKE) && !unit->hasBonusOfType(BonusType::NOT_ACTIVE))
+			guards.push_back(unit->unitId());
+	for(auto id : guards)
+	{
+		const CStack * guard = battle.battleGetStackByID(id);
+		if(!guard || !guard->alive() || !attacker->alive() || attacker->isInvincible())
+			continue;
+		bool nextToAttacker = false;
+		for(const auto * unit : battle.battleAdjacentUnits(guard))
+			nextToAttacker = nextToAttacker || unit->unitId() == attacker->unitId();
+		if(!nextToAttacker)
+			continue;
+		lotsLog(battle, guard, "vcmi.lotsBattle.guardianStrike");
+		makeAttack(battle, guard, attacker, 0, attacker->getPosition(), false, false, true);
+	}
+}
+
 void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, bool ranged)
 {
 	if(!stack || !target)
@@ -3415,6 +3449,24 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 					bsa.damageAmount = 0;
 					break;
 				}
+			}
+		}
+		// LotS: LOTS_SHARE_DAMAGE - an adjacent ally with it takes a part of the damage
+		if(bsa.damageAmount > 0)
+		{
+			for(const auto * unit : battle.battleAdjacentUnits(def))
+			{
+				if(!unit->alive() || unit->unitSide() != def->unitSide() || unit->unitId() == def->unitId() || !unit->hasBonusOfType(BonusType::LOTS_SHARE_DAMAGE))
+					continue;
+				int64_t part = bsa.damageAmount * std::min(100, unit->valOfBonuses(BonusType::LOTS_SHARE_DAMAGE)) / 100;
+				const CStack * guard = battle.battleGetStackByID(unit->unitId());
+				if(part > 0 && guard)
+				{
+					lotsInjure(battle, battle.battleGetStackByID(attackerState->unitId(), false), {{guard, part}});
+					lotsLog(battle, guard, "vcmi.lotsBattle.shareDamage");
+					bsa.damageAmount -= part;
+				}
+				break;
 			}
 		}
 		// LotS: LOTS_STONE_SKIN - the damage is stored, the unit takes it when it acts
