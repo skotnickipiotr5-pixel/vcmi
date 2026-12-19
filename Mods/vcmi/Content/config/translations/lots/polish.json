@@ -228,6 +228,7 @@
 	"vcmi.lotsBattle.summon": "%s przyzywa sojuszników.",
 	"vcmi.lotsBattle.stealBuffs": "%s kradnie zaklęcia wroga.",
 	"vcmi.lotsBattle.shooterStrike": "%s oddaje cios strzelcowi.",
+	"core.bonus.LOTS_DEVOUR_STRIKES.description": "{Sytość}\nPo pożarciu ciała następny atak tej jednostki ma ${val} dodatkowe uderzenia.",
 	"vcmi.lotsBattle.knockback": "%s zostaje odrzucony do tyłu.",
 	"vcmi.lotsBattle.moduleAssault": "%s: moduł szturmowy (+atak w tej rundzie).",
 	"vcmi.lotsBattle.moduleProtection": "%s: moduł ochronny (+obrona w tej rundzie).",

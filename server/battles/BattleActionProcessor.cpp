@@ -416,6 +416,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 
 	//attack
 	int totalAttacks = stack->getTotalAttacks(false);
+	totalAttacks += stack->valOfBonuses(BonusType::LOTS_DEVOUR_STRIKES); // LotS: a devoured corpse
 	if(stack->hasBonusOfType(BonusType::LOTS_DOUBLE_ATTACK_BLEEDING) && destinationStack->hasBonusOfType(BonusType::LOTS_BLEEDING))
 		totalAttacks += 1; // LotS: Dire Wolf
 

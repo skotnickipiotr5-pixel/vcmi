@@ -85,6 +85,14 @@ void BattleEffectsController::battleTriggerEffect(const BattleTriggerEffect & bt
 		case BonusType::LOTS_ANIMATION:
 		{
 			// LotS: a unit strikes another one outside of a normal attack (thrown ally): its melee attack animation
+			// LotS: a corpse devoured (Olgoi-Khorkhoi): the creature's special animation
+			if(bte.val == static_cast<int>(BonusType::LOTS_DEVOUR_STRIKES))
+			{
+				auto * anim = new StackActionAnimation(owner, stack);
+				anim->setGroup(ECreatureAnimType::SPECIAL_UP);
+				owner.stacksController->addNewAnim(anim);
+				break;
+			}
 			if(bte.val == static_cast<int>(BonusType::LOTS_ATTACK_ANIMATION))
 			{
 				const CStack * victim = owner.getBattle()->battleGetStackByID(bte.additionalInfo - 1);

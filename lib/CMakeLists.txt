@@ -299,6 +299,7 @@ set(lib_MAIN_SRCS
 	spells/effects/LotsMarkHex.cpp
 	spells/effects/LotsSwampStep.cpp
 	spells/effects/LotsPull.cpp
+	spells/effects/LotsDevour.cpp
 	spells/effects/LotsRuneCycle.cpp
 	spells/effects/LotsShieldTransfer.cpp
 	spells/effects/LotsThrow.cpp
@@ -785,6 +786,7 @@ set(lib_MAIN_HEADERS
 	spells/effects/LotsMarkHex.h
 	spells/effects/LotsSwampStep.h
 	spells/effects/LotsPull.h
+	spells/effects/LotsDevour.h
 	spells/effects/LotsRuneCycle.h
 	spells/effects/LotsShieldTransfer.h
 	spells/effects/LotsThrow.h
