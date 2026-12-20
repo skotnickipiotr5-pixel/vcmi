@@ -1904,6 +1904,49 @@ AttackableTiles CBattleInfoCallback::getPotentiallyShootableHexes(const battle::
 		at.hostileCreaturePositions.insert(destinationTile);
 	}
 
+	// LotS: LOTS_PIERCING_SHOT - the hex right behind the target on the line of the shot (any unit there is hit)
+	const BattleHex shooterPos = attackerPos.isValid() ? attackerPos : attacker->getPosition();
+	if(attacker->hasBonusOfType(BonusType::LOTS_PIERCING_SHOT) && shooterPos.isValid() && destinationTile.isValid())
+	{
+		auto centre = [](const BattleHex & hex)
+		{
+			return std::make_pair(hex.getX() + ((hex.getY() % 2) ? 0.0 : 0.5), hex.getY() * 0.866);
+		};
+		const auto * target = battleGetUnitByPos(destinationTile, true);
+		const auto [ax, ay] = centre(shooterPos);
+		const auto [tx, ty] = centre(destinationTile);
+		const double dx = tx - ax;
+		const double dy = ty - ay;
+		BattleHex from = destinationTile;
+		for(int step = 0; step < 3; ++step)
+		{
+			BattleHex best;
+			double bestDot = 0;
+			for(const auto & neighbour : from.getAllNeighbouringTiles())
+			{
+				if(!neighbour.isValid())
+					continue;
+				const auto [nx, ny] = centre(neighbour);
+				const auto [fx, fy] = centre(from);
+				const double dot = (nx - fx) * dx + (ny - fy) * dy;
+				if(dot > bestDot)
+				{
+					bestDot = dot;
+					best = neighbour;
+				}
+			}
+			if(!best.isValid())
+				break;
+			if(target && target->coversPos(best))
+			{
+				from = best; // past the second hex of a 2-hex target
+				continue;
+			}
+			at.friendlyCreaturePositions.insert(best);
+			break;
+		}
+	}
+
 	return at;
 }
 

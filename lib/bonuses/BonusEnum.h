@@ -342,6 +342,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_RETALIATE_SHOOTERS) /* LotS: when shot by an enemy within its movement range, it strikes back (uses its retaliation) */ \
 	BONUS_NAME(LOTS_SUMMONED_TODAY) /* LotS, internal (player): the town with id val already summoned a hero today */ \
 	BONUS_NAME(LOTS_DEVOUR_STRIKES) /* LotS: the next own attack has val extra strikes (corpse devoured) */ \
+	BONUS_NAME(LOTS_PIERCING_SHOT) /* LotS: a shot also hits the unit right behind the target (any side), like a breath at range */ \
 	BONUS_NAME(LOTS_DEVOUR_ON_ATTACK) /* LotS: a melee attack from a hex with a corpse eats it first: +val strikes in that attack (Olgoi-Khorkhoi) */ \
 	BONUS_NAME(LOTS_FLEE_WHEN_SHOT) /* LotS: after a ranged attack on it the unit moves away from the shooter as far as it can (Pacifism) */ \
 	BONUS_NAME(LOTS_SHIP_SPEED) /* LotS: +val% speed in a battle on a ship (Seaman, Swashbuckler) */ \

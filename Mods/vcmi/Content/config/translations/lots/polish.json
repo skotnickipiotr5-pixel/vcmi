@@ -237,6 +237,7 @@
 	"core.bonus.LOTS_SHIP_SPEED.description": "{Wilk morski}\n+${val}% szybkości w bitwie na statku.",
 	"core.bonus.LOTS_DEVOUR_ON_ATTACK.description": "{Pożeracz}\nGdy atakuje wręcz z pola, na którym leży ciało, najpierw je pożera i uderza ${val} razy więcej.",
 	"core.bonus.LOTS_FLEE_WHEN_SHOT.description": "{Ucieczka}\nOstrzelany oddział odsuwa się od strzelca tak daleko, jak może.",
+	"core.bonus.LOTS_PIERCING_SHOT.description": "{Przebijający strzał}\nStrzał trafia też jednostkę stojącą tuż za celem (wroga lub sojusznika).",
 	"vcmi.lotsBattle.knockback": "%s zostaje odrzucony do tyłu.",
 	"vcmi.lotsBattle.moduleAssault": "%s: moduł szturmowy (+atak w tej rundzie).",
 	"vcmi.lotsBattle.moduleProtection": "%s: moduł ochronny (+obrona w tej rundzie).",
