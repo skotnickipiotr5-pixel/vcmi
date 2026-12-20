@@ -24,6 +24,8 @@
 #include "../../lib/callback/GameRandomizer.h"
 #include "../../lib/entities/building/TownFortifications.h"
 #include "../../lib/mapObjects/CGTownInstance.h"
+#include "../../lib/entities/building/CBuilding.h"
+#include "../../lib/entities/faction/CTown.h"
 #include "../../lib/networkPacks/PacksForClientBattle.h"
 #include "../../lib/networkPacks/SetStackEffect.h"
 #include "../../lib/spells/AbilityCaster.h"
@@ -505,6 +507,30 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 	// LotS: artifacts acting at the start of every round
 	lotsArtifactEffects(battle, false);
 
+	// LotS: Mark of Fear (lotsSiegeFear) - in a siege of the town the attacking creatures cannot move in the first round
+	const CGTownInstance * fearTown = battle.battleGetDefendedTown();
+	if(isFirstRound && fearTown)
+	{
+		bool fear = false;
+		for(const auto & bid : fearTown->getBuildings())
+			if(fearTown->getTown()->buildings.count(bid) && fearTown->getTown()->buildings.at(bid)->lotsSiegeFear)
+				fear = true;
+		if(fear)
+		{
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			for(const auto * unit : battle.battleGetUnitsIf([](const battle::Unit * u){ return u->alive() && u->unitSide() == BattleSide::ATTACKER && !u->hasBonusOfType(BonusType::SIEGE_WEAPON); }))
+			{
+				Bonus stop(BonusDuration::N_TURNS, BonusType::STACKS_SPEED, BonusSource::OTHER, -100, BonusSourceID(), BonusSubtypeID(), BonusValueType::PERCENT_TO_ALL);
+				stop.turnsRemain = 1;
+				stop.stacking = "lotsMarkOfFear";
+				sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{stop});
+			}
+			if(!sse.toAdd.empty())
+				gameHandler->sendAndApply(sse);
+		}
+	}
+
 	// LotS: LOTS_FIRST_ROUND_HASTE (Taa Vaa's Crystal of Time) - in the first round own units get +val speed and act before the enemies
 	if(isFirstRound)
 	{
@@ -552,6 +578,67 @@ void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle
 		}
 	};
 	auto & rng = gameHandler->getRandomGenerator();
+
+	// LotS town buildings in a siege: a creature joins the defenders, the attacker loses the Catapult
+	const CGTownInstance * siegedTown = battle.battleGetDefendedTown();
+	if(battleStart && siegedTown)
+	{
+		for(const auto & bid : siegedTown->getBuildings())
+		{
+			if(!siegedTown->getTown()->buildings.count(bid))
+				continue;
+			const auto & building = siegedTown->getTown()->buildings.at(bid);
+			if(building->lotsSiegeSummon.hasValue())
+			{
+				const CreatureID creature = building->lotsSiegeSummon;
+				const bool big = creature.toCreature()->isDoubleWide();
+				auto accessibility = battle.getAccessibility();
+				BattleHex place;
+				for(int column = 0; column < GameConstants::BFIELD_WIDTH && !place.isValid(); ++column)
+				{
+					const int x = GameConstants::BFIELD_WIDTH - 2 - column;
+					if(x < 1)
+						break;
+					for(int y = 0; y < GameConstants::BFIELD_HEIGHT; ++y)
+					{
+						BattleHex hex(x, y);
+						if(hex.isAvailable() && accessibility.accessible(hex, big, BattleSide::DEFENDER))
+						{
+							place = hex;
+							break;
+						}
+					}
+				}
+				if(place.isValid())
+				{
+					battle::UnitInfo info;
+					info.id = battle.battleNextUnitId();
+					info.count = building->lotsSiegeSummonCount;
+					const auto * defHero = battle.battleGetFightingHero(BattleSide::DEFENDER);
+					if(building->lotsSiegeSummonPerLevels > 0 && defHero)
+						info.count = std::max<int>(info.count, static_cast<int>(defHero->level) / building->lotsSiegeSummonPerLevels);
+					info.type = creature;
+					info.side = BattleSide::DEFENDER;
+					info.position = place;
+					info.summoned = true;
+					BattleUnitsChanged pack;
+					pack.battleID = battle.getBattle()->getBattleID();
+					pack.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
+					info.save(pack.changedStacks.back().data);
+					gameHandler->sendAndApply(pack);
+				}
+			}
+			if(building->lotsSiegeNoCatapult)
+			{
+				BattleUnitsChanged pack;
+				pack.battleID = battle.getBattle()->getBattleID();
+				for(const auto * unit : battle.battleGetUnitsIf([](const battle::Unit * u){ return u->unitSide() == BattleSide::ATTACKER && u->creatureId() == CreatureID::CATAPULT; }))
+					pack.changedStacks.emplace_back(unit->unitId(), UnitChanges::EOperation::REMOVE);
+				if(!pack.changedStacks.empty())
+					gameHandler->sendAndApply(pack);
+			}
+		}
+	}
 
 	if(battleStart)
 	{

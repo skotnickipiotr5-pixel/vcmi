@@ -1178,20 +1178,43 @@ bool CGameHandler::teleportHero(ObjectInstanceID hid, ObjectInstanceID dstid, ui
 		return true;
 	}
 
+	// LotS: source 3 - a lotsRandomTeleport building (Dimensional Ship) sends the visiting hero to a random place
+	if (source == 3)
+	{
+		bool hasShip = false;
+		for(const auto & b : t->getBuildings())
+			if(t->getTown()->buildings.count(b) && t->getTown()->buildings.at(b)->lotsRandomTeleport)
+				hasShip = true;
+		if(!hasShip)
+			COMPLAIN_RET("Town has no building that can send heroes away");
+		if(h->getVisitedTown() != t || h->getOwner() != t->getOwner())
+			COMPLAIN_RET("Only an own visiting hero can be sent away");
+		std::vector<int3> tiles;
+		gameState().getFreeTiles(tiles, true);
+		RandomGeneratorUtil::randomShuffle(tiles, getRandomGenerator());
+		for(const auto & tile : tiles)
+		{
+			const TerrainTile * tt = gameInfo().getTile(tile);
+			if(!tt || tt->isWater() || tt->blocked() || tt->visitable())
+				continue;
+			moveHero(hid, h->convertFromVisitablePos(tile), EMovementMode::CASTLE_GATE);
+			return true;
+		}
+		COMPLAIN_RET("No free place for the hero");
+	}
+
 	const CGTownInstance *from = h->getVisitedTown();
 	if (!from)
 		COMPLAIN_RET("Hero must be in a town to use the Castle Gate!");
 	if (((h->getOwner() != t->getOwner())
 		&& complain("Cannot teleport hero to another player"))
 
-	|| (from->getFactionID() != t->getFactionID()
-		&& complain("Source town and destination town should belong to the same faction"))
-
+	// LotS (the user, 20.12): the Castle Gate sends the hero to any own town, of any faction, with or without a gate
 	|| ((!from || !from->hasBuilt(BuildingSubID::CASTLE_GATE))
 		&& complain("Hero must be in town with Castle gate for teleporting"))
 
-	|| (!t->hasBuilt(BuildingSubID::CASTLE_GATE)
-		&& complain("Cannot teleport hero to town without Castle gate in it")))
+	|| (t->getVisitingHero()
+		&& complain("Town already has a visiting hero")))
 			return false;
 
 	int3 pos = h->convertFromVisitablePos(t->visitablePos());

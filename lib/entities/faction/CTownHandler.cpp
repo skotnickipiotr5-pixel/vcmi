@@ -311,6 +311,19 @@ void CTownHandler::loadBuilding(CTown * town, const std::string & stringID, cons
 	ret->manualHeroVisit = source["manualHeroVisit"].Bool();
 	ret->lotsRandomResource = source["lotsRandomResource"].Integer();
 	ret->lotsSummonHero = source["lotsSummonHero"].Bool();
+	ret->lotsSiegeFear = source["lotsSiegeFear"].Bool();
+	ret->lotsSiegeNoCatapult = source["lotsSiegeNoCatapult"].Bool();
+	ret->lotsKeepMovement = source["lotsKeepMovement"].Bool();
+	ret->lotsRandomTeleport = source["lotsRandomTeleport"].Bool();
+	if(!source["lotsSiegeSummon"].isNull())
+	{
+		ret->lotsSiegeSummonCount = std::max<int>(1, source["lotsSiegeSummon"]["count"].Integer());
+		ret->lotsSiegeSummonPerLevels = source["lotsSiegeSummon"]["perHeroLevels"].Integer();
+		LIBRARY->identifiers()->requestIdentifier("creature", source["lotsSiegeSummon"]["creature"], [=](si32 identifier)
+		{
+			ret->lotsSiegeSummon = CreatureID(identifier);
+		});
+	}
 	ret->upgradeReplacesBonuses = source["upgradeReplacesBonuses"].Bool();
 
 	const JsonNode & fortifications = source["fortifications"];

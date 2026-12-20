@@ -688,6 +688,16 @@ std::vector<SetMovePoints> NewTurnProcessor::updateHeroesMovementPoints()
 			// NOTE: this code executed when bonuses of previous day not yet updated (this happen in NewTurn::applyGs). See issue 2356
 			int32_t newMovementPoints = h->movementPointsLimitCached(gameHandler->gameState().getMap().getTile(h->visitablePos()).isLand(), ti.get());
 
+			// LotS: Lunar Haven (lotsKeepMovement) - a hero ending the day in the town keeps the unused movement
+			const CGTownInstance * haven = h->getVisitedTown();
+			if(haven && haven->getOwner() == h->getOwner())
+				for(const auto & bid : haven->getBuildings())
+					if(haven->getTown()->buildings.count(bid) && haven->getTown()->buildings.at(bid)->lotsKeepMovement)
+					{
+						newMovementPoints += h->movementPointsRemaining();
+						break;
+					}
+
 			if (newMovementPoints != h->movementPointsRemaining())
 				result.emplace_back(h->id, newMovementPoints);
 		}

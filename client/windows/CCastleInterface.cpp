@@ -971,6 +971,23 @@ bool CCastleBuildings::buildingTryActivateCustomUI(BuildingID buildingToTest, Bu
 		}
 	}
 
+	if (b->lotsRandomTeleport)
+	{
+		const CGHeroInstance * visitor = town->getVisitingHero();
+		if (GAME->interface()->makingTurn && town->getOwner() == GAME->interface()->playerID && visitor)
+		{
+			GAME->interface()->showYesNoDialog(b->getDescriptionTranslated(), [this, visitor]()
+			{
+				GAME->interface()->localState->setSelection(visitor);
+				GAME->interface()->localState->erasePath(visitor);
+				GAME->interface()->cb->teleportHero(visitor, town, 3);
+			}, nullptr);
+			return true;
+		}
+		GAME->interface()->showInfoDialog(boost::str(boost::format(LIBRARY->generaltexth->allTexts[273]) % b->getNameTranslated())); //Only visiting heroes may use the %s.
+		return true;
+	}
+
 	if (b->lotsSummonHero)
 	{
 		if (GAME->interface()->makingTurn && town->getOwner() == GAME->interface()->playerID)
@@ -1139,9 +1156,7 @@ void CCastleBuildings::enterCastleGate(BuildingID building)
 	for(auto & Town : Towns)
 	{
 		const CGTownInstance *t = Town;
-		if (t->id != this->town->id && t->getVisitingHero() == nullptr && //another town, empty and this is
-			t->getFactionID() == town->getFactionID() && //the town of the same faction
-			t->hasBuilt(BuildingSubID::CASTLE_GATE)) //and the town has a castle gate
+		if (t->id != this->town->id && t->getVisitingHero() == nullptr) //another town, empty (LotS: any faction, no gate needed there)
 		{
 			availableTowns.push_back(t->id.getNum());//add to the list
 			if(settings["general"]["enableUiEnhancements"].Bool())

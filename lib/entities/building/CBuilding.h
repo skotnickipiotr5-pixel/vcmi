@@ -49,6 +49,13 @@ public:
 	bool manualHeroVisit = false;
 	bool lotsSummonHero = false; ///< LotS: clicking the building teleports a chosen own hero (not on a boat) into the town
 	int lotsRandomResource = 0; ///< LotS: the town gets this many random resources (not gold) each day
+	CreatureID lotsSiegeSummon; ///< LotS: this creature joins the defenders of a siege of the town
+	int lotsSiegeSummonCount = 0;
+	int lotsSiegeSummonPerLevels = 0; ///< if set: at least one creature for every this many levels of the defending hero
+	bool lotsSiegeFear = false; ///< LotS (Mark of Fear): in a siege of the town the attacking creatures cannot move in the first round
+	bool lotsSiegeNoCatapult = false; ///< LotS (Monument of Sorrow): the attacker has no Catapult in a siege of the town
+	bool lotsRandomTeleport = false; ///< LotS (Dimensional Ship): clicking the building sends the visiting hero to a random place on the map
+	bool lotsKeepMovement = false; ///< LotS (Lunar Haven): a hero ending the day in the town keeps the unused movement for the next day
 	BonusList buildingBonuses;
 	MapObjectID mapObjectLikeBonuses;
 
