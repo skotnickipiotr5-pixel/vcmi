@@ -1762,11 +1762,12 @@ TOWN_LINEUPS = {
                                "border": "town-screenPavilion/buildings-border/37-dwelling-upgrade-1", "x": 575, "y": 258, "z": 4},
             "dwellingLvl2": {"animation": "towndefsPavilion/31-dwelling-2", "area": "town-screenPavilion/buildings-area/31-dwelling-2",
                              "border": "town-screenPavilion/buildings-border/31-dwelling-2", "x": 0, "y": 94, "z": -4},
-            # smaller, on the sand under the castle (the user, 20.12)
-            "lotsDwellingLvl6H": {"animation": "lotsLevel8/town/horusShrineSmall", "area": "lotsLevel8/town/horusShrineSmall-area",
-                                  "border": "lotsLevel8/town/horusShrineSmall-border", "x": 100, "y": 148, "z": 0},
-            "lotsDwellingUpLvl6H": {"animation": "lotsLevel8/town/horusShrineSmallUp", "area": "lotsLevel8/town/horusShrineSmall-area",
-                                    "border": "lotsLevel8/town/horusShrineSmall-border", "x": 100, "y": 148, "z": 0},
+            # the Horuses use the Sphinx building on the town screen (the user, 20.12): the two dwellings exclude each other
+            "lotsDwellingLvl6H": {"animation": "towndefsPavilion/34-dwelling-5", "area": "town-screenPavilion/buildings-area/34-dwelling-5",
+                                  "border": "town-screenPavilion/buildings-border/34-dwelling-5", "x": 0, "y": 209, "z": 4},
+            "lotsDwellingUpLvl6H": {"animation": "towndefsPavilion/41-dwelling-upgrade-5",
+                                    "area": "town-screenPavilion/buildings-area/41-dwelling-upgrade-5",
+                                    "border": "town-screenPavilion/buildings-border/41-dwelling-upgrade-5", "x": 0, "y": 209, "z": 4},
             "dwellingUpLvl2": {"animation": "towndefsPavilion/38-dwelling-upgrade-2",
                                "area": "town-screenPavilion/buildings-area/38-dwelling-upgrade-2",
                                "border": "town-screenPavilion/buildings-border/38-dwelling-upgrade-2", "x": 0, "y": 91, "z": -4},
