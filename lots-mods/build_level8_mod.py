@@ -1921,6 +1921,9 @@ TOWN_LINEUPS = {
                                     "cost": {"gold": 1000, "ore": 5, "mercury": 3}, "upgrades": "lotsDwellingLvl2U"},
             "dwellingLvl3": {"name": "Stygian Crags", "description": "Allows you to recruit Stygains."},
             "dwellingUpLvl3": {"name": "Upg. Stygian Crags", "description": "Allows you to recruit Ice Furies."},
+            # the Teleport Zone sends the visiting hero to a random place, like the Asylum's Dimensional Ship (the user, 20.12)
+            "special2": {"type": None, "lotsRandomTeleport": True,
+                         "description": "Can send visiting heroes to a random location on the map."},
         },
         # the same place on the town screen as the Frozen Tower (only one of the two can be built)
         "structures": {
@@ -1946,6 +1949,7 @@ TOWN_LINEUPS = {
             "building.tartarus-town.tartarus.dwellingLvl3.description": "Pozwala rekrutować: Stygijki.",
             "building.tartarus-town.tartarus.dwellingUpLvl3.name": "Ul. Stygijskie Urwisko",
             "building.tartarus-town.tartarus.dwellingUpLvl3.description": "Pozwala rekrutować: Furie Lodu.",
+            "building.tartarus-town.tartarus.special2.description": "Strefa Teleportacji może wysłać odwiedzającego bohatera w losowe miejsce na mapie.",
         },
     },
     # Grove (the user's plan): tier 1 as in VCMI, tier 2 the LotS Scouts / Assassins (LotS model), tiers 3-5 as in

@@ -343,3 +343,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - (20.12) Pavilion: the Horus shrine smaller (55%) on the sand under the castle (100,148). Haven: Wererat Ragers (havC04) also cast Bloodlust on themselves when hit.
 - (20.12) Deployed with build 50625763875: level8 grove/asylum/deathvalley/sanctuary/pavilion/haven, spells submod (enabled), artifacts with the War Banner; town-tweaks.grove-tier3-damage disabled (level8 grove sets 3-4).
 - (20.12) Pavilion: the Horus shrines use the Sphinx building picture on the town screen (exclusive dwellings, separate hall slot).
+- (20.12) Tartarus: the Teleport Zone (special2) is no longer a Castle Gate; lotsRandomTeleport like the Asylum's Dimensional Ship.
