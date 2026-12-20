@@ -4399,7 +4399,7 @@ void CGameHandler::lotsWarBannerChoose(const CGHeroInstance * hero, SlotID creat
 			return;
 		}
 		const CArtifact * variant = findArt(BonusType::LOTS_WAR_BANNER, 100 + 10 * std::min(first, picked) + std::max(first, picked));
-		const ArtifactLocation onStack(heroID, ArtifactPosition::CREATURE_SLOT, creatureSlot);
+		const ArtifactLocation onStack(heroID, std::optional<SlotID>(creatureSlot), ArtifactPosition::CREATURE_SLOT);
 		if(!variant || !gameState().getArtSet(onStack) || !gameState().getArtSet(onStack)->getArt(ArtifactPosition::CREATURE_SLOT))
 			return;
 		// the banner on the stack is replaced by the one with the chosen bonuses, through the backpack
