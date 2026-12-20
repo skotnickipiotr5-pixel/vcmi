@@ -26,6 +26,7 @@ class LotsVolley : public UnitEffect
 public:
 	bool applicable(Problem & problem, const Mechanics * m) const override;
 	void apply(ServerCallback * server, const Mechanics * m, const EffectTarget & target) const override;
+	EffectTarget transformTarget(const Mechanics * m, const Target & aimPoint, const Target & spellTarget) const override;
 
 protected:
 	void serializeJsonUnitEffect(JsonSerializeFormat & handler) override;
@@ -34,6 +35,8 @@ private:
 	int shots = 5;
 	/// area mode: every enemy unit in the area of the spell takes one shot instead
 	bool area = false;
+	/// with "cross": true the area is an X from the chosen hex to the battlefield edges (the 4 diagonal lines)
+	bool cross = false;
 };
 
 }

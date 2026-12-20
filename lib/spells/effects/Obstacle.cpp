@@ -180,10 +180,22 @@ EffectTarget Obstacle::transformTarget(const Mechanics * m, const Target & aimPo
 			}
 			if(dir == BattleHex::NONE)
 				continue;
-			BattleHex behind = from.cloneInDirection(dir, false);
+			// the next hex in the direction, invalid at the battlefield edge (no wrapping to the next row)
+			auto step = [dir](const BattleHex & hex)
+			{
+				try
+				{
+					return hex.cloneInDirection(dir, true);
+				}
+				catch(const std::out_of_range &)
+				{
+					return BattleHex();
+				}
+			};
+			BattleHex behind = step(from);
 			while(behind.isValid() && victim && victim->coversPos(behind))
-				behind = behind.cloneInDirection(dir, false);
-			if(behind.isAvailable())
+				behind = step(behind);
+			if(behind.isValid() && behind.isAvailable())
 				ret.emplace_back(behind);
 		}
 		return ret;

@@ -101,10 +101,49 @@ void LotsVolley::apply(ServerCallback * server, const Mechanics * m, const Effec
 		server->apply(stacksInjured);
 }
 
+EffectTarget LotsVolley::transformTarget(const Mechanics * m, const Target & aimPoint, const Target & spellTarget) const
+{
+	if(!cross || aimPoint.empty() || !aimPoint.front().hexValue.isValid())
+		return UnitEffect::transformTarget(m, aimPoint, spellTarget);
+
+	const BattleHex center = aimPoint.front().hexValue;
+	BattleHexArray hexes;
+	hexes.insert(center);
+	for(auto dir : {BattleHex::TOP_LEFT, BattleHex::TOP_RIGHT, BattleHex::BOTTOM_LEFT, BattleHex::BOTTOM_RIGHT})
+	{
+		BattleHex hex = center;
+		while(true)
+		{
+			try
+			{
+				hex = hex.cloneInDirection(dir, true);
+			}
+			catch(const std::out_of_range &)
+			{
+				break;
+			}
+			hexes.insert(hex);
+		}
+	}
+	EffectTarget ret;
+	std::set<const battle::Unit *> seen;
+	for(const auto & hex : hexes)
+	{
+		const battle::Unit * unit = m->battle()->battleGetUnitByPos(hex, true);
+		if(unit && !seen.count(unit))
+		{
+			seen.insert(unit);
+			ret.emplace_back(unit);
+		}
+	}
+	return ret;
+}
+
 void LotsVolley::serializeJsonUnitEffect(JsonSerializeFormat & handler)
 {
 	handler.serializeInt("shots", shots, 5);
 	handler.serializeBool("area", area, false);
+	handler.serializeBool("cross", cross, false);
 }
 
 }
