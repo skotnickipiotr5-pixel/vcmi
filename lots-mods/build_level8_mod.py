@@ -2428,14 +2428,15 @@ TOWN_LINEUPS = {
                          "configuration": {"visitMode": "hero", "rewards": [{
                              "message": "The Lake Pavilion teaches you new ways of war and magic (+1 to all primary skills)",
                              "primary": {"attack": 1, "defence": 1, "spellpower": 1, "knowledge": 1}}]}},
-            "lotsSwordPavilion": {"id": 61, "name": "Pavilion", "upgrades": "special2", "cost": {"gold": 8000},
+            # a separate building (the user, 20.12), shown with the Lake Pavilion's picture
+            "lotsSwordPavilion": {"id": 61, "name": "Pavilion", "cost": {"gold": 8000}, "requires": ["fort"],
                                   "description": "Sword Saint joins the battle when defending a siege.",
                                   "lotsSiegeSummon": {"creature": "legacy-of-the-silence.level8:lots8SwordSaint", "count": 1}},
         },
         "polish": {"lotsSwordPavilion": ("Pawilon Mistrza Miecza", "W obronie oblężonego miasta do bitwy dołącza Święty Miecza.")},
         # the Wall of Carvings and the Hall of Trials change places on the town screen and in the hall
         "structures": {**{f"dwellingUp2Lvl{n}": None for n in range(1, 8)}, "horde1Upgr2": None,
-                       "lotsSwordPavilion": {"animation": "retreat/town-screen/buildings/TBELext6.def", "x": 386, "y": 275, "z": 3,
+                       "lotsSwordPavilion": {"animation": "retreat/town-screen/buildings/TBELext6.def", "x": 386, "y": 275, "z": 2,
                                              "border": "retreat/town-screen/buildings-border/TOELext6.bmp",
                                              "area": "retreat/town-screen/buildings-area/TZELext6.bmp"},
                        "dwellingLvl3": {'animation': 'retreat/town-screen/buildings/TBELdw_4.def', 'x': 712, 'y': 171, 'z': 0, 'border': 'retreat/town-screen/buildings-border/TOELdw_4.bmp', 'area': 'retreat/town-screen/buildings-area/TZELdw_4.bmp'}, "dwellingUpLvl3": {'animation': 'retreat/town-screen/buildings/TBELup_4.def', 'x': 712, 'y': 171, 'z': 0, 'border': 'retreat/town-screen/buildings-border/TOELup_4.bmp', 'area': 'retreat/town-screen/buildings-area/TZELup_4.bmp'},
@@ -2444,11 +2445,12 @@ TOWN_LINEUPS = {
                        ["blacksmith"]],
                       [["marketplace", "resourceSilo"], ["mageGuild1", "mageGuild2", "mageGuild3", "mageGuild4",
                                                          "mageGuild5"], ["shipyard"]],
-                      [["special2", "lotsSwordPavilion"], ["special1"], ["horde1", "horde1Upgr"]],
+                      [["special2"], ["lotsSwordPavilion"], ["special1"], ["horde1", "horde1Upgr"]],
                       [["dwellingLvl1", "dwellingUpLvl1"], ["dwellingLvl2", "dwellingUpLvl2"],
                        ["dwellingLvl3", "dwellingUpLvl3"], ["dwellingLvl4", "dwellingUpLvl4"]],
                       [["dwellingLvl5", "dwellingUpLvl5"], ["dwellingLvl6", "dwellingUpLvl6"],
                        ["dwellingLvl7", "dwellingUpLvl7"]]],
+        "hallRowFrames": {"2": 3},  # the third row (now 4 slots) drawn with the frames of the fourth
         "hallPngs": {"anim": "retreat/town-hall", "dir": "sanctuaryHall",
                      "frames": {32: "sanctuaryHall33.png", 33: "sanctuaryHall32.png", 39: "sanctuaryHall40.png",
                                 40: "sanctuaryHall39.png", 61: "sanctuaryHall61.png"}},
