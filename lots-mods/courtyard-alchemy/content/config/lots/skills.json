@@ -1,0 +1,224 @@
+{
+	"alchemy": {
+		"name": "Alchemy",
+		"gainChance": {
+			"might": 0,
+			"magic": 0
+		},
+		"base": {
+			"effects": {
+				"supply": {
+					"type": "ENCHANTED",
+					"subtype": "courtyard:potionSupply",
+					"val": 0,
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "courtyard:potionCartCreature",
+							"includeUpgrades": false
+						}
+					]
+				}
+			}
+		},
+		"basic": {
+			"images": {
+				"small": "lots/alchemy/smallBasic",
+				"medium": "lots/alchemy/mediumBasic",
+				"large": "lots/alchemy/largeBasic"
+			},
+			"description": "{Basic Alchemy}\n\nThe Potion Cart brews basic-level potions and gives Dragon Draught, Elixir of Fury and Blood Elixir.",
+			"effects": {
+				"supply": {
+					"val": 1
+				}
+			}
+		},
+		"advanced": {
+			"images": {
+				"small": "lots/alchemy/smallAdvanced",
+				"medium": "lots/alchemy/mediumAdvanced",
+				"large": "lots/alchemy/largeAdvanced"
+			},
+			"description": "{Advanced Alchemy}\n\nThe Potion Cart brews advanced-level potions and also gives Tonic of Toughness, Stoneskin Draught and Elixir of Precision. Potions last 1 round longer, the Potion Cart has +50% health.",
+			"effects": {
+				"supply": {
+					"val": 2
+				},
+				"cartHealth": {
+					"type": "STACK_HEALTH",
+					"val": 50,
+					"valueType": "PERCENT_TO_BASE",
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "courtyard:potionCartCreature",
+							"includeUpgrades": false
+						}
+					]
+				},
+				"dur_regenerationPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "courtyard:spell.regenerationPotion",
+					"val": 1
+				},
+				"dur_weaponPoisonPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "courtyard:spell.weaponPoisonPotion",
+					"val": 1
+				},
+				"dur_transmutationPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "spell.transmutationPotion",
+					"val": 1
+				},
+				"dur_dragonPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "courtyard:spell.dragonPotion",
+					"val": 1
+				},
+				"dur_furyPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "spell.furyPotion",
+					"val": 1
+				},
+				"dur_vampirePotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "spell.vampirePotion",
+					"val": 1
+				},
+				"dur_toughnessPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "courtyard:spell.toughnessPotion",
+					"val": 1
+				},
+				"dur_stoneskinPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "spell.stoneskinPotion",
+					"val": 1
+				},
+				"dur_precisionPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "spell.precisionPotion",
+					"val": 1
+				},
+				"dur_etheralPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "courtyard:spell.etheralPotion",
+					"val": 1
+				},
+				"dur_clearMindPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "spell.clearMindPotion",
+					"val": 1
+				}
+			}
+		},
+		"expert": {
+			"images": {
+				"small": "lots/alchemy/smallExpert",
+				"medium": "lots/alchemy/mediumExpert",
+				"large": "lots/alchemy/largeExpert"
+			},
+			"description": "{Expert Alchemy}\n\nThe Potion Cart brews expert-level potions and also gives Etheral Extract and Tincture of Clear Mind. Potions last 1 round longer, the Potion Cart has +50% health, the hero can use one extra potion per combat round.",
+			"effects": {
+				"supply": {
+					"val": 3
+				},
+				"cartHealth": {
+					"type": "STACK_HEALTH",
+					"val": 50,
+					"valueType": "PERCENT_TO_BASE",
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "courtyard:potionCartCreature",
+							"includeUpgrades": false
+						}
+					]
+				},
+				"dur_regenerationPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "courtyard:spell.regenerationPotion",
+					"val": 1
+				},
+				"dur_weaponPoisonPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "courtyard:spell.weaponPoisonPotion",
+					"val": 1
+				},
+				"dur_transmutationPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "spell.transmutationPotion",
+					"val": 1
+				},
+				"dur_dragonPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "courtyard:spell.dragonPotion",
+					"val": 1
+				},
+				"dur_furyPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "spell.furyPotion",
+					"val": 1
+				},
+				"dur_vampirePotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "spell.vampirePotion",
+					"val": 1
+				},
+				"dur_toughnessPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "courtyard:spell.toughnessPotion",
+					"val": 1
+				},
+				"dur_stoneskinPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "spell.stoneskinPotion",
+					"val": 1
+				},
+				"dur_precisionPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "spell.precisionPotion",
+					"val": 1
+				},
+				"dur_etheralPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "courtyard:spell.etheralPotion",
+					"val": 1
+				},
+				"dur_clearMindPotion": {
+					"type": "SPELL_DURATION",
+					"subtype": "spell.clearMindPotion",
+					"val": 1
+				},
+				"extraPotion": {
+					"type": "LOTS_EXTRA_POTION",
+					"val": 1
+				}
+			}
+		}
+	},
+	"core:firstAid": {
+		"base": {
+			"effects": {
+				"potionsExtra": null
+			}
+		},
+		"basic": {
+			"effects": {
+				"potionsExtra": null
+			}
+		},
+		"advanced": {
+			"effects": {
+				"potionsExtra": null
+			}
+		},
+		"expert": {
+			"effects": {
+				"potionsExtra": null
+			}
+		}
+	}
+}

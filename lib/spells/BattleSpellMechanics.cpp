@@ -176,6 +176,24 @@ void BattleSpellMechanics::applyEffects(ServerCallback * server, const Target & 
 	effects->forEachEffect(getEffectLevel(), callback);
 }
 
+// LotS: potions of the Courtyard and of the Alchemy skill
+static bool lotsIsPotion(const CSpell * spell)
+{
+	return boost::algorithm::icontains(spell->getJsonKey(), "potion");
+}
+
+// LotS: hero spells of this side in the current round that were not potions
+static int lotsNonPotionCastsThisTurn(const CBattleInfoCallback * cb, BattleSide side)
+{
+	const int castThisTurn = cb->battleCastSpells(side);
+	const auto history = cb->getBattle()->getUsedSpells(side);
+	int result = 0;
+	for(int i = std::max<int>(0, static_cast<int>(history.size()) - castThisTurn); i < static_cast<int>(history.size()); ++i)
+		if(history[i].hasValue() && !lotsIsPotion(history[i].toSpell()))
+			++result;
+	return result;
+}
+
 bool BattleSpellMechanics::canBeCast(Problem & problem) const
 {
 	auto genProblem = battle()->battleCanCastSpell(caster, mode);
@@ -196,6 +214,11 @@ bool BattleSpellMechanics::canBeCast(Problem & problem) const
 				genProblem = ESpellCastProblem::NO_SPELLBOOK;
 			else if(!castingHero->canCastThisSpell(owner))
 				genProblem = ESpellCastProblem::HERO_DOESNT_KNOW_SPELL;
+			// LotS: LOTS_EXTRA_POTION (Alchemy) - extra casts per turn for potions only; other spells keep the normal limit
+			else if(castingHero->hasBonusOfType(BonusType::LOTS_EXTRA_POTION) && !lotsIsPotion(owner)
+				&& lotsNonPotionCastsThisTurn(battle(), battle()->playerToSide(castingHero->getOwner()))
+					>= castingHero->valOfBonuses(BonusType::HERO_SPELL_CASTS_PER_COMBAT_TURN))
+				genProblem = ESpellCastProblem::CASTS_PER_TURN_LIMIT;
 			else if(castingHero->mana < battle()->battleGetSpellCost(owner, castingHero)) //not enough mana
 				genProblem = ESpellCastProblem::NOT_ENOUGH_MANA;
 		}

@@ -1,0 +1,29 @@
+{
+	"name": "Courtyard: Alchemy and new potions",
+	"description": "New secondary skill Alchemy for the Courtyard heroes (replaces First Aid for potions), 6 new potions, stronger potions. Needs the LotS build of VCMI.",
+	"polish": {
+		"name": "Dwór: Alchemia i nowe mikstury",
+		"description": "Nowa umiejętność drugorzędna Alchemia dla bohaterów Dworu (zamiast Pierwszej pomocy dla mikstur), 6 nowych mikstur, silniejsze mikstury.",
+		"translations": [
+			"config/lots/polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Mechanics",
+	"depends": [
+		"courtyard"
+	],
+	"spells": [
+		"config/lots/potions.json"
+	],
+	"skills": [
+		"config/lots/skills.json"
+	],
+	"heroClasses": [
+		"config/lots/classes.json"
+	],
+	"heroes": [
+		"config/lots/heroes.json"
+	]
+}

@@ -1,0 +1,26 @@
+{
+	"courtyard:08audred": {
+		"skills": [
+			{
+				"level": "basic",
+				"skill": "alchemy"
+			},
+			{
+				"level": "basic",
+				"skill": "learning"
+			}
+		]
+	},
+	"courtyard:01caballe": {
+		"skills": [
+			{
+				"level": "basic",
+				"skill": "alchemy"
+			},
+			{
+				"level": "basic",
+				"skill": "tactics"
+			}
+		]
+	}
+}

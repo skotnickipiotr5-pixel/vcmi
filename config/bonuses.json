@@ -966,6 +966,11 @@
 	{
 	},
 
+	"LOTS_EXTRA_POTION":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_ADAPTATION":
 	{
 	},

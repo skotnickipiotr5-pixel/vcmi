@@ -342,6 +342,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_RETALIATE_SHOOTERS) /* LotS: when shot by an enemy within its movement range, it strikes back (uses its retaliation) */ \
 	BONUS_NAME(LOTS_SUMMONED_TODAY) /* LotS, internal (player): the town with id val already summoned a hero today */ \
 	BONUS_NAME(LOTS_DEVOUR_STRIKES) /* LotS: the next own attack has val extra strikes (corpse devoured) */ \
+	BONUS_NAME(LOTS_EXTRA_POTION) /* LotS, hero: val extra spell casts per combat turn, potions only (Alchemy) */ \
 	BONUS_NAME(LOTS_ADAPTATION) /* LotS: every attack of a given unit on it gives val% resistance to that unit's next attacks, up to addInfo% (Cyber Dead / Zombie) */ \
 	BONUS_NAME(LOTS_ADAPTED) /* LotS, internal: one marker per attack taken, val = attacker id + 1 */ \
 	BONUS_NAME(LOTS_PURGE) /* LotS: its attacks remove the target's positive spells (val 0: one random, 1: all) and deal +addInfo% to undead, non-living and plants (Incinerator / Purifier) */ \

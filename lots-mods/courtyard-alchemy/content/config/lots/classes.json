@@ -1,0 +1,12 @@
+{
+	"courtyard:philosopher": {
+		"secondarySkills": {
+			"alchemy": 8
+		}
+	},
+	"courtyard:aristocrat": {
+		"secondarySkills": {
+			"alchemy": 8
+		}
+	}
+}
