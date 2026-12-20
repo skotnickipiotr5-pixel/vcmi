@@ -1193,8 +1193,10 @@ void CCastleBuildings::enterLotsSummonHero(BuildingID building)
 			const auto * hero = GAME->interface()->cb->getHero(ObjectInstanceID(heroIds[index]));
 			if(!hero)
 				return;
-			GAME->interface()->cb->teleportHero(hero, destTown, 2);
+			// same order as the Castle Gate: select the hero and drop its path before the server moves it
+			GAME->interface()->localState->setSelection(hero);
 			GAME->interface()->localState->erasePath(hero);
+			GAME->interface()->cb->teleportHero(hero, destTown, 2);
 		}, 0);
 	wnd->onPopup = [heroIds](int index) { CRClickPopup::createAndPush(GAME->interface()->cb->getObjInstance(ObjectInstanceID(heroIds[index])), ENGINE->getCursorPosition()); };
 	ENGINE->windows().pushWindow(wnd);
