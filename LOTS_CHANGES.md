@@ -333,3 +333,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - (20.12) 250 Dragon Fury -> Dragon Relic (the user): LOTS_WEEKLY_CREATURE, one of Faerie/Rust/Crystal/Azure Dragon on the first day of each week. 213/275 left out on purpose (Commanders). Mod not deployed yet (needs the new exe).
 - (20.12) Return Ship crash fixed: CastleTeleportHero did not serialize 'source', so the server took the summon for a Castle Gate and read a null town. source is now serialized; the Castle Gate branch also checks for a missing town.
 - (20.12) 273 Taa Vaa's Crystal -> Crystal of Time (the user): LOTS_FIRST_ROUND_HASTE val 2, first round +2 speed and the army acts first (unit marker LOTS_FIRST_ROUND_MARK, CMP_stack).
+- (20.12) Mark of Time Coordinator fixed: the battle queue picks units with takeOneUnit (initiative), not only CMP_stack; the priority (slot 0 + LOTS_ACTS_FIRST, or LOTS_FIRST_ROUND_MARK) now also counts there.

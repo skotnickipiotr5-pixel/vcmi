@@ -456,6 +456,26 @@ static const battle::Unit * takeOneUnit(battle::Units & allUnits, const int turn
 		auto currentUnit = allUnits[i];
 		currentUnitInitiative = currentUnit->getInitiative(turn);
 
+		// LotS: Mark of Time Coordinator (first army slot) and Crystal of Time (first round) act before everyone
+		if(phase == BattlePhases::NORMAL)
+		{
+			const auto lotsPriority = [](const battle::Unit * u)
+			{
+				return (u->unitSlot() == SlotID(0) && u->hasBonusOfType(BonusType::LOTS_ACTS_FIRST)) || u->hasBonusOfType(BonusType::LOTS_FIRST_ROUND_MARK);
+			};
+			const bool currentPriority = lotsPriority(currentUnit);
+			const bool returnedPriority = returnedUnit && lotsPriority(returnedUnit);
+			if(currentPriority != returnedPriority)
+			{
+				if(currentPriority)
+				{
+					returnedUnit = currentUnit;
+					currentUnitIndex = i;
+				}
+				continue;
+			}
+		}
+
 		switch(phase)
 		{
 		case BattlePhases::NORMAL: // Faster first, attacker priority, higher slot first
