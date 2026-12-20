@@ -178,7 +178,9 @@ bool CGHeroInstance::canLearnSkill(const SecondarySkill & which) const
 	if ( !canLearnSkill())
 		return false;
 
-	if (!cb->isAllowed(which))
+	// LotS: "special" skills (e.g. the Courtyard Alchemy) stay out of witch huts, universities and random rewards,
+	// but heroes whose class has a chance for them still learn them on level-up
+	if (!cb->isAllowed(which) && !which.toSkill()->special)
 		return false;
 
 	if (getSecSkillLevel(which) > 0)

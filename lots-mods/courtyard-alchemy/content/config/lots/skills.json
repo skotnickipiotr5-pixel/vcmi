@@ -1,6 +1,7 @@
 {
 	"alchemy": {
 		"name": "Alchemy",
+		"special": true,
 		"gainChance": {
 			"might": 0,
 			"magic": 0
