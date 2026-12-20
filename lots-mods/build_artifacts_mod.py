@@ -323,14 +323,23 @@ eff(282, allp(5) + [{"type": "LOTS_EXP_REGRESSION"}], "part",
     "Experience from any source is taken away instead of given.", "Doświadczenie z każdego źródła jest odbierane zamiast dawane.")
 eff(283, allp(5) + [{"type": "LOTS_FOREIGN_UPGRADE"}])
 
+# the user (20.12): Dragon Fury becomes the Dragon Relic
+TEXT_OVERRIDE = {
+    250: ("Dragon Relic", "Once a week one dragon joins the hero's army: a Faerie, Rust, Crystal or Azure Dragon.",
+          "Smoczy Relikt", "Raz na tydzień do armii bohatera dołącza jeden smok: Czarodziejski, Rdzawy, Kryształowy lub Błękitny."),
+}
+eff(250, [{"type": "LOTS_WEEKLY_CREATURE", "subtype": "creature." + c, "val": 1}
+          for c in ("fairieDragon", "rustDragon", "crystalDragon", "azureDragon")], "alt",
+    "New effect chosen by the user instead of the LotS Dragon Fury.",
+    "Nowy efekt wybrany zamiast Smoczej Furii z LotS.")
+
 NOT_PORTED = {
-    213: ("extra Commander stack", "dodatkowy oddział dowódcy"),
-    250: ("left out on purpose (the user decided not to port it)", "pominięty celowo (decyzja: nie przenosimy)"),
+    213: ("left out on purpose: Commander artifact", "pominięty celowo: artefakt dowódcy"),
     255: ("free teleport by right-click in battle", "darmowy teleport prawym klikiem w bitwie"),
     262: ("hero swap by hotkey", "zamiana bohaterów klawiszem"),
     271: ("consumed on use (change town faction)", "jednorazowy (zmiana frakcji miasta)"),
     274: ("consumed on equip (pick a skill)", "jednorazowy (wybór umiejętności)"),
-    275: ("consumed on equip (Commander classes)", "jednorazowy (klasy dowódcy)"),
+    275: ("left out on purpose: Commander artifact", "pominięty celowo: artefakt dowódcy"),
     285: ("free choice of class by hotkey", "wybór klasy klawiszem"),
 }
 
@@ -511,6 +520,10 @@ def build(extract, polish_path, root):
             continue
         bonuses, classes, status, note_en, note_pl = E[i]
         key = key_of(a["name"])
+        if i in TEXT_OVERRIDE:
+            o = TEXT_OVERRIDE[i]
+            a = dict(a, name=o[0], desc=o[1])
+            pl[i] = (o[2], o[3])
         frame = icons.groups[0][i]
         img = icons.image(frame)
         if i in ICON_TINT:

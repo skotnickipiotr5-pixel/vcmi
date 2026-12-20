@@ -131,6 +131,7 @@ static void loadBonusSubtype(BonusSubtypeID & subtype, BonusType type, const Jso
 		case BonusType::LOTS_SPAWN_ON_DEATH: // LotS: creature subtypes
 		case BonusType::LOTS_ART_SUMMON:
 		case BonusType::LOTS_DAILY_CREATURES:
+		case BonusType::LOTS_WEEKLY_CREATURE:
 		case BonusType::LOTS_SUMMONS_JOIN_ATTACK:
 		case BonusType::LOTS_ANUBIS_MARK:
 		case BonusType::LOTS_ANUBIS_MARKED:

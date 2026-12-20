@@ -178,6 +178,25 @@ void NewTurnProcessor::onPlayerTurnStarted(PlayerColor which)
 			if (slot.validSlot())
 				gameHandler->addToSlot(StackLocation(hero->id, slot), creature.toCreature(), count);
 		}
+
+		// LOTS_WEEKLY_CREATURE (Dragon Relic): one creature drawn from the candidates on the first day of the week
+		if (gameHandler->gameInfo().getDate(Date::DAY_OF_WEEK) == 1 && gameHandler->gameInfo().getDate(Date::DAY) > 1)
+		{
+			std::vector<std::pair<CreatureID, int>> candidates;
+			for (const auto & bonus : *hero->getBonusesOfType(BonusType::LOTS_WEEKLY_CREATURE))
+			{
+				const CreatureID creature = bonus->subtype.as<CreatureID>();
+				if (creature.hasValue() && bonus->val > 0)
+					candidates.emplace_back(creature, bonus->val);
+			}
+			if (!candidates.empty())
+			{
+				const auto & pick = *RandomGeneratorUtil::nextItem(candidates, gameHandler->getRandomGenerator());
+				const SlotID slot = hero->getSlotFor(pick.first);
+				if (slot.validSlot())
+					gameHandler->addToSlot(StackLocation(hero->id, slot), pick.first.toCreature(), pick.second);
+			}
+		}
 	}
 
 	for (const auto * t : playerState->getTowns())

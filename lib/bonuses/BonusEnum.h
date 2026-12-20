@@ -365,6 +365,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_RESURRECT_AFTER_BATTLE) /* LotS artifact, hero: after a won battle all fallen units of the army come back */ \
 	BONUS_NAME(LOTS_SWAP_HEROES) /* LotS artifact, hero: val% chance at battle start that the primary skills affecting the troops and the mana of the two heroes are swapped */ \
 	BONUS_NAME(LOTS_DAILY_UPGRADE) /* LotS artifact, hero: every day turns subtype creatures in the army into the addInfo creature */ \
+	BONUS_NAME(LOTS_WEEKLY_CREATURE) /* LotS artifact, hero: on the first day of every week val creatures of one subtype join, the subtype drawn among all such bonuses of the hero */ \
 	BONUS_NAME(LOTS_DAILY_CREATURES) /* LotS artifact, hero: every day val x hero level subtype creatures join the army */ \
 	BONUS_NAME(LOTS_ADVENTURE_EXPERT) /* LotS artifact, hero: adventure spells are cast at expert level */ \
 	BONUS_NAME(LOTS_ACTS_FIRST) /* LotS artifact: the unit in the first army slot acts first in every round */ \

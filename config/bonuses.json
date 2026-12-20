@@ -1121,6 +1121,11 @@
 		"hidden" : true
 	},
 
+	"LOTS_WEEKLY_CREATURE":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_EXTRA_POTION":
 	{
 		"hidden" : true
