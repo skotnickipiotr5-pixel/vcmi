@@ -483,6 +483,34 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 
 	// LotS: artifacts acting at the start of every round
 	lotsArtifactEffects(battle, false);
+
+	// LotS: LOTS_FIRST_ROUND_HASTE (Taa Vaa's Crystal of Time) - in the first round own units get +val speed and act before the enemies
+	if(isFirstRound)
+	{
+		for(auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+		{
+			const auto * hero = battle.battleGetFightingHero(side);
+			if(!hero || !hero->hasBonusOfType(BonusType::LOTS_FIRST_ROUND_HASTE))
+				continue;
+			const int speed = hero->valOfBonuses(BonusType::LOTS_FIRST_ROUND_HASTE);
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			for(const auto * unit : battle.battleGetUnitsIf([side](const battle::Unit * u){ return u->alive() && u->unitSide() == side; }))
+			{
+				std::vector<Bonus> haste;
+				haste.emplace_back(BonusDuration::N_TURNS, BonusType::STACKS_SPEED, BonusSource::OTHER, speed, BonusSourceID());
+				haste.emplace_back(BonusDuration::N_TURNS, BonusType::LOTS_FIRST_ROUND_MARK, BonusSource::OTHER, 1, BonusSourceID());
+				for(auto & b : haste)
+				{
+					b.turnsRemain = 1;
+					b.stacking = "lotsCrystalOfTime";
+				}
+				sse.toAdd.emplace_back(unit->unitId(), haste);
+			}
+			if(!sse.toAdd.empty())
+				gameHandler->sendAndApply(sse);
+		}
+	}
 }
 
 // LotS: hero artifacts acting at the start of the battle (battleStart) or of every round

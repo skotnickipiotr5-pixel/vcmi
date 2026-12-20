@@ -3,13 +3,12 @@ ARTEFAKTY LOTS – CO NIE DZIAŁA W VCMI TAK JAK W LEGACY OF THE SILENCE
 
 1. NIEPRZENIESIONE (efekt główny niemożliwy w VCMI 1.7 bez programowania silnika)
 
-  213 – Mark of Dimension Traveler: dodatkowy oddział dowódcy
-  250 – Dragon Fury: pominięty celowo (decyzja: nie przenosimy)
+  213 – Mark of Dimension Traveler: pominięty celowo: artefakt dowódcy
   255 – Mark of the Creator of Space: darmowy teleport prawym klikiem w bitwie
   262 – Nighon's Gate: zamiana bohaterów klawiszem
   271 – Enrothian Hallow: jednorazowy (zmiana frakcji miasta)
   274 – Heart of the Yearning: jednorazowy (wybór umiejętności)
-  275 – Phoenix Feather: jednorazowy (klasy dowódcy)
+  275 – Phoenix Feather: pominięty celowo: artefakt dowódcy
   285 – Lumen of Scion: wybór klasy klawiszem
 
 2. PRZENIESIONE CZĘŚCIOWO (część efektu działa, reszty brak)
@@ -51,8 +50,10 @@ ARTEFAKTY LOTS – CO NIE DZIAŁA W VCMI TAK JAK W LEGACY OF THE SILENCE
   232 – Evangelist: Ścieżka Wojny = +200 ruchu (taki sam zamiennik jak zdolność klasowa).
   235 – Antagarich's Armor: Smocza Siła: +4 ataku i +25% obrażeń na jedną rundę.
   245 – Ring of Freedom: +20% ruchu na lądzie (jak Zaawansowana Logistyka), także z Logistyką; wolne jednostki nadal spowalniają.
+  250 – Dragon Relic: Nowy efekt zamiast Smoczej Furii z LotS.
   253 – Elf King's Arrow: Losowe osłabienie to jedno z: Osłabienie, Spowolnienie, Przekleństwo, Pech, Smutek, Zapomnienie (poziom zaawansowany).
   265 – Helm of Protection: Oddanie: Emisariusz przyjmuje połowę obrażeń zadawanych sąsiednim sojusznikom. Jego zdrowie rośnie o 100 na poziom bohatera.
+  273 – Crystal of Time: Nowy efekt zamiast doświadczenia oddziałów (wyłączonego w tej grze).
   284 – Ring of Transcendence: Ekspercka Brama Wymiarów zamiast codziennego skoku w dowolne miejsce.
 
 UWAGI OGÓLNE

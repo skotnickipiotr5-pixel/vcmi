@@ -1126,6 +1126,16 @@
 		"hidden" : true
 	},
 
+	"LOTS_FIRST_ROUND_HASTE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_FIRST_ROUND_MARK":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_EXTRA_POTION":
 	{
 		"hidden" : true

@@ -318,7 +318,9 @@ eff(269, [{"type": "LOTS_DIG_HAMMER"}], "part",
     "Digging takes half of the movement and finds resources; no underground attackers, the Grail is not destroyed.",
     "Kopanie zabiera połowę ruchu i daje surowce; bez ataku spod ziemi, Graal nie jest niszczony.")
 eff(272, [{"type": "LOTS_CONSUME_ON_EQUIP", "val": 4}], "part", "The hero loses 5 levels.", "Bohater traci 5 poziomów.")
-eff(273, [{"type": "LOTS_CONSUME_ON_EQUIP", "val": 3}])
+eff(273, [{"type": "LOTS_FIRST_ROUND_HASTE", "val": 2}], "alt",
+    "New effect chosen by the user (army stack experience is off in this game).",
+    "Nowy efekt zamiast doświadczenia oddziałów (wyłączonego w tej grze).")
 eff(282, allp(5) + [{"type": "LOTS_EXP_REGRESSION"}], "part",
     "Experience from any source is taken away instead of given.", "Doświadczenie z każdego źródła jest odbierane zamiast dawane.")
 eff(283, allp(5) + [{"type": "LOTS_FOREIGN_UPGRADE"}])
@@ -327,11 +329,13 @@ eff(283, allp(5) + [{"type": "LOTS_FOREIGN_UPGRADE"}])
 TEXT_OVERRIDE = {
     250: ("Dragon Relic", "Once a week one dragon joins the hero's army: a Faerie, Rust, Crystal or Azure Dragon.",
           "Smoczy Relikt", "Raz na tydzień do armii bohatera dołącza jeden smok: Czarodziejski, Rdzawy, Kryształowy lub Błękitny."),
+    273: ("Crystal of Time", "In the first round of every battle all the hero's troops get +2 Speed and move before all the enemies.",
+          "Kryształ Czasu", "W pierwszej rundzie każdej bitwy wszystkie oddziały bohatera mają +2 do szybkości i ruszają się przed wszystkimi wrogami."),
 }
 eff(250, [{"type": "LOTS_WEEKLY_CREATURE", "subtype": "creature." + c, "val": 1}
           for c in ("fairieDragon", "rustDragon", "crystalDragon", "azureDragon")], "alt",
     "New effect chosen by the user instead of the LotS Dragon Fury.",
-    "Nowy efekt wybrany zamiast Smoczej Furii z LotS.")
+    "Nowy efekt zamiast Smoczej Furii z LotS.")
 
 NOT_PORTED = {
     213: ("left out on purpose: Commander artifact", "pominięty celowo: artefakt dowódcy"),
