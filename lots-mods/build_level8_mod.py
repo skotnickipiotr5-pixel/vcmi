@@ -2055,7 +2055,8 @@ TOWN_LINEUPS = {
                          "description": "Can summon a selected allied hero to the town (once a day).",
                          "lotsSummonHero": True},
         },
-        "hallSlots": {"modify@2": [["special1"], ["special2"], ["special3"], ["horde1", "horde1Upgr"]]},
+        # modify@ counts rows from 1: the third row
+        "hallSlots": {"modify@3": [["special1"], ["special2"], ["special3"], ["horde1", "horde1Upgr"]]},
         "hallRowFrames": {"2": 3},  # the third row (now 4 slots) drawn with the frames of the fourth
         "polishRaw": {
             "building.grove.grove.special1.name": "Znak Strachu", "building.grove.grove.special1.description": "W obronie oblężonego miasta wrogie istoty nie mogą się ruszać w pierwszej rundzie.", "building.grove.grove.special2.name": "Księżycowa Przystań", "building.grove.grove.special2.description": "Bohater, który kończy dzień w mieście, zachowuje niewykorzystany ruch na następny dzień.", "building.grove.grove.special3.name": "Komunikator Wymiarów", "building.grove.grove.special3.description": "Raz dziennie może przywołać do miasta wybranego bohatera gracza.",
