@@ -867,7 +867,9 @@ int32_t CGHeroInstance::getEnchantPower(const spells::Spell * spell) const
 	int32_t durationCommon = valOfBonuses(BonusType::SPELL_DURATION, BonusSubtypeID());
 	int32_t durationSpecific = valOfBonuses(BonusType::SPELL_DURATION, BonusSubtypeID(spell->getId()));
 
-	return spellpower + durationCommon + durationSpecific;
+	// LotS: LOTS_SPELL_DURATION_PERCENT (Deyja's Hallow) - hero-cast spell of the subtype lasts val% longer
+	const int32_t lotsPercent = valOfBonuses(BonusType::LOTS_SPELL_DURATION_PERCENT, BonusSubtypeID(spell->getId()));
+	return (spellpower + durationCommon + durationSpecific) * (100 + lotsPercent) / 100;
 }
 
 int64_t CGHeroInstance::getEffectValue(const spells::Spell * spell) const

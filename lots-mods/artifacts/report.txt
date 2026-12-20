@@ -16,8 +16,7 @@ ARTEFAKTY LOTS – CO NIE DZIAŁA W VCMI TAK JAK W LEGACY OF THE SILENCE
   185 – Legend Mage's Robe: Brak efektu dla Legendarnego Maga (Dewastacja).
   186 – Boots of the Beast Lord: Brak efektu dla Władcy Bestii (Komunia).
   187 – Shield of the Reaver: Brak efektu dla Łupieżcy.
-  192 – Parrot of Wind: Brak dodatkowego użycia Wrót Wymiarów.
-  202 – Deyja's Hallow: Ręcznie rzucony Wampiryczny Dotyk nie trwa dłużej.
+  202 – Deyja's Hallow: Wampiryzm z Tears of Ashan 2 rzucany przez bohatera trwa dwa razy dłużej (potrzebny ten mod).
   219 – Principles of Magic: Brak +30 skuteczności magii wspierającej.
   222 – Dwarf Mine: Zaawansowane Pole Minowe na początku bitwy (druga wersja Dwarven Mine z Witchking Artifacts).
   241 – Helmet of Agony: Zestaw (4 części): bez Liszy z Ofiary.
@@ -25,10 +24,8 @@ ARTEFAKTY LOTS – CO NIE DZIAŁA W VCMI TAK JAK W LEGACY OF THE SILENCE
   248 – Sealed Pendant: Brak zdejmowania pieczęci (Shift+klik).
   251 – Ring of Agony: Zestaw (4 części): bez Liszy z Ofiary.
   257 – Twilight Earrings: Anioły zamieniają się w Diabły (w VCMI nie ma Szatanów).
-  261 – Plow of Plenty: Brak dodatkowych obrażeń Chłopów (równych ich liczbie).
   269 – Dwarven Hammer: Kopanie zabiera połowę ruchu i daje surowce; bez ataku spod ziemi, Graal nie jest niszczony.
   272 – Fountain of Youth: Bohater traci 5 poziomów.
-  281 – Empyrean Boots: Brak losowego wzrostu ruchu po bitwach.
   282 – Cloak of Regression: Doświadczenie z każdego źródła jest odbierane zamiast dawane.
 
 3. PRZENIESIONE Z ZAMIENNIKIEM (podobny efekt zamiast oryginalnego)
@@ -52,8 +49,10 @@ ARTEFAKTY LOTS – CO NIE DZIAŁA W VCMI TAK JAK W LEGACY OF THE SILENCE
   245 – Ring of Freedom: +20% ruchu na lądzie (jak Zaawansowana Logistyka), także z Logistyką; wolne jednostki nadal spowalniają.
   250 – Dragon Relic: Nowy efekt zamiast Smoczej Furii z LotS.
   253 – Elf King's Arrow: Losowe osłabienie to jedno z: Osłabienie, Spowolnienie, Przekleństwo, Pech, Smutek, Zapomnienie (poziom zaawansowany).
+  261 – Plow of Plenty: Dodatkowe obrażenia Chłopów równe ich liczbie: +1 obrażeń na każdego Chłopa.
   265 – Helm of Protection: Oddanie: Emisariusz przyjmuje połowę obrażeń zadawanych sąsiednim sojusznikom. Jego zdrowie rośnie o 100 na poziom bohatera.
   273 – Crystal of Time: Nowy efekt zamiast doświadczenia oddziałów (wyłączonego w tej grze).
+  281 – Empyrean Boots: Każda wygrana bitwa trwale dodaje 0-100 ruchu na lądzie.
   284 – Ring of Transcendence: Ekspercka Brama Wymiarów zamiast codziennego skoku w dowolne miejsce.
 
 UWAGI OGÓLNE

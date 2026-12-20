@@ -368,6 +368,9 @@ class JsonNode;
 	BONUS_NAME(LOTS_WEEKLY_CREATURE) /* LotS artifact, hero: on the first day of every week val creatures of one subtype join, the subtype drawn among all such bonuses of the hero */ \
 	BONUS_NAME(LOTS_FIRST_ROUND_HASTE) /* LotS artifact, hero: in the first round own units get +val speed and act before the enemies */ \
 	BONUS_NAME(LOTS_FIRST_ROUND_MARK) /* LotS: unit marker of LOTS_FIRST_ROUND_HASTE for the first round turn order */ \
+	BONUS_NAME(LOTS_SPELL_DURATION_PERCENT) /* LotS artifact, hero: hero-cast spells of the subtype last val% longer */ \
+	BONUS_NAME(LOTS_EXTRA_ADVENTURE_CAST) /* LotS artifact, hero: val more casts per day of the subtype adventure spell (when it has a daily limit) */ \
+	BONUS_NAME(LOTS_BATTLE_MOVEMENT) /* LotS artifact, hero: every won battle adds 0..val land movement for good */ \
 	BONUS_NAME(LOTS_DAILY_CREATURES) /* LotS artifact, hero: every day val x hero level subtype creatures join the army */ \
 	BONUS_NAME(LOTS_ADVENTURE_EXPERT) /* LotS artifact, hero: adventure spells are cast at expert level */ \
 	BONUS_NAME(LOTS_ACTS_FIRST) /* LotS artifact: the unit in the first army slot acts first in every round */ \

@@ -166,8 +166,8 @@ eff(188, prim(p=3), "alt", "Heretic: Slow, Sorrow and Forgetfulness on all enemi
     {"heretic": [ob("slow", 3), ob("sorrow", 3), ob("forgetfulness", 3)]})
 eff(189, [{"type": "CHANGES_SPELL_COST_FOR_ALLY", "val": 3}, {"type": "CASTS", "val": 2}])
 eff(190, prim(d=6), classes={"cardinal": [{"type": "LOTS_RESURRECT_AFTER_BATTLE"}]})
-eff(192, [{"type": "STACKS_SPEED", "val": 1}], "part", "No extra Dimension Door per turn.",
-    "Brak dodatkowego użycia Wrót Wymiarów.")
+eff(192, [{"type": "STACKS_SPEED", "val": 1},
+           {"type": "LOTS_EXTRA_ADVENTURE_CAST", "subtype": "spell.dimensionDoor", "val": 1}])
 eff(193, prim(d=3) + [art_summon("skeletonWarrior", 10, 2, 3), art_summon("lich", 1, 2, 1, 3)], "alt",
     "Skeleton Legion: 10 + 3 x hero level Skeleton Warriors and 1 + hero level / 3 Liches.",
     "Legion Szkieletów: 10 + 3 x poziom bohatera Szkieletów-Wojowników i 1 + poziom / 3 Liszy.")
@@ -181,8 +181,9 @@ eff(199, prim(d=3) + [ob("forgetfulness")])
 eff(200, prim(a=5) + limited([{"type": "ADDITIONAL_ATTACK", "val": 2}], creatures("ballista")), "alt",
     "Instead of two extra Ballistae, the Ballista shoots 3 times.", "Zamiast dwóch dodatkowych balist balista strzela 3 razy.")
 eff(201, prim(a=5), "ok", "", "", {"warriorL": [{"type": "ENEMY_DEFENCE_REDUCTION", "val": 40}]})
-eff(202, prim(a=2) + [ob(S("lotsArtVampire"), 1)], "part", "Manual Vampiric Touch does not last longer.",
-    "Ręcznie rzucony Wampiryczny Dotyk nie trwa dłużej.")
+eff(202, prim(a=2) + [ob(S("lotsArtVampire"), 1)], "part",
+    "The hero's Vampirism from Tears of Ashan 2 lasts twice as long (needs that mod).",
+    "Wampiryzm z Tears of Ashan 2 rzucany przez bohatera trwa dwa razy dłużej (potrzebny ten mod).")
 eff(203, prim(p=4) + [art_spell(S("lotsArtEnchant"), 3, 0, 0, 0)], "alt",
     "Enchant: +3 Attack and Defense and +20% magic resistance for the hero's Power in rounds.",
     "Zaczarowanie: +3 ataku i obrony oraz +20% odporności na magię na tyle rund, ile wynosi Moc bohatera.")
@@ -279,8 +280,9 @@ eff(279, allp(8) + [{"type": "SPECIFIC_SPELL_DAMAGE", "subtype": "spell.fireball
 eff(280, allp(8) + [immune("armageddon"), after_attack("armageddon", 20, 3),
                     {"type": "LOTS_IGNORE_RESISTANCE", "subtype": "spell.armageddon"}])
 eff(281, allp(5) + [{"type": "FLYING"}, {"type": "STACKS_SPEED", "val": 10},
-                    {"type": "MOVEMENT", "subtype": "heroMovementLand", "val": 1000}], "part",
-    "No random movement growth after battles.", "Brak losowego wzrostu ruchu po bitwach.")
+                    {"type": "MOVEMENT", "subtype": "heroMovementLand", "val": 1000},
+                    {"type": "LOTS_BATTLE_MOVEMENT", "val": 100}], "alt",
+    "Every won battle adds 0-100 land movement for good.", "Każda wygrana bitwa trwale dodaje 0-100 ruchu na lądzie.")
 eff(284, allp(5) + [spell("dimensionDoor", 3)], "alt", "Expert Dimension Door instead of a daily jump anywhere.",
     "Ekspercka Brama Wymiarów zamiast codziennego skoku w dowolne miejsce.")
 
@@ -304,9 +306,11 @@ eff(257, [{"type": "LOTS_DAILY_UPGRADE", "subtype": "creature.peasant", "addInfo
     "Angels become Devils (there are no Satans in VCMI).",
     "Anioły zamieniają się w Diabły (w VCMI nie ma Szatanów).")
 
-eff(261, [{"type": "LOTS_DAILY_CREATURES", "subtype": "creature.peasant", "val": 1}], "part",
-    "The Peasants' extra damage (equal to their number) is not in VCMI.",
-    "Brak dodatkowych obrażeń Chłopów (równych ich liczbie).")
+eff(261, [{"type": "LOTS_DAILY_CREATURES", "subtype": "creature.peasant", "val": 1},
+           {"type": "CREATURE_DAMAGE", "subtype": "creatureDamageBoth", "val": 1,
+            "limiters": [{"type": "CREATURE_TYPE_LIMITER", "creature": "peasant", "includeUpgrades": False}]}], "alt",
+    "The Peasants' extra damage equal to their number: +1 damage for every Peasant.",
+    "Dodatkowe obrażenia Chłopów równe ich liczbie: +1 obrażeń na każdego Chłopa.")
 
 eff(222, [art_spell("landMine", mastery=2, targets=-3)], "part",
     "Advanced Land Mine at battle start (a second copy of Witchking Artifacts' Dwarven Mine).",
@@ -639,7 +643,9 @@ def build(extract, polish_path, root):
     key218 = key_of(arts[218]["name"])
     tdir = os.path.join(base, "mods", "compat-toa2")
     write(os.path.join(tdir, "content", "config", "lots", "artifacts", "toa2Artifacts.json"),
-          {f"{SCOPE}:{key218}": {"bonuses": {"ghosts": art_summon("tears-of-ashan2:creature.mdtGhost", 0, 1, 1)}}})
+          {f"{SCOPE}:{key218}": {"bonuses": {"ghosts": art_summon("tears-of-ashan2:creature.mdtGhost", 0, 1, 1)}},
+           f"{SCOPE}:{key_of(arts[202]['name'])}": {"bonuses": {"vampirism": {
+               "type": "LOTS_SPELL_DURATION_PERCENT", "subtype": "tears-of-ashan2:spell.mdtVampirism", "val": 100}}}})
     write(os.path.join(tdir, "mod.json"), {
         "name": "Artifacts: Tears of Ashan 2 creatures", "description": "Staff of the Afterlife summons Ghosts (hero Power) "
         "from Tears of Ashan 2 at the start of every battle.",

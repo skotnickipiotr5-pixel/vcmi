@@ -1136,6 +1136,21 @@
 		"hidden" : true
 	},
 
+	"LOTS_SPELL_DURATION_PERCENT":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_EXTRA_ADVENTURE_CAST":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_BATTLE_MOVEMENT":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_EXTRA_POTION":
 	{
 		"hidden" : true

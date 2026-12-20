@@ -338,6 +338,22 @@ void BattleResultProcessor::endBattleConfirm(const CBattleInfoCallback & battle)
 	cab1.updateArmy(gameHandler);
 	cab2.updateArmy(gameHandler); //take casualties after battle is deleted
 
+	// LotS: LOTS_BATTLE_MOVEMENT (Empyrean Boots) - every won battle may add up to val land movement for good
+	if(!finishingBattle->isDraw())
+	{
+		const auto * moveHero = battle.battleGetFightingHero(finishingBattle->winnerSide);
+		if(moveHero && moveHero->hasBonusOfType(BonusType::LOTS_BATTLE_MOVEMENT))
+		{
+			const int gain = gameHandler->getRandomGenerator().nextInt(0, moveHero->valOfBonuses(BonusType::LOTS_BATTLE_MOVEMENT));
+			if(gain > 0)
+			{
+				GiveBonus gb(GiveBonus::ETarget::OBJECT, moveHero->id,
+					Bonus(BonusDuration::PERMANENT, BonusType::MOVEMENT, BonusSource::OTHER, gain, BonusSourceID(), BonusCustomSubtype::heroMovementLand));
+				gameHandler->sendAndApply(gb);
+			}
+		}
+	}
+
 	// LotS: LOTS_TROGLODYTE_RISE (Statue of the Troglodyte Enthusiast) - destroyed stacks rise as Troglodytes
 	if(!finishingBattle->isDraw())
 	{

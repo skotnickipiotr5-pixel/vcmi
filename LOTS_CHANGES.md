@@ -334,3 +334,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - (20.12) Return Ship crash fixed: CastleTeleportHero did not serialize 'source', so the server took the summon for a Castle Gate and read a null town. source is now serialized; the Castle Gate branch also checks for a missing town.
 - (20.12) 273 Taa Vaa's Crystal -> Crystal of Time (the user): LOTS_FIRST_ROUND_HASTE val 2, first round +2 speed and the army acts first (unit marker LOTS_FIRST_ROUND_MARK, CMP_stack).
 - (20.12) Mark of Time Coordinator fixed: the battle queue picks units with takeOneUnit (initiative), not only CMP_stack; the priority (slot 0 + LOTS_ACTS_FIRST, or LOTS_FIRST_ROUND_MARK) now also counts there.
+- (20.12) Partial artifacts: 192 Parrot of Wind LOTS_EXTRA_ADVENTURE_CAST (+1 Dimension Door a day), 202 Deyja's Hallow LOTS_SPELL_DURATION_PERCENT (toa2 Vampirism x2, compat-toa2), 261 Peasants +1 damage, 281 Empyrean Boots LOTS_BATTLE_MOVEMENT (0-100 permanent land movement per won battle).

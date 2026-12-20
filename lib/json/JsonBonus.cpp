@@ -186,6 +186,8 @@ static void loadBonusSubtype(BonusSubtypeID & subtype, BonusType type, const Jso
 		case BonusType::LOTS_WHIP_STRIKE:
 		case BonusType::LOTS_APPROACH_CAST:
 		case BonusType::LOTS_ART_SPELL:
+		case BonusType::LOTS_SPELL_DURATION_PERCENT:
+		case BonusType::LOTS_EXTRA_ADVENTURE_CAST:
 		case BonusType::LOTS_SPELL_ANY_TARGET:
 		case BonusType::LOTS_IGNORE_RESISTANCE:
 		case BonusType::LOTS_SPELL_EXTRA_TARGETS:
