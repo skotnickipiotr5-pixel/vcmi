@@ -1655,6 +1655,10 @@ void BattleActionProcessor::attackCasting(const CBattleInfoCallback & battle, bo
 {
 	ObjectInstanceID ownerArmy = battle.getBattle()->getSideArmy(attacker->unitSide())->id;
 
+	// LotS: LOTS_SILENCE_ZONE - no spells before / after attack in the enemy's Zone of Silence
+	if(battle.lotsIsSilenced(attacker))
+		return;
+
 	if(attacker->hasBonusOfType(attackMode))
 	{
 		TConstBonusListPtr spells = attacker->getBonuses(Selector::type()(attackMode));
@@ -1848,6 +1852,10 @@ void BattleActionProcessor::handleAfterAttackCasting(const CBattleInfoCallback &
 		//don't try death stare or acid breath on dead stack (crash!)
 		return;
 	}
+
+	// LotS: LOTS_SILENCE_ZONE - no death stare / acid breath in the enemy's Zone of Silence
+	if(battle.lotsIsSilenced(attacker))
+		return;
 
 	if(attacker->hasBonusOfType(BonusType::DEATH_STARE))
 		handleDeathStare(battle, ranged, attacker, defender);

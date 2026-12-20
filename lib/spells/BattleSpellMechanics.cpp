@@ -206,6 +206,9 @@ bool BattleSpellMechanics::canBeCast(Problem & problem) const
 	if(mode == Mode::CREATURE_ACTIVE)
 	{
 		const auto * casterUnit = dynamic_cast<const battle::Unit *>(caster);
+		// LotS: LOTS_SILENCE_ZONE - no casting in the enemy's Zone of Silence
+		if(casterUnit && battle()->lotsIsSilenced(casterUnit))
+			genProblem = ESpellCastProblem::NOT_ENOUGH_MANA;
 		if(casterUnit && casterUnit->hasBonusOfType(BonusType::LOTS_SPELL_CASTS_LIMIT, BonusSubtypeID(owner->getId()))
 			&& casterUnit->valOfBonuses(BonusType::LOTS_SPELL_CASTS_USED, BonusSubtypeID(owner->getId()))
 				>= casterUnit->valOfBonuses(BonusType::LOTS_SPELL_CASTS_LIMIT, BonusSubtypeID(owner->getId())))

@@ -2542,3 +2542,23 @@ std::optional<BattleSide> CBattleInfoCallback::battleIsFinished() const
 }
 
 VCMI_LIB_NAMESPACE_END
+
+VCMI_LIB_NAMESPACE_BEGIN
+bool CBattleInfoCallback::lotsIsSilenced(const battle::Unit * unit) const
+{
+	if(!unit)
+		return false;
+	for(const auto * other : battleGetUnitsIf([unit](const battle::Unit * u)
+		{
+			return u->alive() && !u->isGhost() && u->unitSide() != unit->unitSide() && u->hasBonusOfType(BonusType::LOTS_SILENCE_ZONE);
+		}))
+	{
+		const int radius = other->valOfBonuses(BonusType::LOTS_SILENCE_ZONE);
+		for(const auto & a : other->getHexes())
+			for(const auto & b : unit->getHexes())
+				if(BattleHex::getDistance(a, b) <= radius)
+					return true;
+	}
+	return false;
+}
+VCMI_LIB_NAMESPACE_END

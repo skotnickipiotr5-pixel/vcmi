@@ -966,6 +966,10 @@
 	{
 	},
 
+	"LOTS_SILENCE_ZONE":
+	{
+	},
+
 	"LOTS_CAST_ADJACENT":
 	{
 		"hidden" : true

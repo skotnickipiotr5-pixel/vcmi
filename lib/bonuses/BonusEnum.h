@@ -342,6 +342,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_RETALIATE_SHOOTERS) /* LotS: when shot by an enemy within its movement range, it strikes back (uses its retaliation) */ \
 	BONUS_NAME(LOTS_SUMMONED_TODAY) /* LotS, internal (player): the town with id val already summoned a hero today */ \
 	BONUS_NAME(LOTS_DEVOUR_STRIKES) /* LotS: the next own attack has val extra strikes (corpse devoured) */ \
+	BONUS_NAME(LOTS_SILENCE_ZONE) /* LotS: enemies within val hexes lose their active abilities and cannot cast spells (Lord of the Stars) */ \
 	BONUS_NAME(LOTS_CAST_ADJACENT) /* LotS: the spell (subtype) can be cast only at a hex next to the unit (Ice Demons strike the walls in melee) */ \
 	BONUS_NAME(LOTS_STEAL_FLIGHT) /* LotS: its melee attack takes the flying ability from the target for the battle, and the attacker gains it */ \
 	BONUS_NAME(LOTS_PIERCING_SHOT) /* LotS: a shot also hits the unit right behind the target (any side), like a breath at range */ \

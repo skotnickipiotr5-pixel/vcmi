@@ -123,6 +123,8 @@ public:
 	bool battleIsUnitBlocked(const battle::Unit * unit) const; //returns true if there is neighboring enemy stack
 	/// LotS: where the unit can stand next to the target this turn (its own position if it already does), invalid if nowhere
 	BattleHex lotsApproachHex(const battle::Unit * unit, const battle::Unit * target) const;
+	/// LotS: the unit stands within the Zone of Silence (LOTS_SILENCE_ZONE) of an enemy unit
+	bool lotsIsSilenced(const battle::Unit * unit) const;
 	battle::Units battleAdjacentUnits(const battle::Unit * unit) const;
 
 	DamageEstimation calculateDmgRange(const BattleAttackInfo & info) const;

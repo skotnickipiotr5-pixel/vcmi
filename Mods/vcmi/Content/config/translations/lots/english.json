@@ -239,6 +239,7 @@
 	"core.bonus.LOTS_FLEE_WHEN_SHOT.description": "{Flight}\nWhen shot at, the unit moves away from the shooter as far as it can.",
 	"core.bonus.LOTS_PIERCING_SHOT.description": "{Piercing Shot}\nThe shot also hits the unit right behind the target (enemy or ally).",
 	"core.bonus.LOTS_STEAL_FLIGHT.description": "{Flight Theft}\nIts melee attack takes the flying ability from the target for the battle, and the attacker gains it.",
+	"core.bonus.LOTS_SILENCE_ZONE.description": "{Zone of Silence}\nEnemies within ${val} hexes lose their active abilities (e.g. petrifying gaze, spells after attack) and cannot cast spells.",
 	"vcmi.lotsBattle.knockback": "%s is knocked back.",
 	"vcmi.lotsBattle.moduleAssault": "%s: assault module (+Attack this round).",
 	"vcmi.lotsBattle.moduleProtection": "%s: protection module (+Defense this round).",
