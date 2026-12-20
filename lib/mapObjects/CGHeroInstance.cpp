@@ -704,6 +704,9 @@ void CGHeroInstance::setPropertyDer(ObjProperty what, ObjPropertyID identifier)
 
 int CGHeroInstance::getPrimSkillLevel(PrimarySkill id) const
 {
+	// LotS: LOTS_POWER_FROM_KNOWLEDGE (Sealed Wizard's Robe) - a part of Knowledge is added to Spell Power
+	if(id == PrimarySkill::SPELL_POWER && hasBonusOfType(BonusType::LOTS_POWER_FROM_KNOWLEDGE))
+		return primarySkills.getSkill(id) + primarySkills.getSkill(PrimarySkill::KNOWLEDGE) * valOfBonuses(BonusType::LOTS_POWER_FROM_KNOWLEDGE) / 100;
 	return primarySkills.getSkill(id);
 }
 

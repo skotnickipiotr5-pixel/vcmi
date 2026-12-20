@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../../lib/mapObjects/CGHeroInstance.h"
 #include "BattleFlowProcessor.h"
 
 #include "BattleProcessor.h"
@@ -241,6 +242,9 @@ void BattleFlowProcessor::onTacticsEnded(const CBattleInfoCallback & battle)
 		stackEnchantedTrigger(battle, stack);
 	}
 
+	// LotS: artifacts acting when the battle starts (summons, shields, spells)
+	lotsArtifactEffects(battle, true);
+
 	// LotS: LOTS_GUARD_STANCE - extra defense from the start of combat until the unit attacks (Mountain Guard)
 	for (const CStack * stack : initialStacks)
 	{
@@ -473,6 +477,164 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 				spells::Target target;
 				target.emplace_back(ally);
 				parameters.cast(gameHandler->spellcastEnvironment(), target);
+			}
+		}
+	}
+
+	// LotS: artifacts acting at the start of every round
+	lotsArtifactEffects(battle, false);
+}
+
+// LotS: hero artifacts acting at the start of the battle (battleStart) or of every round
+void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle, bool battleStart)
+{
+	auto param = [](const auto & b, size_t index, int def) -> int
+	{
+		if(!b->parameters)
+			return def;
+		try
+		{
+			const auto & v = b->parameters->toVector();
+			return index < v.size() ? v[index] : def;
+		}
+		catch(...)
+		{
+			try { return index == 0 ? b->parameters->toNumber() : def; } catch(...) { return def; }
+		}
+	};
+	auto & rng = gameHandler->getRandomGenerator();
+
+	for(auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+	{
+		const CGHeroInstance * hero = battle.battleGetFightingHero(side);
+		if(!hero)
+			continue;
+		const BattleSide enemySide = side == BattleSide::ATTACKER ? BattleSide::DEFENDER : BattleSide::ATTACKER;
+
+		if(battleStart)
+		{
+			// LOTS_ART_SUMMON - summoned stacks next to the own starting columns
+			for(const auto & b : *hero->getBonusesOfType(BonusType::LOTS_ART_SUMMON))
+			{
+				CreatureID creature = b->subtype.as<CreatureID>();
+				if(!creature.hasValue())
+					continue;
+				int count = b->val;
+				const int mode = param(b, 0, 0);
+				const int mult = param(b, 1, 0);
+				const int divisor = std::max(1, param(b, 2, 1));
+				if(mode == 1)
+					count += mult * hero->getPrimSkillLevel(PrimarySkill::SPELL_POWER) / divisor;
+				else if(mode == 2)
+					count += mult * static_cast<int>(hero->level) / divisor;
+				if(count <= 0)
+					continue;
+				const bool big = creature.toCreature()->isDoubleWide();
+				auto accessibility = battle.getAccessibility();
+				BattleHex place;
+				// columns closest to the own edge first
+				for(int column = 0; column < GameConstants::BFIELD_WIDTH && !place.isValid(); ++column)
+				{
+					const int x = side == BattleSide::ATTACKER ? 1 + column : GameConstants::BFIELD_WIDTH - 2 - column;
+					if(x < 1 || x > GameConstants::BFIELD_WIDTH - 2)
+						continue;
+					for(int y = 0; y < GameConstants::BFIELD_HEIGHT; ++y)
+					{
+						BattleHex hex(x, y);
+						if(hex.isAvailable() && accessibility.accessible(hex, big, side))
+						{
+							place = hex;
+							break;
+						}
+					}
+				}
+				if(!place.isValid())
+					continue;
+				battle::UnitInfo info;
+				info.id = battle.battleNextUnitId();
+				info.count = count;
+				info.type = creature;
+				info.side = side;
+				info.position = place;
+				info.summoned = true;
+				BattleUnitsChanged pack;
+				pack.battleID = battle.getBattle()->getBattleID();
+				pack.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
+				info.save(pack.changedStacks.back().data);
+				gameHandler->sendAndApply(pack);
+			}
+
+			// LOTS_ART_SHIELD - shield worth a part of the total health of every own unit
+			if(hero->hasBonusOfType(BonusType::LOTS_ART_SHIELD))
+			{
+				const int percent = hero->valOfBonuses(BonusType::LOTS_ART_SHIELD);
+				SetStackEffect sse;
+				sse.battleID = battle.getBattle()->getBattleID();
+				for(const auto * unit : battle.battleGetUnitsIf([side](const battle::Unit * u){ return u->alive() && u->unitSide() == side && !u->isClone(); }))
+				{
+					const int64_t total = unit->getAvailableHealth();
+					const int points = static_cast<int>(std::min<int64_t>(total * percent / 100, 1000000000));
+					if(points <= 0)
+						continue;
+					Bonus shield(BonusDuration::ONE_BATTLE, BonusType::LOTS_SHIELD, BonusSource::OTHER, points, BonusSourceID());
+					sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{shield});
+				}
+				if(!sse.toAdd.empty())
+					gameHandler->sendAndApply(sse);
+			}
+		}
+
+		// LOTS_ART_SPELL - spells on own / enemy units
+		for(const auto & b : *hero->getBonusesOfType(BonusType::LOTS_ART_SPELL))
+		{
+			const int when = param(b, 0, 0);
+			if((when == 0) != battleStart)
+				continue;
+			const SpellID spellID = b->subtype.as<SpellID>();
+			if(!spellID.hasValue())
+				continue;
+			const CSpell * spell = spellID.toSpell();
+			const BattleSide targetSide = param(b, 1, 0) == 1 ? enemySide : side;
+			const int targets = param(b, 2, 0);
+			int rounds = param(b, 3, 0);
+			if(rounds <= 0)
+				rounds = std::max(1, hero->getPrimSkillLevel(PrimarySkill::SPELL_POWER));
+
+			std::vector<const battle::Unit *> units;
+			if(targets == -1)
+			{
+				// the enemy unit that acts first
+				std::vector<battle::Units> q;
+				battle.battleGetTurnOrder(q, 50, 0);
+				for(const auto & turn : q)
+				{
+					for(const auto * u : turn)
+						if(u->alive() && u->unitSide() == targetSide && !u->isClone() && !u->hasBonusOfType(BonusType::SIEGE_WEAPON))
+						{
+							units.push_back(u);
+							break;
+						}
+					if(!units.empty())
+						break;
+				}
+			}
+			else
+			{
+				units = battle.battleGetUnitsIf([targetSide](const battle::Unit * u){ return u->alive() && u->unitSide() == targetSide && !u->isClone(); });
+				RandomGeneratorUtil::randomShuffle(units, rng);
+				if(targets > 0 && static_cast<int>(units.size()) > targets)
+					units.resize(targets);
+			}
+			for(const auto * unit : units)
+			{
+				if(!unit->alive())
+					continue;
+				spells::BattleCast parameters(&battle, hero, spells::Mode::PASSIVE, spell);
+				parameters.setSpellLevel(std::clamp(b->val, 0, 3));
+				parameters.setEffectDuration(rounds);
+				spells::Target target;
+				target.emplace_back(unit);
+				parameters.castIfPossible(gameHandler->spellcastEnvironment(), target);
 			}
 		}
 	}

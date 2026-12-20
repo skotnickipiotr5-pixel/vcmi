@@ -128,6 +128,7 @@ static void loadBonusSubtype(BonusSubtypeID & subtype, BonusType type, const Jso
 		case BonusType::SKELETON_TRANSFORMER_TARGET:
 		case BonusType::DEITYOFFIRE:
 		case BonusType::LOTS_SPAWN_ON_DEATH: // LotS: creature subtypes
+		case BonusType::LOTS_ART_SUMMON:
 		case BonusType::LOTS_SUMMONS_JOIN_ATTACK:
 		case BonusType::LOTS_ANUBIS_MARK:
 		case BonusType::LOTS_ANUBIS_MARKED:
@@ -181,6 +182,9 @@ static void loadBonusSubtype(BonusSubtypeID & subtype, BonusType type, const Jso
 		case BonusType::LOTS_SPELL_MIN_COUNT:
 		case BonusType::LOTS_WHIP_STRIKE:
 		case BonusType::LOTS_APPROACH_CAST:
+		case BonusType::LOTS_ART_SPELL:
+		case BonusType::LOTS_IGNORE_RESISTANCE:
+		case BonusType::LOTS_SPELL_EXTRA_TARGETS:
 		case BonusType::LOTS_CAST_USES_SHOT:
 		case BonusType::LOTS_CAST_ADJACENT:
 		{

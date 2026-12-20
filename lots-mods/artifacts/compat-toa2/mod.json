@@ -1,0 +1,17 @@
+{
+	"name": "Artifacts: Tears of Ashan 2 creatures",
+	"description": "Staff of the Afterlife summons Ghosts (hero Power) from Tears of Ashan 2 at the start of every battle.",
+	"polish": {
+		"name": "Artefakty: istoty Tears of Ashan 2",
+		"description": "Kostur Zaświatów przywołuje na początku każdej bitwy Duchy z Tears of Ashan 2 (tyle, ile Mocy ma bohater)."
+	},
+	"version": "0.1.0",
+	"author": "Port of Legacy of the Silence (kongsuni) / Advanced Classes Mod (Perry R, AlfWithCake, anti-victor)",
+	"modType": "Compatibility",
+	"depends": [
+		"tears-of-ashan2"
+	],
+	"artifacts": [
+		"config/lots/artifacts/toa2Artifacts.json"
+	]
+}

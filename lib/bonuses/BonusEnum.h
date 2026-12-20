@@ -342,6 +342,21 @@ class JsonNode;
 	BONUS_NAME(LOTS_RETALIATE_SHOOTERS) /* LotS: when shot by an enemy within its movement range, it strikes back (uses its retaliation) */ \
 	BONUS_NAME(LOTS_SUMMONED_TODAY) /* LotS, internal (player): the town with id val already summoned a hero today */ \
 	BONUS_NAME(LOTS_DEVOUR_STRIKES) /* LotS: the next own attack has val extra strikes (corpse devoured) */ \
+	BONUS_NAME(LOTS_ART_SPELL) /* LotS artifact, hero: casts subtype spell at mastery val; addInfo [when 0 battle start / 1 every round, side 0 own / 1 enemy, targets 0 all / N random / -1 first-acting enemy, rounds (0 = hero power)] */ \
+	BONUS_NAME(LOTS_ART_SUMMON) /* LotS artifact, hero: at battle start summons subtype creature: val + addInfo[1] x (addInfo[0]: 0 nothing, 1 hero power, 2 hero level) / addInfo[2] */ \
+	BONUS_NAME(LOTS_ART_SHIELD) /* LotS artifact, hero: at battle start every own unit gets a shield worth val% of its total health */ \
+	BONUS_NAME(LOTS_NO_HERO_SPELLS) /* LotS artifact, hero: cannot cast spells in combat */ \
+	BONUS_NAME(LOTS_SPELL_COST) /* LotS artifact, hero: combat spells cost val% less mana (100 = free) */ \
+	BONUS_NAME(LOTS_POWER_FROM_KNOWLEDGE) /* LotS artifact, hero: +val% of Knowledge to Spell Power */ \
+	BONUS_NAME(LOTS_ADJACENT_SMALL) /* LotS artifact: 1-hex units attack all adjacent enemies */ \
+	BONUS_NAME(LOTS_UNDEAD_SLAYER) /* LotS artifact: +val% damage against undead */ \
+	BONUS_NAME(LOTS_RETALIATION_DAMAGE) /* LotS artifact: +val% damage of retaliations */ \
+	BONUS_NAME(LOTS_BALLISTA_FOLLOWUP) /* LotS artifact, hero: own Ballista shoots the target of every melee attack of an own unit */ \
+	BONUS_NAME(LOTS_EXTRA_OFFENSIVE_CAST) /* LotS artifact, hero: val extra spell casts per combat turn, offensive (damage) spells only */ \
+	BONUS_NAME(LOTS_IGNORE_RESISTANCE) /* LotS artifact, hero: subtype spell ignores magic resistance (and immunities when val 1) of enemy units */ \
+	BONUS_NAME(LOTS_IGNORE_MAGIC_BLOCK) /* LotS artifact, hero: enemy Orb of Inhibition / Recanter's Cloak do not affect the hero */ \
+	BONUS_NAME(LOTS_SPELL_EXTRA_TARGETS) /* LotS artifact, hero: subtype spell is also cast on val more targets (0 = all), addInfo uses per battle (0 unlimited) */ \
+	BONUS_NAME(LOTS_ICE_SLOW) /* LotS artifact, hero: Ice Bolt / Frost Ring also lower the target's speed by val */ \
 	BONUS_NAME(LOTS_EXTRA_POTION) /* LotS, hero: val extra spell casts per combat turn, potions only (Alchemy) */ \
 	BONUS_NAME(LOTS_ADAPTATION) /* LotS: every attack of a given unit on it gives val% resistance to that unit's next attacks, up to addInfo% (Cyber Dead / Zombie) */ \
 	BONUS_NAME(LOTS_ADAPTED) /* LotS, internal: one marker per attack taken, val = attacker id + 1 */ \

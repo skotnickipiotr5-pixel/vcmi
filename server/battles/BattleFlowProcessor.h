@@ -48,6 +48,7 @@ class BattleFlowProcessor : boost::noncopyable
 
 	void summonGuardiansHelper(const CBattleInfoCallback & battle, BattleHexArray & output, const BattleHex & targetPosition, BattleSide side, bool targetIsTwoHex);
 	void trySummonGuardians(const CBattleInfoCallback & battle, const CStack * stack);
+	void lotsArtifactEffects(const CBattleInfoCallback & battle, bool battleStart); // LotS artifacts: spells, summons, shields
 	void tryPlaceMoats(const CBattleInfoCallback & battle);
 	void castOpeningSpells(const CBattleInfoCallback & battle);
 	void activateNextStack(const CBattleInfoCallback & battle);

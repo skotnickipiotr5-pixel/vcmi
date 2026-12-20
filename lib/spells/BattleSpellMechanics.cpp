@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../mapObjects/CGHeroInstance.h"
 
 #include "BattleSpellMechanics.h"
 
@@ -182,16 +183,35 @@ static bool lotsIsPotion(const CSpell * spell)
 	return boost::algorithm::icontains(spell->getJsonKey(), "potion");
 }
 
-// LotS: hero spells of this side in the current round that were not potions
-static int lotsNonPotionCastsThisTurn(const CBattleInfoCallback * cb, BattleSide side)
+
+// LotS: whether this cast fits the hero's casts this round: the normal limit for any spell, plus LOTS_EXTRA_POTION
+// casts for potions and LOTS_EXTRA_OFFENSIVE_CAST casts for damage spells
+static bool lotsSpellFitsExtraCast(const CGHeroInstance * hero, const CSpell * spell, const CBattleInfoCallback * cb, BattleSide side)
 {
+	const int normal = hero->valOfBonuses(BonusType::HERO_SPELL_CASTS_PER_COMBAT_TURN);
+	const int potions = hero->valOfBonuses(BonusType::LOTS_EXTRA_POTION);
+	const int offensive = hero->valOfBonuses(BonusType::LOTS_EXTRA_OFFENSIVE_CAST);
 	const int castThisTurn = cb->battleCastSpells(side);
 	const auto history = cb->getBattle()->getUsedSpells(side);
-	int result = 0;
+	std::vector<int> kinds; // 0 other, 1 potion, 2 offensive
 	for(int i = std::max<int>(0, static_cast<int>(history.size()) - castThisTurn); i < static_cast<int>(history.size()); ++i)
-		if(history[i].hasValue() && !lotsIsPotion(history[i].toSpell()))
-			++result;
-	return result;
+	{
+		const CSpell * s = history[i].hasValue() ? history[i].toSpell() : nullptr;
+		kinds.push_back(!s ? 0 : lotsIsPotion(s) ? 1 : s->isDamage() ? 2 : 0);
+	}
+	kinds.push_back(lotsIsPotion(spell) ? 1 : spell->isDamage() ? 2 : 0);
+	// greedy: special casts first use their own extra slots, the rest goes to the normal limit
+	int freePotion = potions, freeOffensive = offensive, usedNormal = 0;
+	for(int k : kinds)
+	{
+		if(k == 1 && freePotion > 0)
+			--freePotion;
+		else if(k == 2 && freeOffensive > 0)
+			--freeOffensive;
+		else
+			++usedNormal;
+	}
+	return usedNormal <= normal;
 }
 
 bool BattleSpellMechanics::canBeCast(Problem & problem) const
@@ -214,10 +234,10 @@ bool BattleSpellMechanics::canBeCast(Problem & problem) const
 				genProblem = ESpellCastProblem::NO_SPELLBOOK;
 			else if(!castingHero->canCastThisSpell(owner))
 				genProblem = ESpellCastProblem::HERO_DOESNT_KNOW_SPELL;
-			// LotS: LOTS_EXTRA_POTION (Alchemy) - extra casts per turn for potions only; other spells keep the normal limit
-			else if(castingHero->hasBonusOfType(BonusType::LOTS_EXTRA_POTION) && !lotsIsPotion(owner)
-				&& lotsNonPotionCastsThisTurn(battle(), battle()->playerToSide(castingHero->getOwner()))
-					>= castingHero->valOfBonuses(BonusType::HERO_SPELL_CASTS_PER_COMBAT_TURN))
+			// LotS: LOTS_EXTRA_POTION (Alchemy) - extra casts per turn for potions only; LOTS_EXTRA_OFFENSIVE_CAST
+			// (Forgotten Mage's Staff) - for damage spells only; other spells keep the normal limit
+			else if((castingHero->hasBonusOfType(BonusType::LOTS_EXTRA_POTION) || castingHero->hasBonusOfType(BonusType::LOTS_EXTRA_OFFENSIVE_CAST))
+				&& !lotsSpellFitsExtraCast(castingHero, owner, battle(), battle()->playerToSide(castingHero->getOwner())))
 				genProblem = ESpellCastProblem::CASTS_PER_TURN_LIMIT;
 			else if(castingHero->mana < battle()->battleGetSpellCost(owner, castingHero)) //not enough mana
 				genProblem = ESpellCastProblem::NOT_ENOUGH_MANA;
@@ -526,7 +546,10 @@ void BattleSpellMechanics::beforeCast(BattleSpellCast & sc, vstd::RNG & rng, con
 	std::vector <const battle::Unit *> resisted;
 
 	resistantUnitIds.clear();
-	if(isNegativeSpell() && isMagicalEffect())
+	// LotS: LOTS_IGNORE_RESISTANCE (Skyforged Armor, Ramiel Visor) - the hero's spell ignores magic resistance
+	const auto * lotsHero = caster ? caster->getHeroCaster() : nullptr;
+	const bool lotsIgnoreResistance = lotsHero && lotsHero->hasBonusOfType(BonusType::LOTS_IGNORE_RESISTANCE, BonusSubtypeID(owner->getId()));
+	if(isNegativeSpell() && isMagicalEffect() && !lotsIgnoreResistance)
 	{
 		//magic resistance
 		for (const auto * unit : battle()->battleGetAllUnits(false))

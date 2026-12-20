@@ -20,6 +20,7 @@ class CBattleInfoCallback;
 class BattleHex;
 class CStack;
 class CSpell;
+class CGHeroInstance;
 class PlayerColor;
 enum class BonusType : uint16_t;
 
@@ -92,6 +93,9 @@ class BattleActionProcessor : boost::noncopyable
 	void lotsGuardianStrike(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * target);
 	void lotsStarAbsorb(const CBattleInfoCallback & battle, BattleSide casterSide);
 	void lotsSpellEmpower(const CBattleInfoCallback & battle);
+	void lotsBallistaFollowup(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target);
+	void lotsSpellExtraTargets(const CBattleInfoCallback & battle, const BattleAction & ba, const CSpell * spell, const CGHeroInstance * hero);
+	void lotsIceSlow(const CBattleInfoCallback & battle, const BattleAction & ba, const CSpell * spell, const CGHeroInstance * hero);
 	void lotsHitClone(const CBattleInfoCallback & battle, const CStack * stack);
 	void lotsDoubleRetaliation(const CBattleInfoCallback & battle, const CStack * retaliator, const CStack * attacker);
 	void lotsBombard(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, bool shot);

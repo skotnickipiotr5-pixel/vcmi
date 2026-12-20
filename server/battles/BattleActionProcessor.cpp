@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../../lib/mapObjects/CGHeroInstance.h"
 #include "BattleActionProcessor.h"
 
 #include "BattleProcessor.h"
@@ -131,8 +132,98 @@ bool BattleActionProcessor::doHeroSpellAction(const CBattleInfoCallback & battle
 	lotsSpellEmpower(battle);
 	lotsStarAbsorb(battle, ba.side);
 	lotsEchoHeroSpell(battle, ba, s);
+	lotsSpellExtraTargets(battle, ba, s, h);
+	lotsIceSlow(battle, ba, s, h);
 
 	return true;
+}
+
+// LotS: LOTS_SPELL_EXTRA_TARGETS (Doom / Death sets, Hope) - the hero's spell is also cast on more units of the same side
+void BattleActionProcessor::lotsSpellExtraTargets(const CBattleInfoCallback & battle, const BattleAction & ba, const CSpell * spell, const CGHeroInstance * hero)
+{
+	auto bonus = hero->getBonus(Selector::typeSubtype(BonusType::LOTS_SPELL_EXTRA_TARGETS, BonusSubtypeID(spell->getId())));
+	if(!bonus)
+		return;
+	int uses = 0;
+	if(bonus->parameters)
+	{
+		try { uses = bonus->parameters->toNumber(); } catch(...) {}
+	}
+	if(uses > 0)
+	{
+		int castSoFar = 0;
+		for(const auto & used : battle.getBattle()->getUsedSpells(ba.side))
+			if(used == spell->getId())
+				++castSoFar;
+		if(castSoFar > uses)
+			return;
+	}
+	const auto original = ba.getTarget(&battle);
+	std::set<uint32_t> skip;
+	for(const auto & dest : original)
+		if(dest.unitValue)
+			skip.insert(dest.unitValue->unitId());
+	const BattleSide wanted = spell->isNegative() ? (ba.side == BattleSide::ATTACKER ? BattleSide::DEFENDER : BattleSide::ATTACKER) : ba.side;
+	const int level = hero->getSpellSchoolLevel(spell);
+	std::vector<const battle::Unit *> candidates;
+	for(const auto * unit : battle.battleGetUnitsIf([&](const battle::Unit * u){ return u->unitSide() == wanted && !u->isGhost() && !skip.count(u->unitId()); }))
+	{
+		spells::BattleCast check(&battle, hero, spells::Mode::PASSIVE, spell);
+		check.setSpellLevel(level);
+		auto mechanics = spell->battleMechanics(&check);
+		spells::detail::ProblemImpl problem;
+		spells::Target target;
+		target.emplace_back(unit);
+		if(mechanics->canBeCastAt(target, problem))
+			candidates.push_back(unit);
+	}
+	RandomGeneratorUtil::randomShuffle(candidates, gameHandler->getRandomGenerator());
+	if(bonus->val > 0 && static_cast<int>(candidates.size()) > bonus->val)
+		candidates.resize(bonus->val);
+	for(const auto * unit : candidates)
+	{
+		spells::BattleCast parameters(&battle, hero, spells::Mode::PASSIVE, spell);
+		parameters.setSpellLevel(level);
+		spells::Target target;
+		target.emplace_back(unit);
+		parameters.cast(gameHandler->spellcastEnvironment(), target);
+	}
+}
+
+// LotS: LOTS_ICE_SLOW (Robe of the Forgotten Wizard) - Ice Bolt and Frost Ring also lower the speed of the targets
+void BattleActionProcessor::lotsIceSlow(const CBattleInfoCallback & battle, const BattleAction & ba, const CSpell * spell, const CGHeroInstance * hero)
+{
+	if(!hero->hasBonusOfType(BonusType::LOTS_ICE_SLOW) || (spell->getId() != SpellID::ICE_BOLT && spell->getId() != SpellID::FROST_RING))
+		return;
+	const BattleSide enemy = ba.side == BattleSide::ATTACKER ? BattleSide::DEFENDER : BattleSide::ATTACKER;
+	std::set<uint32_t> hit;
+	for(const auto & dest : ba.getTarget(&battle))
+	{
+		if(dest.unitValue)
+			hit.insert(dest.unitValue->unitId());
+		else if(dest.hexValue.isValid())
+		{
+			// Frost Ring: the units around the chosen hex
+			for(const auto & hex : dest.hexValue.getNeighbouringTiles())
+				if(const auto * u = battle.battleGetUnitByPos(hex, true))
+					hit.insert(u->unitId());
+			if(const auto * u = battle.battleGetUnitByPos(dest.hexValue, true))
+				hit.insert(u->unitId());
+		}
+	}
+	SetStackEffect sse;
+	sse.battleID = battle.getBattle()->getBattleID();
+	for(auto id : hit)
+	{
+		const auto * unit = battle.battleGetUnitByID(id);
+		if(!unit || !unit->alive() || unit->unitSide() != enemy)
+			continue;
+		Bonus slow(BonusDuration::N_TURNS, BonusType::STACKS_SPEED, BonusSource::OTHER, -hero->valOfBonuses(BonusType::LOTS_ICE_SLOW), BonusSourceID());
+		slow.turnsRemain = std::max(1, hero->getPrimSkillLevel(PrimarySkill::SPELL_POWER));
+		sse.toAdd.emplace_back(id, std::vector<Bonus>{slow});
+	}
+	if(!sse.toAdd.empty())
+		gameHandler->sendAndApply(sse);
 }
 
 // LotS: LOTS_ECHO_HERO_SPELL (Night / Shadow Mages) - the units cast the spell of their hero too, at expert level
@@ -543,6 +634,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 	lotsChasten(battle, stack, destinationStack);
 	lotsSwampOnHit(battle, stack, destinationStack);
 	lotsHitClone(battle, destinationStack);
+	lotsBallistaFollowup(battle, stack, destinationStack);
 	return true;
 }
 
@@ -3779,6 +3871,12 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 			}
 			bsa.damageAmount += bsa.damageAmount * extra / 100;
 		}
+		// LotS: LOTS_RETALIATION_DAMAGE (Hell Baron's Gauntlets) - stronger retaliations
+		if(bat.counter() && attackerState->hasBonusOfType(BonusType::LOTS_RETALIATION_DAMAGE))
+			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_RETALIATION_DAMAGE) / 100;
+		// LotS: LOTS_UNDEAD_SLAYER (Sacred Mace) - more damage against undead
+		if(def->hasBonusOfType(BonusType::UNDEAD) && attackerState->hasBonusOfType(BonusType::LOTS_UNDEAD_SLAYER))
+			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_UNDEAD_SLAYER) / 100;
 		// LotS: LOTS_HEAT - the heated flamethrower (not in retaliation)
 		if(!bat.counter() && attackerState->hasBonusOfType(BonusType::LOTS_HEAT))
 			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_HEAT) / 100;
@@ -4173,5 +4271,24 @@ void BattleActionProcessor::processBattleEventTriggers(const CBattleInfoCallback
 			}
 		}
 
+	}
+}
+
+// LotS: LOTS_BALLISTA_FOLLOWUP (Sword of Revenge) - after a melee attack of an own unit the hero's Ballista shoots
+// the same target once
+void BattleActionProcessor::lotsBallistaFollowup(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target)
+{
+	if(!stack || !target || !target->alive() || stack->hasBonusOfType(BonusType::SIEGE_WEAPON))
+		return;
+	const CGHeroInstance * hero = battle.battleGetFightingHero(stack->unitSide());
+	if(!hero || !hero->hasBonusOfType(BonusType::LOTS_BALLISTA_FOLLOWUP))
+		return;
+	for(const auto * unit : battle.battleGetAllStacks(false))
+	{
+		if(!unit->alive() || unit->unitSide() != stack->unitSide() || !unit->hasBonusOfType(BonusType::SIEGE_WEAPON)
+			|| !unit->hasBonusOfType(BonusType::SHOOTER) || unit->hasBonusOfType(BonusType::CATAPULT) || unit->hasBonusOfType(BonusType::HEALER))
+			continue;
+		makeAttack(battle, unit, target, 0, target->getPosition(), true, true, false);
+		return;
 	}
 }

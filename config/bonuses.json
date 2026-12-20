@@ -966,6 +966,81 @@
 	{
 	},
 
+	"LOTS_ART_SPELL":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ART_SUMMON":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ART_SHIELD":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_NO_HERO_SPELLS":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_SPELL_COST":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_POWER_FROM_KNOWLEDGE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ADJACENT_SMALL":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_UNDEAD_SLAYER":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_RETALIATION_DAMAGE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_BALLISTA_FOLLOWUP":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_EXTRA_OFFENSIVE_CAST":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_IGNORE_RESISTANCE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_IGNORE_MAGIC_BLOCK":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_SPELL_EXTRA_TARGETS":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ICE_SLOW":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_EXTRA_POTION":
 	{
 		"hidden" : true

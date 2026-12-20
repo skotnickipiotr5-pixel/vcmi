@@ -145,9 +145,16 @@ ESpellCastProblem CBattleInfoCallback::battleCanCastSpell(const spells::Caster *
 			return ESpellCastProblem::NO_HERO_TO_CAST_SPELL;
 		if(!hero->hasSpellbook())
 			return ESpellCastProblem::NO_SPELLBOOK;
-		if(hero->hasBonusOfType(BonusType::BLOCK_ALL_MAGIC))
+		// LotS: LOTS_NO_HERO_SPELLS (Mark of the Barbarian Lord) - no spells in combat
+		if(hero->hasBonusOfType(BonusType::LOTS_NO_HERO_SPELLS))
 			return ESpellCastProblem::MAGIC_IS_BLOCKED;
-		if(battleCastSpells(side) >= hero->valOfBonuses(BonusType::HERO_SPELL_CASTS_PER_COMBAT_TURN) + hero->valOfBonuses(BonusType::LOTS_EXTRA_POTION))
+		// LotS: LOTS_IGNORE_MAGIC_BLOCK (Forgotten Sorcerer's Ring) - artifacts like the Orb of Inhibition do not block
+		if(hero->hasBonusOfType(BonusType::LOTS_IGNORE_MAGIC_BLOCK)
+			? hero->hasBonus(Selector::type()(BonusType::BLOCK_ALL_MAGIC).And(Selector::sourceTypeSel(BonusSource::ARTIFACT).Not()))
+			: hero->hasBonusOfType(BonusType::BLOCK_ALL_MAGIC))
+			return ESpellCastProblem::MAGIC_IS_BLOCKED;
+		if(battleCastSpells(side) >= hero->valOfBonuses(BonusType::HERO_SPELL_CASTS_PER_COMBAT_TURN) + hero->valOfBonuses(BonusType::LOTS_EXTRA_POTION)
+			+ hero->valOfBonuses(BonusType::LOTS_EXTRA_OFFENSIVE_CAST))
 			return ESpellCastProblem::CASTS_PER_TURN_LIMIT;
 	}
 		break;
@@ -1816,7 +1823,8 @@ AttackableTiles CBattleInfoCallback::getPotentiallyAttackableHexes(
 	
 	defenderPos = (defenderPos.toInt() != BattleHex::INVALID) ? defenderPos : defender->getPosition(); //real or hypothetical (cursor) position
 	
-	if(attacker->hasBonusOfType(BonusType::ATTACKS_ALL_ADJACENT))
+	// LotS: LOTS_ADJACENT_SMALL (Sword of Anduran) - only 1-hex units attack all adjacent enemies
+	if(attacker->hasBonusOfType(BonusType::ATTACKS_ALL_ADJACENT) || (!attacker->doubleWide() && attacker->hasBonusOfType(BonusType::LOTS_ADJACENT_SMALL)))
 		at.hostileCreaturePositions.insert(attacker->getSurroundingHexes(attackerPos));
 
 	// If attacker is double-wide and its head is not adjacent to enemy we need to turn around
@@ -2232,7 +2240,11 @@ int32_t CBattleInfoCallback::battleGetSpellCost(const spells::Spell * sp, const 
 		}
 	}
 
-	return std::max(0, ret - manaReduction + manaIncrease);
+	int32_t result = std::max(0, ret - manaReduction + manaIncrease);
+	// LotS: LOTS_SPELL_COST (Sealed Wizard's Robe) - combat spells cost val% less (100 = free)
+	if(caster->hasBonusOfType(BonusType::LOTS_SPELL_COST))
+		result = result * (100 - std::clamp(caster->valOfBonuses(BonusType::LOTS_SPELL_COST), 0, 100)) / 100;
+	return result;
 }
 
 bool CBattleInfoCallback::battleHasShootingPenalty(const battle::Unit * shooter, const BattleHex & destHex) const
@@ -2499,6 +2511,9 @@ si8 CBattleInfoCallback::battleMaxSpellLevel(BattleSide side) const
 
 	//We can't "just get value" - it'd be 0 if there are bonuses (and all would be blocked)
 	auto b = node->getBonusesOfType(BonusType::BLOCK_MAGIC_ABOVE);
+	// LotS: LOTS_IGNORE_MAGIC_BLOCK - artifacts like the Recanter's Cloak do not limit the hero
+	if(node->hasBonusOfType(BonusType::LOTS_IGNORE_MAGIC_BLOCK))
+		b = node->getBonuses(Selector::type()(BonusType::BLOCK_MAGIC_ABOVE).And(Selector::sourceTypeSel(BonusSource::ARTIFACT).Not()));
 	if(b->size())
 		return b->totalValue();
 
