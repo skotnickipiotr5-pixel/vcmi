@@ -718,7 +718,8 @@ void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle
 			}
 			else
 			{
-				units = battle.battleGetUnitsIf([targetSide](const battle::Unit * u){ return u->alive() && u->unitSide() == targetSide && !u->isClone(); });
+				auto all = battle.battleGetUnitsIf([targetSide](const battle::Unit * u){ return u->alive() && u->unitSide() == targetSide && !u->isClone(); });
+				units.assign(all.begin(), all.end());
 				RandomGeneratorUtil::randomShuffle(units, rng);
 				if(targets > 0 && static_cast<int>(units.size()) > targets)
 					units.resize(targets);
