@@ -392,6 +392,10 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 	}
 
 	if(stack->getPosition() != startingPos)
+		lotsBarrage(battle, stack); // LotS: LOTS_BARRAGE
+	if(!stack->alive())
+		return true;
+	if(stack->getPosition() != startingPos)
 		lotsBurrowEmerge(battle, stack);
 
 	if(destinationStack && stack->unitId() == destinationStack->unitId()) //we should just move, it will be handled by following check
@@ -1101,6 +1105,40 @@ bool BattleActionProcessor::makeBattleActionImpl(const CBattleInfoCallback & bat
 			{
 				lotsInjure(battle, nullptr, {{stack, bleed}});
 				lotsLog(battle, stack, "vcmi.lotsBattle.bleed");
+			}
+		}
+	}
+
+	// LotS: LOTS_BARRAGE - a unit that walked next to the soldiers' allies is shot at
+	if(result && stack && stack->alive() && ba.actionType == EActionType::WALK)
+		lotsBarrage(battle, stack);
+
+	// LotS: LOTS_HEAT_UP - every turn in a row with an attack heats the flamethrower; a turn without an attack resets it
+	if(result && stack && stack->hasBonusOfType(BonusType::LOTS_HEAT_UP))
+	{
+		const bool attacked = ba.actionType == EActionType::WALK_AND_ATTACK || ba.actionType == EActionType::SHOOT;
+		const bool other = ba.actionType == EActionType::WALK || ba.actionType == EActionType::DEFEND || ba.actionType == EActionType::MONSTER_SPELL;
+		if(attacked || other)
+		{
+			auto heatUp = stack->getBonus(Selector::type()(BonusType::LOTS_HEAT_UP));
+			int cap = 30;
+			if(heatUp && heatUp->parameters)
+			{
+				try { cap = heatUp->parameters->toNumber(); } catch(...) {}
+			}
+			const int now = stack->valOfBonuses(BonusType::LOTS_HEAT);
+			const int next = attacked ? std::min(cap, now + (heatUp ? heatUp->val : 10)) : 0;
+			if(next != now && stack->alive())
+			{
+				lotsRemoveBonuses(battle, stack, Selector::type()(BonusType::LOTS_HEAT));
+				if(next > 0)
+				{
+					SetStackEffect sse;
+					sse.battleID = battle.getBattle()->getBattleID();
+					sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{
+						Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_HEAT, BonusSource::OTHER, next, BonusSourceID())});
+					gameHandler->sendAndApply(sse);
+				}
 			}
 		}
 	}
@@ -2093,6 +2131,49 @@ void BattleActionProcessor::lotsCastAround(const CBattleInfoCallback & battle, c
 }
 
 // LotS (Storm Aurelia): after a move without attack, shoots the enemy it designated, or a random one
+// LotS: LOTS_BARRAGE (Farriery soldiers) - once per round, an enemy that ended its move next to an ally standing within
+// 2 hexes of the soldiers takes a free shot from them
+void BattleActionProcessor::lotsBarrage(const CBattleInfoCallback & battle, const CStack * mover)
+{
+	if(!mover || !mover->alive() || battle.battleTacticDist())
+		return;
+	for(const auto * soldiers : battle.battleGetAllStacks(false))
+	{
+		if(!mover->alive())
+			return;
+		if(!soldiers->alive() || soldiers->unitSide() == mover->unitSide() || !soldiers->hasBonusOfType(BonusType::LOTS_BARRAGE)
+			|| soldiers->hasBonusOfType(BonusType::LOTS_BARRAGE_USED) || !soldiers->canShoot()
+			|| !battle.battleCanShoot(soldiers, mover->getPosition()))
+			continue;
+		bool guarded = false;
+		for(const auto * ally : battle.battleGetAllStacks(false))
+		{
+			if(!ally->alive() || ally->unitSide() != soldiers->unitSide() || ally->isTurret())
+				continue;
+			bool near = false;
+			for(const auto & a : ally->getHexes())
+				for(const auto & b : soldiers->getHexes())
+					near = near || BattleHex::getDistance(a, b) <= 2;
+			if(!near)
+				continue;
+			for(const auto & a : ally->getHexes())
+				for(const auto & b : mover->getHexes())
+					guarded = guarded || BattleHex::mutualPosition(a, b) != BattleHex::NONE;
+			if(guarded)
+				break;
+		}
+		if(!guarded)
+			continue;
+		SetStackEffect used;
+		used.battleID = battle.getBattle()->getBattleID();
+		Bonus tag(BonusDuration::N_TURNS, BonusType::LOTS_BARRAGE_USED, BonusSource::OTHER, 1, BonusSourceID());
+		tag.turnsRemain = 1;
+		used.toAdd.emplace_back(soldiers->unitId(), std::vector<Bonus>{tag});
+		gameHandler->sendAndApply(used);
+		makeAttack(battle, soldiers, mover, 0, mover->getPosition(), false, true, false);
+	}
+}
+
 void BattleActionProcessor::lotsShootOnMove(const CBattleInfoCallback & battle, const CStack * stack)
 {
 	if(!stack || !stack->alive() || !stack->canShoot())
@@ -2491,6 +2572,25 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 			hold(target, stack);
 			hold(stack, target);
 			lotsLog(battle, stack, "vcmi.lotsBattle.pincers");
+		}
+	}
+
+	// LOTS_PURGE: the target's positive spells are removed (one random, or all)
+	if(stack->alive() && target->alive() && stack->hasBonusOfType(BonusType::LOTS_PURGE) && stack->unitSide() != target->unitSide())
+	{
+		std::vector<SpellID> positive;
+		for(const auto & b : *target->getBonuses(Selector::sourceTypeSel(BonusSource::SPELL_EFFECT)))
+		{
+			const SpellID sid = b->sid.as<SpellID>();
+			if(sid.hasValue() && sid.toSpell()->isPositive() && !vstd::contains(positive, sid))
+				positive.push_back(sid);
+		}
+		if(!positive.empty())
+		{
+			if(stack->valOfBonuses(BonusType::LOTS_PURGE) <= 0)
+				positive = {positive[gameHandler->getRandomGenerator().nextInt(0, static_cast<int>(positive.size()) - 1)]};
+			for(const auto & sid : positive)
+				lotsRemoveBonuses(battle, target, Selector::source(BonusSource::SPELL_EFFECT, BonusSourceID(sid)));
 		}
 	}
 
@@ -3639,6 +3739,22 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 		if(attackerState->hasBonusOfType(BonusType::LOTS_EXECUTIONER) && def->unitBaseAmount() > 0
 			&& def->getCount() * 2 < def->unitBaseAmount())
 			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_EXECUTIONER) / 100;
+		// LotS: LOTS_PURGE - +addInfo% (50) against undead, non-living and plants
+		if(attackerState->hasBonusOfType(BonusType::LOTS_PURGE)
+			&& (def->hasBonusOfType(BonusType::UNDEAD) || def->hasBonusOfType(BonusType::NON_LIVING) || def->hasBonusOfType(BonusType::LOTS_PLANT)
+				|| !def->isLiving()))
+		{
+			int extra = 50;
+			auto purge = attackerState->getBonus(Selector::type()(BonusType::LOTS_PURGE));
+			if(purge && purge->parameters)
+			{
+				try { extra = purge->parameters->toNumber(); } catch(...) {}
+			}
+			bsa.damageAmount += bsa.damageAmount * extra / 100;
+		}
+		// LotS: LOTS_HEAT - the heated flamethrower (not in retaliation)
+		if(!bat.counter() && attackerState->hasBonusOfType(BonusType::LOTS_HEAT))
+			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_HEAT) / 100;
 		// LotS: LOTS_MOON_FULL - +30% damage; LOTS_MOON_WANING - enemies next to the Moon Reaper deal 20% less
 		if(attackerState->hasBonusOfType(BonusType::LOTS_MOON_FULL))
 			bsa.damageAmount += bsa.damageAmount * 30 / 100;

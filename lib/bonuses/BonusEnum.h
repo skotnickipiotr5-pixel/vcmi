@@ -342,6 +342,11 @@ class JsonNode;
 	BONUS_NAME(LOTS_RETALIATE_SHOOTERS) /* LotS: when shot by an enemy within its movement range, it strikes back (uses its retaliation) */ \
 	BONUS_NAME(LOTS_SUMMONED_TODAY) /* LotS, internal (player): the town with id val already summoned a hero today */ \
 	BONUS_NAME(LOTS_DEVOUR_STRIKES) /* LotS: the next own attack has val extra strikes (corpse devoured) */ \
+	BONUS_NAME(LOTS_PURGE) /* LotS: its attacks remove the target's positive spells (val 0: one random, 1: all) and deal +addInfo% to undead, non-living and plants (Incinerator / Purifier) */ \
+	BONUS_NAME(LOTS_BARRAGE) /* LotS: once per round a free shot at an enemy that ends its move next to an ally within 2 hexes of the unit (Farriery soldiers) */ \
+	BONUS_NAME(LOTS_BARRAGE_USED) /* LotS, internal: the barrage was fired this round */ \
+	BONUS_NAME(LOTS_HEAT_UP) /* LotS: +val% damage for every turn in a row with an attack, up to addInfo% (Pyros) */ \
+	BONUS_NAME(LOTS_HEAT) /* LotS: the heat gathered so far (+val% damage) */ \
 	BONUS_NAME(LOTS_ILL_OMEN) /* LotS: its attacks mark the target for val turns: no good morale or luck (Ancient Harbinger) */ \
 	BONUS_NAME(LOTS_OMENED) /* LotS: marked by an Ill Omen - morale and luck cannot be positive */ \
 	BONUS_NAME(LOTS_LAMENT) /* LotS: a whole unit dying within 3 hexes gives +val% damage for the battle (up to addInfo%), enemies next to it -1 morale for a turn (Dark Mourner) */ \

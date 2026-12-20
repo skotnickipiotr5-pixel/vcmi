@@ -966,6 +966,27 @@
 	{
 	},
 
+	"LOTS_PURGE":
+	{
+	},
+
+	"LOTS_BARRAGE":
+	{
+	},
+
+	"LOTS_BARRAGE_USED":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_HEAT_UP":
+	{
+	},
+
+	"LOTS_HEAT":
+	{
+	},
+
 	"LOTS_ILL_OMEN":
 	{
 	},
