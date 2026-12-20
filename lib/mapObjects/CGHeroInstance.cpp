@@ -36,6 +36,7 @@
 #include "../entities/artifact/ArtifactUtils.h"
 #include "../entities/artifact/CArtifact.h"
 #include "../entities/faction/CTownHandler.h"
+#include "../entities/faction/CTown.h"
 #include "../entities/hero/CHeroHandler.h"
 #include "../entities/hero/CHeroClass.h"
 #include "../entities/ResourceTypeHandler.h"
@@ -1402,7 +1403,8 @@ int CGHeroInstance::movementPointsAfterEmbark(int MPsBefore, int basicCost, bool
 
 EDiggingStatus CGHeroInstance::diggingStatus() const
 {
-	if(static_cast<int>(movement) < movementPointsLimit(true))
+	const int lotsDigCost = hasBonusOfType(BonusType::LOTS_DIG_HAMMER) ? movementPointsLimit(true) / 2 : movementPointsLimit(true);
+	if(static_cast<int>(movement) < lotsDigCost)
 		return EDiggingStatus::LACK_OF_MOVEMENT;
 	if(!ArtifactID(ArtifactID::GRAIL).toArtifact()->canBePutAt(this))
 		return EDiggingStatus::BACKPACK_IS_FULL;
@@ -1437,6 +1439,12 @@ void CGHeroInstance::setExperience(si64 value, ChangeValueMode mode)
 	if(mode == ChangeValueMode::ABSOLUTE)
 	{
 		exp = value;
+		// LotS (Fountain of Youth): a lower absolute experience also lowers the level; skills stay
+		if(exp < LIBRARY->heroh->reqExp(level))
+		{
+			level = std::max<ui32>(1, LIBRARY->heroh->level(exp));
+			nodeHasChanged();
+		}
 	}
 	else
 	{
@@ -1769,6 +1777,31 @@ void CGHeroInstance::fillUpgradeInfo(UpgradeInfo & info, const CStackInstance & 
 			auto nid = it->parameters->toCreature();
 			if (nid != stack.getId()) //in very specific case the upgrade is available by default (?)
 				info.addUpgrade(nid, stack.getType());
+		}
+	}
+
+	// LotS: LOTS_FOREIGN_UPGRADE (Seal of Xenotheca) - creatures of other towns become the matching creature of the hero's town
+	if(hasBonusOfType(BonusType::LOTS_FOREIGN_UPGRADE))
+	{
+		const FactionID own = getFactionID();
+		const FactionID other = stack.getType()->getFactionID();
+		if(own.hasValue() && other.hasValue() && own != other && other != FactionID::NEUTRAL)
+		{
+			const auto * ownTown = own.toFaction()->town.get();
+			const auto * otherTown = other.toFaction()->town.get();
+			const int tier = stack.getType()->getLevel() - 1;
+			if(ownTown && otherTown && tier >= 0 && tier < static_cast<int>(ownTown->creatures.size()) && tier < static_cast<int>(otherTown->creatures.size()))
+			{
+				const auto & from = otherTown->creatures[tier];
+				const auto & to = ownTown->creatures[tier];
+				auto it = std::find(from.begin(), from.end(), stack.getId());
+				if(it != from.end() && !to.empty())
+				{
+					const size_t idx = std::min<size_t>(std::distance(from.begin(), it), to.size() - 1);
+					if(to[idx] != stack.getId())
+						info.addUpgrade(to[idx], stack.getType());
+				}
+			}
 		}
 	}
 }

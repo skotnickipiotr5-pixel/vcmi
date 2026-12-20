@@ -1101,6 +1101,26 @@
 		"hidden" : true
 	},
 
+	"LOTS_TROGLODYTE_RISE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_FOREIGN_UPGRADE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_EXP_REGRESSION":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_DIG_HAMMER":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_EXTRA_POTION":
 	{
 		"hidden" : true

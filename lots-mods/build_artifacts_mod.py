@@ -300,28 +300,37 @@ eff(239, [{"type": "LOTS_ADVENTURE_EXPERT"}])
 
 eff(263, [{"type": "LOTS_ACTS_FIRST"}])
 
-eff(257, [{"type": "LOTS_DAILY_UPGRADE", "subtype": "creature.peasant", "addInfo": "troglodyte"}, {"type": "LOTS_DAILY_UPGRADE", "subtype": "creature.halfling", "addInfo": "troglodyte"}], "part", "Angels are not turned into Satans (there are no Satans in VCMI).",
-    "Anioły nie zamieniają się w Szatanów (w VCMI nie ma Szatanów).")
+eff(257, [{"type": "LOTS_DAILY_UPGRADE", "subtype": "creature.peasant", "addInfo": "troglodyte"}, {"type": "LOTS_DAILY_UPGRADE", "subtype": "creature.halfling", "addInfo": "troglodyte"}, {"type": "LOTS_DAILY_UPGRADE", "subtype": "creature.angel", "addInfo": "devil"}, {"type": "LOTS_DAILY_UPGRADE", "subtype": "creature.archangel", "addInfo": "archDevil"}], "part",
+    "Angels become Devils (there are no Satans in VCMI).",
+    "Anioły zamieniają się w Diabły (w VCMI nie ma Szatanów).")
 
 eff(261, [{"type": "LOTS_DAILY_CREATURES", "subtype": "creature.peasant", "val": 1}], "part",
     "The Peasants' extra damage (equal to their number) is not in VCMI.",
     "Brak dodatkowych obrażeń Chłopów (równych ich liczbie).")
 
+eff(222, [art_spell("landMine", mastery=2, targets=-3)], "part",
+    "Advanced Land Mine at battle start (a second copy of Witchking Artifacts' Dwarven Mine).",
+    "Zaawansowane Pole Minowe na początku bitwy (druga wersja Dwarven Mine z Witchking Artifacts).")
+eff(247, [{"type": "LOTS_TROGLODYTE_RISE"}, {"type": "NO_LUCK"}], "part",
+    "After a won battle the destroyed stacks rise as Troglodytes of the same total health; luck is always 0.",
+    "Po wygranej bitwie zniszczone oddziały powstają jako Troglodyci o tej samej łącznej liczbie punktów życia; szczęście zawsze 0.")
+eff(269, [{"type": "LOTS_DIG_HAMMER"}], "part",
+    "Digging takes half of the movement and finds resources; no underground attackers, the Grail is not destroyed.",
+    "Kopanie zabiera połowę ruchu i daje surowce; bez ataku spod ziemi, Graal nie jest niszczony.")
+eff(272, [{"type": "LOTS_CONSUME_ON_EQUIP", "val": 4}], "part", "The hero loses 5 levels.", "Bohater traci 5 poziomów.")
+eff(273, [{"type": "LOTS_CONSUME_ON_EQUIP", "val": 3}])
+eff(282, allp(5) + [{"type": "LOTS_EXP_REGRESSION"}], "part",
+    "Experience from any source is taken away instead of given.", "Doświadczenie z każdego źródła jest odbierane zamiast dawane.")
+eff(283, allp(5) + [{"type": "LOTS_FOREIGN_UPGRADE"}])
+
 NOT_PORTED = {
     213: ("extra Commander stack", "dodatkowy oddział dowódcy"),
-    222: ("duplicate of Dwarven Mine from Witchking Artifacts", "duplikat Dwarven Mine z modu Witchking Artifacts"),
-    247: ("raises killed stacks as Troglodytes", "wskrzesza zabite oddziały jako Troglodytów"),
-    250: ("daily creature upgrades", "codzienne ulepszanie istot"),
+    250: ("left out on purpose (the user decided not to port it)", "pominięty celowo (decyzja: nie przenosimy)"),
     255: ("free teleport by right-click in battle", "darmowy teleport prawym klikiem w bitwie"),
     262: ("hero swap by hotkey", "zamiana bohaterów klawiszem"),
-    269: ("digging changes", "zmiany kopania"),
     271: ("consumed on use (change town faction)", "jednorazowy (zmiana frakcji miasta)"),
-    272: ("consumed on equip (hero level down)", "jednorazowy (obniżenie poziomu)"),
-    273: ("consumed on equip (stack experience to Ace)", "jednorazowy (doświadczenie oddziałów)"),
     274: ("consumed on equip (pick a skill)", "jednorazowy (wybór umiejętności)"),
     275: ("consumed on equip (Commander classes)", "jednorazowy (klasy dowódcy)"),
-    282: ("negative experience / no level-up bonuses", "ujemne doświadczenie / brak premii za awans"),
-    283: ("upgrade foreign creatures into own faction", "ulepszanie obcych istot do własnej frakcji"),
     285: ("free choice of class by hotkey", "wybór klasy klawiszem"),
 }
 

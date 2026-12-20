@@ -4,19 +4,12 @@ ARTEFAKTY LOTS – CO NIE DZIAŁA W VCMI TAK JAK W LEGACY OF THE SILENCE
 1. NIEPRZENIESIONE (efekt główny niemożliwy w VCMI 1.7 bez programowania silnika)
 
   213 – Mark of Dimension Traveler: dodatkowy oddział dowódcy
-  222 – Dwarf Mine: duplikat Dwarven Mine z modu Witchking Artifacts
-  247 – Statue of the Troglodyte Enthusiast: wskrzesza zabite oddziały jako Troglodytów
-  250 – Dragon Fury: codzienne ulepszanie istot
+  250 – Dragon Fury: pominięty celowo (decyzja: nie przenosimy)
   255 – Mark of the Creator of Space: darmowy teleport prawym klikiem w bitwie
   262 – Nighon's Gate: zamiana bohaterów klawiszem
-  269 – Dwarven Hammer: zmiany kopania
   271 – Enrothian Hallow: jednorazowy (zmiana frakcji miasta)
-  272 – Fountain of Youth: jednorazowy (obniżenie poziomu)
-  273 – Taa Vaa's Crystal: jednorazowy (doświadczenie oddziałów)
   274 – Heart of the Yearning: jednorazowy (wybór umiejętności)
   275 – Phoenix Feather: jednorazowy (klasy dowódcy)
-  282 – Cloak of Regression: ujemne doświadczenie / brak premii za awans
-  283 – Seal of Xenotheca: ulepszanie obcych istot do własnej frakcji
   285 – Lumen of Scion: wybór klasy klawiszem
 
 2. PRZENIESIONE CZĘŚCIOWO (część efektu działa, reszty brak)
@@ -27,12 +20,17 @@ ARTEFAKTY LOTS – CO NIE DZIAŁA W VCMI TAK JAK W LEGACY OF THE SILENCE
   192 – Parrot of Wind: Brak dodatkowego użycia Wrót Wymiarów.
   202 – Deyja's Hallow: Ręcznie rzucony Wampiryczny Dotyk nie trwa dłużej.
   219 – Principles of Magic: Brak +30 skuteczności magii wspierającej.
+  222 – Dwarf Mine: Zaawansowane Pole Minowe na początku bitwy (druga wersja Dwarven Mine z Witchking Artifacts).
   241 – Helmet of Agony: Zestaw (4 części): bez Liszy z Ofiary.
+  247 – Statue of the Troglodyte Enthusiast: Po wygranej bitwie zniszczone oddziały powstają jako Troglodyci o tej samej łącznej liczbie punktów życia; szczęście zawsze 0.
   248 – Sealed Pendant: Brak zdejmowania pieczęci (Shift+klik).
   251 – Ring of Agony: Zestaw (4 części): bez Liszy z Ofiary.
-  257 – Twilight Earrings: Anioły nie zamieniają się w Szatanów (w VCMI nie ma Szatanów).
+  257 – Twilight Earrings: Anioły zamieniają się w Diabły (w VCMI nie ma Szatanów).
   261 – Plow of Plenty: Brak dodatkowych obrażeń Chłopów (równych ich liczbie).
+  269 – Dwarven Hammer: Kopanie zabiera połowę ruchu i daje surowce; bez ataku spod ziemi, Graal nie jest niszczony.
+  272 – Fountain of Youth: Bohater traci 5 poziomów.
   281 – Empyrean Boots: Brak losowego wzrostu ruchu po bitwach.
+  282 – Cloak of Regression: Doświadczenie z każdego źródła jest odbierane zamiast dawane.
 
 3. PRZENIESIONE Z ZAMIENNIKIEM (podobny efekt zamiast oryginalnego)
 

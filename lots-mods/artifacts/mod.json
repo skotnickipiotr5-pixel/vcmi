@@ -1,9 +1,9 @@
 {
 	"name": "Artifacts",
-	"description": "95 artifacts from Legacy of the Silence (ERA ids 171-285), with their set bonuses. Effects VCMI cannot do are left out or replaced; each artifact says so in its description.",
+	"description": "102 artifacts from Legacy of the Silence (ERA ids 171-285), with their set bonuses. Effects VCMI cannot do are left out or replaced; each artifact says so in its description.",
 	"polish": {
 		"name": "Artefakty",
-		"description": "95 artefaktów z Legacy of the Silence (numery ERA 171-285) z premiami za zestawy. Efekty, których VCMI nie potrafi, są pominięte albo zastąpione; opis każdego artefaktu o tym mówi.",
+		"description": "102 artefaktów z Legacy of the Silence (numery ERA 171-285) z premiami za zestawy. Efekty, których VCMI nie potrafi, są pominięte albo zastąpione; opis każdego artefaktu o tym mówi.",
 		"translations": [
 			"config/lots/artifacts/texts-polish.json"
 		]

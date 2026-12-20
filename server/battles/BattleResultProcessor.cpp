@@ -34,6 +34,9 @@
 #include "../../lib/networkPacks/PacksForClient.h"
 #include "../../lib/mapObjects/army/CStackInstance.h"
 #include "../../lib/entities/faction/CFaction.h"
+#include "../../lib/CCreatureHandler.h"
+#include "../../lib/mapObjects/CGHeroInstance.h"
+#include "../../lib/networkPacks/StackLocation.h"
 
 #include <boost/lexical_cast.hpp>
 
@@ -334,6 +337,23 @@ void BattleResultProcessor::endBattleConfirm(const CBattleInfoCallback & battle)
 
 	cab1.updateArmy(gameHandler);
 	cab2.updateArmy(gameHandler); //take casualties after battle is deleted
+
+	// LotS: LOTS_TROGLODYTE_RISE (Statue of the Troglodyte Enthusiast) - destroyed stacks rise as Troglodytes
+	if(!finishingBattle->isDraw())
+	{
+		const auto * riseHero = battle.battleGetFightingHero(finishingBattle->winnerSide);
+		if(riseHero && riseHero->hasBonusOfType(BonusType::LOTS_TROGLODYTE_RISE))
+		{
+			int64_t health = 0;
+			for(const auto * st : battle.battleGetStacksIf([](const CStack * s){ return !s->alive() && !s->summoned && !s->isTurret() && !s->isClone() && !s->hasBonusOfType(BonusType::SIEGE_WEAPON); }))
+				health += static_cast<int64_t>(st->getKilled()) * st->getMaxHealth();
+			const CCreature * trog = CreatureID(CreatureID::TROGLODYTES).toCreature();
+			const int count = static_cast<int>(health / std::max(1, trog->getMaxHealth()));
+			const SlotID slot = riseHero->getSlotFor(trog->getId());
+			if(count > 0 && slot.validSlot())
+				gameHandler->addToSlot(StackLocation(riseHero->id, slot), trog, count);
+		}
+	}
 
 	const auto attackerHero = battle.battleGetFightingHero(BattleSide::ATTACKER);
 	const auto defenderHero = battle.battleGetFightingHero(BattleSide::DEFENDER);

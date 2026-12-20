@@ -342,7 +342,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_RETALIATE_SHOOTERS) /* LotS: when shot by an enemy within its movement range, it strikes back (uses its retaliation) */ \
 	BONUS_NAME(LOTS_SUMMONED_TODAY) /* LotS, internal (player): the town with id val already summoned a hero today */ \
 	BONUS_NAME(LOTS_DEVOUR_STRIKES) /* LotS: the next own attack has val extra strikes (corpse devoured) */ \
-	BONUS_NAME(LOTS_ART_SPELL) /* LotS artifact, hero: casts subtype spell at mastery val; addInfo [when 0 battle start / 1 every round, side 0 own / 1 enemy, targets 0 all / N random / -1 first-acting enemy, rounds (0 = hero power)] */ \
+	BONUS_NAME(LOTS_ART_SPELL) /* LotS artifact, hero: casts subtype spell at mastery val; addInfo [when 0 battle start / 1 every round, side 0 own / 1 enemy, targets 0 all / N random / -1 first-acting enemy / -2 middle hex / -3 no target, rounds (0 = hero power)] */ \
 	BONUS_NAME(LOTS_ART_SUMMON) /* LotS artifact, hero: at battle start summons subtype creature: val + addInfo[1] x (addInfo[0]: 0 nothing, 1 hero power, 2 hero level) / addInfo[2] */ \
 	BONUS_NAME(LOTS_ART_SHIELD) /* LotS artifact, hero: at battle start every own unit gets a shield worth val% of its total health */ \
 	BONUS_NAME(LOTS_NO_HERO_SPELLS) /* LotS artifact, hero: cannot cast spells in combat */ \
@@ -368,7 +368,11 @@ class JsonNode;
 	BONUS_NAME(LOTS_DAILY_CREATURES) /* LotS artifact, hero: every day val x hero level subtype creatures join the army */ \
 	BONUS_NAME(LOTS_ADVENTURE_EXPERT) /* LotS artifact, hero: adventure spells are cast at expert level */ \
 	BONUS_NAME(LOTS_ACTS_FIRST) /* LotS artifact: the unit in the first army slot acts first in every round */ \
-	BONUS_NAME(LOTS_CONSUME_ON_EQUIP) /* LotS artifact: used up when equipped; val 1 = mana up to twice the maximum, 2 = reveals all Dragon Utopias */ \
+	BONUS_NAME(LOTS_CONSUME_ON_EQUIP) /* LotS artifact: used up when equipped; val 1 = mana up to twice the maximum, 2 = reveals all Dragon Utopias, 3 = all stacks of the player reach the top experience rank, 4 = hero loses 5 levels (keeps skills) */ \
+	BONUS_NAME(LOTS_TROGLODYTE_RISE) /* LotS artifact: after a won battle every destroyed stack (both sides) rises as Troglodytes of equal total health */ \
+	BONUS_NAME(LOTS_FOREIGN_UPGRADE) /* LotS artifact: creatures of other towns can be upgraded into the matching creature of the hero's town */ \
+	BONUS_NAME(LOTS_EXP_REGRESSION) /* LotS artifact: experience the hero gets is taken away instead */ \
+	BONUS_NAME(LOTS_DIG_HAMMER) /* LotS artifact: digging needs half of the movement and finds resources */ \
 	BONUS_NAME(LOTS_EXTRA_POTION) /* LotS, hero: val extra spell casts per combat turn, potions only (Alchemy) */ \
 	BONUS_NAME(LOTS_ADAPTATION) /* LotS: every attack of a given unit on it gives val% resistance to that unit's next attacks, up to addInfo% (Cyber Dead / Zombie) */ \
 	BONUS_NAME(LOTS_ADAPTED) /* LotS, internal: one marker per attack taken, val = attacker id + 1 */ \

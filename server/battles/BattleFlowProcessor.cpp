@@ -687,6 +687,15 @@ void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle
 			if(rounds <= 0)
 				rounds = std::max(1, hero->getPrimSkillLevel(PrimarySkill::SPELL_POWER));
 
+			if(targets == -3)
+			{
+				// a spell without a target (e.g. Land Mine)
+				spells::BattleCast parameters(&battle, hero, spells::Mode::PASSIVE, spell);
+				parameters.setSpellLevel(std::clamp(b->val, 0, 3));
+				parameters.setEffectDuration(rounds);
+				parameters.castIfPossible(gameHandler->spellcastEnvironment(), spells::Target());
+				continue;
+			}
 			if(targets == -2)
 			{
 				// the middle of the battlefield (e.g. Force Field)

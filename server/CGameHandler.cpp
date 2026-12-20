@@ -348,6 +348,18 @@ void CGameHandler::giveStackExperience(const CArmedInstance * army, TExpType val
 
 void CGameHandler::giveExperience(const CGHeroInstance * hero, TExpType amountToGain)
 {
+	// LotS: LOTS_EXP_REGRESSION (Cloak of Regression) - the experience is taken away instead
+	if(amountToGain > 0 && hero->hasBonusOfType(BonusType::LOTS_EXP_REGRESSION))
+	{
+		SetHeroExperience she;
+		she.id = hero->id;
+		she.mode = ChangeValueMode::RELATIVE;
+		she.val = -std::min<TExpType>(amountToGain, hero->exp);
+		if(she.val != 0)
+			sendAndApply(she);
+		return;
+	}
+
 	TExpType maxExp = LIBRARY->heroh->reqExp(LIBRARY->heroh->maxSupportedLevel());
 	TExpType currHeroExp = hero->exp;
 
@@ -2761,6 +2773,37 @@ bool CGameHandler::moveArtifact(const PlayerColor & player, const ArtifactLocati
 				if(obj && obj->ID == Obj::DRAGON_UTOPIA)
 					changeFogOfWar(obj->visitablePos(), 3, hero->getOwner(), ETileVisibility::REVEALED);
 		}
+		else if(effect == 3)
+		{
+			// Taa Vaa's Crystal: every stack in the armies of the player's heroes reaches the top rank
+			for(const auto * h : gameState().getPlayerState(hero->getOwner())->getHeroes())
+			{
+				for(int i = 0; i < 50; ++i)
+				{
+					GiveStackExperience gse;
+					gse.id = h->id;
+					for(const auto & stack : h->Slots())
+					{
+						const int lvl = std::clamp(stack.second->getLevel(), 1, 7);
+						if(stack.second->getTotalExperience() < static_cast<TExpType>(LIBRARY->creh->expRanks[lvl].back()) * stack.second->getCount())
+							gse.val[stack.first] = LIBRARY->creh->expRanks[lvl].back();
+					}
+					if(gse.val.empty())
+						break;
+					sendAndApply(gse);
+				}
+			}
+		}
+		else if(effect == 4)
+		{
+			// Fountain of Youth: the hero gets 5 levels younger, keeps skills and stats, and can gain the level-ups again
+			const ui32 newLevel = std::max<ui32>(1, hero->level > 5 ? hero->level - 5 : 1);
+			SetHeroExperience she;
+			she.id = hero->id;
+			she.mode = ChangeValueMode::ABSOLUTE;
+			she.val = LIBRARY->heroh->reqExp(newLevel);
+			sendAndApply(she);
+		}
 		removeArtifact(ArtifactLocation(hero->id, dstSlot));
 	}
 	return true;
@@ -3853,10 +3896,13 @@ bool CGameHandler::dig(const CGHeroInstance *h)
 
 	createHole(h->visitablePos(), h->getOwner());
 
+	// LotS: LOTS_DIG_HAMMER (Dwarven Hammer) - digging takes half of the movement
+	const bool lotsHammer = h->hasBonusOfType(BonusType::LOTS_DIG_HAMMER);
+
 	//take MPs
 	SetMovePoints smp;
 	smp.hid = h->id;
-	smp.val = 0;
+	smp.val = lotsHammer ? std::max<int>(0, static_cast<int>(h->movementPointsRemaining()) - h->movementPointsLimit(true) / 2) : 0;
 	sendAndApply(smp);
 
 	InfoWindow iw;
@@ -3882,6 +3928,21 @@ bool CGameHandler::dig(const CGHeroInstance *h)
 	{
 		iw.text.appendLocalString(EMetaText::GENERAL_TXT, 59); //"Nothing here. \n Where could it be?"
 		iw.soundID = soundBase::Dig;
+		if(lotsHammer)
+		{
+			// the hammer finds some resources
+			auto & rand = getRandomGenerator();
+			const GameResID res(rand.nextInt(0, 6));
+			int amount = 0;
+			if(res == GameResID(GameResID::WOOD) || res == GameResID(GameResID::ORE))
+				amount = rand.nextInt(3, 6);
+			else if(res == GameResID(GameResID::GOLD))
+				amount = rand.nextInt(5, 10) * 100;
+			else
+				amount = rand.nextInt(1, 3);
+			giveResource(h->getOwner(), res, amount);
+			iw.components.emplace_back(ComponentType::RESOURCE, res, amount);
+		}
 		sendAndApply(iw);
 	}
 
