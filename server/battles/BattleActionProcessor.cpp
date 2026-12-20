@@ -414,9 +414,41 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 		return false;
 	}
 
+	// LotS: LOTS_DEVOUR_ON_ATTACK - standing on a corpse, the unit eats it at once (no turn spent) and strikes more
+	int lotsDevouredStrikes = 0;
+	if(stack->hasBonusOfType(BonusType::LOTS_DEVOUR_ON_ATTACK))
+	{
+		auto corpses = battle.battleGetUnitsIf([stack](const battle::Unit * unit)
+		{
+			return !unit->alive() && !unit->isGhost() && unit->unitId() != stack->unitId()
+				&& !unit->hasBonusOfType(BonusType::LOTS_CORPSE_DESTROYED) && stack->coversPos(unit->getPosition());
+		});
+		if(!corpses.empty())
+		{
+			const battle::Unit * corpse = corpses.front();
+			SetStackEffect destroyed;
+			destroyed.battleID = battle.getBattle()->getBattleID();
+			destroyed.toAdd.emplace_back(corpse->unitId(), std::vector<Bonus>{
+				Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_CORPSE_DESTROYED, BonusSource::OTHER, 1, BonusSourceID())});
+			gameHandler->sendAndApply(destroyed);
+			BattleUnitsChanged remove;
+			remove.battleID = battle.getBattle()->getBattleID();
+			remove.changedStacks.emplace_back(corpse->unitId(), UnitChanges::EOperation::REMOVE);
+			gameHandler->sendAndApply(remove);
+			BattleTriggerEffect anim;
+			anim.battleID = battle.getBattle()->getBattleID();
+			anim.stackID = stack->unitId();
+			anim.effect = BonusType::LOTS_ANIMATION;
+			anim.val = static_cast<int>(BonusType::LOTS_DEVOUR_STRIKES);
+			gameHandler->sendAndApply(anim);
+			lotsDevouredStrikes = stack->valOfBonuses(BonusType::LOTS_DEVOUR_ON_ATTACK);
+		}
+	}
+
 	//attack
 	int totalAttacks = stack->getTotalAttacks(false);
 	totalAttacks += stack->valOfBonuses(BonusType::LOTS_DEVOUR_STRIKES); // LotS: a devoured corpse
+	totalAttacks += lotsDevouredStrikes;
 	if(stack->hasBonusOfType(BonusType::LOTS_DOUBLE_ATTACK_BLEEDING) && destinationStack->hasBonusOfType(BonusType::LOTS_BLEEDING))
 		totalAttacks += 1; // LotS: Dire Wolf
 
@@ -633,6 +665,26 @@ bool BattleActionProcessor::doShootAction(const CBattleInfoCallback & battle, co
 	lotsAllySpellOnShot(battle, stack);
 	lotsTeleportToShooter(battle, stack, destinationStack);
 	lotsHitClone(battle, destinationStack);
+
+	// LotS: LOTS_FLEE_WHEN_SHOT (Pacifism) - the target moves away from the shooter as far as it can
+	if(destinationStack && destinationStack->alive() && stack->alive() && destinationStack->hasBonusOfType(BonusType::LOTS_FLEE_WHEN_SHOT)
+		&& !destinationStack->hasBonusOfType(BonusType::NOT_ACTIVE) && destinationStack->getMovementRange() > 0)
+	{
+		const BattleHex from = stack->getPosition();
+		BattleHex best = destinationStack->getPosition();
+		int bestDistance = BattleHex::getDistance(best, from);
+		for(const auto & hex : battle.battleGetAvailableHexes(destinationStack, true))
+		{
+			const int distance = BattleHex::getDistance(hex, from);
+			if(distance > bestDistance)
+			{
+				bestDistance = distance;
+				best = hex;
+			}
+		}
+		if(best != destinationStack->getPosition())
+			moveStack(battle, destinationStack->unitId(), best);
+	}
 	return true;
 }
 
