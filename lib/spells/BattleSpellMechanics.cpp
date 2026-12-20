@@ -305,6 +305,20 @@ bool BattleSpellMechanics::canBeCastAt(const Target & target, Problem & problem)
 	if(!canCastAtTarget(mainTarget))
 		return false;
 
+	// LotS: LOTS_CAST_ADJACENT - only at a hex next to the casting unit (a melee strike at the walls)
+	if(mode == Mode::CREATURE_ACTIVE && spellTarget.front().hexValue.isValid())
+	{
+		const auto * casterUnit = dynamic_cast<const battle::Unit *>(caster);
+		if(casterUnit && casterUnit->hasBonusOfType(BonusType::LOTS_CAST_ADJACENT, BonusSubtypeID(getSpellId())))
+		{
+			bool next = false;
+			for(const auto & hex : casterUnit->getHexes())
+				next = next || BattleHex::mutualPosition(hex, spellTarget.front().hexValue) != BattleHex::NONE;
+			if(!next)
+				return false;
+		}
+	}
+
 	// LotS: LOTS_WHIP_STRIKE - the unit walks up to the target to strike it, so it must be able to reach it this turn
 	if(mode == Mode::CREATURE_ACTIVE && mainTarget)
 	{

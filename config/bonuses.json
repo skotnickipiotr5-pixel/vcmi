@@ -966,6 +966,15 @@
 	{
 	},
 
+	"LOTS_CAST_ADJACENT":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_STEAL_FLIGHT":
+	{
+	},
+
 	"LOTS_PIERCING_SHOT":
 	{
 	},

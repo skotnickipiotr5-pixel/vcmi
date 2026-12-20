@@ -3700,13 +3700,18 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 			bsa.damageAmount = 0;
 		}
 		// LotS: LOTS_GROUNDS_TARGET - melee hits take the target's flying ability for the battle
-		if(!bat.shot() && !secondary && attackerState->hasBonusOfType(BonusType::LOTS_GROUNDS_TARGET)
+		const bool lotsStealFlight = attackerState->hasBonusOfType(BonusType::LOTS_STEAL_FLIGHT);
+		if(!bat.shot() && !secondary && (lotsStealFlight || attackerState->hasBonusOfType(BonusType::LOTS_GROUNDS_TARGET))
 			&& def->hasBonusOfType(BonusType::FLYING) && !def->hasBonusOfType(BonusType::LOTS_GROUNDED))
 		{
 			SetStackEffect sse;
 			sse.battleID = battle.getBattle()->getBattleID();
 			Bonus grounded(BonusDuration::ONE_BATTLE, BonusType::LOTS_GROUNDED, BonusSource::OTHER, 1, BonusSourceID(BonusCustomSource::lotsStone));
 			sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{grounded});
+			// LOTS_STEAL_FLIGHT: the attacker takes the flight (Deadly Spawn)
+			if(lotsStealFlight && (!attackerState->hasBonusOfType(BonusType::FLYING) || attackerState->hasBonusOfType(BonusType::LOTS_GROUNDED)))
+				sse.toAdd.emplace_back(attackerState->unitId(), std::vector<Bonus>{
+					Bonus(BonusDuration::ONE_BATTLE, BonusType::FLYING, BonusSource::OTHER, 0, BonusSourceID(BonusCustomSource::lotsStone))});
 			gameHandler->sendAndApply(sse);
 		}
 		CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), bai.defender->acquireState()); //calculate casualties

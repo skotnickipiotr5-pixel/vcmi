@@ -238,6 +238,7 @@
 	"core.bonus.LOTS_DEVOUR_ON_ATTACK.description": "{Devourer}\nAttacking in melee from a hex with a corpse, it first devours the corpse and strikes ${val} more times.",
 	"core.bonus.LOTS_FLEE_WHEN_SHOT.description": "{Flight}\nWhen shot at, the unit moves away from the shooter as far as it can.",
 	"core.bonus.LOTS_PIERCING_SHOT.description": "{Piercing Shot}\nThe shot also hits the unit right behind the target (enemy or ally).",
+	"core.bonus.LOTS_STEAL_FLIGHT.description": "{Flight Theft}\nIts melee attack takes the flying ability from the target for the battle, and the attacker gains it.",
 	"vcmi.lotsBattle.knockback": "%s is knocked back.",
 	"vcmi.lotsBattle.moduleAssault": "%s: assault module (+Attack this round).",
 	"vcmi.lotsBattle.moduleProtection": "%s: protection module (+Defense this round).",
