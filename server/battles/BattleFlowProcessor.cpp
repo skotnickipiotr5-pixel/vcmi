@@ -350,7 +350,7 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 		if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_MARTYR))
 			continue;
 		const auto * martyrHero = battle.battleGetFightingHero(stack->unitSide());
-		const int64_t toHeal = static_cast<int64_t>(stack->valOfBonuses(BonusType::LOTS_MARTYR)) * (martyrHero ? std::max(1, martyrHero->getPrimSkillLevel(PrimarySkill::SPELL_POWER)) : 1);
+		int64_t toHeal = static_cast<int64_t>(stack->valOfBonuses(BonusType::LOTS_MARTYR)) * (martyrHero ? std::max(1, martyrHero->getPrimSkillLevel(PrimarySkill::SPELL_POWER)) : 1);
 		auto state = stack->acquire();
 		auto healed = state->heal(toHeal, EHealLevel::RESURRECT, EHealPower::PERMANENT);
 		if(healed.healedHealthPoints > 0)
