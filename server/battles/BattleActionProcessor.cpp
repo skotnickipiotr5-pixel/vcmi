@@ -3739,6 +3739,33 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 		if(attackerState->hasBonusOfType(BonusType::LOTS_EXECUTIONER) && def->unitBaseAmount() > 0
 			&& def->getCount() * 2 < def->unitBaseAmount())
 			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_EXECUTIONER) / 100;
+		// LotS: LOTS_ADAPTATION - resistance to this attacker grows with every attack it made on the unit
+		if(def->hasBonusOfType(BonusType::LOTS_ADAPTATION) && attackerState->unitSide() != def->unitSide())
+		{
+			auto adaptation = def->getBonus(Selector::type()(BonusType::LOTS_ADAPTATION));
+			int cap = 50;
+			if(adaptation && adaptation->parameters)
+			{
+				try { cap = adaptation->parameters->toNumber(); } catch(...) {}
+			}
+			const int mark = static_cast<int>(attackerState->unitId()) + 1;
+			int hits = 0;
+			for(const auto & b : *def->getBonuses(Selector::type()(BonusType::LOTS_ADAPTED)))
+				if(b->val == mark)
+					++hits;
+			const int resist = std::min(cap, hits * (adaptation ? adaptation->val : 5));
+			if(resist > 0)
+				bsa.damageAmount -= bsa.damageAmount * resist / 100;
+			if(resist < cap)
+			{
+				SetStackEffect sse;
+				sse.battleID = battle.getBattle()->getBattleID();
+				Bonus tag(BonusDuration::ONE_BATTLE, BonusType::LOTS_ADAPTED, BonusSource::OTHER, mark, BonusSourceID());
+				tag.stacking = "lotsAdapted" + std::to_string(mark) + "_" + std::to_string(hits + 1); // every marker counts
+				sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{tag});
+				gameHandler->sendAndApply(sse);
+			}
+		}
 		// LotS: LOTS_PURGE - +addInfo% (50) against undead, non-living and plants
 		if(attackerState->hasBonusOfType(BonusType::LOTS_PURGE)
 			&& (def->hasBonusOfType(BonusType::UNDEAD) || def->hasBonusOfType(BonusType::NON_LIVING) || def->hasBonusOfType(BonusType::LOTS_PLANT)

@@ -966,6 +966,15 @@
 	{
 	},
 
+	"LOTS_ADAPTATION":
+	{
+	},
+
+	"LOTS_ADAPTED":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_PURGE":
 	{
 	},

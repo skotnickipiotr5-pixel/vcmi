@@ -253,6 +253,7 @@
 	"core.bonus.LOTS_HEAT_UP.description": "{Heating Up}\n+${val}% damage for every turn in a row with an attack. A turn without an attack resets it.",
 	"core.bonus.LOTS_HEAT.description": "{Heated Up}\n+${val}% damage.",
 	"core.bonus.LOTS_PURGE.description": "{Purification}\nIts attack removes positive spells from the target (Incinerator: one random, Purifier: all). +50% damage against undead, non-living and plants.",
+	"core.bonus.LOTS_ADAPTATION.description": "{Combat Adaptation}\nEvery attack of a given unit on it gives ${val}% resistance to that unit\u0027s next attacks (up to 50%).",
 	"vcmi.lotsBattle.knockback": "%s is knocked back.",
 	"vcmi.lotsBattle.moduleAssault": "%s: assault module (+Attack this round).",
 	"vcmi.lotsBattle.moduleProtection": "%s: protection module (+Defense this round).",

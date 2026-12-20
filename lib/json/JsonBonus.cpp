@@ -365,7 +365,23 @@ static TBonusParametersPtr loadBonusAddInfo(BonusType type, const JsonNode & val
 			break;
 		}
 		default:
-			logMod->warn("Bonus type %s does not supports addInfo!", LIBRARY->bth->bonusToString(type) );
+			// LotS: the LOTS_* abilities keep a plain number (or a list of numbers) in addInfo
+			if(value.isNumber())
+				var = static_cast<int32_t>(value.Integer());
+			else if(value.isVector() && !value.Vector().empty() && value[0].isNumber())
+			{
+				if(value.Vector().size() == 1)
+					var = static_cast<int32_t>(value[0].Integer());
+				else
+				{
+					std::vector<int32_t> loadedData;
+					for(const auto & item : value.Vector())
+						loadedData.push_back(static_cast<int32_t>(item.Integer()));
+					var = loadedData;
+				}
+			}
+			else
+				logMod->warn("Bonus type %s does not supports addInfo!", LIBRARY->bth->bonusToString(type) );
 	}
 
 	return result;
