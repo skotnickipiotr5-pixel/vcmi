@@ -304,3 +304,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - (19.12) courtyard-pacifism (town-tweaks, item 13): Pacifism keeps no attacks / no shooting, drops no-retaliation and the forced movement, adds GENERAL_ATTACK_REDUCTION 50 (its retaliations deal half).
 - (19.12) LOTS_APPROACH_CAST (spell subtype): before casting, the unit walks up to the target like LOTS_WHIP_STRIKE, without the strike (Holy Champion's Healing Hands, the user).
 - (20.12) LOTS_CAST_USES_SHOT (spell subtype): the creature spell needs a shot and a free shooter (not blocked) and uses one shot (Bowman's Scattered Shot, the user).
+- (20.12) LOTS_SHIP_SPEED: +val% speed (STACKS_SPEED from the unit's speed, ONE_BATTLE) at battle start on the ship / ship_to_ship battlefields; Seaman and Swashbuckler 100 (item 79). fortress-damsel-fly-model (town-tweaks, item 25): Damsel Fly with the WotC Chaotic Dragon Fly model.

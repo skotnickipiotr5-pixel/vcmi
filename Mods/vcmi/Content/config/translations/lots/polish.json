@@ -234,6 +234,7 @@
 	"core.bonus.LOTS_EXECUTIONER.description": "{Egzekutor}\n+${val}% obrażeń przeciw oddziałom, które mają mniej niż połowę początkowej liczebności.",
 	"core.bonus.LOTS_FIRST_HIT_GUARD.description": "{Czujność}\nPierwszy atak na tę jednostkę w każdej rundzie zadaje ${val}% mniej obrażeń.",
 	"core.bonus.LOTS_DRAGON_MORALE.description": "{Pogromca Smoków}\n+${val} morale, jeśli we wrogiej armii jest smok.",
+	"core.bonus.LOTS_SHIP_SPEED.description": "{Wilk morski}\n+${val}% szybkości w bitwie na statku.",
 	"vcmi.lotsBattle.knockback": "%s zostaje odrzucony do tyłu.",
 	"vcmi.lotsBattle.moduleAssault": "%s: moduł szturmowy (+atak w tej rundzie).",
 	"vcmi.lotsBattle.moduleProtection": "%s: moduł ochronny (+obrona w tej rundzie).",

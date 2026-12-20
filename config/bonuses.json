@@ -966,6 +966,10 @@
 	{
 	},
 
+	"LOTS_SHIP_SPEED":
+	{
+	},
+
 	"LOTS_CAST_USES_SHOT":
 	{
 		"hidden" : true

@@ -254,6 +254,23 @@ void BattleFlowProcessor::onTacticsEnded(const CBattleInfoCallback & battle)
 		gameHandler->sendAndApply(sse);
 	}
 
+	// LotS: LOTS_SHIP_SPEED - more speed in a battle on a ship (the "ship" and "ship_to_ship" battlefields)
+	if(battle.battleGetBattlefieldType().encode(battle.battleGetBattlefieldType().getNum()).find("ship") != std::string::npos)
+	{
+		for(const CStack * stack : initialStacks)
+		{
+			if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_SHIP_SPEED))
+				continue;
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			const int extra = stack->getMovementRange() * stack->valOfBonuses(BonusType::LOTS_SHIP_SPEED) / 100;
+			Bonus speed(BonusDuration::ONE_BATTLE, BonusType::STACKS_SPEED, BonusSource::OTHER, std::max(1, extra),
+				BonusSourceID(BonusCustomSource::lotsGuard));
+			sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{speed});
+			gameHandler->sendAndApply(sse);
+		}
+	}
+
 	// LotS: LOTS_DRAGON_MORALE - more morale for the battle when the enemy army has a dragon (Dragonslayer)
 	for (const CStack * stack : initialStacks)
 	{

@@ -234,6 +234,7 @@
 	"core.bonus.LOTS_EXECUTIONER.description": "{Executioner}\n+${val}% damage against units with fewer than half of their starting number.",
 	"core.bonus.LOTS_FIRST_HIT_GUARD.description": "{Vigilance}\nThe first attack against this unit each round deals ${val}% less damage.",
 	"core.bonus.LOTS_DRAGON_MORALE.description": "{Dragonslayer}\n+${val} morale when the enemy army has a dragon.",
+	"core.bonus.LOTS_SHIP_SPEED.description": "{Sea Legs}\n+${val}% speed in a battle on a ship.",
 	"vcmi.lotsBattle.knockback": "%s is knocked back.",
 	"vcmi.lotsBattle.moduleAssault": "%s: assault module (+Attack this round).",
 	"vcmi.lotsBattle.moduleProtection": "%s: protection module (+Defense this round).",

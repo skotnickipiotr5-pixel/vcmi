@@ -342,6 +342,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_RETALIATE_SHOOTERS) /* LotS: when shot by an enemy within its movement range, it strikes back (uses its retaliation) */ \
 	BONUS_NAME(LOTS_SUMMONED_TODAY) /* LotS, internal (player): the town with id val already summoned a hero today */ \
 	BONUS_NAME(LOTS_DEVOUR_STRIKES) /* LotS: the next own attack has val extra strikes (corpse devoured) */ \
+	BONUS_NAME(LOTS_SHIP_SPEED) /* LotS: +val% speed in a battle on a ship (Seaman, Swashbuckler) */ \
 	BONUS_NAME(LOTS_CAST_USES_SHOT) /* LotS: casting the spell (subtype) needs and uses one shot, like a shot (Scattered Shot) */ \
 	BONUS_NAME(LOTS_APPROACH_CAST) /* LotS: casting the spell (subtype), the unit first walks up to the target (Holy Champion) */ \
 	BONUS_NAME(LOTS_CHAMPION_CHARGE) /* LotS: breath attack; units behind (and a 2-hex target hit again) take val% damage */ \
