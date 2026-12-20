@@ -1,0 +1,14 @@
+{
+	"name": "Ability icons",
+	"description": "Icons for the Legacy of the Silence abilities in the creature window (taken from The Lost Tales, Tears of Ashan 2, Courtyard, Tartarus and VCMI extras icons). Needs the LotS build of VCMI.",
+	"polish": {
+		"name": "Ikony zdolności",
+		"description": "Ikony zdolności Legacy of the Silence w oknie jednostki."
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Graphical",
+	"bonuses": [
+		"config/lots/abilityIcons.json"
+	]
+}

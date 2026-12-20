@@ -1,0 +1,18 @@
+{
+	"name": "Class points for courtyard-alchemy",
+	"description": "Advanced Classes points for the Alchemy skill (Courtyard). Turns on automatically when that mod is active.",
+	"version": "0.1.0",
+	"author": "Port of Legacy of the Silence (kongsuni) / Advanced Classes Mod (Perry R, AlfWithCake, anti-victor)",
+	"modType": "Compatibility",
+	"depends": [
+		"legacy-of-the-silence.town-tweaks.courtyard-alchemy"
+	],
+	"skills": [
+		"config/lots/classes/skills.json"
+	],
+	"polish": {
+		"translations": [
+			"config/lots/classes/texts-polish.json"
+		]
+	}
+}
