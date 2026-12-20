@@ -37,6 +37,8 @@ private:
 	bool area = false;
 	/// with "cross": true the area is an X from the chosen hex to the battlefield edges (the 4 diagonal lines)
 	bool cross = false;
+	/// % of the shot's damage dealt (Scattered Shot: 50)
+	int32_t damagePercent = 100;
 };
 
 }

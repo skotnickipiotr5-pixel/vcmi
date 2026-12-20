@@ -725,7 +725,34 @@ bool BattleActionProcessor::doUnitSpellAction(const CBattleInfoCallback & battle
 		SetStackEffect used;
 		used.battleID = battle.getBattle()->getBattleID();
 		Bonus usedTag(BonusDuration::ONE_BATTLE, BonusType::LOTS_SPELL_CASTS_USED, BonusSource::OTHER, 1, BonusSourceID(), BonusSubtypeID(spellID));
-		used.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{usedTag});
+		std::vector<Bonus> usedTags{usedTag};
+		// a shared limit: the spells whose limits have the same addInfo group count each other's casts (Oracle's summons)
+		auto castGroup = [](const std::shared_ptr<const Bonus> & bonus) -> int
+		{
+			if(!bonus || !bonus->parameters)
+				return 0;
+			try
+			{
+				return bonus->parameters->toNumber();
+			}
+			catch(...)
+			{
+				return 0;
+			}
+		};
+		const auto limit = stack->getBonus(Selector::typeSubtype(BonusType::LOTS_SPELL_CASTS_LIMIT, BonusSubtypeID(spellID)));
+		if(castGroup(limit) != 0)
+		{
+			for(const auto & other : *stack->getBonusesOfType(BonusType::LOTS_SPELL_CASTS_LIMIT))
+			{
+				if(other->subtype == BonusSubtypeID(spellID) || castGroup(other) != castGroup(limit))
+					continue;
+				Bonus tag = usedTag;
+				tag.subtype = other->subtype;
+				usedTags.push_back(tag);
+			}
+		}
+		used.toAdd.emplace_back(stack->unitId(), usedTags);
 		gameHandler->sendAndApply(used);
 	}
 

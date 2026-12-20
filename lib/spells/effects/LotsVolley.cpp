@@ -79,6 +79,7 @@ void LotsVolley::apply(ServerCallback * server, const Mechanics * m, const Effec
 		BattleAttackInfo bai(shooter, victim, 0, true);
 		DamageEstimation estimation = m->battle()->calculateDmgRange(bai);
 		int64_t dealt = server->getRNG()->nextInt64(estimation.damage.min, std::max(estimation.damage.min, estimation.damage.max));
+		dealt = std::max<int64_t>(1, dealt * damagePercent / 100);
 		if(!damage.count(victim->unitId()))
 			order.push_back(victim->unitId());
 		damage[victim->unitId()] += dealt;
@@ -144,6 +145,7 @@ void LotsVolley::serializeJsonUnitEffect(JsonSerializeFormat & handler)
 	handler.serializeInt("shots", shots, 5);
 	handler.serializeBool("area", area, false);
 	handler.serializeBool("cross", cross, false);
+	handler.serializeInt("damagePercent", damagePercent, 100);
 }
 
 }
