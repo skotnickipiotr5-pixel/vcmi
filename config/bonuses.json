@@ -966,6 +966,47 @@
 	{
 	},
 
+	"LOTS_ILL_OMEN":
+	{
+	},
+
+	"LOTS_OMENED":
+	{
+	},
+
+	"LOTS_LAMENT":
+	{
+	},
+
+	"LOTS_LAMENT_STACKS":
+	{
+	},
+
+	"LOTS_MOON_PHASES":
+	{
+	},
+
+	"LOTS_MOON_NEW":
+	{
+	},
+
+	"LOTS_MOON_CRESCENT":
+	{
+	},
+
+	"LOTS_MOON_FULL":
+	{
+	},
+
+	"LOTS_MOON_WANING":
+	{
+	},
+
+	"LOTS_LAMENTED":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_SILENCE_ZONE":
 	{
 	},

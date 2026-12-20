@@ -342,6 +342,16 @@ class JsonNode;
 	BONUS_NAME(LOTS_RETALIATE_SHOOTERS) /* LotS: when shot by an enemy within its movement range, it strikes back (uses its retaliation) */ \
 	BONUS_NAME(LOTS_SUMMONED_TODAY) /* LotS, internal (player): the town with id val already summoned a hero today */ \
 	BONUS_NAME(LOTS_DEVOUR_STRIKES) /* LotS: the next own attack has val extra strikes (corpse devoured) */ \
+	BONUS_NAME(LOTS_ILL_OMEN) /* LotS: its attacks mark the target for val turns: no good morale or luck (Ancient Harbinger) */ \
+	BONUS_NAME(LOTS_OMENED) /* LotS: marked by an Ill Omen - morale and luck cannot be positive */ \
+	BONUS_NAME(LOTS_LAMENT) /* LotS: a whole unit dying within 3 hexes gives +val% damage for the battle (up to addInfo%), enemies next to it -1 morale for a turn (Dark Mourner) */ \
+	BONUS_NAME(LOTS_LAMENTED) /* LotS, internal: the dead unit was already mourned */ \
+	BONUS_NAME(LOTS_LAMENT_STACKS) /* LotS, internal: the Lament damage gathered so far (%) */ \
+	BONUS_NAME(LOTS_MOON_PHASES) /* LotS: the phase of the moon changes every round: new, crescent, full, waning (Moon Reaper) */ \
+	BONUS_NAME(LOTS_MOON_NEW) /* LotS: new moon this round - ignores 30% of the target's Defense */ \
+	BONUS_NAME(LOTS_MOON_CRESCENT) /* LotS: crescent this round - drains 20% of the damage dealt as health */ \
+	BONUS_NAME(LOTS_MOON_FULL) /* LotS: full moon this round - +30% damage */ \
+	BONUS_NAME(LOTS_MOON_WANING) /* LotS: waning moon this round - adjacent enemies deal 20% less damage */ \
 	BONUS_NAME(LOTS_SILENCE_ZONE) /* LotS: enemies within val hexes lose their active abilities and cannot cast spells (Lord of the Stars) */ \
 	BONUS_NAME(LOTS_CAST_ADJACENT) /* LotS: the spell (subtype) can be cast only at a hex next to the unit (Ice Demons strike the walls in melee) */ \
 	BONUS_NAME(LOTS_STEAL_FLIGHT) /* LotS: its melee attack takes the flying ability from the target for the battle, and the attacker gains it */ \

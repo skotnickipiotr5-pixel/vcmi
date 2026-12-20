@@ -3639,6 +3639,35 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 		if(attackerState->hasBonusOfType(BonusType::LOTS_EXECUTIONER) && def->unitBaseAmount() > 0
 			&& def->getCount() * 2 < def->unitBaseAmount())
 			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_EXECUTIONER) / 100;
+		// LotS: LOTS_MOON_FULL - +30% damage; LOTS_MOON_WANING - enemies next to the Moon Reaper deal 20% less
+		if(attackerState->hasBonusOfType(BonusType::LOTS_MOON_FULL))
+			bsa.damageAmount += bsa.damageAmount * 30 / 100;
+		{
+			auto reapers = battle.battleGetUnitsIf([&attackerState](const battle::Unit * u)
+			{
+				return u->alive() && u->unitSide() != attackerState->unitSide() && u->hasBonusOfType(BonusType::LOTS_MOON_WANING);
+			});
+			bool weakened = false;
+			for(const auto * reaper : reapers)
+				for(const auto & a : reaper->getHexes())
+					for(const auto & b : attackerState->getHexes())
+						weakened = weakened || BattleHex::mutualPosition(a, b) != BattleHex::NONE;
+			if(weakened)
+				bsa.damageAmount -= bsa.damageAmount * 20 / 100;
+		}
+		// LotS: LOTS_ILL_OMEN - the target cannot have good morale or luck for val turns
+		if(!secondary && attackerState->hasBonusOfType(BonusType::LOTS_ILL_OMEN) && attackerState->unitSide() != def->unitSide())
+		{
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			Bonus omen(BonusDuration::N_TURNS, BonusType::LOTS_OMENED, BonusSource::OTHER, 1, BonusSourceID(BonusCustomSource::lotsGuard));
+			omen.turnsRemain = std::max(1, attackerState->valOfBonuses(BonusType::LOTS_ILL_OMEN));
+			if(!def->hasBonusOfType(BonusType::LOTS_OMENED))
+			{
+				sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{omen});
+				gameHandler->sendAndApply(sse);
+			}
+		}
 		// LotS: LOTS_FIRST_HIT_GUARD - the first attack on the unit each round is weaker
 		if(!secondary && def->hasBonusOfType(BonusType::LOTS_FIRST_HIT_GUARD) && !def->hasBonusOfType(BonusType::LOTS_FIRST_HIT_TAKEN))
 		{
@@ -3776,6 +3805,13 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 		sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{mark});
 		gameHandler->sendAndApply(sse);
 		lotsLog(battle, def, "vcmi.lotsBattle.deathMark");
+	}
+
+	// LotS: LOTS_MOON_CRESCENT (Moon Reaper) - drains 20% of the damage dealt as health (any target)
+	if(attackerState->hasBonusOfType(BonusType::LOTS_MOON_CRESCENT) && bsa.damageAmount > 0 && attackerState->getTotalHealth() != attackerState->getAvailableHealth())
+	{
+		int64_t toHeal = bsa.damageAmount * 20 / 100;
+		healInfo += attackerState->heal(toHeal, EHealLevel::RESURRECT, EHealPower::PERMANENT);
 	}
 
 	//life drain handling

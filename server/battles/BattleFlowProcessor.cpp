@@ -372,6 +372,21 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 		gameHandler->sendAndApply(blm);
 	}
 
+	// LotS: LOTS_MOON_PHASES (Moon Reaper) - the phase of this round: new, crescent, full, waning (a marker for 1 round)
+	for(const auto * stack : battle.battleGetAllStacks(false))
+	{
+		if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_MOON_PHASES))
+			continue;
+		static const BonusType phases[] = {BonusType::LOTS_MOON_NEW, BonusType::LOTS_MOON_CRESCENT, BonusType::LOTS_MOON_FULL, BonusType::LOTS_MOON_WANING};
+		const int round = std::max(0, battle.battleGetRound());
+		Bonus phase(BonusDuration::N_TURNS, phases[round % 4], BonusSource::OTHER, 1, BonusSourceID(BonusCustomSource::lotsModule));
+		phase.turnsRemain = 1;
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{phase});
+		gameHandler->sendAndApply(sse);
+	}
+
 	// LotS: LOTS_ROUND_SUMMON (Iris / Aurora) - every few rounds summons creatures next to itself
 	for(const auto * stack : battle.battleGetAllStacks(false))
 	{
@@ -987,6 +1002,59 @@ void BattleFlowProcessor::onActionMade(const CBattleInfoCallback & battle, const
 
 
 	//we're after action, all results applied
+
+	// LotS: LOTS_LAMENT (Dark Mourner) - every whole unit that died within 3 hexes of it: +val% damage for the battle
+	// (up to addInfo%), and the enemies next to it -1 morale for a turn
+	for(const auto * dead : battle.battleGetUnitsIf([](const battle::Unit * u)
+		{
+			return !u->alive() && !u->isGhost() && !u->hasBonusOfType(BonusType::LOTS_LAMENTED);
+		}))
+	{
+		SetStackEffect mark;
+		mark.battleID = battle.getBattle()->getBattleID();
+		mark.toAdd.emplace_back(dead->unitId(), std::vector<Bonus>{
+			Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_LAMENTED, BonusSource::OTHER, 1, BonusSourceID())});
+		gameHandler->sendAndApply(mark);
+		for(const auto * mourner : battle.battleGetUnitsIf([](const battle::Unit * u)
+			{
+				return u->alive() && !u->isGhost() && u->hasBonusOfType(BonusType::LOTS_LAMENT);
+			}))
+		{
+			if(BattleHex::getDistance(mourner->getPosition(), dead->getPosition()) > 3)
+				continue;
+			auto lament = mourner->getBonus(Selector::type()(BonusType::LOTS_LAMENT));
+			int cap = 50;
+			if(lament && lament->parameters)
+			{
+				try { cap = lament->parameters->toNumber(); } catch(...) {}
+			}
+			const int have = mourner->valOfBonuses(BonusType::LOTS_LAMENT_STACKS);
+			const int add = std::min(lament ? lament->val : 10, cap - have);
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			if(add > 0)
+				sse.toAdd.emplace_back(mourner->unitId(), std::vector<Bonus>{
+					Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_LAMENT_STACKS, BonusSource::OTHER, add, BonusSourceID()),
+					Bonus(BonusDuration::ONE_BATTLE, BonusType::GENERAL_DAMAGE_PREMY, BonusSource::OTHER, add, BonusSourceID())});
+			for(const auto * enemy : battle.battleGetUnitsIf([mourner](const battle::Unit * u)
+				{
+					return u->alive() && !u->isGhost() && u->unitSide() != mourner->unitSide();
+				}))
+			{
+				bool next = false;
+				for(const auto & a : mourner->getHexes())
+					for(const auto & b : enemy->getHexes())
+						next = next || BattleHex::mutualPosition(a, b) != BattleHex::NONE;
+				if(!next)
+					continue;
+				Bonus morale(BonusDuration::N_TURNS, BonusType::MORALE, BonusSource::OTHER, -1, BonusSourceID());
+				morale.turnsRemain = 1;
+				sse.toAdd.emplace_back(enemy->unitId(), std::vector<Bonus>{morale});
+			}
+			if(!sse.toAdd.empty())
+				gameHandler->sendAndApply(sse);
+		}
+	}
 
 	// check whether action has ended the battle
 	if(owner->checkBattleStateChanges(battle))
