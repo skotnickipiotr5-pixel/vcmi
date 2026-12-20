@@ -23,6 +23,7 @@
 #include "LotsSwampStep.h"
 #include "LotsPull.h"
 #include "LotsDevour.h"
+#include "LotsDevourAlly.h"
 #include "LotsRuneCycle.h"
 #include "LotsShieldTransfer.h"
 #include "LotsThrow.h"
@@ -59,6 +60,7 @@ public:
 		add("core:heal", std::make_shared<EffectFactory<Heal>>());
 		add("core:lotsPull", std::make_shared<EffectFactory<LotsPull>>()); // LotS: pull an enemy in front and strike it
 		add("core:lotsDevour", std::make_shared<EffectFactory<LotsDevour>>()); // LotS: devour a corpse for extra strikes
+		add("core:lotsDevourAlly", std::make_shared<EffectFactory<LotsDevourAlly>>()); // LotS: Mega Dragon eats an ally
 		add("core:lotsShieldTransfer", std::make_shared<EffectFactory<LotsShieldTransfer>>()); // LotS: give the shield to an ally
 		add("core:lotsThrow", std::make_shared<EffectFactory<LotsThrow>>()); // LotS: throw an ally at an enemy
 		add("core:lotsRuneCycle", std::make_shared<EffectFactory<LotsRuneCycle>>()); // LotS: switch to the next rune

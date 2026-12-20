@@ -300,6 +300,7 @@ set(lib_MAIN_SRCS
 	spells/effects/LotsSwampStep.cpp
 	spells/effects/LotsPull.cpp
 	spells/effects/LotsDevour.cpp
+	spells/effects/LotsDevourAlly.cpp
 	spells/effects/LotsRuneCycle.cpp
 	spells/effects/LotsShieldTransfer.cpp
 	spells/effects/LotsThrow.cpp
@@ -787,6 +788,7 @@ set(lib_MAIN_HEADERS
 	spells/effects/LotsSwampStep.h
 	spells/effects/LotsPull.h
 	spells/effects/LotsDevour.h
+	spells/effects/LotsDevourAlly.h
 	spells/effects/LotsRuneCycle.h
 	spells/effects/LotsShieldTransfer.h
 	spells/effects/LotsThrow.h
