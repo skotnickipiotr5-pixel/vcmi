@@ -383,7 +383,7 @@ GENERIC_TOWNS = {
     "cradle": ("cradle-town", "cradle", "cradle-town:cradle_lvl8", None, []),
     "abyss": ("abyss-town", "abyss", "abyss-town:abKrakken", None, []),  # "Czerwie głębinowe"
     # the upgraded dragons of the dwelling the town no longer uses (level 7 has the Juggernauts)
-    "farriery": ("farriery-town", "farriery", "farriery-town:falv7up", None, []),  # "Hydrauliczne smoki"
+    "farriery": ("farriery-town", "farriery", "farriery-town:falv7up", None, ["new-monsters-pack.extra-creature-pack"]),  # "Hydrauliczne smoki"
     "fairy": ("fairy-town", "fairy", "new-monsters-pack.flugel:flugel", None, ["new-monsters-pack.flugel", "retreat-town"]),  # Latawica; Sanctuary deer models
     "nevermore": ("nevermore-town", "nevermore", "new-monsters-pack.axolotl-creatures-pack:shadowLord", None,
                   ["new-monsters-pack.axolotl-creatures-pack"]),
@@ -2649,9 +2649,26 @@ TOWN_LINEUPS = {
             "farriery-town:falv2up": {"abilities": {"lotsAdaptation": {"type": "LOTS_ADAPTATION", "val": 10, "addInfo": 50}}},
             "farriery-town:falv3": {"abilities": {"lotsPurge": {"type": "LOTS_PURGE", "val": 0, "addInfo": 50}}},
             "farriery-town:falv3up": {"abilities": {"lotsPurge": {"type": "LOTS_PURGE", "val": 1, "addInfo": 50}}},
+            # tier 5 (the user's plan, 12.12 / 20.12): the Daleks instead of the Jumpers, which leave the game; the Daleks
+            # keep their stats; a random module every round instead of the life drain (x1, the upgrade x2)
+            "new-monsters-pack.extra-creature-pack:expDalek": {"faction": "farriery", "level": 5,
+                    "abilities": {"drainsLife": None, "lotsModule": {"type": "LOTS_RANDOM_MODULE", "val": 1}}},
+            "new-monsters-pack.extra-creature-pack:expGroundDalek": {"faction": "farriery", "level": 5,
+                    "abilities": {"drainsLife": None, "lotsModule": {"type": "LOTS_RANDOM_MODULE", "val": 2}}},
+            "farriery-town:falv5": {"special": True},
+            "farriery-town:falv5up": {"special": True},
         },
+        "creatures": {"modify@5": ["new-monsters-pack.extra-creature-pack:expDalek", "new-monsters-pack.extra-creature-pack:expGroundDalek"]},
+        "buildings": {"dwellingLvl5": {"description": "Allows you to recruit Daleks."},
+                      "dwellingUpLvl5": {"description": "Allows you to recruit Ground Daleks."}},
         # the Polish Neuromancy texts said 10/20/30%, the skill gives 5/10/15% (the user's list, item 70)
-        "polishRaw": {"faction.farriery-town.farriery.name": "Farriery", "skill.farriery-town.neuromancy.description.basic": "{Neuromancja - poziom podstawowy}\n\nPozwala wskrzesić w postaci cybernieumarłych {5%} stworzeń poległych w walce.", "skill.farriery-town.neuromancy.description.advanced": "{Neuromancja - poziom zaawansowany}\n\nPozwala wskrzesić w postaci cybernieumarłych {10%} stworzeń poległych w walce.", "skill.farriery-town.neuromancy.description.expert": "{Neuromancja - poziom ekspercki}\n\nPozwala wskrzesić w postaci cybernieumarłych {15%} stworzeń poległych w walce."},
+        "polishRaw": {"creatures.new-monsters-pack.extra-creature-pack.expDalek.name.singular": "Dalek",
+                      "creatures.new-monsters-pack.extra-creature-pack.expDalek.name.plural": "Daleki",
+                      "creatures.new-monsters-pack.extra-creature-pack.expGroundDalek.name.singular": "Naziemny Dalek",
+                      "creatures.new-monsters-pack.extra-creature-pack.expGroundDalek.name.plural": "Naziemne Daleki",
+                      "building.farriery-town.farriery.dwellingLvl5.description": "Pozwala rekrutować: Daleki.",
+                      "building.farriery-town.farriery.dwellingUpLvl5.description": "Pozwala rekrutować: Naziemne Daleki.",
+                      "faction.farriery-town.farriery.name": "Farriery", "skill.farriery-town.neuromancy.description.basic": "{Neuromancja - poziom podstawowy}\n\nPozwala wskrzesić w postaci cybernieumarłych {5%} stworzeń poległych w walce.", "skill.farriery-town.neuromancy.description.advanced": "{Neuromancja - poziom zaawansowany}\n\nPozwala wskrzesić w postaci cybernieumarłych {10%} stworzeń poległych w walce.", "skill.farriery-town.neuromancy.description.expert": "{Neuromancja - poziom ekspercki}\n\nPozwala wskrzesić w postaci cybernieumarłych {15%} stworzeń poległych w walce."},
     },
     # Nevermore (the user's list, items 74, 76): Horror / Terror +1 speed; Dark Proteus drains 25% of the damage
     "nevermore": {

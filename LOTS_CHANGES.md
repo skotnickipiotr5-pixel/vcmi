@@ -346,3 +346,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - (20.12) Tartarus: the Teleport Zone (special2) is no longer a Castle Gate; lotsRandomTeleport like the Asylum's Dimensional Ship.
 - (20.12) Ostoja: the Sword Saint Pavilion is a separate building (own hall slot, requires the fort), drawn with the Lake Pavilion picture.
 - (20.12) Asylum Dimensional Ship costs 8000 gold + 5 crystal, as the Tartarus Teleport Zone.
+- (20.12) Farriery tier 5: Daleks / Ground Daleks (extra-creature-pack, faction farriery, level 5, own stats) instead of the Jumpers; LOTS_RANDOM_MODULE x1 / x2 instead of the life drain; Jumpers special (off the maps). Polish names Dalek / Naziemny Dalek.
