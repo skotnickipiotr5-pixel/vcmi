@@ -1,0 +1,160 @@
+{
+	"lotsMartyr": {
+		"type": "combat",
+		"name": "Martyr",
+		"targetType": "CREATURE",
+		"level": 3,
+		"power": 0,
+		"school": {
+			"air": true,
+			"earth": false,
+			"fire": false,
+			"water": false
+		},
+		"defaultGainChance": 3,
+		"graphics": {
+			"iconBook": "lots/spells/lotsMartyr-iconBook",
+			"iconScroll": "lots/spells/lotsMartyr-iconScroll",
+			"iconEffect": "lots/spells/lotsMartyr-iconEffect",
+			"iconImmune": "lots/spells/lotsMartyr-iconImmune",
+			"iconScenarioBonus": "lots/spells/lotsMartyr-iconImmune"
+		},
+		"animation": {
+			"affect": [
+				"C01SPA0"
+			]
+		},
+		"sounds": {
+			"cast": "PROTECTA"
+		},
+		"flags": {
+			"positive": true
+		},
+		"targetCondition": {
+			"noneOf": {
+				"bonus.SIEGE_WEAPON": "absolute"
+			}
+		},
+		"levels": {
+			"base": {
+				"range": "0",
+				"cost": 14,
+				"power": 5,
+				"targetModifier": {
+					"smart": true
+				},
+				"description": "{Martyr}\n\nThe chosen allied unit takes the damage its allies would take. Every round it heals and revives 5 x the hero's Power.",
+				"battleEffects": {
+					"martyr": {
+						"type": "core:timed",
+						"cumulative": false,
+						"bonus": {
+							"martyr": {
+								"type": "LOTS_MARTYR",
+								"val": 5,
+								"duration": "N_TURNS"
+							}
+						}
+					}
+				}
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {
+				"cost": 12,
+				"description": "{Martyr}\n\nThe chosen allied unit takes the damage its allies would take. Every round it heals and revives 10 x the hero's Power.",
+				"battleEffects": {
+					"martyr": {
+						"bonus": {
+							"martyr": {
+								"val": 10
+							}
+						}
+					}
+				}
+			},
+			"expert": {
+				"cost": 10,
+				"description": "{Martyr}\n\nThe chosen allied unit takes the damage its allies would take. Every round it heals and revives 10 x the hero's Power.",
+				"battleEffects": {
+					"martyr": {
+						"bonus": {
+							"martyr": {
+								"val": 10
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"lotsAwakening": {
+		"type": "combat",
+		"name": "Awakening",
+		"targetType": "CREATURE",
+		"level": 5,
+		"power": 0,
+		"school": {
+			"air": true,
+			"earth": false,
+			"fire": false,
+			"water": false
+		},
+		"defaultGainChance": 3,
+		"graphics": {
+			"iconBook": "lots/spells/lotsAwakening-iconBook",
+			"iconScroll": "lots/spells/lotsAwakening-iconScroll",
+			"iconEffect": "lots/spells/lotsAwakening-iconEffect",
+			"iconImmune": "lots/spells/lotsAwakening-iconImmune",
+			"iconScenarioBonus": "lots/spells/lotsAwakening-iconImmune"
+		},
+		"animation": {
+			"affect": [
+				"C15SPA0"
+			]
+		},
+		"sounds": {
+			"cast": "TAILWIND"
+		},
+		"flags": {
+			"positive": true
+		},
+		"targetCondition": {
+			"noneOf": {
+				"bonus.SIEGE_WEAPON": "absolute"
+			}
+		},
+		"levels": {
+			"base": {
+				"range": "0",
+				"cost": 30,
+				"power": 1,
+				"targetModifier": {
+					"smart": true
+				},
+				"description": "{Awakening}\n\nAn allied unit that has already acted this round may act once more.",
+				"battleEffects": {
+					"awaken": {
+						"type": "core:timed",
+						"cumulative": false,
+						"bonus": {
+							"awaken": {
+								"type": "LOTS_AWAKENED",
+								"val": 1,
+								"duration": "N_TURNS"
+							}
+						}
+					}
+				}
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {
+				"cost": 27
+			},
+			"expert": {
+				"cost": 24
+			}
+		}
+	}
+}

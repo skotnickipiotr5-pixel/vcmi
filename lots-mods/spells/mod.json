@@ -1,0 +1,17 @@
+{
+	"name": "Spells",
+	"description": "Spells from Legacy of the Silence: Martyr (level 3) and Awakening (level 5), Air Magic.",
+	"polish": {
+		"name": "Zaklęcia",
+		"description": "Zaklęcia z Legacy of the Silence: Męczennik (3. poziom) i Przebudzenie (5. poziom), Magia Powietrza.",
+		"translations": [
+			"config/lots/spells/polish.json"
+		]
+	},
+	"version": "1.0.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Mechanics",
+	"spells": [
+		"config/lots/spells/spells.json"
+	]
+}
