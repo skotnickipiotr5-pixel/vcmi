@@ -2653,10 +2653,14 @@ TOWN_LINEUPS = {
             "farriery-town:falv3": {"abilities": {"lotsPurge": {"type": "LOTS_PURGE", "val": 0, "addInfo": 50}}},
             "farriery-town:falv3up": {"abilities": {"lotsPurge": {"type": "LOTS_PURGE", "val": 1, "addInfo": 50}}},
             # tier 5 (the user's plan, 12.12 / 20.12): the Daleks instead of the Jumpers, which leave the game; the Daleks
-            # keep their stats; a random module every round instead of the life drain (x1, the upgrade x2)
+            # get tier-5 stats (approved 20.12); a random module every round instead of the life drain (x1, the upgrade x2)
             "new-monsters-pack.extra-creature-pack:expDalek": {"faction": "farriery", "level": 5,
+                    "attack": 12, "defense": 12, "hitPoints": 55, "damage": {"min": 12, "max": 16}, "speed": 6,
+                    "shots": 12, "growth": 3, "cost": {"gold": 600}, "fightValue": 850, "aiValue": 850,
                     "abilities": {"drainsLife": None, "lotsModule": {"type": "LOTS_RANDOM_MODULE", "val": 1}}},
             "new-monsters-pack.extra-creature-pack:expGroundDalek": {"faction": "farriery", "level": 5,
+                    "attack": 13, "defense": 14, "hitPoints": 60, "damage": {"min": 13, "max": 18}, "speed": 7,
+                    "shots": 16, "growth": 3, "cost": {"gold": 750}, "fightValue": 1000, "aiValue": 1000,
                     "abilities": {"drainsLife": None, "lotsModule": {"type": "LOTS_RANDOM_MODULE", "val": 2}}},
             "farriery-town:falv5": {"special": True},
             "farriery-town:falv5up": {"special": True},

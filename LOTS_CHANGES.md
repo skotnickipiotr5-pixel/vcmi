@@ -355,3 +355,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - Engine: lotsBuildingIconFrame – a dwelling with no frame in the town's hall-icon animation (extra upgrades,
   alternative dwellings from mods) shows the picture of the same level's lower dwelling (hall, build window,
   Fort); 8th level keeps the grail + portrait fallback. CAnimation::lotsHasFrame.
+- Farriery tier 5 Daleks weakened (approved): Dalek 12/12, 55 HP, 12-16, spd 6, 12 shots, growth 3, 600 gold; Ground Dalek 13/14, 60 HP, 13-18, spd 7, 16 shots, growth 3, 750 gold.
