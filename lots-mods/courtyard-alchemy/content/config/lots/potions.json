@@ -41,7 +41,7 @@
 		},
 		"levels": {
 			"base": {
-				"cost": 0,
+				"cost": 5,
 				"range": "0",
 				"power": 1,
 				"targetModifier": {
@@ -172,7 +172,7 @@
 		},
 		"levels": {
 			"base": {
-				"cost": 0,
+				"cost": 6,
 				"range": "0",
 				"power": 1,
 				"targetModifier": {
@@ -287,7 +287,7 @@
 		},
 		"levels": {
 			"base": {
-				"cost": 0,
+				"cost": 9,
 				"range": "0",
 				"power": 1,
 				"targetModifier": {
@@ -429,7 +429,7 @@
 		},
 		"levels": {
 			"base": {
-				"cost": 0,
+				"cost": 8,
 				"range": "0",
 				"power": 1,
 				"targetModifier": {
@@ -573,7 +573,7 @@
 		},
 		"levels": {
 			"base": {
-				"cost": 0,
+				"cost": 12,
 				"range": "0",
 				"power": 1,
 				"targetModifier": {
@@ -831,7 +831,7 @@
 		},
 		"levels": {
 			"base": {
-				"cost": 0,
+				"cost": 3,
 				"range": "0",
 				"power": 1,
 				"targetModifier": {
@@ -949,6 +949,9 @@
 					}
 				},
 				"description": "{Supreme Vial of Poison}\n\nGrants unit a chance to poison the attacked enemy (50%)."
+			},
+			"base": {
+				"cost": 2
 			}
 		}
 	},
@@ -997,13 +1000,17 @@
 					}
 				},
 				"description": "{Supreme Tonic of Toughness}\n\nIncreases unit's hit points by 50% and damage dealt by 30%."
+			},
+			"base": {
+				"cost": 8
 			}
 		}
 	},
 	"courtyard:etheralPotion": {
 		"levels": {
 			"base": {
-				"description": null
+				"description": null,
+				"cost": 12
 			},
 			"none": {
 				"effects": {
@@ -1074,6 +1081,9 @@
 						"duration": "N_TURNS"
 					}
 				}
+			},
+			"base": {
+				"cost": 5
 			}
 		}
 	},
@@ -1300,6 +1310,13 @@
 						"val": 3
 					}
 				}
+			}
+		}
+	},
+	"courtyard:regenerationPotion": {
+		"levels": {
+			"base": {
+				"cost": 2
 			}
 		}
 	}
