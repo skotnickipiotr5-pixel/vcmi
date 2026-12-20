@@ -314,7 +314,8 @@ bool BattleSpellMechanics::canBeCastAt(const Target & target, Problem & problem)
 			bool next = false;
 			for(const auto & hex : casterUnit->getHexes())
 				next = next || BattleHex::mutualPosition(hex, spellTarget.front().hexValue) != BattleHex::NONE;
-			if(!next)
+			// the hex must be an attackable part of the walls
+			if(!next || !battle()->isWallPartAttackable(battle()->battleHexToWallPart(spellTarget.front().hexValue)))
 				return false;
 		}
 	}
