@@ -348,7 +348,7 @@ void BattleResultProcessor::endBattleConfirm(const CBattleInfoCallback & battle)
 			for(const auto * st : battle.battleGetStacksIf([](const CStack * s){ return !s->alive() && !s->summoned && !s->isTurret() && !s->isClone() && !s->hasBonusOfType(BonusType::SIEGE_WEAPON); }))
 				health += static_cast<int64_t>(st->getKilled()) * st->getMaxHealth();
 			const CCreature * trog = CreatureID(CreatureID::TROGLODYTES).toCreature();
-			const int count = static_cast<int>(health / std::max(1, trog->getMaxHealth()));
+			const int count = static_cast<int>(health / std::max<int64_t>(1, trog->getMaxHealth()));
 			const SlotID slot = riseHero->getSlotFor(trog->getId());
 			if(count > 0 && slot.validSlot())
 				gameHandler->addToSlot(StackLocation(riseHero->id, slot), trog, count);
