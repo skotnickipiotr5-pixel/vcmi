@@ -174,6 +174,9 @@ public:
 	void lotsScoutingFightFinished(const CGHeroInstance * winnerHero, ObjectInstanceID monsterID);
 	/// monsters created for Scouting encounters (not saved: an encounter is short-lived)
 	std::set<ObjectInstanceID> lotsScoutingMonsters;
+	/// LotS War Banner: the player picks two bonuses when the banner is put on a stack
+	bool lotsWarBannerQuiet = false;
+	void lotsWarBannerChoose(const CGHeroInstance * hero, SlotID creatureSlot, int first);
 	void setMovePoints(SetMovePoints * smp) override;
 	void setMovePoints(ObjectInstanceID hid, int val) override;
 	void setManaPoints(ObjectInstanceID hid, int val) override;

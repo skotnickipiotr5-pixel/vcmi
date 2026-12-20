@@ -1151,6 +1151,31 @@
 		"hidden" : true
 	},
 
+	"LOTS_MARTYR":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_AWAKENED":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_WAR_BANNER":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_WAR_BANNER_OPTION":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_PARTIAL_BLOCK":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_EXTRA_POTION":
 	{
 		"hidden" : true

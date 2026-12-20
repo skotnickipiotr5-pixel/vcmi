@@ -371,6 +371,11 @@ class JsonNode;
 	BONUS_NAME(LOTS_SPELL_DURATION_PERCENT) /* LotS artifact, hero: hero-cast spells of the subtype last val% longer */ \
 	BONUS_NAME(LOTS_EXTRA_ADVENTURE_CAST) /* LotS artifact, hero: val more casts per day of the subtype adventure spell (when it has a daily limit) */ \
 	BONUS_NAME(LOTS_BATTLE_MOVEMENT) /* LotS artifact, hero: every won battle adds 0..val land movement for good */ \
+	BONUS_NAME(LOTS_MARTYR) /* LotS spell Martyr, unit: takes the damage of all allies; heals and revives val x hero Power every round */ \
+	BONUS_NAME(LOTS_AWAKENED) /* LotS spell Awakening, unit: if it has acted this round, it may act once more */ \
+	BONUS_NAME(LOTS_WAR_BANNER) /* LotS War Banner (stack artifact): val 0 = no bonuses chosen yet, 100 + 10a + b = options a and b */ \
+	BONUS_NAME(LOTS_WAR_BANNER_OPTION) /* LotS War Banner: a hidden artifact standing for option val in the choice dialog */ \
+	BONUS_NAME(LOTS_PARTIAL_BLOCK) /* LotS: val% chance to block half of the damage of an attack */ \
 	BONUS_NAME(LOTS_DAILY_CREATURES) /* LotS artifact, hero: every day val x hero level subtype creatures join the army */ \
 	BONUS_NAME(LOTS_ADVENTURE_EXPERT) /* LotS artifact, hero: adventure spells are cast at expert level */ \
 	BONUS_NAME(LOTS_ACTS_FIRST) /* LotS artifact: the unit in the first army slot acts first in every round */ \

@@ -342,6 +342,27 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 			removeObstacle(battle, *obstPtr);
 	}
 
+	// LotS: LOTS_MARTYR (spell Martyr) - the martyr heals and revives val x the Power of its side's hero every round
+	for(const auto * stack : battle.battleGetAllStacks(true))
+	{
+		if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_MARTYR))
+			continue;
+		const auto * martyrHero = battle.battleGetFightingHero(stack->unitSide());
+		const int64_t toHeal = static_cast<int64_t>(stack->valOfBonuses(BonusType::LOTS_MARTYR)) * (martyrHero ? std::max(1, martyrHero->getPrimSkillLevel(PrimarySkill::SPELL_POWER)) : 1);
+		auto state = stack->acquire();
+		auto healed = state->heal(toHeal, EHealLevel::RESURRECT, EHealPower::PERMANENT);
+		if(healed.healedHealthPoints > 0)
+		{
+			BattleUnitsChanged pack;
+			pack.battleID = battle.getBattle()->getBattleID();
+			UnitChanges info(state->unitId(), UnitChanges::EOperation::RESET_STATE);
+			info.healthDelta = healed.healedHealthPoints;
+			state->save(info.data);
+			pack.changedStacks.push_back(info);
+			gameHandler->sendAndApply(pack);
+		}
+	}
+
 	for(const auto * stack : battle.battleGetAllStacks(true))
 	{
 		// LotS: also in the first round - an effect cast when the battle starts lasting 1 turn has already expired

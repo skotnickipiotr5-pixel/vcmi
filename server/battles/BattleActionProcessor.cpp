@@ -132,10 +132,33 @@ bool BattleActionProcessor::doHeroSpellAction(const CBattleInfoCallback & battle
 	lotsSpellEmpower(battle);
 	lotsStarAbsorb(battle, ba.side);
 	lotsEchoHeroSpell(battle, ba, s);
+	lotsAwaken(battle, ba);
 	lotsSpellExtraTargets(battle, ba, s, h);
 	lotsIceSlow(battle, ba, s, h);
 
 	return true;
+}
+
+// LotS: LOTS_AWAKENED (spell Awakening) - an allied unit that has already acted this round may act once more
+void BattleActionProcessor::lotsAwaken(const CBattleInfoCallback & battle, const BattleAction & ba)
+{
+	for(const auto & dest : ba.getTarget(&battle))
+	{
+		const battle::Unit * unit = dest.unitValue ? dest.unitValue : battle.battleGetUnitByPos(dest.hexValue, true);
+		if(!unit || !unit->alive() || !unit->hasBonusOfType(BonusType::LOTS_AWAKENED) || unit->willMove())
+			continue;
+		auto state = unit->acquireState();
+		state->movedThisRound = false;
+		state->defending = false;
+		state->waiting = false;
+		state->hadMorale = false;
+		BattleUnitsChanged pack;
+		pack.battleID = battle.getBattle()->getBattleID();
+		UnitChanges info(state->unitId(), UnitChanges::EOperation::RESET_STATE);
+		state->save(info.data);
+		pack.changedStacks.push_back(info);
+		gameHandler->sendAndApply(pack);
+	}
 }
 
 // LotS: LOTS_SPELL_EXTRA_TARGETS (Doom / Death sets, Hope) - the hero's spell is also cast on more units of the same side
@@ -3703,6 +3726,14 @@ void BattleActionProcessor::lotsAbsorbHit(const CBattleInfoCallback & battle, co
 		return;
 	}
 
+	// LotS: LOTS_PARTIAL_BLOCK (War Banner) - val% chance to block half of the damage
+	if(bsa.damageAmount > 1 && def->hasBonusOfType(BonusType::LOTS_PARTIAL_BLOCK)
+		&& gameHandler->getRandomGenerator().nextInt(1, 100) <= def->valOfBonuses(BonusType::LOTS_PARTIAL_BLOCK))
+	{
+		bsa.damageAmount /= 2;
+		lotsLog(battle, def, "vcmi.lotsBattle.partialBlock");
+	}
+
 	// LotS: LOTS_SHIELD - shield points absorb the damage of attacks
 	if(bsa.damageAmount > 0 && def->hasBonusOfType(BonusType::LOTS_SHIELD))
 	{
@@ -3928,6 +3959,20 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 				lotsRemoveBonuses(battle, attackerStack, Selector::type()(BonusType::LOTS_STORED_DAMAGE));
 		}
 		lotsAbsorbHit(battle, def, bsa);
+		// LotS: LOTS_MARTYR (spell Martyr) - an allied unit under the spell takes the damage of all its allies
+		if(bsa.damageAmount > 0 && !def->hasBonusOfType(BonusType::LOTS_MARTYR))
+		{
+			for(const auto * unit : battle.battleGetUnitsIf([def](const battle::Unit * u){ return u->alive() && u->unitSide() == def->unitSide() && u->unitId() != def->unitId() && u->hasBonusOfType(BonusType::LOTS_MARTYR); }))
+			{
+				const CStack * martyr = battle.battleGetStackByID(unit->unitId());
+				if(!martyr)
+					continue;
+				lotsInjure(battle, battle.battleGetStackByID(attackerState->unitId(), false), {{martyr, static_cast<int64_t>(bsa.damageAmount)}});
+				lotsLog(battle, martyr, "vcmi.lotsBattle.martyr");
+				bsa.damageAmount = 0;
+				break;
+			}
+		}
 		// LotS: LOTS_ABSORB_ADJACENT - an adjacent allied unit with it takes the damage instead (Crabs)
 		if(bsa.damageAmount > 0 && !def->hasBonusOfType(BonusType::LOTS_ABSORB_ADJACENT))
 		{

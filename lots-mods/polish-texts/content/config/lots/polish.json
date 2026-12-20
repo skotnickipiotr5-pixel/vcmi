@@ -2839,5 +2839,7 @@
 	"core.xtrainfo.24": "(Nauka umiejętności drugorzędnych za 2000 złota)",
 	"core.xtrainfo.25": "(Odnowienie many raz dziennie)",
 	"core.xtrainfo.26": "(+1 do morale do następnej bitwy i dodatkowy ruch na jeden dzień)",
-	"core.xtrainfo.27": "(+1 do morale do następnej bitwy i dodatkowy ruch na jeden dzień)"
+	"core.xtrainfo.27": "(+1 do morale do następnej bitwy i dodatkowy ruch na jeden dzień)",
+	"building.preserve-town.preserve.special2.description": "Raz na tydzień bohater, który odwiedzi miasto, dostaje +1 do szczęścia do końca tygodnia.",
+	"building.preserve-town.preserve.special2.rewards.0": "Po ulewie powietrze w gęstym lesie jest wyjątkowo rześkie, a wśród kołyszących się cieni drzew widzisz piękną tęczę – znak szczęścia. (+1 do szczęścia do końca tygodnia)"
 }

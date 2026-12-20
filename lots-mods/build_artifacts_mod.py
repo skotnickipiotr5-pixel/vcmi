@@ -589,6 +589,7 @@ def build(extract, polish_path, root):
         if status in ("part", "alt"):
             report[status].append((i, a["name"], note_en, note_pl))
 
+    war_banner(config, tr_pl, sprites)
     cfg = os.path.join(base, "content", "config", "lots", "artifacts")
     write(os.path.join(cfg, "artifacts.json"), config)
     write(os.path.join(cfg, "spells.json"), spells())
@@ -655,6 +656,76 @@ def build(extract, polish_path, root):
         "depends": ["tears-of-ashan2"], "artifacts": ["config/lots/artifacts/toa2Artifacts.json"],
     })
     return config, report
+
+
+# The War Banner (the user, 20.12; LotS / WoG Warlord's Banner): a stack artifact; when it is put on a troop the player
+# picks two of these bonuses (engine: LOTS_WAR_BANNER, CGameHandler::lotsWarBannerChoose). "+50% experience" is left out:
+# stack experience is off. Doubling the current bonus from experience is the WoG +10% of the stat.
+BANNER_OPTIONS = [
+    ("+2 Health (+10%)", "+2 do życia (+10%)",
+     [{"type": "STACK_HEALTH", "val": 2}, {"type": "STACK_HEALTH", "val": 10, "valueType": "PERCENT_TO_ALL"}]),
+    ("+2 Attack (+10%)", "+2 do ataku (+10%)",
+     [{"type": "PRIMARY_SKILL", "subtype": "primarySkill.attack", "val": 2},
+      {"type": "PRIMARY_SKILL", "subtype": "primarySkill.attack", "val": 10, "valueType": "PERCENT_TO_ALL"}]),
+    ("+2 Defense (+10%)", "+2 do obrony (+10%)",
+     [{"type": "PRIMARY_SKILL", "subtype": "primarySkill.defence", "val": 2},
+      {"type": "PRIMARY_SKILL", "subtype": "primarySkill.defence", "val": 10, "valueType": "PERCENT_TO_ALL"}]),
+    ("+1 Damage (+10%)", "+1 do obrażeń (+10%)",
+     [{"type": "CREATURE_DAMAGE", "subtype": "creatureDamageBoth", "val": 1},
+      {"type": "CREATURE_DAMAGE", "subtype": "creatureDamageBoth", "val": 10, "valueType": "PERCENT_TO_ALL"}]),
+    ("+1 Speed", "+1 do szybkości", [{"type": "STACKS_SPEED", "val": 1}]),
+    ("Reduces the target's Defense by 25%", "Obniża obronę celu o 25%", [{"type": "ENEMY_DEFENCE_REDUCTION", "val": 25}]),
+    ("25% chance to block 50% of the damage", "25% szans na zablokowanie 50% obrażeń", [{"type": "LOTS_PARTIAL_BLOCK", "val": 25}]),
+    ("2 extra retaliations", "2 dodatkowe kontrataki", [{"type": "ADDITIONAL_RETALIATION", "val": 2}]),
+]
+
+
+def war_banner(config, tr_pl, sprites):
+    src = os.environ.get("LOTS_WOG_STACKART_DIR", "/tmp/wsa")
+    dst = os.path.join(sprites, "warBanner")
+    os.makedirs(dst, exist_ok=True)
+    shutil.copy(os.path.join(src, "sprites", "artifacts", "zart156.def"), dst)
+    for name in ("HrArt156", "HrArt156L"):
+        Image.open(os.path.join(src, "data", "artifacts", name + ".bmp")).convert("RGBA").save(os.path.join(dst, name + ".png"))
+    gfx = {"image": "lots/artifacts/warBanner/HrArt156", "scenarioBonus": "lots/artifacts/warBanner/HrArt156L",
+           "map": "lots/artifacts/warBanner/zart156"}
+    marker = lambda t, v: {"type": t, "val": v, "hidden": True}
+    desc_en = ("When put on a troop, the War Banner gives it two bonuses of the player's choice. To choose them again, take the "
+               "banner off and put it back on (not in combat).")
+    desc_pl = ("Sztandar Wojny nałożony na oddział daje mu dwie premie wybrane przez gracza. Aby wybrać je ponownie, zdejmij "
+               "sztandar i nałóż go jeszcze raz (nie w czasie bitwy).")
+    config["lotsWarBanner"] = {
+        "type": ["CREATURE"], "class": "MAJOR", "slot": "MISC", "value": 5000, "graphics": gfx,
+        "text": {"name": "War Banner", "description": "{War Banner}\n\n" + desc_en, "event": "You have found the War Banner."},
+        "bonuses": {"banner": marker("LOTS_WAR_BANNER", 0)},
+    }
+    tr_pl[f"artifact.{SCOPE}.lotsWarBanner.name"] = "Sztandar Wojny"
+    tr_pl[f"artifact.{SCOPE}.lotsWarBanner.description"] = "{Sztandar Wojny}\n\n" + desc_pl
+    tr_pl[f"artifact.{SCOPE}.lotsWarBanner.event"] = "Znajdujesz: Sztandar Wojny."
+    for n, (en, pl, bonuses) in enumerate(BANNER_OPTIONS):
+        key = f"lotsWarBannerOption{n}"
+        config[key] = {"type": ["CREATURE"], "class": "SPECIAL", "slot": "MISC", "value": 0, "graphics": gfx,
+                       "text": {"name": en, "description": "{War Banner}\n\n" + en, "event": ""},
+                       "bonuses": {"option": marker("LOTS_WAR_BANNER_OPTION", n)}}
+        tr_pl[f"artifact.{SCOPE}.{key}.name"] = pl
+        tr_pl[f"artifact.{SCOPE}.{key}.description"] = "{Sztandar Wojny}\n\n" + pl
+        tr_pl[f"artifact.{SCOPE}.{key}.event"] = ""
+    for a in range(len(BANNER_OPTIONS)):
+        for b in range(a + 1, len(BANNER_OPTIONS)):
+            key = f"lotsWarBanner{a}{b}"
+            bl = {"banner": marker("LOTS_WAR_BANNER", 100 + 10 * a + b)}
+            for o in (a, b):
+                for m, bonus in enumerate(BANNER_OPTIONS[o][2]):
+                    bl[f"o{o}_{m}"] = bonus
+            en = f"{BANNER_OPTIONS[a][0]}; {BANNER_OPTIONS[b][0]}."
+            pl = f"{BANNER_OPTIONS[a][1]}; {BANNER_OPTIONS[b][1]}."
+            config[key] = {"type": ["CREATURE"], "class": "SPECIAL", "slot": "MISC", "value": 5000, "graphics": gfx,
+                           "text": {"name": "War Banner", "description": "{War Banner}\n\n" + en + "\n\n" + desc_en,
+                                    "event": "You have found the War Banner."},
+                           "bonuses": bl}
+            tr_pl[f"artifact.{SCOPE}.{key}.name"] = "Sztandar Wojny"
+            tr_pl[f"artifact.{SCOPE}.{key}.description"] = "{Sztandar Wojny}\n\n" + pl + "\n\n" + desc_pl
+            tr_pl[f"artifact.{SCOPE}.{key}.event"] = "Znajdujesz: Sztandar Wojny."
 
 
 def write_report(report, path):

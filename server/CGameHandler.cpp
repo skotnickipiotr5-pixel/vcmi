@@ -42,6 +42,8 @@
 #include "../lib/entities/ResourceTypeHandler.h"
 #include "../lib/entities/artifact/ArtifactUtils.h"
 #include "../lib/entities/artifact/CArtifact.h"
+#include "../lib/entities/artifact/CArtHandler.h"
+#include "queries/CQuery.h"
 #include "../lib/entities/artifact/CArtifactFittingSet.h"
 #include "../lib/entities/building/CBuilding.h"
 #include "../lib/entities/faction/CTownHandler.h"
@@ -2763,6 +2765,10 @@ bool CGameHandler::moveArtifact(const PlayerColor & player, const ArtifactLocati
 		ma.artsPack0.back().askAssemble = true;
 	sendAndApply(ma);
 
+	// LotS: LOTS_WAR_BANNER - the player picks the two bonuses of the banner put on a stack
+	if(hero && dst.creature.has_value() && !lotsWarBannerQuiet && srcArtifact->getType()->getExportedBonusList().getFirst(Selector::type()(BonusType::LOTS_WAR_BANNER)))
+		lotsWarBannerChoose(hero, *dst.creature, -1);
+
 	// LotS: LOTS_CONSUME_ON_EQUIP - one-use artifacts act and vanish when the hero puts them on
 	if(hero && !isDstSlotBackpack && srcArtifact->hasBonusOfType(BonusType::LOTS_CONSUME_ON_EQUIP))
 	{
@@ -4323,6 +4329,71 @@ bool CGameHandler::giveHeroNewArtifact(
 	}
 	sendAndApply(na);
 	return true;
+}
+
+// LotS: War Banner. The options are hidden artifacts with LOTS_WAR_BANNER_OPTION (val = option number), shown in the dialog;
+// a chosen pair (a < b) is the banner artifact with LOTS_WAR_BANNER val 100 + 10 * a + b, the unchosen banner has val 0.
+void CGameHandler::lotsWarBannerChoose(const CGHeroInstance * hero, SlotID creatureSlot, int first)
+{
+	const auto findArt = [](BonusType type, int val) -> const CArtifact *
+	{
+		for(const auto & art : LIBRARY->arth->objects)
+		{
+			if(!art)
+				continue;
+			const auto b = art->getExportedBonusList().getFirst(Selector::type()(type));
+			if(b && b->val == val)
+				return art.get();
+		}
+		return nullptr;
+	};
+
+	std::vector<int> options;
+	for(int n = 0; n < 10; ++n)
+		if(n != first && findArt(BonusType::LOTS_WAR_BANNER_OPTION, n))
+			options.push_back(n);
+	if(options.size() < 2)
+		return;
+
+	BlockingDialog dialog(true, true);
+	dialog.player = hero->getOwner();
+	dialog.text.appendTextID(first < 0 ? "vcmi.lotsWarBanner.first" : "vcmi.lotsWarBanner.second");
+	for(int n : options)
+		dialog.components.emplace_back(ComponentType::ARTIFACT, findArt(BonusType::LOTS_WAR_BANNER_OPTION, n)->getId());
+
+	const ObjectInstanceID heroID = hero->id;
+	auto query = std::make_shared<CGenericQuery>(this, hero->getOwner(), [this, heroID, creatureSlot, first, options, findArt](std::optional<int32_t> answer)
+	{
+		if(!answer || *answer < 1 || *answer > static_cast<int32_t>(options.size()))
+			return; // cancelled: the banner keeps its bonuses
+		const CGHeroInstance * h = gameInfo().getHero(heroID);
+		if(!h || !h->hasStackAtSlot(creatureSlot))
+			return;
+		const int picked = options.at(*answer - 1);
+		if(first < 0)
+		{
+			lotsWarBannerChoose(h, creatureSlot, picked);
+			return;
+		}
+		const CArtifact * variant = findArt(BonusType::LOTS_WAR_BANNER, 100 + 10 * std::min(first, picked) + std::max(first, picked));
+		const ArtifactLocation onStack(heroID, ArtifactPosition::CREATURE_SLOT, creatureSlot);
+		if(!variant || !gameState().getArtSet(onStack) || !gameState().getArtSet(onStack)->getArt(ArtifactPosition::CREATURE_SLOT))
+			return;
+		// the banner on the stack is replaced by the one with the chosen bonuses, through the backpack
+		removeArtifact(onStack);
+		const ArtifactPosition backpackPos = ArtifactUtils::getArtBackpackPosition(h, variant->getId());
+		if(!giveHeroNewArtifact(h, variant->getId(), backpackPos))
+			return;
+		const CGHeroInstance * h2 = gameInfo().getHero(heroID);
+		if(!h2)
+			return;
+		lotsWarBannerQuiet = true;
+		moveArtifact(h2->getOwner(), ArtifactLocation(heroID, ArtifactPosition(ArtifactPosition::BACKPACK_START + h2->artifactsInBackpack.size() - 1)), onStack);
+		lotsWarBannerQuiet = false;
+	});
+	dialog.queryID = query->queryID;
+	queries->addQuery(query);
+	sendAndApply(dialog);
 }
 
 bool CGameHandler::giveHeroNewArtifact(const CGHeroInstance * h, const ArtifactID & artId, const ArtifactPosition & pos)
