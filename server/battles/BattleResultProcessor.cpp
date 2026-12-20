@@ -49,6 +49,12 @@ CasualtiesAfterBattle::CasualtiesAfterBattle(const CBattleInfoCallback & battle,
 
 	PlayerColor color = battle.sideToPlayer(sideInBattle);
 
+	// LotS: LOTS_RESURRECT_AFTER_BATTLE (Cardinal's Shield) - after a won battle all fallen units come back
+	const CGHeroInstance * lotsHero = battle.battleGetFightingHero(sideInBattle);
+	const auto lotsWinner = battle.battleIsFinished();
+	const bool lotsResurrectAll = lotsHero && lotsHero->hasBonusOfType(BonusType::LOTS_RESURRECT_AFTER_BATTLE)
+		&& lotsWinner.has_value() && lotsWinner.value() == sideInBattle;
+
 	auto allStacks = battle.battleGetStacksIf([color](const CStack * stack){
 
 		if (stack->summoned)//don't take into account temporary summoned stacks
@@ -122,6 +128,10 @@ CasualtiesAfterBattle::CasualtiesAfterBattle(const CBattleInfoCallback & battle,
 				else
 					logGlobal->error("Stack with invalid instance in commander slot. Stack: %s", st->nodeName());
 			}
+		}
+		else if(lotsResurrectAll && st->base && !army->slotEmpty(st->unitSlot()))
+		{
+			logGlobal->debug("LotS: the stack in slot %d comes back after the battle.", st->unitSlot().getNum());
 		}
 		else if(st->base && !army->slotEmpty(st->unitSlot()))
 		{

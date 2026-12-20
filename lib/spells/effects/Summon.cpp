@@ -105,6 +105,11 @@ int32_t Summon::summonedCreatureHealth(const Mechanics * m, const battle::Unit *
 int32_t Summon::summonedCreatureAmount(const Mechanics * m) const
 {
 	auto valueWithBonus = m->applySpecificSpellBonus(m->calculateRawEffectValue(0, m->getEffectPower()));
+	// LotS: LOTS_SUMMON_EXTRA (Summoning Scarab) - the hero's summoning spells bring more creatures
+	const auto * lotsHero = m->caster ? m->caster->getHeroCaster() : nullptr;
+	const int lotsExtra = lotsHero ? lotsHero->valOfBonuses(BonusType::LOTS_SUMMON_EXTRA) : 0;
+	if(lotsExtra > 0 && !summonByHealth)
+		valueWithBonus += lotsExtra;
 
 	if(summonByHealth)
 	{

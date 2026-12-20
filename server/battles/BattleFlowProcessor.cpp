@@ -504,6 +504,75 @@ void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle
 	};
 	auto & rng = gameHandler->getRandomGenerator();
 
+	if(battleStart)
+	{
+		const CGHeroInstance * heroes[2] = {battle.battleGetFightingHero(BattleSide::ATTACKER), battle.battleGetFightingHero(BattleSide::DEFENDER)};
+
+		// LOTS_RANDOM_POSITIONS (Jester's Bell Hat) - all units get random places
+		if((heroes[0] && heroes[0]->hasBonusOfType(BonusType::LOTS_RANDOM_POSITIONS)) || (heroes[1] && heroes[1]->hasBonusOfType(BonusType::LOTS_RANDOM_POSITIONS)))
+		{
+			auto units = battle.battleGetUnitsIf([](const battle::Unit * u){ return u->alive() && !u->isTurret() && !u->hasBonusOfType(BonusType::SIEGE_WEAPON); });
+			RandomGeneratorUtil::randomShuffle(units, rng);
+			for(const auto * unit : units)
+			{
+				auto accessibility = battle.getAccessibility(unit);
+				std::vector<BattleHex> free;
+				for(int x = 1; x < GameConstants::BFIELD_WIDTH - 1; ++x)
+					for(int y = 0; y < GameConstants::BFIELD_HEIGHT; ++y)
+					{
+						BattleHex hex(x, y);
+						if(hex.isAvailable() && accessibility.accessible(hex, unit))
+							free.push_back(hex);
+					}
+				if(free.empty())
+					continue;
+				BattleStackMoved move;
+				move.battleID = battle.getBattle()->getBattleID();
+				move.stack = unit->unitId();
+				move.tilesToMove.insert(*RandomGeneratorUtil::nextItem(free, rng));
+				move.distance = 0;
+				move.teleporting = true;
+				gameHandler->sendAndApply(move);
+			}
+		}
+
+		// LOTS_SWAP_HEROES (Cloak of Despair) - a chance that the troops fight with the other hero's skills
+		// and the heroes swap their mana
+		for(int s = 0; s < 2; ++s)
+		{
+			const CGHeroInstance * owner = heroes[s];
+			const CGHeroInstance * other = heroes[1 - s];
+			if(!owner || !other || !owner->hasBonusOfType(BonusType::LOTS_SWAP_HEROES))
+				continue;
+			if(rng.nextInt(1, 100) > owner->valOfBonuses(BonusType::LOTS_SWAP_HEROES))
+				break;
+			for(int t = 0; t < 2; ++t)
+			{
+				const CGHeroInstance * mine = heroes[t];
+				const CGHeroInstance * theirs = heroes[1 - t];
+				const BattleSide side = t == 0 ? BattleSide::ATTACKER : BattleSide::DEFENDER;
+				const int attack = theirs->getPrimSkillLevel(PrimarySkill::ATTACK) - mine->getPrimSkillLevel(PrimarySkill::ATTACK);
+				const int defence = theirs->getPrimSkillLevel(PrimarySkill::DEFENSE) - mine->getPrimSkillLevel(PrimarySkill::DEFENSE);
+				SetStackEffect sse;
+				sse.battleID = battle.getBattle()->getBattleID();
+				for(const auto * unit : battle.battleGetUnitsIf([side](const battle::Unit * u){ return u->alive() && u->unitSide() == side; }))
+				{
+					std::vector<Bonus> swap;
+					swap.emplace_back(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, attack, BonusSourceID(), BonusSubtypeID(PrimarySkill::ATTACK));
+					swap.emplace_back(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, defence, BonusSourceID(), BonusSubtypeID(PrimarySkill::DEFENSE));
+					sse.toAdd.emplace_back(unit->unitId(), swap);
+				}
+				if(!sse.toAdd.empty())
+					gameHandler->sendAndApply(sse);
+			}
+			const int manaA = heroes[0]->mana;
+			const int manaD = heroes[1]->mana;
+			gameHandler->setManaPoints(heroes[0]->id, manaD);
+			gameHandler->setManaPoints(heroes[1]->id, manaA);
+			break;
+		}
+	}
+
 	for(auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
 	{
 		const CGHeroInstance * hero = battle.battleGetFightingHero(side);
@@ -584,6 +653,24 @@ void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle
 			}
 		}
 
+		// LOTS_ROUND_GROWTH (Warlord's Helmet) - every round own units get stronger until the battle ends
+		if(!battleStart && hero->hasBonusOfType(BonusType::LOTS_ROUND_GROWTH))
+		{
+			const int growth = hero->valOfBonuses(BonusType::LOTS_ROUND_GROWTH);
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			for(const auto * unit : battle.battleGetUnitsIf([side](const battle::Unit * u){ return u->alive() && u->unitSide() == side; }))
+			{
+				std::vector<Bonus> grow;
+				grow.emplace_back(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, growth, BonusSourceID(), BonusSubtypeID(PrimarySkill::ATTACK));
+				grow.emplace_back(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, growth, BonusSourceID(), BonusSubtypeID(PrimarySkill::DEFENSE));
+				grow[0].stacking = grow[1].stacking = "lotsRoundGrowth" + std::to_string(battle.battleGetRound());
+				sse.toAdd.emplace_back(unit->unitId(), grow);
+			}
+			if(!sse.toAdd.empty())
+				gameHandler->sendAndApply(sse);
+		}
+
 		// LOTS_ART_SPELL - spells on own / enemy units
 		for(const auto & b : *hero->getBonusesOfType(BonusType::LOTS_ART_SPELL))
 		{
@@ -600,6 +687,17 @@ void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle
 			if(rounds <= 0)
 				rounds = std::max(1, hero->getPrimSkillLevel(PrimarySkill::SPELL_POWER));
 
+			if(targets == -2)
+			{
+				// the middle of the battlefield (e.g. Force Field)
+				spells::BattleCast parameters(&battle, hero, spells::Mode::PASSIVE, spell);
+				parameters.setSpellLevel(std::clamp(b->val, 0, 3));
+				parameters.setEffectDuration(rounds);
+				spells::Target target;
+				target.emplace_back(BattleHex(GameConstants::BFIELD_WIDTH / 2, GameConstants::BFIELD_HEIGHT / 2));
+				parameters.castIfPossible(gameHandler->spellcastEnvironment(), target);
+				continue;
+			}
 			std::vector<const battle::Unit *> units;
 			if(targets == -1)
 			{

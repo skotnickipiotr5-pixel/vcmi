@@ -357,6 +357,13 @@ class JsonNode;
 	BONUS_NAME(LOTS_IGNORE_MAGIC_BLOCK) /* LotS artifact, hero: enemy Orb of Inhibition / Recanter's Cloak do not affect the hero */ \
 	BONUS_NAME(LOTS_SPELL_EXTRA_TARGETS) /* LotS artifact, hero: subtype spell is also cast on val more targets (0 = all), addInfo uses per battle (0 unlimited) */ \
 	BONUS_NAME(LOTS_ICE_SLOW) /* LotS artifact, hero: Ice Bolt / Frost Ring also lower the target's speed by val */ \
+	BONUS_NAME(LOTS_RANDOM_POSITIONS) /* LotS artifact, hero: at battle start all units of both sides get random positions */ \
+	BONUS_NAME(LOTS_SPELL_ANY_TARGET) /* LotS artifact, hero: subtype spell can also target enemy units (smart targeting off) */ \
+	BONUS_NAME(LOTS_CLONE_EXTRA) /* LotS artifact, hero: Clone makes val more copies */ \
+	BONUS_NAME(LOTS_SUMMON_EXTRA) /* LotS artifact, hero: summoning spells summon val more creatures */ \
+	BONUS_NAME(LOTS_ROUND_GROWTH) /* LotS artifact, hero: at the start of every round own units get +val Attack and Defense until the battle ends */ \
+	BONUS_NAME(LOTS_RESURRECT_AFTER_BATTLE) /* LotS artifact, hero: after a won battle all fallen units of the army come back */ \
+	BONUS_NAME(LOTS_SWAP_HEROES) /* LotS artifact, hero: val% chance at battle start that the primary skills affecting the troops and the mana of the two heroes are swapped */ \
 	BONUS_NAME(LOTS_EXTRA_POTION) /* LotS, hero: val extra spell casts per combat turn, potions only (Alchemy) */ \
 	BONUS_NAME(LOTS_ADAPTATION) /* LotS: every attack of a given unit on it gives val% resistance to that unit's next attacks, up to addInfo% (Cyber Dead / Zombie) */ \
 	BONUS_NAME(LOTS_ADAPTED) /* LotS, internal: one marker per attack taken, val = attacker id + 1 */ \

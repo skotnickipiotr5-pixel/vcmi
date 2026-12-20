@@ -16,5 +16,8 @@
 	],
 	"spells": [
 		"config/lots/artifacts/spells.json"
+	],
+	"creatures": [
+		"config/lots/artifacts/creatures.json"
 	]
 }

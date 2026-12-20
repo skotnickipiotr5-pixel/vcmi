@@ -1041,6 +1041,41 @@
 		"hidden" : true
 	},
 
+	"LOTS_RANDOM_POSITIONS":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_SPELL_ANY_TARGET":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_CLONE_EXTRA":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_SUMMON_EXTRA":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ROUND_GROWTH":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_RESURRECT_AFTER_BATTLE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_SWAP_HEROES":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_EXTRA_POTION":
 	{
 		"hidden" : true

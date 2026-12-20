@@ -126,7 +126,8 @@ SETS = {
     "lotsSetDeath": ([210, 266, 267], {3: [{"type": "LOTS_SPELL_EXTRA_TARGETS", "subtype": "spell.animateDead",
                                             "val": 0}]}),
     "lotsSetForgottenKing": ([226, 235, 237], {3: prim(k=10) + [art_spell(S("lotsArtDragonStrength"), 3, 1, 0, 3, 1)]}),
-    "lotsSetGuardian": ([242, 246, 265], {}),
+    "lotsSetGuardian": ([242, 246, 265], {3: [{"type": "STACK_HEALTH", "val": 200, "valueType": "PERCENT_TO_ALL",
+                                               "limiters": [{"type": "CREATURE_TYPE_LIMITER", "creature": S("lotsEmissaryOfPeace")}]}]}),
 }
 SET_OF = {i: s for s, (ids, _) in SETS.items() for i in ids}
 
@@ -146,11 +147,11 @@ eff(173, prim(k=14, p=-4) + [{"type": "MORALE", "val": 1}])
 eff(174, prim(p=14, k=-4) + [{"type": "MORALE", "val": 1}])
 eff(179, prim(a=20) + [{"type": "MORALE", "val": 3}, {"type": "LUCK", "val": 3}, {"type": "LOTS_NO_HERO_SPELLS"}])
 eff(180, prim(p=5, d=-2) + [{"type": "LOTS_ICE_SLOW", "val": 2}])
-eff(181, prim(a=5, d=5), "part", "The 50% chance to swap hero skills and mana is not in VCMI.",
-    "Brak 50% szansy na zamianę statystyk i many bohaterów.")
+eff(181, prim(a=5, d=5) + [{"type": "LOTS_SWAP_HEROES", "val": 50}], "alt",
+    "The swap changes the Attack and Defense the troops fight with, and the Spell Points; the heroes keep their Power.",
+    "Zamiana dotyczy Ataku i Obrony, z którymi walczą oddziały, oraz many; bohaterowie zachowują swoją Moc.")
 eff(182, allp(5) + [{"type": "LOTS_ADJACENT_SMALL"}])
-eff(183, prim(a=4, d=4), "alt", "Warlord: +6 Attack and Defense (LotS: +3 every round).",
-    "Watażka: stałe +6 Ataku i Obrony (LotS: +3 co rundę).", {"warlord": prim(a=6, d=6)})
+eff(183, prim(a=4, d=4), classes={"warlord": [{"type": "LOTS_ROUND_GROWTH", "val": 3}]})
 eff(184, [{"type": "MOVEMENT", "subtype": "heroMovementLand", "val": 200}], "alt",
     "Legend Adventurer: +300 movement more (LotS: movement back when capturing a town).",
     "+200 ruchu; Legendarny Poszukiwacz Przygód: kolejne +300 ruchu (LotS: ruch przy zdobyciu miasta).",
@@ -164,8 +165,7 @@ eff(188, prim(p=3), "alt", "Heretic: Slow, Sorrow and Forgetfulness on all enemi
     "Heretyk: na początku bitwy dodatkowo Spowolnienie, Smutek i Zapomnienie na wrogach (bez Berserka).",
     {"heretic": [ob("slow", 3), ob("sorrow", 3), ob("forgetfulness", 3)]})
 eff(189, [{"type": "CHANGES_SPELL_COST_FOR_ALLY", "val": 3}, {"type": "CASTS", "val": 2}])
-eff(190, prim(d=6), "part", "The Cardinal effect (resurrection after battle) is not in VCMI.",
-    "Brak efektu dla Kardynała (wskrzeszenie po bitwie).")
+eff(190, prim(d=6), classes={"cardinal": [{"type": "LOTS_RESURRECT_AFTER_BATTLE"}]})
 eff(192, [{"type": "STACKS_SPEED", "val": 1}], "part", "No extra Dimension Door per turn.",
     "Brak dodatkowego użycia Wrót Wymiarów.")
 eff(193, prim(d=3) + [art_summon("skeletonWarrior", 10, 2, 3), art_summon("lich", 1, 2, 1, 3)], "alt",
@@ -199,8 +199,9 @@ eff(211, [{"type": "CREATURE_DAMAGE", "subtype": "creatureDamageBoth", "val": 1}
     + [b for lvl, v in ((1, 20), (2, 16), (3, 12), (4, 8), (5, 4), (6, 2))
        for b in limited(prim(a=v, d=v), {"type": "CREATURE_LEVEL_LIMITER", "minLevel": lvl, "maxlevel": lvl})],
     "ok", "", "Premie dla poziomów 1-6: 20/16/12/8/4/2 (LotS nie podaje dokładnych liczb).")
-eff(212, prim(a=2, d=2), "part", "The Field Marshal effect (obstacle) is not in VCMI.",
-    "Brak efektu dla Feldmarszałka (przeszkoda).")
+eff(212, prim(a=2, d=2), "alt", "Field Marshal: an expert Force Field in the middle of the battlefield for 3 rounds.",
+    "Feldmarszałek: eksperckie Pole Siłowe na środku pola bitwy na 3 rundy.",
+    {"fieldMarshal": [art_spell("forceField", 3, 0, 0, -2, 3)]})
 eff(214, [ob("shield")])
 eff(216, prim(a=5) + [ob(S("lotsArtFrenzy"), 1)])
 eff(217, [{"type": "GENERATE_RESOURCE", "subtype": "resource.gold", "val": 250}], "alt",
@@ -215,7 +216,9 @@ eff(220, prim(a=6, p=6) + [spell("chainLightning"), immune("chainLightning"), af
     "Ataki wręcz rzucają Łańcuch Piorunów (inna siła niż w LotS).")
 eff(223, prim(a=2) + [ob("bloodlust")], "part", "No daily Magi/Monks to Liches conversion.",
     "Brak codziennej zamiany Magów i Mnichów w Lisze.")
-eff(224, allp(2), "part", "Land Mine does not summon Dwarves.", "Pole Minowe nie przywołuje krasnoludów.")
+eff(224, allp(2) + [{"type": "SPELL", "subtype": S("lotsArtDwarfMine"), "val": 0}], "alt",
+    "The hero gets the spell Dwarven Mines (as Land Mine, level 3 Earth) which summons Dwarves instead of mines.",
+    "Bohater dostaje czar Krasnoludzkie Miny (jak Pole Minowe, 3 poziom Ziemi), który przywołuje Krasnoludy zamiast min.")
 eff(225, prim(k=4) + [spell("townPortal")])
 eff(226, prim(k=10))
 eff(227, prim(a=3, d=3), classes={"*": {"warrior": 15, "adventurer": 15, "mage": -25}})
@@ -233,11 +236,9 @@ eff(235, [art_spell(S("lotsArtDragonStrength"), 3, 1, 0, 1, 1)], "alt",
 eff(236, prim(d=5) + [ob("quicksand", 99)])
 eff(237, prim(k=5) + [immune("armageddon")])
 eff(238, allp(5))
-eff(240, allp(2), "part", "Random troop positions at battle start are not in VCMI.",
-    "Brak losowania pozycji oddziałów na początku bitwy.")
+eff(240, allp(2) + [{"type": "LOTS_RANDOM_POSITIONS"}])
 eff(241, prim(a=6, d=-2), "part", "Set (4 pieces): no Liches from Sacrifice.", "Zestaw (4 części): bez Liszy z Ofiary.")
-eff(242, prim(d=6) + [{"type": "STACK_HEALTH", "val": 8}], "part", "Set effect (Emissary of Peace) is not in VCMI.",
-    "Brak efektu zestawu (Emisariusz Pokoju).")
+eff(242, prim(d=6) + [{"type": "STACK_HEALTH", "val": 8}])
 eff(243, prim(p=2, k=2) + [{"type": "LOTS_IGNORE_MAGIC_BLOCK"}])
 eff(245, [{"type": "MOVEMENT", "subtype": "heroMovementLand", "val": 20, "valueType": "PERCENT_TO_BASE"}], "alt",
     "+20% land movement (as Advanced Logistics), also with Logistics; slow troops still slow the hero.",
@@ -261,11 +262,13 @@ eff(258, prim(a=5, d=5) + [{"type": "ADDITIONAL_RETALIATION", "val": 1}, {"type"
 eff(259, prim(p=5) + [{"type": "LOTS_SPELL_EXTRA_TARGETS", "subtype": "spell.resurrection", "val": 0, "addInfo": 3}])
 eff(260, prim(p=5) + [ob("poison")])
 eff(264, prim(p=5) + [{"type": "LOTS_DESTROY_CORPSES"}])
-eff(265, [{"type": "STACK_HEALTH", "val": 8}], "part", "The Emissary of Peace summon is not in VCMI.",
-    "Brak przywołania Emisariusza Pokoju.")
+eff(265, [{"type": "STACK_HEALTH", "val": 8}, art_summon(S("lotsEmissaryOfPeace"), 1),
+           {"type": "STACK_HEALTH", "val": 100, "updater": "TIMES_HERO_LEVEL",
+            "limiters": [{"type": "CREATURE_TYPE_LIMITER", "creature": S("lotsEmissaryOfPeace")}]}], "alt",
+    "Devotion: the Emissary takes half of the damage dealt to adjacent allies. Its health grows by 100 per hero level.",
+    "Oddanie: Emisariusz przyjmuje połowę obrażeń zadawanych sąsiednim sojusznikom. Jego zdrowie rośnie o 100 na poziom bohatera.")
 eff(266, prim(p=8) + [{"type": "UNDEAD"}, spell("animateDead")])
-eff(267, prim(p=4, k=4), "part", "Frenzy and Teleport still cannot target enemies.",
-    "Szału i Teleportacji nadal nie można rzucać na wrogów.")
+eff(267, prim(p=4, k=4) + [{"type": "LOTS_SPELL_ANY_TARGET", "subtype": "spell." + x} for x in ("frenzy", "teleport")])
 eff(268, allp(3) + [{"type": "LOTS_BALLISTA_FOLLOWUP"}])
 eff(276, limited([{"type": "STACK_HEALTH", "val": 2500}], creatures(*WAR_MACHINES)))
 eff(277, allp(12) + [{"type": "ADDITIONAL_ATTACK", "val": 1}])
@@ -285,6 +288,10 @@ eff(284, allp(5) + [spell("dimensionDoor", 3)], "alt", "Expert Dimension Door in
 eff(197, [art_summon(e, 0, 1, 1, 2) for e in ("fireElemental", "earthElemental", "waterElemental", "airElemental")],
     "alt", "Summons each of the four Elementals: hero Power / 2 of each.",
     "Przywołuje po jednym oddziale każdego z czterech Żywiołaków: Moc bohatera / 2 każdego.")
+
+eff(215, [{"type": "LOTS_SUMMON_EXTRA", "val": 1}])
+
+eff(221, [{"type": "LOTS_CLONE_EXTRA", "val": 1}, {"type": "LOTS_SPELL_ANY_TARGET", "subtype": "spell.clone"}])
 
 NOT_PORTED = {
     191: ("consumed on equip: VCMI has no one-use artifacts with effects", "jednorazowy po założeniu: VCMI nie ma takich artefaktów"),
@@ -440,7 +447,33 @@ def spells():
            {"attack": timed("PRIMARY_SKILL", 3, subtype="primarySkill.attack"),
             "defence": timed("PRIMARY_SKILL", 3, subtype="primarySkill.defence"),
             "resist": timed("MAGIC_RESISTANCE", 20)}, True, "C01SPW", "BLESS")
+    # Dwarf King's Armor: "Land Mine summons Dwarves" - its own Earth spell (level 3, cost of Land Mine)
+    out["lotsArtDwarfMine"] = {
+        "type": "combat", "targetType": "NO_TARGET", "name": "Dwarven Mines", "school": {"air": False, "earth": True, "fire": False, "water": False},
+        "level": 3, "power": 10, "defaultGainChance": 0, "gainChance": {}, "flags": {"special": True, "indifferent": True},
+        "animation": {"cast": ["C12SPE0"]}, "sounds": {"cast": "SUMMELEM"},
+        "graphics": {"iconBook": "lots/artifacts/spells/lotsArtDwarfMineBook", "iconScroll": "lots/artifacts/spells/lotsArtDwarfMineScroll",
+                     "iconEffect": "lots/artifacts/lotsArtDwarfMine", "iconScenarioBonus": "lots/artifacts/lotsArtDwarfMine"},
+        "levels": {"base": {"cost": 18, "range": "0", "power": 2, "description": "{Dwarven Mines}\n\nInstead of mines, the Dwarf King's Armor brings Dwarves: hero Power x 2 (Advanced Earth Magic x 3, Expert x 4).",
+                            "battleEffects": {"summon": {"type": "core:summon", "id": "dwarf", "permanent": False, "exclusive": False}}},
+                   "none": {}, "basic": {"power": 2}, "advanced": {"power": 3}, "expert": {"power": 4}}}
     return out
+
+
+def emissary_creature():
+    return {"lotsEmissaryOfPeace": {
+        "name": {"singular": "Emissary of Peace", "plural": "Emissaries of Peace"}, "faction": "neutral", "special": True,
+        "level": 6, "cost": {"gold": 30000}, "speed": 4, "hitPoints": 2000, "attack": 0, "defense": 10,
+        "damage": {"min": 1, "max": 1}, "fightValue": 10, "aiValue": 2000, "growth": 0, "hasDoubleWeek": False,
+        "advMapAmount": {"min": 1, "max": 1},
+        "abilities": {"teleporting": {"type": "FLYING", "subtype": "movementTeleporting"},
+                      "spellImmunity": {"type": "LEVEL_SPELL_IMMUNITY", "val": 5},
+                      "devotion": {"type": "LOTS_SHARE_DAMAGE", "val": 50}},
+        "graphics": {"animation": "lots/artifacts/emissary/zm161g", "iconSmall": "lots/artifacts/emissary/CPrS161G",
+                     "iconLarge": "lots/artifacts/emissary/CPrL161G", "timeBetweenFidgets": 1,
+                     "animationTime": {"walk": 2, "attack": 1, "idle": 10}},
+        "sound": {"attack": "AAGLATTK.wav", "defend": "AAGLDFND.wav", "killed": "AAGLKILL.wav", "move": "AAGLMOVE.wav",
+                  "wince": "AAGLWNCE.wav"}}}
 
 
 # ---------------------------------------------------------------- build
@@ -523,10 +556,32 @@ def build(extract, polish_path, root):
     cfg = os.path.join(base, "content", "config", "lots", "artifacts")
     write(os.path.join(cfg, "artifacts.json"), config)
     write(os.path.join(cfg, "spells.json"), spells())
+    write(os.path.join(cfg, "creatures.json"), emissary_creature())
+    tr_pl[f"creatures.{SCOPE}.lotsEmissaryOfPeace.name.singular"] = "Emisariusz Pokoju"
+    tr_pl[f"creatures.{SCOPE}.lotsEmissaryOfPeace.name.plural"] = "Emisariusze Pokoju"
+    tr_pl[f"spell.{SCOPE}.lotsArtDwarfMine.name"] = "Krasnoludzkie Miny"
+    tr_pl[f"spell.{SCOPE}.lotsArtDwarfMine.description.base"] = ("{Krasnoludzkie Miny}\n\nZamiast min Zbroja "
+        "Krasnoludzkiego Króla przywołuje Krasnoludy: Moc bohatera x 2 (zaawansowana Magia Ziemi x 3, ekspercka x 4).")
+    write(os.path.join(cfg, "texts-polish.json"), tr_pl)
+    emi_src = os.environ.get("LOTS_EMISSARY_DIR", "/tmp/emis")
+    emi_dst = os.path.join(sprites, "emissary")
+    os.makedirs(emi_dst, exist_ok=True)
+    shutil.copy(os.path.join(emi_src, "sprites", "creatures", "emissaryOfPeace", "zm161g.def"), emi_dst)
+    for name in ("CPrS161G", "CPrL161G"):
+        Image.open(os.path.join(emi_src, "data", "creatures", "emissaryOfPeace", name + ".bmp")).convert("RGBA").save(
+            os.path.join(emi_dst, name + ".png"))
+    # Dwarven Mines icons: the Dwarf King's Armor icon on spell-book / scroll sized canvases
+    os.makedirs(os.path.join(sprites, "spells"), exist_ok=True)
+    armor = icons.image(icons.groups[0][224]).convert("RGBA")
+    for name, size in (("lotsArtDwarfMineBook", (83, 61)), ("lotsArtDwarfMineScroll", (58, 64))):
+        canvas = Image.new("RGBA", size, (0, 0, 0, 0))
+        canvas.alpha_composite(armor, ((size[0] - armor.width) // 2, (size[1] - armor.height) // 2))
+        canvas.save(os.path.join(sprites, "spells", name + ".png"))
     write(os.path.join(cfg, "texts-polish.json"), tr_pl)
     # spell effect icons: reuse the icon of a fitting artifact
     for name, src in (("setCounter", 171), ("lotsArtWither", 171), ("lotsArtVampire", 202), ("lotsArtFrenzy", 216),
-                      ("lotsArtFrenzyEnemy", 179), ("lotsArtDragonStrength", 235), ("lotsArtEnchant", 203)):
+                      ("lotsArtFrenzyEnemy", 179), ("lotsArtDragonStrength", 235), ("lotsArtEnchant", 203),
+                      ("lotsArtDwarfMine", 224)):
         icons.image(icons.groups[0][src]).resize((24, 24)).save(os.path.join(sprites, name + ".png"))
     write(os.path.join(base, "mod.json"), {
         "name": "Artifacts", "description": f"{len(config)} artifacts from Legacy of the Silence (ERA ids 171-285), "
@@ -536,6 +591,7 @@ def build(extract, polish_path, root):
                    "opis każdego artefaktu o tym mówi.", "translations": ["config/lots/artifacts/texts-polish.json"]},
         "version": VERSION, "author": AUTHOR, "modType": "Artifacts",
         "artifacts": ["config/lots/artifacts/artifacts.json"], "spells": ["config/lots/artifacts/spells.json"],
+        "creatures": ["config/lots/artifacts/creatures.json"],
     })
     cdir = os.path.join(base, "mods", "classes")
     write(os.path.join(cdir, "content", "config", "lots", "artifacts", "classArtifacts.json"), class_patch)

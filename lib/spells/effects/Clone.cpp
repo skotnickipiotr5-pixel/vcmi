@@ -18,6 +18,7 @@
 #include "../../networkPacks/PacksForClientBattle.h"
 #include "../../networkPacks/SetStackEffect.h"
 #include "../../serializer/JsonSerializeFormat.h"
+#include "../../mapObjects/CGHeroInstance.h"
 
 VCMI_LIB_NAMESPACE_BEGIN
 
@@ -42,6 +43,44 @@ void Clone::apply(ServerCallback * server, const Mechanics * m, const EffectTarg
 		//should not happen, but in theory we might have stack took damage from other effects
 		if(clonedStack->getCount() < 1)
 			continue;
+
+		// LotS: LOTS_CLONE_EXTRA (Iobacius' Brooch) - more copies of the cloned stack
+		const auto * lotsHero = m->caster ? m->caster->getHeroCaster() : nullptr;
+		const int lotsExtraCopies = lotsHero ? std::max(0, lotsHero->valOfBonuses(BonusType::LOTS_CLONE_EXTRA)) : 0;
+		for(int lotsCopy = 0; lotsCopy < lotsExtraCopies; ++lotsCopy)
+		{
+			auto extraHex = m->battle()->getAvailableHex(clonedStack->creatureId(), m->casterSide, clonedStack->getPosition().toInt());
+			if(!extraHex.isValid())
+				break;
+			battle::UnitInfo extra;
+			extra.id = m->battle()->battleNextUnitId();
+			extra.count = clonedStack->getCount();
+			extra.type = clonedStack->creatureId();
+			extra.side = m->casterSide;
+			extra.position = extraHex;
+			extra.summoned = true;
+			BattleUnitsChanged addExtra;
+			addExtra.battleID = m->battle()->getBattle()->getBattleID();
+			addExtra.changedStacks.emplace_back(extra.id, UnitChanges::EOperation::ADD);
+			extra.save(addExtra.changedStacks.back().data);
+			server->apply(addExtra);
+			if(const auto * extraUnit = m->battle()->battleGetUnitByID(extra.id))
+			{
+				auto extraState = extraUnit->acquireState();
+				extraState->cloned = true;
+				BattleUnitsChanged extraFlags;
+				extraFlags.battleID = m->battle()->getBattle()->getBattleID();
+				extraFlags.changedStacks.emplace_back(extraState->unitId(), UnitChanges::EOperation::RESET_STATE);
+				extraState->save(extraFlags.changedStacks.back().data);
+				server->apply(extraFlags);
+				SetStackEffect extraLife;
+				extraLife.battleID = m->battle()->getBattle()->getBattleID();
+				Bonus marker(BonusDuration::N_TURNS, BonusType::NONE, BonusSource::SPELL_EFFECT, 0, BonusSourceID(SpellID(SpellID::CLONE)));
+				marker.turnsRemain = m->getEffectDuration();
+				extraLife.toAdd.emplace_back(extra.id, std::vector<Bonus>{marker});
+				server->apply(extraLife);
+			}
+		}
 
 		auto hex = m->battle()->getAvailableHex(clonedStack->creatureId(), m->casterSide, clonedStack->getPosition().toInt());
 

@@ -18,6 +18,7 @@
 #include "../../bonuses/BonusParameters.h"
 #include "../../battle/CBattleInfoCallback.h"
 #include "../../battle/Unit.h"
+#include "../../mapObjects/CGHeroInstance.h"
 #include "../../serializer/JsonSerializeFormat.h"
 #include <vcmi/spells/Spell.h>
 
@@ -288,7 +289,14 @@ bool UnitEffect::isReceptive(const Mechanics * m, const battle::Unit * unit) con
 bool UnitEffect::isSmartTarget(const Mechanics * m, const battle::Unit * unit, bool alwaysSmart) const
 {
 	const bool smart = m->isSmart() || alwaysSmart;
-	const bool ignoreOwner = !smart;
+	bool ignoreOwner = !smart;
+	// LotS: LOTS_SPELL_ANY_TARGET (Pendant of Despair) - the hero's spell can target enemies too
+	if(!ignoreOwner && !alwaysSmart && m->caster)
+	{
+		const auto * hero = m->caster->getHeroCaster();
+		if(hero && hero->hasBonusOfType(BonusType::LOTS_SPELL_ANY_TARGET, BonusSubtypeID(m->getSpellId())))
+			ignoreOwner = true;
+	}
 	return ignoreOwner || m->ownerMatches(unit);
 }
 
