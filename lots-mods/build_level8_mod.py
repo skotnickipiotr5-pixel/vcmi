@@ -2123,7 +2123,7 @@ TOWN_LINEUPS = {
         },
         # the LotS buildings on the same pictures (the user, 20.12): the Shipyard and the Crystal of Sorcery give way
         "buildings": {
-            "dock": {"name": "Dimensional Ship", "cost": {"gold": 1000}, "lotsRandomTeleport": True,
+            "dock": {"name": "Dimensional Ship", "cost": {"gold": 8000, "crystal": 5}, "lotsRandomTeleport": True,  # as the Tartarus Teleport Zone
                      "description": "Can send visiting heroes to a random location on the map."},
             "special2": {"name": "Mana Crystal", "cost": {"gold": 2500, "ore": 5}, "bonuses": None,
                          "description": "Once per day, can restore a visiting hero's mana up to 75%.",

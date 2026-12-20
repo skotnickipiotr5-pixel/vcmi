@@ -345,3 +345,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - (20.12) Pavilion: the Horus shrines use the Sphinx building picture on the town screen (exclusive dwellings, separate hall slot).
 - (20.12) Tartarus: the Teleport Zone (special2) is no longer a Castle Gate; lotsRandomTeleport like the Asylum's Dimensional Ship.
 - (20.12) Ostoja: the Sword Saint Pavilion is a separate building (own hall slot, requires the fort), drawn with the Lake Pavilion picture.
+- (20.12) Asylum Dimensional Ship costs 8000 gold + 5 crystal, as the Tartarus Teleport Zone.
