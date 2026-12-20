@@ -91,6 +91,7 @@ struct DLL_LINKAGE CastleTeleportHero : public CPackForServer
 		h & static_cast<CPackForServer &>(*this);
 		h & dest;
 		h & hid;
+		h & source; // LotS: 2 = the Return Ship (lotsSummonHero) needs to reach the server
 	}
 };
 

@@ -1177,6 +1177,8 @@ bool CGameHandler::teleportHero(ObjectInstanceID hid, ObjectInstanceID dstid, ui
 	}
 
 	const CGTownInstance *from = h->getVisitedTown();
+	if (!from)
+		COMPLAIN_RET("Hero must be in a town to use the Castle Gate!");
 	if (((h->getOwner() != t->getOwner())
 		&& complain("Cannot teleport hero to another player"))
 
