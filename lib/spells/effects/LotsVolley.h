@@ -39,6 +39,8 @@ private:
 	bool cross = false;
 	/// % of the shot's damage dealt (Scattered Shot: 50)
 	int32_t damagePercent = 100;
+	/// area mode: allied units in the area are hit too (Scattered Shot)
+	bool friendlyFire = false;
 };
 
 }

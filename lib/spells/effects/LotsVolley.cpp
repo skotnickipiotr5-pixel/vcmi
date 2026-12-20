@@ -65,7 +65,8 @@ void LotsVolley::apply(ServerCallback * server, const Mechanics * m, const Effec
 	if(area)
 	{
 		for(const auto & t : target)
-			if(t.unitValue && t.unitValue->alive() && t.unitValue->unitSide() != shooter->unitSide()
+			if(t.unitValue && t.unitValue->alive() && t.unitValue != shooter
+				&& (friendlyFire || t.unitValue->unitSide() != shooter->unitSide())
 				&& !vstd::contains(victims, t.unitValue))
 				victims.push_back(t.unitValue);
 	}
@@ -146,6 +147,7 @@ void LotsVolley::serializeJsonUnitEffect(JsonSerializeFormat & handler)
 	handler.serializeBool("area", area, false);
 	handler.serializeBool("cross", cross, false);
 	handler.serializeInt("damagePercent", damagePercent, 100);
+	handler.serializeBool("friendlyFire", friendlyFire, false);
 }
 
 }
