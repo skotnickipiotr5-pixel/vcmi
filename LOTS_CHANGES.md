@@ -305,3 +305,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - (19.12) LOTS_APPROACH_CAST (spell subtype): before casting, the unit walks up to the target like LOTS_WHIP_STRIKE, without the strike (Holy Champion's Healing Hands, the user).
 - (20.12) LOTS_CAST_USES_SHOT (spell subtype): the creature spell needs a shot and a free shooter (not blocked) and uses one shot (Bowman's Scattered Shot, the user).
 - (20.12) LOTS_SHIP_SPEED: +val% speed (STACKS_SPEED from the unit's speed, ONE_BATTLE) at battle start on the ship / ship_to_ship battlefields; Seaman and Swashbuckler 100 (item 79). fortress-damsel-fly-model (town-tweaks, item 25): Damsel Fly with the WotC Chaotic Dragon Fly model.
+- (20.12) Obstacle effect "lotsBehindTarget": the obstacle goes on the hex behind the target in the direction from the casting unit next to it (diagonal attacks too; past a 2-hex target); Suzaku's fire wall (toa2-suzaku-firewall) uses it, optional (item 30).

@@ -65,6 +65,7 @@ private:
 	int32_t patchCount = 0; //random patches to place, for massive spells should be >= 1, for non-massive ones if >= 1, then place only this number inside a target (like H5 landMine)
 	bool passable = false;
 	int32_t turnsRemaining = -1;
+	bool lotsBehindTarget = false; // LotS: placed on the hex behind the target, in the direction of the casting unit's attack (Suzaku)
 
 	BattleSideArray<ObstacleSideOptions> sideOptions;
 

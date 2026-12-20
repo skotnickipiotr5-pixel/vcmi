@@ -157,6 +157,38 @@ EffectTarget Obstacle::transformTarget(const Mechanics * m, const Target & aimPo
 
 	EffectTarget ret;
 
+	// LotS: lotsBehindTarget - the hex behind the target as seen from the casting unit standing next to it (also diagonally)
+	const auto * casterUnit = lotsBehindTarget ? m->battle()->battleGetUnitByID(m->caster->getCasterUnitId()) : nullptr;
+	if(casterUnit && !m->isMassive())
+	{
+		for(const auto & spellDestination : spellTarget)
+		{
+			const BattleHex targetHex = spellDestination.hexValue;
+			const auto * victim = m->battle()->battleGetUnitByPos(targetHex, true);
+			BattleHex::EDir dir = BattleHex::NONE;
+			BattleHex from = targetHex;
+			if(victim)
+			{
+				// the attacked hex of the target next to the caster
+				for(const auto & victimHex : victim->getHexes())
+					for(const auto & casterHex : casterUnit->getHexes())
+						if(dir == BattleHex::NONE && BattleHex::mutualPosition(casterHex, victimHex) != BattleHex::NONE)
+						{
+							dir = BattleHex::mutualPosition(casterHex, victimHex);
+							from = victimHex;
+						}
+			}
+			if(dir == BattleHex::NONE)
+				continue;
+			BattleHex behind = from.cloneInDirection(dir, false);
+			while(behind.isValid() && victim && victim->coversPos(behind))
+				behind = behind.cloneInDirection(dir, false);
+			if(behind.isAvailable())
+				ret.emplace_back(behind);
+		}
+		return ret;
+	}
+
 	if(!m->isMassive())
 	{
 		for(const auto & spellDestination : spellTarget)
@@ -217,6 +249,7 @@ void Obstacle::serializeJsonEffect(JsonSerializeFormat & handler)
 
 	handler.serializeInt("patchCount", patchCount);
 	handler.serializeInt("turnsRemaining", turnsRemaining, -1);
+	handler.serializeBool("lotsBehindTarget", lotsBehindTarget);
 	handler.serializeId("triggerAbility", triggerAbility, SpellID::NONE);
 
 	handler.serializeStruct("attacker", sideOptions.at(BattleSide::ATTACKER));
