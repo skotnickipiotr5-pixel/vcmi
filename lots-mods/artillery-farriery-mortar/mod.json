@@ -1,0 +1,21 @@
+{
+	"name": "Artillery works with the Mortar (Farriery)",
+	"description": "Artillery now works with the Mortar (Farriery) like with the Ballista: manual control (its own double-damage bonuses from its mod stay), extra shots (Advanced: 2 shots, Expert: 3 shots), damage cap 50% / 40% / 30% per hit and no range penalty at Expert.",
+	"polish": {
+		"name": "Artyleria działa z: Moździerz (Farriery)",
+		"description": "Artyleria działa teraz z tą machiną tak jak z Balistą: ręczne sterowanie (jego własne premie do obrażeń z moda zostają), dodatkowe strzały (zaawansowana: 2 strzały, mistrzowska: 3 strzały), utrata najwyżej 50% / 40% / 30% życia od jednego trafienia i brak kary za odległość na poziomie mistrzowskim."
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Compatibility",
+	"depends": [
+		"farriery-town"
+	],
+	"softDepends": [
+		"tears-of-ashan2",
+		"hirki-plus-patch"
+	],
+	"skills": [
+		"config/lots/skills/artillery.json"
+	]
+}

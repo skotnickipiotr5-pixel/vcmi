@@ -323,3 +323,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - (20.12) Philosopher's Stone (level8, Courtyard tier 8): own icons on the Courtyard background (tools/assets/creatureIcons, the tool copies them over the LotS icons).
 - (20.12) Potion mana costs: Regeneration/Poison 2, Transmutation 3, Dragon/Fury 5, Blood 6, Toughness/Precision 8, Stoneskin 9, Ethereal/Clear Mind 12.
 - (20.12) Ability icons (item 50): sub legacy-of-the-silence.ability-icons (content.zip) - 146 LOTS_* abilities get icons (graphics.icon) from The Lost Tales / TOA2 / Courtyard / Tartarus / Abyss / VCMI extras icons; mapping in lots-mods/ability-icons-gen.py. Alchemy class points (Warrior 1, Mage 2, Adventurer 8/8/10) in advanced-classes.compat-courtyard-alchemy.
+- (20.12) Item 97: artillery-retreat-golden-lion, artillery-abyss-harpoon (full Ballista package), artillery-farriery-mortar (manual control, extra shots, damage cap, no distance penalty; double damage from Farriery itself).
