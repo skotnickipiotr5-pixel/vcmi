@@ -994,6 +994,12 @@ bool CMP_stack::operator()(const battle::Unit * a, const battle::Unit * b) const
 	case 2:
 	case 3:
 		{
+			// LotS: LOTS_ACTS_FIRST (Mark of Time Coordinator) - the unit in the first army slot acts first
+			const bool aFirst = a->unitSlot() == SlotID(0) && a->hasBonusOfType(BonusType::LOTS_ACTS_FIRST);
+			const bool bFirst = b->unitSlot() == SlotID(0) && b->hasBonusOfType(BonusType::LOTS_ACTS_FIRST);
+			if(aFirst != bFirst)
+				return aFirst;
+
 			int as = a->getInitiative(turn);
 			int bs = b->getInitiative(turn);
 

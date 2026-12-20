@@ -214,8 +214,7 @@ eff(219, [{"type": "HERO_SPELL_CASTS_PER_COMBAT_TURN", "val": 1, "valueType": "B
 eff(220, prim(a=6, p=6) + [spell("chainLightning"), immune("chainLightning"), after_attack("chainLightning", 100, 1, 1)],
     "alt", "Melee attacks cast Chain Lightning (not the LotS damage formula).",
     "Ataki wręcz rzucają Łańcuch Piorunów (inna siła niż w LotS).")
-eff(223, prim(a=2) + [ob("bloodlust")], "part", "No daily Magi/Monks to Liches conversion.",
-    "Brak codziennej zamiany Magów i Mnichów w Lisze.")
+eff(223, prim(a=2) + [ob("bloodlust"), {"type": "LOTS_DAILY_UPGRADE", "subtype": "creature.mage", "addInfo": "lich"}, {"type": "LOTS_DAILY_UPGRADE", "subtype": "creature.monk", "addInfo": "lich"}])
 eff(224, allp(2) + [{"type": "SPELL", "subtype": S("lotsArtDwarfMine"), "val": 0}], "alt",
     "The hero gets the spell Dwarven Mines (as Land Mine, level 3 Earth) which summons Dwarves instead of mines.",
     "Bohater dostaje czar Krasnoludzkie Miny (jak Pole Minowe, 3 poziom Ziemi), który przywołuje Krasnoludy zamiast min.")
@@ -293,22 +292,29 @@ eff(215, [{"type": "LOTS_SUMMON_EXTRA", "val": 1}])
 
 eff(221, [{"type": "LOTS_CLONE_EXTRA", "val": 1}, {"type": "LOTS_SPELL_ANY_TARGET", "subtype": "spell.clone"}])
 
+eff(191, [{"type": "LOTS_CONSUME_ON_EQUIP", "val": 1}])
+
+eff(270, [{"type": "LOTS_CONSUME_ON_EQUIP", "val": 2}])
+
+eff(239, [{"type": "LOTS_ADVENTURE_EXPERT"}])
+
+eff(263, [{"type": "LOTS_ACTS_FIRST"}])
+
+eff(257, [{"type": "LOTS_DAILY_UPGRADE", "subtype": "creature.peasant", "addInfo": "troglodyte"}, {"type": "LOTS_DAILY_UPGRADE", "subtype": "creature.halfling", "addInfo": "troglodyte"}], "part", "Angels are not turned into Satans (there are no Satans in VCMI).",
+    "Anioły nie zamieniają się w Szatanów (w VCMI nie ma Szatanów).")
+
+eff(261, [{"type": "LOTS_DAILY_CREATURES", "subtype": "creature.peasant", "val": 1}], "part",
+    "The Peasants' extra damage (equal to their number) is not in VCMI.",
+    "Brak dodatkowych obrażeń Chłopów (równych ich liczbie).")
+
 NOT_PORTED = {
-    191: ("consumed on equip: VCMI has no one-use artifacts with effects", "jednorazowy po założeniu: VCMI nie ma takich artefaktów"),
     213: ("extra Commander stack", "dodatkowy oddział dowódcy"),
     222: ("duplicate of Dwarven Mine from Witchking Artifacts", "duplikat Dwarven Mine z modu Witchking Artifacts"),
-    215: ("changes summoning spells", "zmienia czary przywołania"),
-    221: ("changes Clone", "zmienia czar Klon"),
-    239: ("no bonus for 'adventure spells at Expert' only", "brak premii 'tylko czary przygodowe na poziomie eksperckim'"),
     247: ("raises killed stacks as Troglodytes", "wskrzesza zabite oddziały jako Troglodytów"),
     250: ("daily creature upgrades", "codzienne ulepszanie istot"),
     255: ("free teleport by right-click in battle", "darmowy teleport prawym klikiem w bitwie"),
-    257: ("daily creature conversion", "codzienna zamiana istot"),
-    261: ("daily Peasants and their damage formula", "codzienni Chłopi i ich formuła obrażeń"),
     262: ("hero swap by hotkey", "zamiana bohaterów klawiszem"),
-    263: ("first army slot always acts first", "pierwszy slot armii zawsze rusza się pierwszy"),
     269: ("digging changes", "zmiany kopania"),
-    270: ("consumed on equip (map reveal of Dragon Utopias)", "jednorazowy (odkrycie Smoczych Utopii)"),
     271: ("consumed on use (change town faction)", "jednorazowy (zmiana frakcji miasta)"),
     272: ("consumed on equip (hero level down)", "jednorazowy (obniżenie poziomu)"),
     273: ("consumed on equip (stack experience to Ace)", "jednorazowy (doświadczenie oddziałów)"),

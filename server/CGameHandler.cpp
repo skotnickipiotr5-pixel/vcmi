@@ -2748,6 +2748,21 @@ bool CGameHandler::moveArtifact(const PlayerColor & player, const ArtifactLocati
 	if(src.artHolder != dst.artHolder && !isDstSlotBackpack)
 		ma.artsPack0.back().askAssemble = true;
 	sendAndApply(ma);
+
+	// LotS: LOTS_CONSUME_ON_EQUIP - one-use artifacts act and vanish when the hero puts them on
+	if(hero && !isDstSlotBackpack && srcArtifact->hasBonusOfType(BonusType::LOTS_CONSUME_ON_EQUIP))
+	{
+		const int effect = srcArtifact->valOfBonuses(BonusType::LOTS_CONSUME_ON_EQUIP);
+		if(effect == 1)
+			setManaPoints(hero->id, std::max<int>(hero->mana, hero->manaLimit() * 2));
+		else if(effect == 2)
+		{
+			for(const auto * obj : gameState().getMap().getObjects())
+				if(obj && obj->ID == Obj::DRAGON_UTOPIA)
+					changeFogOfWar(obj->visitablePos(), 3, hero->getOwner(), ETileVisibility::REVEALED);
+		}
+		removeArtifact(ArtifactLocation(hero->id, dstSlot));
+	}
 	return true;
 }
 

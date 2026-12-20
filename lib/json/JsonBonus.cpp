@@ -122,6 +122,7 @@ static void loadBonusSubtype(BonusSubtypeID & subtype, BonusType type, const Jso
 		case BonusType::BONUS_DAMAGE_CHANCE:
 		case BonusType::BONUS_DAMAGE_PERCENTAGE:
 		case BonusType::SPECIAL_UPGRADE:
+		case BonusType::LOTS_DAILY_UPGRADE:
 		case BonusType::HATE:
 		case BonusType::SUMMON_GUARDIANS:
 		case BonusType::MANUAL_CONTROL:
@@ -129,6 +130,7 @@ static void loadBonusSubtype(BonusSubtypeID & subtype, BonusType type, const Jso
 		case BonusType::DEITYOFFIRE:
 		case BonusType::LOTS_SPAWN_ON_DEATH: // LotS: creature subtypes
 		case BonusType::LOTS_ART_SUMMON:
+		case BonusType::LOTS_DAILY_CREATURES:
 		case BonusType::LOTS_SUMMONS_JOIN_ATTACK:
 		case BonusType::LOTS_ANUBIS_MARK:
 		case BonusType::LOTS_ANUBIS_MARKED:
@@ -277,6 +279,7 @@ static TBonusParametersPtr loadBonusAddInfo(BonusType type, const JsonNode & val
 			var = static_cast<int32_t>(getFirstValue(value).Integer());
 			break;
 		case BonusType::SPECIAL_UPGRADE:
+		case BonusType::LOTS_DAILY_UPGRADE:
 		case BonusType::TRANSMUTATION:
 			// 1 creature ID
 			LIBRARY->identifiers()->requestIdentifier("creature", getFirstValue(value), [&](si32 identifier) { var = CreatureID(identifier); });

@@ -1076,6 +1076,31 @@
 		"hidden" : true
 	},
 
+	"LOTS_DAILY_UPGRADE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_DAILY_CREATURES":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ADVENTURE_EXPERT":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ACTS_FIRST":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_CONSUME_ON_EQUIP":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_EXTRA_POTION":
 	{
 		"hidden" : true

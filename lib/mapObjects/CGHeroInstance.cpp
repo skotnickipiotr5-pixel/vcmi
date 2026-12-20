@@ -813,6 +813,9 @@ int32_t CGHeroInstance::getSpellSchoolLevel(const spells::Spell * spell, SpellSc
 	vstd::amax(skill, valOfBonuses(BonusType::SPELL, BonusSubtypeID(spell->getId()))); //given by artifact or other effect
 
 	vstd::amax(skill, 0); //in case we don't know any school
+	// LotS: LOTS_ADVENTURE_EXPERT (Ancient Rune) - adventure spells at expert level
+	if(spell->isAdventure() && hasBonusOfType(BonusType::LOTS_ADVENTURE_EXPERT))
+		skill = 3;
 	vstd::amin(skill, 3);
 	return skill;
 }

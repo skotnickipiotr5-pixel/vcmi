@@ -364,6 +364,11 @@ class JsonNode;
 	BONUS_NAME(LOTS_ROUND_GROWTH) /* LotS artifact, hero: at the start of every round own units get +val Attack and Defense until the battle ends */ \
 	BONUS_NAME(LOTS_RESURRECT_AFTER_BATTLE) /* LotS artifact, hero: after a won battle all fallen units of the army come back */ \
 	BONUS_NAME(LOTS_SWAP_HEROES) /* LotS artifact, hero: val% chance at battle start that the primary skills affecting the troops and the mana of the two heroes are swapped */ \
+	BONUS_NAME(LOTS_DAILY_UPGRADE) /* LotS artifact, hero: every day turns subtype creatures in the army into the addInfo creature */ \
+	BONUS_NAME(LOTS_DAILY_CREATURES) /* LotS artifact, hero: every day val x hero level subtype creatures join the army */ \
+	BONUS_NAME(LOTS_ADVENTURE_EXPERT) /* LotS artifact, hero: adventure spells are cast at expert level */ \
+	BONUS_NAME(LOTS_ACTS_FIRST) /* LotS artifact: the unit in the first army slot acts first in every round */ \
+	BONUS_NAME(LOTS_CONSUME_ON_EQUIP) /* LotS artifact: used up when equipped; val 1 = mana up to twice the maximum, 2 = reveals all Dragon Utopias */ \
 	BONUS_NAME(LOTS_EXTRA_POTION) /* LotS, hero: val extra spell casts per combat turn, potions only (Alchemy) */ \
 	BONUS_NAME(LOTS_ADAPTATION) /* LotS: every attack of a given unit on it gives val% resistance to that unit's next attacks, up to addInfo% (Cyber Dead / Zombie) */ \
 	BONUS_NAME(LOTS_ADAPTED) /* LotS, internal: one marker per attack taken, val = attacker id + 1 */ \

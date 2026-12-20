@@ -32,6 +32,7 @@
 #include "../../lib/mapping/CCastleEvent.h"
 #include "../../lib/networkPacks/PacksForClient.h"
 #include "../../lib/networkPacks/StackLocation.h"
+#include "../../lib/bonuses/BonusParameters.h"
 #include "../../lib/pathfinder/TurnInfo.h"
 #include "../../lib/texts/CGeneralTextHandler.h"
 
@@ -148,6 +149,36 @@ void NewTurnProcessor::onPlayerTurnStarted(PlayerColor which)
 	handleTimeEvents(which);
 	for (const auto * t : playerState->getTowns())
 		handleTownEvents(t);
+
+	// LotS: daily artifact effects - LOTS_DAILY_UPGRADE (Dragon Fury, Twilight Earrings, Harvest Dagger) and
+	// LOTS_DAILY_CREATURES (Plow of Plenty)
+	for (const auto * hero : playerState->getHeroes())
+	{
+		for (const auto & bonus : *hero->getBonusesOfType(BonusType::LOTS_DAILY_UPGRADE))
+		{
+			const CreatureID from = bonus->subtype.as<CreatureID>();
+			CreatureID to;
+			if (bonus->parameters)
+			{
+				try { to = bonus->parameters->toCreature(); } catch (...) {}
+			}
+			if (!from.hasValue() || !to.hasValue())
+				continue;
+			for (const auto & slot : hero->Slots())
+				if (slot.second->getCreatureID() == from)
+					gameHandler->changeStackType(StackLocation(hero->id, slot.first), to.toCreature());
+		}
+		for (const auto & bonus : *hero->getBonusesOfType(BonusType::LOTS_DAILY_CREATURES))
+		{
+			const CreatureID creature = bonus->subtype.as<CreatureID>();
+			const int count = bonus->val * static_cast<int>(hero->level);
+			if (!creature.hasValue() || count <= 0)
+				continue;
+			const SlotID slot = hero->getSlotFor(creature);
+			if (slot.validSlot())
+				gameHandler->addToSlot(StackLocation(hero->id, slot), creature.toCreature(), count);
+		}
+	}
 
 	for (const auto * t : playerState->getTowns())
 	{
