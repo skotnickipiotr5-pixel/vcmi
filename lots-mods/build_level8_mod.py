@@ -541,7 +541,7 @@ ALT8_TOWNS = {
         "iconAlt": {"files": ("highlands/town-hall/VAL01.png", "highlands/town-hall/VAL02.png")},
         "grail": "highlands-grail.png", "portrait": None,
         # the 8th-level dwelling goes to the third row (4 slots): its painted frames are taken from the fourth row
-        "hallBg": ("highlands-hallbg.png", 4, [3, 2]),  # row 2 also has 4 slots (Circle of Runes)
+        "hallBg": ("highlands-hallbg.png", 4, [2]),  # row 2 has 4 slots (Circle of Runes); no 8th level any more
     },
     # Cetatea (the user's plan): levels 1-7 as now, plus an exclusive level-7 alternative with the LotS level 7
     # (Arbiters / Proxies, LotS creatures 540/541, defined by this sub-mod), level 8 the LotS Infernal Witch
@@ -592,7 +592,7 @@ ALT8_TOWNS = {
         "iconAlt": {"defFile": "cetatea/town-hall.def", "frames": (36, 43)},
         "grail": None, "portrait": None,
         # H3 Fortress hall: the last row and the 3rd row (8th-level dwelling) get the 4-slot frames of the 4th row
-        "hallBg": ("cetatea-hallbg-src.png", 4, [5, 3]),
+        "hallBg": ("cetatea-hallbg-src.png", 4, [5]),  # no 8th level any more: row 3 keeps 3 frames
     },
 }
 
@@ -1778,6 +1778,7 @@ TOWN_LINEUPS = {
                                 L_UP(6, 3): "pavilionHall56.png"}},
         # the free fourth place of the hall's third row
         "hallSlots": {"modify@3": [["special3"], ["workshop"], ["horde1"], ["lotsDwellingLvl6H", "lotsDwellingUpLvl6H"]]},
+        "hallRowFrames": {"2": 0},  # that row drawn with the 4 frames of the first
         "townImages": {"pavilionHorus/horusShrineSmall.png": "horusShrineSmall", "pavilionHorus/horusShrineSmallUp.png": "horusShrineSmallUp"},
         "files": {"pavilionHorus/horusShrineSmall-area.png": "sprites/lotsLevel8/town/horusShrineSmall-area.png",
                   "pavilionHorus/horusShrineSmall-border.png": "sprites/lotsLevel8/town/horusShrineSmall-border.png"},
@@ -2616,6 +2617,8 @@ TOWN_LINEUPS = {
                                    "tej umiejętności."}]}},
         },
         "hallSlots": {"modify@3": [["hordeLvl1", "hordeUpLvl1"], ["hordeLvl6", "hordeUpLvl6"], ["special2"]]},
+        # the mod's hall has 2 frames in the third row: a copy with 3 there (made from its own frames)
+        "files": {"ruinsHall/hall.png": "data/ruins/town/hall.png"},
         "hallIcons": {"anim": "ruins/townhall", "def": "HALLRUIN.def", "frames": {21: 21}},
         "townDefs": {"RUI21.def": "ruinsCave.def"},
         "structures": {"special2": {"animation": "lotsLevel8/town/ruinsCave.def", "x": 462, "y": 262, "z": 1}},

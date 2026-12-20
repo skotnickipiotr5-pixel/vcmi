@@ -126,22 +126,37 @@ CSpellResearchDialog::CSpellResearchDialog(const std::string & textToShow, const
 
 namespace
 {
-/// LotS: hall icon frame of a building. Towns whose icon animation has no frame for their 8th-level dwelling
-/// (most mod towns) show the grail picture instead, with the creature's portrait added by lotsBuildingPortrait
+/// LotS: hall icon frame of a building. A dwelling whose icon animation has no frame of its own (extra upgrades
+/// and alternative dwellings added by mods) shows the picture of the same level's lower dwelling; an 8th-level
+/// dwelling with no frame (most mod towns) shows the grail picture, with the creature's portrait added by
+/// lotsBuildingPortrait
 int lotsBuildingIconFrame(const CGTownInstance * town, BuildingID bid)
 {
-	if(!bid.isDwelling() || BuildingID::getLevelIndexFromDwelling(bid) < 7)
+	if(!bid.isDwelling())
 		return bid.getNum();
 	auto anim = ENGINE->renderHandler().loadAnimation(town->getTown()->clientInfo.buildingsIcons, EImageBlitMode::OPAQUE);
-	if(anim && anim->size(0) > static_cast<size_t>(bid.getNum()))
+	auto has = [&anim](int frame)
+	{
+		return anim && frame >= 0 && anim->lotsHasFrame(frame);
+	};
+	if(has(bid.getNum()))
 		return bid.getNum();
-	return BuildingID::GRAIL;
+	int level = BuildingID::getLevelIndexFromDwelling(bid);
+	if(level >= 7)
+		return BuildingID::GRAIL;
+	for(int up = BuildingID::getUpgradeNoFromDwelling(bid) - 1; up >= 0; --up)
+	{
+		BuildingID lower = BuildingID::getDwellingFromLevel(level, up);
+		if(lower != BuildingID::NONE && has(lower.getNum()))
+			return lower.getNum();
+	}
+	return bid.getNum();
 }
 
 /// LotS: portrait of the creature of an 8th-level dwelling drawn over the grail icon (see lotsBuildingIconFrame)
 std::shared_ptr<CAnimImage> lotsBuildingPortrait(const CGTownInstance * town, BuildingID bid, int x, int y)
 {
-	if(lotsBuildingIconFrame(town, bid) == bid.getNum())
+	if(lotsBuildingIconFrame(town, bid) != BuildingID::GRAIL)
 		return nullptr;
 	int level = BuildingID::getLevelIndexFromDwelling(bid);
 	const auto & creatures = town->getTown()->creatures;

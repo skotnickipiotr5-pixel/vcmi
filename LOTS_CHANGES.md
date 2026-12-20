@@ -347,3 +347,11 @@ Used by the LotS Seashell Pile of the Abyss.
 - (20.12) Ostoja: the Sword Saint Pavilion is a separate building (own hall slot, requires the fort), drawn with the Lake Pavilion picture.
 - (20.12) Asylum Dimensional Ship costs 8000 gold + 5 crystal, as the Tartarus Teleport Zone.
 - (20.12) Farriery tier 5: Daleks / Ground Daleks (extra-creature-pack, faction farriery, level 5, own stats) instead of the Jumpers; LOTS_RANDOM_MODULE x1 / x2 instead of the life drain; Jumpers special (off the maps). Polish names Dalek / Naziemny Dalek.
+
+## 2026-12-20 – hall frames and dwelling icons
+- Hall audit of all 34 towns (frames vs hallSlots): fixed Highlands and Cetatea (row 3 had 4 frames left over
+  from the dropped 8th level), Pavilion (row 3 now 4 slots: lotsHallRowFrames 2←0), Ruins (row 3 had 2 frames
+  for 3 slots: new background `data/ruins/town/hall.png` in the level8 ruins sub).
+- Engine: lotsBuildingIconFrame – a dwelling with no frame in the town's hall-icon animation (extra upgrades,
+  alternative dwellings from mods) shows the picture of the same level's lower dwelling (hall, build window,
+  Fort); 8th level keeps the grail + portrait fallback. CAnimation::lotsHasFrame.
