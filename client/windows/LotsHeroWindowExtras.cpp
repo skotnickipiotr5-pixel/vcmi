@@ -43,7 +43,7 @@ namespace
 	std::vector<SpellID> poolCounters()
 	{
 		std::vector<SpellID> result(3, SpellID::NONE);
-		for(const auto & spell : LIBRARY->spellh->objects)
+		for(const auto & spell : LIBRARY->spellh->getObjects())
 		{
 			if(!spell)
 				continue;
@@ -194,7 +194,7 @@ LotsClassTableWindow::LotsClassTableWindow(const CGHeroInstance * h, bool popup)
 	// skill -> points per pool at Basic level, grouped by the dominant pool (ties go to Warrior)
 	if(counters[0] != SpellID::NONE)
 	{
-		for(const auto & skill : LIBRARY->skillh->objects)
+		for(const auto & skill : LIBRARY->skillh->getObjects())
 		{
 			if(!skill)
 				continue;

@@ -30,6 +30,8 @@ public:
 	static void registerMethods(MethodRegistrar & R);
 
 	static std::string getNameTextID(const Creature & creature, int amount);
+	/// LotS: the creature comes from a town of evil alignment
+	static bool lotsIsEvil(const Creature & creature);
 };
 
 }

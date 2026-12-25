@@ -15,6 +15,8 @@
 #include "../Registry.h"
 #include "../../../lib/bonuses/IBonusBearer.h"
 #include "../../../lib/constants/EntityIdentifiers.h"
+#include "../../../lib/entities/faction/CFaction.h"
+#include "../../../lib/constants/Enumerations.h"
 
 namespace scripting::api
 {
@@ -48,6 +50,14 @@ void CreatureProxy::registerMethods(MethodRegistrar & R)
 		"Returns the recruitment cost in the specified resource.");
 	R.method<&Creature::isDoubleWide>("isDoubleWide", {},
 		"True if the creature occupies two hexes on the battlefield.");
+	R.function<&CreatureProxy::lotsIsEvil>("lotsIsEvil", {}, {},
+		"LotS: true if the creature belongs to a faction of evil alignment.");
+}
+
+bool CreatureProxy::lotsIsEvil(const Creature & creature)
+{
+	const FactionID faction = creature.getFactionID();
+	return faction.hasValue() && faction.toFaction()->getAlignment() == EAlignment::EVIL;
 }
 
 std::string CreatureProxy::getNameTextID(const Creature & creature, int amount)

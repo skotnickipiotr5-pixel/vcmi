@@ -179,7 +179,7 @@ bool CGHeroInstance::canLearnSkill(const SecondarySkill & which) const
 {
 	// LotS: "special" skills (e.g. the Courtyard Alchemy) stay out of witch huts, universities and random rewards,
 	// but heroes whose class has a chance for them still learn them on level-up
-	return (cb->isAllowed(which) || which.toSkill()->special) && canLearnSkillIgnoringBans(which);
+	return (cb->isAllowed(which) || which.toSkill()->isSpecial()) && canLearnSkillIgnoringBans(which);
 }
 
 bool CGHeroInstance::canLearnSkillOnLevelUp(const SecondarySkill & which) const
@@ -1616,7 +1616,7 @@ int CGHeroInstance::movementPointsAfterEmbark(int MPsBefore, int basicCost, EPat
 
 EDiggingStatus CGHeroInstance::diggingStatus() const
 {
-	const int lotsDigCost = hasBonusOfType(BonusType::LOTS_DIG_HAMMER) ? movementPointsLimit(true) / 2 : movementPointsLimit(true);
+	const int lotsDigCost = hasBonusOfType(BonusType::LOTS_DIG_HAMMER) ? movementPointsLimit() / 2 : movementPointsLimit();
 	if(static_cast<int>(movement) < lotsDigCost)
 		return EDiggingStatus::LACK_OF_MOVEMENT;
 	if(!ArtifactID(ArtifactID::GRAIL).toArtifact()->canBePutAt(this))
@@ -2083,8 +2083,8 @@ void CGHeroInstance::fillUpgradeInfo(UpgradeInfo & info, const CStackInstance & 
 		const FactionID other = stack.getType()->getFactionID();
 		if(own.hasValue() && other.hasValue() && own != other && other != FactionID::NEUTRAL)
 		{
-			const auto * ownTown = own.toFaction()->town.get();
-			const auto * otherTown = other.toFaction()->town.get();
+			const auto * ownTown = own.toFaction()->getTown();
+			const auto * otherTown = other.toFaction()->getTown();
 			const int tier = stack.getType()->getLevel() - 1;
 			if(ownTown && otherTown && tier >= 0 && tier < static_cast<int>(ownTown->creatures.size()) && tier < static_cast<int>(otherTown->creatures.size()))
 			{

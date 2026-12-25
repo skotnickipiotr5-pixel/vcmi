@@ -16,7 +16,6 @@ namespace vstd
 class RNG;
 }
 
-VCMI_LIB_NAMESPACE_BEGIN
 
 class CGHeroInstance;
 
@@ -31,4 +30,3 @@ namespace LotsSkillRules
 	DLL_LINKAGE int estatesPileBonus(const CGHeroInstance * hero, GameResID resource);
 }
 
-VCMI_LIB_NAMESPACE_END

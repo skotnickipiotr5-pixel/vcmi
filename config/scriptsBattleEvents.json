@@ -109,7 +109,9 @@
 			"damage/hatesTrait",
 			"damage/revenge",
 			"damage/enemyAttackReduction",
-			"damage/damageReceivedCap"
+			"damage/damageReceivedCap",
+			// Legacy of the Silence
+			"damage/lots"
 		],
 		"schema" : {
 			"properties" : {},

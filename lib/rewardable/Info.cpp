@@ -476,7 +476,7 @@ void Rewardable::Info::configureObject(Rewardable::Configuration & object, IGame
 	{
 		// LotS (Torture Room): one option per secondary skill, offered only if the hero has that skill
 		const JsonNode & forget = parameters["lotsForgetSkill"];
-		for(const auto & skill : LIBRARY->skillh->objects)
+		for(const auto & skill : LIBRARY->skillh->getObjects())
 		{
 			if(!skill)
 				continue;

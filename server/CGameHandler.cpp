@@ -4730,7 +4730,7 @@ void CGameHandler::lotsWarBannerChoose(const CGHeroInstance * hero, SlotID creat
 {
 	const auto findArt = [](BonusType type, int val) -> const CArtifact *
 	{
-		for(const auto & art : LIBRARY->arth->objects)
+		for(const auto & art : LIBRARY->arth->getObjects())
 		{
 			if(!art)
 				continue;

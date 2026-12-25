@@ -14,7 +14,6 @@
 
 #include <vstd/RNG.h>
 
-VCMI_LIB_NAMESPACE_BEGIN
 
 namespace
 {
@@ -77,4 +76,3 @@ int LotsSkillRules::estatesPileBonus(const CGHeroInstance * hero, GameResID reso
 	return bonus;
 }
 
-VCMI_LIB_NAMESPACE_END

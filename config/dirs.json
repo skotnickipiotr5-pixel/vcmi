@@ -1,0 +1,5 @@
+// Legacy of the Silence build: its own data folder (mods, saves, settings), separate from the official VCMI
+// release, which keeps %LOCALAPPDATA%\vcmi. Updates of the official version never touch this folder.
+{
+	"userDataPath" : "%USERPROFILE%\\Documents\\My Games\\vcmi-lots"
+}

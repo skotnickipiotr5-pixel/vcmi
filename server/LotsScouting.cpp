@@ -52,7 +52,7 @@ namespace
 
 	bool isScoutingSpecialist(const CGHeroInstance * h)
 	{
-		const auto & skill = LIBRARY->skillh->objects.at(SecondarySkill(SecondarySkill::SCOUTING).getNum());
+		const auto & skill = LIBRARY->skillh->getById(SecondarySkill(SecondarySkill::SCOUTING));
 		for(const auto & b : h->getHeroType()->specialty)
 			for(const auto & t : skill->specialtyTargetBonuses)
 				if(b->type == t->type && b->subtype == t->subtype && b->valType == t->valType)
@@ -63,7 +63,7 @@ namespace
 	const CCreature * randomCreature(vstd::RNG & rand)
 	{
 		std::vector<const CCreature *> pool;
-		for(const auto & c : LIBRARY->creh->objects)
+		for(const auto & c : LIBRARY->creh->getObjects())
 		{
 			if(!c || c->special || c->getLevel() < 1 || c->getLevel() > 7 || c->getGrowth() <= 0)
 				continue;
@@ -232,7 +232,7 @@ void CGameHandler::lotsScoutingStep(const CGHeroInstance * h)
 			if(!h->hasSpellbook())
 				return;
 			std::vector<SpellID> pool;
-			for(const auto & spell : LIBRARY->spellh->objects)
+			for(const auto & spell : LIBRARY->spellh->getObjects())
 			{
 				if(!spell || spell->isSpecial() || spell->isCreatureAbility() || spell->getLevel() < 1 || spell->getLevel() > 4)
 					continue;
