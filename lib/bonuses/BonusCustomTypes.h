@@ -14,7 +14,7 @@
 #include "../constants/VariantIdentifier.h"
 #include "BonusEnum.h"
 
-class BonusCustomSource : public StaticIdentifier<BonusCustomSource>
+class DLL_LINKAGE BonusCustomSource : public StaticIdentifier<BonusCustomSource>
 {
 public:
 	using StaticIdentifier<BonusCustomSource>::StaticIdentifier;

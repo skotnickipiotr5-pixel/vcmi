@@ -3146,27 +3146,6 @@ bool CGameHandler::moveArtifact(const PlayerColor & player, const ArtifactLocati
 				if(obj && obj->ID == Obj::DRAGON_UTOPIA)
 					changeFogOfWar(obj->visitablePos(), 3, hero->getOwner(), ETileVisibility::REVEALED);
 		}
-		else if(effect == 3)
-		{
-			// Taa Vaa's Crystal: every stack in the armies of the player's heroes reaches the top rank
-			for(const auto * h : gameState().getPlayerState(hero->getOwner())->getHeroes())
-			{
-				for(int i = 0; i < 50; ++i)
-				{
-					GiveStackExperience gse;
-					gse.id = h->id;
-					for(const auto & stack : h->Slots())
-					{
-						const int lvl = std::clamp(stack.second->getLevel(), 1, 7);
-						if(stack.second->getTotalExperience() < static_cast<TExpType>(LIBRARY->creh->expRanks[lvl].back()) * stack.second->getCount())
-							gse.val[stack.first] = LIBRARY->creh->expRanks[lvl].back();
-					}
-					if(gse.val.empty())
-						break;
-					sendAndApply(gse);
-				}
-			}
-		}
 		else if(effect == 4)
 		{
 			// Fountain of Youth: the hero gets 5 levels younger, keeps skills and stats, and can gain the level-ups again
@@ -4287,7 +4266,7 @@ bool CGameHandler::dig(const CGHeroInstance *h)
 	//take MPs
 	SetMovePoints smp;
 	smp.hid = h->id;
-	smp.val = lotsHammer ? std::max<int>(0, static_cast<int>(h->movementPointsRemaining()) - h->movementPointsLimit(true) / 2) : 0;
+	smp.val = lotsHammer ? std::max<int>(0, static_cast<int>(h->movementPointsRemaining()) - h->movementPointsLimit() / 2) : 0;
 	sendAndApply(smp);
 
 	InfoWindow iw;
@@ -4737,7 +4716,7 @@ void CGameHandler::lotsWarBannerChoose(const CGHeroInstance * hero, SlotID creat
 				continue;
 			const auto b = art->getExportedBonusList().getFirst(Selector::type()(type));
 			if(b && b->val == val)
-				return art.get();
+				return art;
 		}
 		return nullptr;
 	};

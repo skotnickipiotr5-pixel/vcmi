@@ -16,7 +16,6 @@
 #include "../lib/entities/hero/CHero.h"
 #include "activities/LotsDialogActivity.h"
 #include "activities/ActivityProcessor.h"
-#include "queries/QueriesProcessor.h"
 #include "../lib/GameLibrary.h"
 #include "../lib/bonuses/Bonus.h"
 #include "../lib/callback/GameRandomizer.h"
@@ -53,11 +52,10 @@ namespace
 
 	bool isScoutingSpecialist(const CGHeroInstance * h)
 	{
-		const auto & skill = LIBRARY->skillh->getById(SecondarySkill(SecondarySkill::SCOUTING));
+		// the Scouting specialty raises the sight radius
 		for(const auto & b : h->getHeroType()->specialty)
-			for(const auto & t : skill->specialtyTargetBonuses)
-				if(b->type == t->type && b->subtype == t->subtype && b->valType == t->valType)
-					return true;
+			if(b->type == BonusType::SIGHT_RADIUS)
+				return true;
 		return false;
 	}
 
@@ -68,7 +66,7 @@ namespace
 		{
 			if(!c || c->special || c->getLevel() < 1 || c->getLevel() > 7 || c->getGrowth() <= 0)
 				continue;
-			pool.push_back(c.get());
+			pool.push_back(c);
 		}
 		if(pool.empty())
 			return nullptr;
@@ -275,7 +273,7 @@ void CGameHandler::lotsScoutingStep(const CGHeroInstance * h)
 void CGameHandler::lotsScoutingFight(const CGHeroInstance * h, vstd::RNG & rand)
 {
 	// LotS: only human players get these encounters
-	const PlayerState * playerState = gameInfo().getPlayerState(h->getOwner(), false);
+	const PlayerState * playerState = gameInfo().getPlayerState(h->getOwner());
 	if(!playerState || !playerState->isHuman())
 		return;
 
@@ -294,7 +292,7 @@ void CGameHandler::lotsScoutingFight(const CGHeroInstance * h, vstd::RNG & rand)
 	BlockingDialog dialog(true, false);
 	dialog.player = h->getOwner();
 	dialog.text.appendTextID("vcmi.lotsSkills.scouting.fight");
-	dialog.text.replaceRawString(h->getNameTranslated());
+	dialog.text.replaceTextID(h->getNameTextID());
 	dialog.text.replaceNumber(count);
 	dialog.text.replaceNamePlural(creature->getId());
 	dialog.components.emplace_back(ComponentType::SEC_SKILL, SecondarySkill(SecondarySkill::SCOUTING), h->getSecSkillLevel(SecondarySkill::SCOUTING));

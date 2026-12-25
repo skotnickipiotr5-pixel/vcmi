@@ -11,6 +11,7 @@
 #include "BattleActionProcessor.h"
 
 #include "../../lib/battle/CUnitState.h"
+#include "../../lib/battle/UnitTurnStatus.h"
 #include "../../lib/mapObjects/CGHeroInstance.h"
 #include "../../lib/spells/CSpellHandler.h"
 #include "BattleProcessor.h"
@@ -1557,7 +1558,7 @@ void BattleActionProcessor::lotsAwaken(const CBattleInfoCallback & battle, const
 		if(!unit || !unit->alive() || !unit->hasBonusOfType(BonusType::LOTS_AWAKENED) || unit->willMove())
 			continue;
 		auto state = unit->acquireState();
-		state->setTurnStatus(UnitTurnStatus::READY);
+		state->setTurnStatus(battle::UnitTurnStatus::READY);
 		state->hadMorale = false;
 		BattleUnitsChanged pack;
 		pack.battleID = battle.getBattle()->getBattleID();
@@ -2350,7 +2351,7 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 		std::vector<SpellID> positive;
 		for(const auto & b : *target->getBonuses(Selector::sourceTypeSel(BonusSource::SPELL_EFFECT)))
 		{
-			const SpellID sid = b->sid.as<SpellID>();
+			const SpellID sid = b->sid.as<SpellWithMasteryID>().getSpellID();
 			if(sid.hasValue() && sid.toSpell()->isPositive() && !vstd::contains(positive, sid))
 				positive.push_back(sid);
 		}
@@ -2369,7 +2370,7 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 		std::map<SpellID, std::vector<Bonus>> stolen;
 		for(const auto & b : *target->getBonuses(Selector::sourceTypeSel(BonusSource::SPELL_EFFECT)))
 		{
-			const SpellID sid = b->sid.as<SpellID>();
+			const SpellID sid = b->sid.as<SpellWithMasteryID>().getSpellID();
 			if(sid.hasValue() && sid.toSpell()->isPositive())
 				stolen[sid].push_back(*b);
 		}
