@@ -211,3 +211,17 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 18. Conflux T8 Oracle: weaker summons - one Oracle summons 12 air / 10 water / 8 fire / 6 earth elementals.
 19. Dungeon Medusa Warrior: remove the bow from the animation.
 20. Necropolis infected zombie: weakness aura (suggested before, missing).
+
+## 25.12.2026 (2) - user's list, continued (all on lots-1.8)
+21. Zone of Silence (repeat, precise): every ability of units in range is switched off, except the traits that
+    define the unit: mechanical, undead, non-living, plant, dragon (and similar type tags).
+22. Castle: Archers' alternative upgrade (Scattered Shot) - remove its ranged retaliation.
+23. Castle T3: Assault and Battle Griffins get the extra retaliation like the plain Griffin.
+24. Castle: Dragon Slayers 14 Attack / 10 Defense.
+25. Castle: Holy Champions 120 HP, damage 15-22, Attack 14, Defense 18.
+26. Castle: Justiciars (alt. Cavalier upgrade) speed 8.
+27. Rampart T3 Noble Elves: speed 8, damage 4-6, Attack 10, Defense 4.
+28. Rampart T5 Ant Shaman: add the plant tag (check).
+29. Rampart T8 Forest Queens: damage 35-55.
+30. Ruins: the Cave building cannot be clicked on the town screen.
+31. Later: a Word document explaining exactly what every unique ability does (e.g. Death Valley T7 Unholy Aura).
