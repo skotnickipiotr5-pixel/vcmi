@@ -1557,14 +1557,12 @@ void BattleActionProcessor::lotsAwaken(const CBattleInfoCallback & battle, const
 		if(!unit || !unit->alive() || !unit->hasBonusOfType(BonusType::LOTS_AWAKENED) || unit->willMove())
 			continue;
 		auto state = unit->acquireState();
-		state->movedThisRound = false;
-		state->defending = false;
-		state->waiting = false;
+		state->setTurnStatus(UnitTurnStatus::READY);
 		state->hadMorale = false;
 		BattleUnitsChanged pack;
 		pack.battleID = battle.getBattle()->getBattleID();
-		UnitChanges info(state->unitId(), UnitChanges::EOperation::RESET_STATE);
-		state->save(info.data);
+		UnitChanges info(state->unitId(), UnitChanges::EOperation::UPDATE);
+		info.data = state->save();
 		pack.changedStacks.push_back(info);
 		gameHandler->sendAndApply(pack);
 	}
@@ -1704,8 +1702,8 @@ void BattleActionProcessor::lotsStarAbsorb(const CBattleInfoCallback & battle, B
 			state->casts.use(-1);
 			BattleUnitsChanged changes;
 			changes.battleID = battle.getBattle()->getBattleID();
-			changes.changedStacks.emplace_back(state->unitId(), UnitChanges::EOperation::RESET_STATE);
-			state->save(changes.changedStacks.back().data);
+			changes.changedStacks.emplace_back(state->unitId(), UnitChanges::EOperation::UPDATE);
+			changes.changedStacks.back().data = state->save();
 			gameHandler->sendAndApply(changes);
 		}
 
@@ -2091,9 +2089,9 @@ void BattleActionProcessor::lotsBurrowEmerge(const CBattleInfoCallback & battle,
 		sc.spellID = emerge->subtype.as<SpellID>();
 		sc.tile = stack->getPosition();
 		sc.casterStack = stack->unitId();
-		sc.affectedCres.insert(stack->unitId());
+		sc.affectedCres.push_back(stack->unitId());
 		for(const auto & v : victims)
-			sc.affectedCres.insert(v.first->unitId());
+			sc.affectedCres.push_back(v.first->unitId());
 		gameHandler->sendAndApply(sc);
 	}
 
@@ -2675,7 +2673,7 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 	if(!target->alive() && targetCountBefore > 0 && stack->hasBonusOfType(BonusType::LOTS_RAISE_KILLED) && !target->isClone()
 		&& !target->hasBonusOfType(BonusType::SIEGE_WEAPON))
 	{
-		BattleHex hex = battle.getAvailableHex(target->creatureId(), stack->unitSide(), target->getPosition().toInt());
+		BattleHex hex = battle.getAvailableHex(target->creatureId().toCreature(), stack->unitSide(), target->getPosition().toInt());
 		if(hex.isValid())
 		{
 			battle::UnitInfo info;
@@ -2855,7 +2853,7 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 				}
 			}
 			if(!hex.isValid())
-				hex = battle.getAvailableHex(summonType, target->unitSide(), target->getPosition().toInt());
+				hex = battle.getAvailableHex(summonType.toCreature(), target->unitSide(), target->getPosition().toInt());
 			if(hex.isValid() && battle.battleGetUnitByPos(hex, true))
 				hex = BattleHex();
 			if(hex.isValid())
@@ -2893,7 +2891,7 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		if(!spawnType.hasValue())
 			amount = 0;
 		BattleHex near = target->alive() ? target->getPosition() : target->getPosition();
-		BattleHex hex = amount > 0 ? battle.getAvailableHex(spawnType, target->unitSide(), near.toInt()) : BattleHex();
+		BattleHex hex = amount > 0 ? battle.getAvailableHex(spawnType.toCreature(), target->unitSide(), near.toInt()) : BattleHex();
 		if(amount > 0 && hex.isValid())
 		{
 			battle::UnitInfo info;
@@ -2999,7 +2997,7 @@ void BattleActionProcessor::lotsRunesAndMarks(const CBattleInfoCallback & battle
 			return;
 		int64_t health = static_cast<int64_t>(targetCountBefore) * target->getMaxHealth();
 		int32_t count = static_cast<int32_t>(std::max<int64_t>(1, health / std::max<int32_t>(1, riseAs.toCreature()->getMaxHealth())));
-		BattleHex hex = battle.getAvailableHex(riseAs, stack->unitSide(), target->getPosition().toInt());
+		BattleHex hex = battle.getAvailableHex(riseAs.toCreature(), stack->unitSide(), target->getPosition().toInt());
 		if(!hex.isValid())
 			return;
 		battle::UnitInfo info;
@@ -3060,7 +3058,7 @@ void BattleActionProcessor::lotsTeleportToShooter(const CBattleInfoCallback & ba
 	{
 		if(!hex.isAvailable())
 			continue;
-		BattleHex found = battle.getAvailableHex(target->creatureId(), target->unitSide(), hex.toInt());
+		BattleHex found = battle.getAvailableHex(target->creatureId().toCreature(), target->unitSide(), hex.toInt());
 		if(found.isValid() && BattleHex::getDistance(found, shooter->getPosition()) <= 2)
 		{
 			destination = found;
@@ -3160,7 +3158,7 @@ void BattleActionProcessor::lotsHitClone(const CBattleInfoCallback & battle, con
 		BattleHex wanted(gameHandler->getRandomGenerator().nextInt(0, GameConstants::BFIELD_SIZE - 1));
 		if(!wanted.isAvailable())
 			continue;
-		BattleHex found = battle.getAvailableHex(stack->creatureId(), stack->unitSide(), wanted.toInt());
+		BattleHex found = battle.getAvailableHex(stack->creatureId().toCreature(), stack->unitSide(), wanted.toInt());
 		if(found.isValid() && found != oldPosition)
 			newPosition = found;
 	}
@@ -3207,8 +3205,8 @@ void BattleActionProcessor::lotsHitClone(const CBattleInfoCallback & battle, con
 		flags.battleID = battleID;
 		auto cloneState = cloneUnit->acquireState();
 		cloneState->cloned = true;
-		flags.changedStacks.emplace_back(cloneState->unitId(), UnitChanges::EOperation::RESET_STATE);
-		cloneState->save(flags.changedStacks.back().data);
+		flags.changedStacks.emplace_back(cloneState->unitId(), UnitChanges::EOperation::UPDATE);
+		flags.changedStacks.back().data = cloneState->save();
 		gameHandler->sendAndApply(flags);
 
 		// LotS: the clone of the Evil Sorceress stays 5 rounds (a clone without the marker vanishes after one)
@@ -3277,8 +3275,8 @@ void BattleActionProcessor::lotsMoveClone(const CBattleInfoCallback & battle, co
 		flags.battleID = battleID;
 		auto cloneState = cloneUnit->acquireState();
 		cloneState->cloned = true;
-		flags.changedStacks.emplace_back(cloneState->unitId(), UnitChanges::EOperation::RESET_STATE);
-		cloneState->save(flags.changedStacks.back().data);
+		flags.changedStacks.emplace_back(cloneState->unitId(), UnitChanges::EOperation::UPDATE);
+		flags.changedStacks.back().data = cloneState->save();
 		gameHandler->sendAndApply(flags);
 
 		// LotS: the clone of the Apparitions stays until it takes damage (clones die from any damage)
@@ -4006,8 +4004,8 @@ bool BattleActionProcessor::lotsBeforeUnitSpell(const CBattleInfoCallback & batt
 		state->shots.use();
 		BattleUnitsChanged changes;
 		changes.battleID = battle.getBattle()->getBattleID();
-		changes.changedStacks.emplace_back(state->unitId(), UnitChanges::EOperation::RESET_STATE);
-		state->save(changes.changedStacks.back().data);
+		changes.changedStacks.emplace_back(state->unitId(), UnitChanges::EOperation::UPDATE);
+		changes.changedStacks.back().data = state->save();
 		gameHandler->sendAndApply(changes);
 	}
 

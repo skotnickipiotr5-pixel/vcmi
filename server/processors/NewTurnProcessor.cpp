@@ -215,7 +215,7 @@ void NewTurnProcessor::handleTurnStartEvents(PlayerColor which)
 		}
 
 		// LOTS_WEEKLY_CREATURE (Dragon Relic): one creature drawn from the candidates on the first day of the week
-		if (gameHandler->gameInfo().getDate(Date::DAY_OF_WEEK) == 1 && gameHandler->gameInfo().getDate(Date::DAY) > 1)
+		if (gameHandler->gameInfo().getCalendar().getDayOfWeek() == 1 && gameHandler->gameInfo().getCalendar().getCurrentDay() > 1)
 		{
 			std::vector<std::pair<CreatureID, int>> candidates;
 			for (const auto & bonus : *hero->getBonusesOfType(BonusType::LOTS_WEEKLY_CREATURE))

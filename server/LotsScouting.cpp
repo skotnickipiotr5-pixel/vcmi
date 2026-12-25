@@ -14,7 +14,8 @@
 #include "../lib/CPlayerState.h"
 #include "../lib/CSkillHandler.h"
 #include "../lib/entities/hero/CHero.h"
-#include "queries/CQuery.h"
+#include "activities/LotsDialogActivity.h"
+#include "activities/ActivityProcessor.h"
 #include "queries/QueriesProcessor.h"
 #include "../lib/GameLibrary.h"
 #include "../lib/bonuses/Bonus.h"
@@ -151,7 +152,7 @@ void CGameHandler::lotsScoutingStep(const CGHeroInstance * h)
 		case CREATURES:
 		case CREATURES_2:
 		{
-			const int day = gameInfo().getDate(Date::DAY);
+			const int day = gameInfo().getCalendar().getCurrentDay();
 			const CCreature * creature = nullptr;
 			// one third: more creatures of a stack the hero already has
 			if(rand.nextInt(0, 2) == 0 && h->stacksCount() > 0)
@@ -301,7 +302,7 @@ void CGameHandler::lotsScoutingFight(const CGHeroInstance * h, vstd::RNG & rand)
 
 	const ObjectInstanceID heroID = h->id;
 	const CreatureID creatureID = creature->getId();
-	auto query = std::make_shared<CGenericQuery>(this, h->getOwner(), [this, heroID, creatureID, count](std::optional<int32_t> answer)
+	auto query = std::make_shared<LotsDialogActivity>(this, dialog, [this, heroID, creatureID, count](std::optional<int32_t> answer)
 	{
 		if(!answer || *answer == 0)
 			return; // the hero sneaks past
@@ -338,8 +339,8 @@ void CGameHandler::lotsScoutingFight(const CGHeroInstance * h, vstd::RNG & rand)
 		lotsScoutingMonsters.insert(monster->id);
 		startBattle(hero, monster);
 	});
-	dialog.queryID = query->queryID;
-	queries->addQuery(query);
+	activities->addActivity(query);
+	dialog.questionID = query->askQuestion();
 	sendAndApply(dialog);
 }
 

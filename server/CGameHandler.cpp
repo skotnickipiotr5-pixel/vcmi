@@ -47,7 +47,8 @@
 #include "../lib/entities/artifact/ArtifactUtils.h"
 #include "../lib/entities/artifact/CArtifact.h"
 #include "../lib/entities/artifact/CArtHandler.h"
-#include "queries/CQuery.h"
+#include "activities/LotsDialogActivity.h"
+#include "activities/ActivityProcessor.h"
 #include "../lib/entities/artifact/CArtifactFittingSet.h"
 #include "../lib/entities/building/CBuilding.h"
 #include "../lib/entities/faction/CTownHandler.h"
@@ -4755,7 +4756,7 @@ void CGameHandler::lotsWarBannerChoose(const CGHeroInstance * hero, SlotID creat
 		dialog.components.emplace_back(ComponentType::ARTIFACT, findArt(BonusType::LOTS_WAR_BANNER_OPTION, n)->getId());
 
 	const ObjectInstanceID heroID = hero->id;
-	auto query = std::make_shared<CGenericQuery>(this, hero->getOwner(), [this, heroID, creatureSlot, first, options, findArt](std::optional<int32_t> answer)
+	auto query = std::make_shared<LotsDialogActivity>(this, dialog, [this, heroID, creatureSlot, first, options, findArt](std::optional<int32_t> answer)
 	{
 		if(!answer || *answer < 1 || *answer > static_cast<int32_t>(options.size()))
 			return; // cancelled: the banner keeps its bonuses
@@ -4784,8 +4785,8 @@ void CGameHandler::lotsWarBannerChoose(const CGHeroInstance * hero, SlotID creat
 		moveArtifact(h2->getOwner(), ArtifactLocation(heroID, ArtifactPosition(ArtifactPosition::BACKPACK_START + h2->artifactsInBackpack.size() - 1)), onStack);
 		lotsWarBannerQuiet = false;
 	});
-	dialog.queryID = query->queryID;
-	queries->addQuery(query);
+	activities->addActivity(query);
+	dialog.questionID = query->askQuestion();
 	sendAndApply(dialog);
 }
 

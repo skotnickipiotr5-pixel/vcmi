@@ -27,6 +27,7 @@
 #include "../../lib/callback/CCallback.h"
 #include "../../lib/filesystem/Filesystem.h"
 #include "../../lib/mapObjects/CGHeroInstance.h"
+#include "../../lib/pathfinder/TurnInfo.h"
 #include "../../lib/spells/CSpellHandler.h"
 #include "../../lib/texts/CGeneralTextHandler.h"
 
@@ -154,8 +155,8 @@ LotsBonusTableWindow::LotsBonusTableWindow(const CGHeroInstance * h, bool popup)
 
 	std::string right;
 	right += "{" + tr("bonus.adventure") + "}\n";
-	right += line("moveLand", std::to_string(h->movementPointsLimit(true)));
-	right += line("moveSea", std::to_string(h->movementPointsLimit(false)));
+	right += line("moveLand", std::to_string(h->movementPointsLimitCached(EPathfindingLayer::LAND, h->getTurnInfo(0).get())));
+	right += line("moveSea", std::to_string(h->movementPointsLimitCached(EPathfindingLayer::SAIL, h->getTurnInfo(0).get())));
 	right += line("sight", std::to_string(h->getSightRadius()));
 	right += line("necromancy", std::to_string(val(BonusType::UNDEAD_RAISE_PERCENTAGE)) + "%");
 	right += line("experience", signedValue(val(BonusType::HERO_EXPERIENCE_GAIN_PERCENT), "%"));

@@ -238,15 +238,15 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 			continue;
 		const auto * martyrHero = battle.battleGetFightingHero(stack->unitSide());
 		int64_t toHeal = static_cast<int64_t>(stack->valOfBonuses(BonusType::LOTS_MARTYR)) * (martyrHero ? std::max(1, martyrHero->getPrimSkillLevel(PrimarySkill::SPELL_POWER)) : 1);
-		auto state = stack->acquire();
+		auto state = stack->acquireState();
 		auto healed = state->heal(toHeal, EHealLevel::RESURRECT, EHealPower::PERMANENT);
 		if(healed.healedHealthPoints > 0)
 		{
 			BattleUnitsChanged pack;
 			pack.battleID = battle.getBattle()->getBattleID();
-			UnitChanges info(state->unitId(), UnitChanges::EOperation::RESET_STATE);
+			UnitChanges info(state->unitId(), UnitChanges::EOperation::UPDATE);
 			info.healthDelta = healed.healedHealthPoints;
-			state->save(info.data);
+			info.data = state->save();
 			pack.changedStacks.push_back(info);
 			gameHandler->sendAndApply(pack);
 		}
@@ -325,7 +325,7 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 		auto accessibility = battle.getAccessibility();
 		for(const auto & hex : stack->getSurroundingHexes())
 		{
-			if(!accessibility.accessible(hex, big, stack->unitSide()))
+			if(!accessibility.accessible(hex, big, stack->unitSide(), stack->unitSide() == BattleSide::DEFENDER))
 				continue;
 			battle::UnitInfo info;
 			info.id = battle.battleNextUnitId();
@@ -489,7 +489,7 @@ void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle
 					for(int y = 0; y < GameConstants::BFIELD_HEIGHT; ++y)
 					{
 						BattleHex hex(x, y);
-						if(hex.isAvailable() && accessibility.accessible(hex, big, BattleSide::DEFENDER))
+						if(hex.isAvailable() && accessibility.accessible(hex, big, BattleSide::DEFENDER, true))
 						{
 							place = hex;
 							break;
@@ -633,7 +633,7 @@ void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle
 					for(int y = 0; y < GameConstants::BFIELD_HEIGHT; ++y)
 					{
 						BattleHex hex(x, y);
-						if(hex.isAvailable() && accessibility.accessible(hex, big, side))
+						if(hex.isAvailable() && accessibility.accessible(hex, big, side, side == BattleSide::DEFENDER))
 						{
 							place = hex;
 							break;
@@ -832,16 +832,16 @@ const CStack * BattleFlowProcessor::getNextStack(const CBattleInfoCallback & bat
 		// LotS: LOTS_REGEN_RESURRECT - the regeneration beyond the first unit's health brings units back
 		if(stack->hasBonusOfType(BonusType::HP_REGENERATION) && stack->hasBonusOfType(BonusType::LOTS_REGEN_RESURRECT))
 		{
-			auto state = stack->acquire();
+			auto state = stack->acquireState();
 			int64_t toHeal = stack->valOfBonuses(BonusType::HP_REGENERATION);
 			auto healed = state->heal(toHeal, EHealLevel::RESURRECT, EHealPower::PERMANENT);
 			if(healed.healedHealthPoints > 0)
 			{
 				BattleUnitsChanged pack;
 				pack.battleID = battle.getBattle()->getBattleID();
-				UnitChanges info(state->unitId(), UnitChanges::EOperation::RESET_STATE);
+				UnitChanges info(state->unitId(), UnitChanges::EOperation::UPDATE);
 				info.healthDelta = healed.healedHealthPoints;
-				state->save(info.data);
+				info.data = state->save();
 				pack.changedStacks.push_back(info);
 				gameHandler->sendAndApply(pack);
 			}
@@ -1054,7 +1054,7 @@ void BattleFlowProcessor::onActionMade(const CBattleInfoCallback & battle, const
 		assert(actedStack != nullptr);
 
 		// LotS: LOTS_ACT_AGAIN_WHEN_WHIPPED - the unit an ally cast the whip spell on acts at once (Ammut)
-		if(ba.actionType == EActionType::MONSTER_SPELL && ba.spell.hasValue())
+		if(ba.actionType == BattleActionID::UNIT_SPELL && ba.spell.hasValue())
 		{
 			auto targets = ba.getTarget(&battle);
 			const battle::Unit * whipped = targets.empty() ? nullptr : targets.front().unitValue;
@@ -1086,8 +1086,8 @@ void BattleFlowProcessor::onActionMade(const CBattleInfoCallback & battle, const
 
 		// LotS: LOTS_ACT_TWICE - a second action each round (after a move, attack, shot or creature spell)
 		if(actedStack->alive() && actedStack->hasBonusOfType(BonusType::LOTS_ACT_TWICE) && !actedStack->hasBonusOfType(BonusType::LOTS_ACTED_TWICE)
-			&& (ba.actionType == EActionType::WALK || ba.actionType == EActionType::WALK_AND_ATTACK || ba.actionType == EActionType::SHOOT
-				|| ba.actionType == EActionType::MONSTER_SPELL))
+			&& (ba.actionType == BattleActionID::MOVE || (ba.actionType == BattleActionID::MELEE_ATTACK || ba.actionType == BattleActionID::MELEE_ATTACK_AND_RETURN || ba.actionType == BattleActionID::LONG_WEAPON_ATTACK) || ba.actionType == BattleActionID::RANGED_ATTACK
+				|| ba.actionType == BattleActionID::UNIT_SPELL))
 		{
 			SetStackEffect sse;
 			sse.battleID = battle.getBattle()->getBattleID();

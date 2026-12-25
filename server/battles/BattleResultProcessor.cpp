@@ -645,6 +645,8 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 	//BattleResultsApplied does not end the battle, it only applies most of its consequences
 	gameHandler->sendAndApply(resultsApplied);
 
+	const bool winnerHasUnitsLeft = winnerHero && (winnerHero->stacksCount() > 0 || (winnerHero->getCommander() && winnerHero->getCommander()->alive));
+
 	// LotS fork: end of a Scouting encounter (reward, then the monsters disappear)
 	for(const ObjectInstanceID & id : {finishingBattle->winnerId, finishingBattle->loserId})
 	{

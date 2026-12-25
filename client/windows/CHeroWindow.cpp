@@ -209,14 +209,13 @@ void CHeroWindow::createLotsLayout()
 {
 	// Layout of the Legacy of the Silence hero screen. Coordinates match its background image.
 	OBJECT_CONSTRUCTION;
-	const auto & heroscrn = LIBRARY->generaltexth->heroscrn;
 
 	name = std::make_shared<CLabel>(165, 40, EFonts::FONT_BIG, ETextAlignment::CENTER, Colors::YELLOW);
 	title = std::make_shared<CLabel>(165, 65, EFonts::FONT_MEDIUM, ETextAlignment::CENTER, Colors::WHITE);
 
 	// specialty, right of the name
 	specImage = std::make_shared<CAnimImage>(AnimationPath::builtin("UN44"), 0, 0, 250, 31);
-	specArea = std::make_shared<LRClickableAreaWText>(Rect(250, 31, 44, 44), heroscrn[27]);
+	specArea = std::make_shared<LRClickableAreaWText>(Rect(250, 31, 44, 44), LIBRARY->generaltexth->translate("core.heroscrn.27"));
 
 	// attack, defense, power, knowledge, morale, luck
 	const std::array<int, 4> skillFrames = {0, 1, 2, 5};
@@ -225,9 +224,9 @@ void CHeroWindow::createLotsLayout()
 		int x = 20 + 47 * v;
 		primSkillImages.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), skillFrames[v], 0, x + 1, 96));
 		auto area = std::make_shared<LRClickableAreaWTextComp>(Rect(x, 94, 44, 62), ComponentType::PRIM_SKILL);
-		area->text = LIBRARY->generaltexth->arraytxt[2+v];
+		area->text = LIBRARY->generaltexth->translate("core.arraytxt." + std::to_string(2+v));
 		area->component.subType = PrimarySkill(v);
-		area->hoverText = boost::str(boost::format(heroscrn[1]) % LIBRARY->generaltexth->primarySkillNames[v]);
+		area->hoverText = boost::str(boost::format(LIBRARY->generaltexth->translate("core.heroscrn.1")) % LIBRARY->generaltexth->translate("core.priskill." + std::to_string(v)));
 		primSkillAreas.push_back(area);
 		primSkillValues.push_back(std::make_shared<CLabel>(x + 22, 150, FONT_SMALL, ETextAlignment::CENTER));
 	}
@@ -240,7 +239,7 @@ void CHeroWindow::createLotsLayout()
 
 	// experience, bonus table, class
 	lotsIcons.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 4, 0, 21, 171));
-	expArea = std::make_shared<LRClickableAreaWText>(Rect(20, 170, 44, 44), heroscrn[9]);
+	expArea = std::make_shared<LRClickableAreaWText>(Rect(20, 170, 44, 44), LIBRARY->generaltexth->translate("core.heroscrn.9"));
 	lotsIcons.push_back(std::make_shared<CPicture>(ImagePath::builtin("lotsHeroWindow/bonusTable"), 66, 171));
 	bonusTableArea = std::make_shared<LRClickableArea>(Rect(66, 170, 44, 44),
 		[this](){ ENGINE->windows().createAndPushWindow<LotsBonusTableWindow>(curHero, false); },
@@ -252,8 +251,8 @@ void CHeroWindow::createLotsLayout()
 
 	// spell points
 	lotsIcons.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 3, 0, 165, 172));
-	spellPointsArea = std::make_shared<LRClickableAreaWText>(Rect(163, 170, 136, 44), heroscrn[22]);
-	labels.push_back(std::make_shared<CLabel>(211, 180, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, LIBRARY->generaltexth->jktexts[7]));
+	spellPointsArea = std::make_shared<LRClickableAreaWText>(Rect(163, 170, 136, 44), LIBRARY->generaltexth->translate("core.heroscrn.22"));
+	labels.push_back(std::make_shared<CLabel>(211, 180, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.7")));
 	manaValue = std::make_shared<CLabel>(211, 198, FONT_SMALL, ETextAlignment::TOPLEFT);
 
 	// 10 secondary skills, slider if the hero has more
@@ -287,14 +286,6 @@ void CHeroWindow::showClassInfo()
 		return;
 	}
 	GAME->interface()->showInfoDialog(LotsHeroWindow::classDescription(curHero));
-}
-
-void CHeroWindow::keyPressed(EShortcut key)
-{
-	if(key == EShortcut::ADVENTURE_OPEN_WIKI)
-		ENGINE->windows().createAndPushWindow<WikiWindow>(
-			WikiWindow::Style::BROWN,
-			WikiEntryKey{WikiCategory::HERO, curHero->getHeroType()->getJsonKey()});
 }
 
 void CHeroWindow::keyPressed(EShortcut key)
