@@ -17,10 +17,10 @@ battle events (`scripts/battleEvent`). VCMI_LIB_NAMESPACE macros and the legacy 
       makeBattleActionImpl, moveStack (LOTS_GROUNDED), makeAttack, attackCasting, handleAfterAttackCasting,
       applyBattleEffects, processBattleEventTriggers
 - [x] DamageCalculator LotS modifiers -> scripts/damage/lots.lua (patch registered in config/scriptsBattleEvents.json; Creature:lotsIsEvil Lua binding)
-- [ ] Spell effects -> Lua: lotsVolley, lotsPull, lotsShieldTransfer, lotsThrow, lotsRuneCycle, lotsMarkHex,
+- [x] Spell effects -> Lua (scripts/spells/lots/*.lua, registered in config/scriptsSpells.json; LotS changes made in the core scripts damage/heal/summon/timed/clone/obstacle/unitEffect): lotsVolley, lotsPull, lotsShieldTransfer, lotsThrow, lotsRuneCycle, lotsMarkHex,
       lotsSwampStep, lotsDevour, lotsDevourAlly; and the LotS changes of damage/heal/summon/timed/obstacle/
       clone/unitEffect
-- [ ] Compile locally (Linux build in /home/claude/build18), then CI Windows
+- [x] Compile locally (Linux build in /home/claude/build18): all targets build; CI Windows next
 - [ ] Mods: check against 1.8 schemas (spell effect types "core:lots*" -> scripts)
 - [x] Own data folder for the LotS build: config/dirs.json -> Documents\My Games\vcmi-lots; launcher
       updateOnStartup off by default (the official release keeps %LOCALAPPDATA%\vcmi)
