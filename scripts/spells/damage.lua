@@ -3,7 +3,23 @@ local BattleLog = require("battleLog")
 local Script = setmetatable({}, {__index = Base})
 Script.__index = Script
 
+--- LotS: LOTS_SPELL_SCHOOL_HEAL - a damage spell of that school heals (and raises) the unit instead
+function Script:lotsSchoolHeals(mechanics, unit)
+	local spell = mechanics:getSpell()
+	local heals = false
+	unit:getBonuses({type = "LOTS_SPELL_SCHOOL_HEAL"}):filter(function(b)
+		local sub = b:getSubtype()
+		if sub == "any" then heals = true return false end
+		for _, school in ipairs(spell:getSchools()) do
+			if LIBRARY:getSpellSchoolByName(sub) == school then heals = true end
+		end
+		return false
+	end)
+	return heals
+end
+
 function Script:isReceptive(mechanics, unit)
+	if self:lotsSchoolHeals(mechanics, unit) then return true end
 	local spell = mechanics:getSpell()
 	if spell:isMagical() then
 		if unit:getBonusesValue({type = "SPELL_DAMAGE_REDUCTION", subtype = "any"}) >= 100 then
@@ -34,6 +50,14 @@ function Script:damageForTarget(targetIndex, mechanics, unit)
 		base = toKill * unit:getMaxHealth()
 	elseif self.killByCount then
 		base = mechanics:getEffectValue() * unit:getMaxHealth()
+	elseif (self.lotsShotPercent or 0) > 0 then
+		-- LotS: Scattered Shot - a part of the caster's own ranged damage against this target (average roll)
+		local shooter = mechanics:getUnitCaster()
+		base = 0
+		if shooter then
+			local estimation = mechanics:getBattle():estimateAttack(shooter, unit, nil, true, false).attack
+			base = math.floor((estimation.damage.min + estimation.damage.max) / 2 * self.lotsShotPercent / 100)
+		end
 	else
 		base = mechanics:adjustEffectValue(unit)
 	end
@@ -66,16 +90,51 @@ function Script:apply(mechanics, server, target)
 	local describe = server:describeChanges()
 	local firstUnit, totalDamage, totalKilled, multiple = nil, 0, 0, false
 
+	local shared = {} -- LotS: LOTS_SHARE_DAMAGE, damage taken over by adjacent guards
+	local sharedOrder = {}
 	for i, dest in ipairs(target) do
 		local unit = dest.unit
-		if unit and unit:isAlive() then
+		if unit and unit:isAlive() and self:lotsSchoolHeals(mechanics, unit) then
+			local healedHP, resurrected = server:healUnit(battle, unit, math.max(0, mechanics:getEffectValue()), ENUM.HealLevel.resurrect, ENUM.HealPower.permanent)
+			if healedHP > 0 then
+				server:appendLog(battle, {
+					append         = { "vcmi.lotsBattle.schoolHeal" },
+					replaceStrings = { unit:getCreature():getNameTextID(unit:getCount()) },
+					replaceNumbers = { healedHP, resurrected }
+				})
+			end
+		elseif unit and unit:isAlive() then
 			local amount = self:damageForTarget(i - 1, mechanics, unit)
+			if amount > 0 then
+				local Lots = require("spells/lots/common")
+				for _, guard in ipairs(Lots.adjacentUnits(battle, unit)) do
+					if guard:getSide() == unit:getSide() and guard:hasBonuses({type = "LOTS_SHARE_DAMAGE"}) then
+						local part = math.floor(amount * math.min(100, guard:getBonusesValue({type = "LOTS_SHARE_DAMAGE"})) / 100)
+						if part > 0 then
+							if not shared[guard:unitID()] then
+								shared[guard:unitID()] = 0
+								table.insert(sharedOrder, guard:unitID())
+							end
+							shared[guard:unitID()] = shared[guard:unitID()] + part
+							amount = amount - part
+						end
+						break
+					end
+				end
+			end
 			local dmg, killed = server:damageUnit(battle, unit, amount)
 			if describe then
 				if firstUnit then multiple = true else firstUnit = unit end
 				totalDamage = totalDamage + dmg
 				totalKilled = totalKilled + killed
 			end
+		end
+	end
+
+	for _, id in ipairs(sharedOrder) do
+		local guard = battle:getUnitByID(id)
+		if guard and guard:isAlive() then
+			server:damageUnit(battle, guard, shared[id])
 		end
 	end
 

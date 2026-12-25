@@ -227,6 +227,40 @@ void ServerCallbackProxy::registerMethods(MethodRegistrar & R)
 		{{"battle", "Battle whose units were changed."}}, {},
 		"Makes the client play back pending unit changes. Needed after adding or removing units "
 		"outside of an attack, which otherwise produce no animation.");
+	R.function<&ServerCallbackProxy::lotsAttackAnimation>("lotsAttackAnimation",
+		{
+			{"battle",  "Battle the animation is played in."},
+			{"unit",    "Unit that strikes."},
+			{"victim",  "Unit that is struck."}
+		}, {},
+		"LotS: plays the melee attack animation of the unit at the victim, outside of a normal attack.");
+	R.function<&ServerCallbackProxy::lotsDevourAnimation>("lotsDevourAnimation",
+		{
+			{"battle", "Battle the animation is played in."},
+			{"unit",   "Unit that devours a corpse."}
+		}, {},
+		"LotS: plays the special (devouring) animation of the unit.");
+}
+
+void ServerCallbackProxy::lotsDevourAnimation(ServerCallback & object, const IBattleInfoCallback & battle, const battle::Unit & unit)
+{
+	BattleTriggerEffect anim;
+	anim.battleID = battle.getBattle()->getBattleID();
+	anim.stackID = unit.unitId();
+	anim.effect = BonusType::LOTS_ANIMATION;
+	anim.val = static_cast<int>(BonusType::LOTS_DEVOUR_STRIKES);
+	object.apply(static_cast<CPackForClient &>(anim));
+}
+
+void ServerCallbackProxy::lotsAttackAnimation(ServerCallback & object, const IBattleInfoCallback & battle, const battle::Unit & unit, const battle::Unit & victim)
+{
+	BattleTriggerEffect strike;
+	strike.battleID = battle.getBattle()->getBattleID();
+	strike.stackID = unit.unitId();
+	strike.effect = BonusType::LOTS_ANIMATION;
+	strike.val = static_cast<int>(BonusType::LOTS_ATTACK_ANIMATION);
+	strike.additionalInfo = victim.unitId() + 1;
+	object.apply(static_cast<CPackForClient &>(strike));
 }
 
 bool ServerCallbackProxy::describeChanges(ServerCallback & object)

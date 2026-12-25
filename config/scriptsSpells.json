@@ -48,7 +48,8 @@
 				"chainLength" : { "type" : "number" },
 				"chainFactor" : { "type" : "number" },
 				"killByPercentage" : { "type" : "boolean" },
-				"killByCount" : { "type" : "boolean" }
+				"killByCount" : { "type" : "boolean" },
+				"lotsShotPercent" : { "type" : "number" }
 			},
 			"additionalProperties" : false
 		}
@@ -164,6 +165,7 @@
 				"patchCount" : { "type" : "number" },
 				"turnsRemaining" : { "type" : "number" },
 				"triggerAbility" : { "type" : "string" },
+				"lotsBehindTarget" : { "type" : "boolean" },
 				"attacker" : {
 					"type" : "object",
 					"additionalProperties" : false,
@@ -226,7 +228,8 @@
 				"permanent" : { "type" : "boolean" },
 				"exclusive" : { "type" : "boolean" },
 				"summonByHealth" : { "type" : "boolean" },
-				"summonSameUnit" : { "type" : "boolean" }
+				"summonSameUnit" : { "type" : "boolean" },
+				"atTarget" : { "type" : "boolean" }
 			},
 			"additionalProperties" : false
 		}
@@ -279,9 +282,156 @@
 				"ignoreImmunity" : { "type" : "boolean" },
 				"chainLength" : { "type" : "number" },
 				"cumulative" : { "type" : "boolean" },
+				"self" : { "type" : "boolean" },
+				"aroundCaster" : { "type" : "number" },
 				"battleLogSingular" : { "type" : "string" },
 				"battleLogPlural" : { "type" : "string" },
 				"bonus" : { "additionalProperties" : { "$ref" : "bonusInstance.json" } }
+			},
+			"additionalProperties" : false
+		}
+	},
+
+	// Legacy of the Silence
+	"lotsVolley" : {
+		"implements" : "spellEffect",
+		"script" : "spells/lots/volley",
+		"patches" : [],
+		"schema" : {
+			"properties" : {
+				"type" : {},
+				"indirect" : {},
+				"optional" : {},
+				"ignoreImmunity" : { "type" : "boolean" },
+				"chainLength" : { "type" : "number" },
+				"chainFactor" : { "type" : "number" },
+				"shots" : { "type" : "number" },
+				"area" : { "type" : "boolean" },
+				"cross" : { "type" : "boolean" },
+				"damagePercent" : { "type" : "number" },
+				"friendlyFire" : { "type" : "boolean" }
+			},
+			"additionalProperties" : false
+		}
+	},
+	"lotsPull" : {
+		"implements" : "spellEffect",
+		"script" : "spells/lots/pull",
+		"patches" : [],
+		"schema" : {
+			"properties" : {
+				"type" : {},
+				"indirect" : {},
+				"optional" : {},
+				"ignoreImmunity" : { "type" : "boolean" },
+				"chainLength" : { "type" : "number" },
+				"chainFactor" : { "type" : "number" }
+			},
+			"additionalProperties" : false
+		}
+	},
+	"lotsShieldTransfer" : {
+		"implements" : "spellEffect",
+		"script" : "spells/lots/shieldTransfer",
+		"patches" : [],
+		"schema" : {
+			"properties" : {
+				"type" : {},
+				"indirect" : {},
+				"optional" : {},
+				"ignoreImmunity" : { "type" : "boolean" },
+				"chainLength" : { "type" : "number" },
+				"chainFactor" : { "type" : "number" }
+			},
+			"additionalProperties" : false
+		}
+	},
+	"lotsThrow" : {
+		"implements" : "spellEffect",
+		"script" : "spells/lots/throw",
+		"patches" : [],
+		"schema" : {
+			"properties" : {
+				"type" : {},
+				"indirect" : {},
+				"optional" : {},
+				"ignoreImmunity" : { "type" : "boolean" },
+				"chainLength" : { "type" : "number" },
+				"chainFactor" : { "type" : "number" },
+				"bonus" : { "type" : "number" }
+			},
+			"additionalProperties" : false
+		}
+	},
+	"lotsRuneCycle" : {
+		"implements" : "spellEffect",
+		"script" : "spells/lots/runeCycle",
+		"patches" : [],
+		"schema" : {
+			"properties" : {
+				"type" : {},
+				"indirect" : {},
+				"optional" : {}
+			},
+			"additionalProperties" : false
+		}
+	},
+	"lotsMarkHex" : {
+		"implements" : "spellEffect",
+		"script" : "spells/lots/markHex",
+		"patches" : [],
+		"schema" : {
+			"properties" : {
+				"type" : {},
+				"indirect" : {},
+				"optional" : {}
+			},
+			"additionalProperties" : false
+		}
+	},
+	"lotsSwampStep" : {
+		"implements" : "spellEffect",
+		"script" : "spells/lots/swampStep",
+		"patches" : [],
+		"schema" : {
+			"properties" : {
+				"type" : {},
+				"indirect" : {},
+				"optional" : {},
+				"swamps" : { "type" : "array", "items" : { "type" : "string" } }
+			},
+			"additionalProperties" : false
+		}
+	},
+	"lotsDevour" : {
+		"implements" : "spellEffect",
+		"script" : "spells/lots/devour",
+		"patches" : [],
+		"schema" : {
+			"properties" : {
+				"type" : {},
+				"indirect" : {},
+				"optional" : {},
+				"ignoreImmunity" : { "type" : "boolean" },
+				"chainLength" : { "type" : "number" },
+				"chainFactor" : { "type" : "number" },
+				"strikes" : { "type" : "number" }
+			},
+			"additionalProperties" : false
+		}
+	},
+	"lotsDevourAlly" : {
+		"implements" : "spellEffect",
+		"script" : "spells/lots/devourAlly",
+		"patches" : [],
+		"schema" : {
+			"properties" : {
+				"type" : {},
+				"indirect" : {},
+				"optional" : {},
+				"ignoreImmunity" : { "type" : "boolean" },
+				"chainLength" : { "type" : "number" },
+				"chainFactor" : { "type" : "number" }
 			},
 			"additionalProperties" : false
 		}

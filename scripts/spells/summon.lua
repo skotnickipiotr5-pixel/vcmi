@@ -7,6 +7,12 @@ function Script:summonedEffectValue(mechanics)
 	local rawEffectPower = mechanics:calculateRawEffectValue(0, effectPower)
 	local finalEffectPower = mechanics:applySpecificSpellBonus(rawEffectPower)
 
+	-- LotS: LOTS_SUMMON_EXTRA (Summoning Scarab) - the hero's summoning spells bring more creatures
+	local hero = mechanics:getHeroCaster()
+	if hero ~= nil and not self.summonByHealth then
+		finalEffectPower = finalEffectPower + math.max(0, hero:getBonusesValue({type = "LOTS_SUMMON_EXTRA"}))
+	end
+
 	return finalEffectPower
 end
 
@@ -132,7 +138,13 @@ function Script:transformTarget(mechanics, aimPoint, spellTarget)
 	end)[1]
 
 	if sameSummoned == nil or not self.summonSameUnit then
-		local hex = battle:getAvailableHex(creature, mechanics:getCasterSide())
+		local hex
+		-- LotS: atTarget - the creatures appear next to the aimed hex
+		if self.atTarget and #aimPoint > 0 and aimPoint[1].hex ~= nil and aimPoint[1].hex:isValid() then
+			hex = battle:getAvailableHex(creature, mechanics:getCasterSide(), aimPoint[1].hex)
+		else
+			hex = battle:getAvailableHex(creature, mechanics:getCasterSide())
+		end
 		if not hex:isValid() then
 			return {} -- no free space. FIXME: should be in isApplicable
 		else

@@ -37,6 +37,8 @@ function Script:isValidTarget(mechanics, unit)
 	local level = self:getHealLevel()
 	local allowDead = level ~= ENUM.HealLevel.heal
 	if not unit:isValidTarget(allowDead) then return false end
+	-- LotS: LOTS_CORPSE_DESTROYED - a devoured corpse cannot be raised
+	if unit:isDead() and unit:hasBonuses({type = "LOTS_CORPSE_DESTROYED"}) then return false end
 
 	-- plain heal restores only the top creature, so lost creatures are not injuries for it
 	local injuries
@@ -106,8 +108,14 @@ function Script:apply(mechanics, server, target)
 	for _, dest in ipairs(target) do
 		local unit = dest.unit
 		if unit then
+			local level, power = self:getHealLevel(), self:getHealPower()
+			-- LotS: LOTS_CURE_RESURRECT (Fairy creatures) - Cure also brings their dead creatures back
+			if level == ENUM.HealLevel.heal and mechanics:getSpell():getJsonKey():match("[^:]+$") == "cure"
+				and unit:hasBonuses({type = "LOTS_CURE_RESURRECT"}) then
+				level, power = ENUM.HealLevel.resurrect, ENUM.HealPower.permanent
+			end
 			local healedHP, resurrected = server:healUnit(
-				battle, unit, self:getHealAmount(mechanics, unit, server), self:getHealLevel(), self:getHealPower())
+				battle, unit, self:getHealAmount(mechanics, unit, server), level, power)
 
 			if resurrected > 0 then
 				local textID = resurrected == 1 and "core.genrltxt.117" or "core.genrltxt.116"

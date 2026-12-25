@@ -225,6 +225,13 @@ void IBattleInfoCallbackProxy::registerMethods(MethodRegistrar & R)
 		},
 		{"Hexes and units of the spell aimed at the hex."},
 		"Returns what a spell of the unit aimed at the hex covers, for a preview.");
+	R.function<&IBattleInfoCallbackProxy::lotsApproachHex>("lotsApproachHex",
+		{
+			{"unit",   "Unit that walks up."},
+			{"target", "Unit it walks up to."}
+		},
+		{"Hex next to the target the unit can reach this turn, invalid if none."},
+		"LotS: hex from which the unit reaches the target (walk-up abilities such as the whip).");
 	R.function<&IBattleInfoCallbackProxy::isLongWeaponAttack>("isLongWeaponAttack",
 		{
 			{"attacker",    "Unit with a LONG_WEAPON bonus that would strike."},
@@ -662,4 +669,12 @@ int IBattleInfoCallbackProxy::getUnitsIf(lua_State * L)
 	return 1;
 }
 
+}
+
+namespace scripting::api
+{
+BattleHex IBattleInfoCallbackProxy::lotsApproachHex(const IBattleInfoCallback & object, const battle::Unit & unit, const battle::Unit & target)
+{
+	return dynamic_cast<const CBattleInfoCallback &>(object).lotsApproachHex(&unit, &target);
+}
 }

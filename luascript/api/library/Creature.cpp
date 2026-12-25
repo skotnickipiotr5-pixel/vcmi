@@ -50,7 +50,7 @@ void CreatureProxy::registerMethods(MethodRegistrar & R)
 		"Returns the recruitment cost in the specified resource.");
 	R.method<&Creature::isDoubleWide>("isDoubleWide", {},
 		"True if the creature occupies two hexes on the battlefield.");
-	R.function<&CreatureProxy::lotsIsEvil>("lotsIsEvil", {}, {},
+	R.function<&CreatureProxy::lotsIsEvil>("lotsIsEvil", {},
 		"LotS: true if the creature belongs to a faction of evil alignment.");
 }
 

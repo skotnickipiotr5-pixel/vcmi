@@ -137,6 +137,33 @@ function Script:describeEffect(mechanics, server, battle, unit, bonuses)
 	})
 end
 
+--- LotS: `self` - the effect lands on the casting unit; `aroundCaster` - on every enemy within that many hexes of it
+function Script:transformTarget(mechanics, aimPoint, spellTarget)
+	if self.self or (self.aroundCaster or 0) > 0 then
+		local caster = mechanics:getUnitCaster()
+		if caster == nil then return {} end
+		if self.self then
+			if caster:isAlive() then return { { unit = caster } } end
+			return {}
+		end
+		local Lots = require("spells/lots/common")
+		local result = {}
+		local units = mechanics:getBattle():getUnitsIf(function(unit)
+			if not unit:isAlive() or unit:isGhost() or unit:getSide() == caster:getSide() then return false end
+			local a, b = unit:getHexes(), caster:getHexes()
+			for i = 1, a:size() do
+				for j = 1, b:size() do
+					if Lots.distance(a:at(i), b:at(j)) <= self.aroundCaster then return true end
+				end
+			end
+			return false
+		end)
+		for _, unit in ipairs(units) do table.insert(result, { unit = unit }) end
+		return result
+	end
+	return Base.transformTarget(self, mechanics, aimPoint, spellTarget)
+end
+
 function Script:apply(mechanics, server, target)
 	local battle   = mechanics:getBattle()
 	local describe = server:describeChanges()

@@ -107,8 +107,56 @@ function Script:applicableTarget(mechanics, problem, target)
 	return true
 end
 
+local DIRECTIONS = { "copyToNorthWest", "copyToNorthEast", "copyToEast", "copyToSouthEast", "copyToSouthWest", "copyToWest" }
+
+--- Next hex in the direction, nil past the battlefield edge (no wrapping to the next row)
+local function step(hex, direction)
+	local nextHex = hex[direction](hex)
+	if not nextHex:isValid() or math.abs(nextHex:getX() - hex:getX()) > 1 or math.abs(nextHex:getY() - hex:getY()) > 1 then return nil end
+	return nextHex
+end
+
+--- LotS: lotsBehindTarget - the hex behind the target, as seen from the casting unit standing next to it
+function Script:lotsBehindTarget(mechanics, spellTarget)
+	local battle = mechanics:getBattle()
+	local caster = mechanics:getUnitCaster()
+	local result = {}
+	for _, dest in ipairs(spellTarget) do
+		local victim = dest.hex and battle:getUnitByPos(dest.hex, true)
+		local direction, from = nil, nil
+		if victim then
+			local victimHexes, casterHexes = victim:getHexes(), caster:getHexes()
+			for i = 1, victimHexes:size() do
+				for j = 1, casterHexes:size() do
+					for _, d in ipairs(DIRECTIONS) do
+						if direction == nil then
+							local n = step(casterHexes:at(j), d)
+							if n ~= nil and n == victimHexes:at(i) then
+								direction, from = d, victimHexes:at(i)
+							end
+						end
+					end
+				end
+			end
+		end
+		if direction then
+			local behind = step(from, direction)
+			while behind ~= nil and victim:coversPos(behind) do
+				behind = step(behind, direction)
+			end
+			if behind ~= nil and behind:isAvailable() then
+				table.insert(result, { hex = behind })
+			end
+		end
+	end
+	return result
+end
+
 function Script:transformTarget(mechanics, aimPoint, spellTarget)
 	if mechanics:isMassive() then return {} end
+	if self.lotsBehindTarget and mechanics:getUnitCaster() ~= nil then
+		return self:lotsBehindTarget(mechanics, spellTarget)
+	end
 
 	local opts   = sideOptions(self, mechanics:getCasterSide())
 	local ranges = rangesFor(opts)

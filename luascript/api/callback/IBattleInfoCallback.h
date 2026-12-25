@@ -55,6 +55,7 @@ public:
 	static int getFieldWidth(const IBattleInfoCallback & object);
 	static bool hasPenaltyOnLine(const IBattleInfoCallback & object, BattleHex from, BattleHex dest, bool checkWall, bool checkMoat);
 	static bool isMeleeAttackPossible(const IBattleInfoCallback & object, const battle::Unit & attacker, const battle::Unit & defender, std::optional<BattleHex> attackerHex);
+	static BattleHex lotsApproachHex(const IBattleInfoCallback & object, const battle::Unit & unit, const battle::Unit & target);
 	static bool isLongWeaponAttack(const IBattleInfoCallback & object, const battle::Unit & attacker, const battle::Unit & defender, BattleHex attackerHex);
 	static std::vector<ActionApproachPayload> getMeleeApproaches(const IBattleInfoCallback & object, const battle::Unit & unit, BattleHex hex);
 	static std::vector<ActionApproachPayload> getLongWeaponApproaches(const IBattleInfoCallback & object, const battle::Unit & unit, BattleHex hex);

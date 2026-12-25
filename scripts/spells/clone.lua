@@ -55,6 +55,34 @@ function Script:apply(mechanics, server, target)
 			turns             = mechanics:getEffectDuration()
 		}, true)
 
+		-- LotS: LOTS_CLONE_EXTRA (Iobacius' Brooch) - more copies of the cloned stack
+		local hero = mechanics:getHeroCaster()
+		local extraCopies = hero ~= nil and math.max(0, hero:getBonusesValue({type = "LOTS_CLONE_EXTRA"})) or 0
+		for _ = 1, extraCopies do
+			local extraHex = battle:getAvailableHex(creature, mechanics:getCasterSide(), unit:getPosition())
+			if not extraHex:isValid() then break end
+			local extra = server:addUnit(battle, {
+				count    = unit:getCount(),
+				type     = creature,
+				side     = mechanics:getCasterSide(),
+				position = extraHex,
+				summoned = true
+			})
+			if extra == nil then break end
+			local extraState = extra:copy()
+			extraState:setCloned(true)
+			server:changeUnit(battle, extraState)
+			server:addUnitBonus(battle, extra, {
+				duration          = ENUM.BonusDuration.nTurns,
+				type              = "NONE",
+				sourceType        = ENUM.BonusSource.spellEffect,
+				val               = 0,
+				sourceID          = mechanics:getSpell():getJsonKey(),
+				sourceSecondaryID = mechanics:getEffectLevel(),
+				turns             = mechanics:getEffectDuration()
+			}, true)
+		end
+
 		::continue::
 	end
 end

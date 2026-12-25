@@ -15,7 +15,7 @@ function Script:applicableGeneral(mechanics, problem)
 	local found = mechanics:getBattle():getUnitsIf(function(unit)
 		if not self:isValidTarget(mechanics, unit) then return false end
 		if not self:isReceptive(mechanics, unit) then return false end
-		if mechanics:isSmart() and not mechanics:ownerMatches(unit) then return false end
+		if self:lotsSmart(mechanics) and not mechanics:ownerMatches(unit) then return false end
 		return true
 	end)
 	if #found == 0 then
@@ -30,12 +30,23 @@ function Script:applicableTarget(mechanics, problem, target)
 	for _, dest in ipairs(target) do
 		local unit = dest.unit
 		if unit and self:isValidTarget(mechanics, unit) then
-			if not mechanics:isSmart() or mechanics:ownerMatches(unit) then
+			if not self:lotsSmart(mechanics) or mechanics:ownerMatches(unit) then
 				return true
 			end
 		end
 	end
 	return false
+end
+
+--- Smart targeting of the spell (own or enemy units only). LotS: LOTS_SPELL_ANY_TARGET (Pendant of Despair) lets the
+--- hero aim the spell at any unit.
+function Script:lotsSmart(mechanics)
+	if not mechanics:isSmart() then return false end
+	local hero = mechanics:getHeroCaster()
+	if hero ~= nil and hero:hasBonuses({type = "LOTS_SPELL_ANY_TARGET", subtype = mechanics:getSpell():getJsonKey()}) then
+		return false
+	end
+	return true
 end
 
 --- Returns true if `unit` can be affected by this spell effect.
@@ -111,13 +122,13 @@ function Script:transformByRange(mechanics, aimPoint, spellTarget)
 	local function mainFilter(unit)
 		if not self:isValidTarget(mechanics, unit) then return false end
 		if not self:isReceptive(mechanics, unit) then return false end
-		if mechanics:isSmart() and not mechanics:ownerMatches(unit) then return false end
+		if self:lotsSmart(mechanics) and not mechanics:ownerMatches(unit) then return false end
 		return true
 	end
 
 	-- as in H3, mass versions of spells that pick a side skip hypnotized units of either side
 	local function massFilter(unit)
-		if mechanics:isSmart() and battle:getUnitController(unit) ~= unit:getOwner() then return false end
+		if self:lotsSmart(mechanics) and battle:getUnitController(unit) ~= unit:getOwner() then return false end
 		return mainFilter(unit)
 	end
 
