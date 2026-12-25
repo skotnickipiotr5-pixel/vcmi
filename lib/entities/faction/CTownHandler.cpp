@@ -318,7 +318,7 @@ void CTownHandler::loadBuilding(LibraryLoadContext & context, CTown * town, cons
 	{
 		ret->lotsSiegeSummonCount = std::max<int>(1, source["lotsSiegeSummon"]["count"].Integer());
 		ret->lotsSiegeSummonPerLevels = source["lotsSiegeSummon"]["perHeroLevels"].Integer();
-		LIBRARY->identifiers()->requestIdentifier("creature", source["lotsSiegeSummon"]["creature"], [=](si32 identifier)
+		context.resolver.requestIdentifier("creature", source["lotsSiegeSummon"]["creature"], [=](si32 identifier)
 		{
 			ret->lotsSiegeSummon = CreatureID(identifier);
 		});

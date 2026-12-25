@@ -11,6 +11,11 @@
 #include "battle/IBattleInfoCallback.h"
 #include "bonuses/Bonus.h"
 #include "battleScripts/BattleEventPayload.h"
+#include "battle/BattleHexArray.h"
+#include "battle/Destination.h"
+#include "battle/BattleAction.h"
+#include "bonuses/BonusSelector.h"
+#include "constants/EntityIdentifiers.h"
 
 struct BattleLogMessage;
 struct BattleAttack;
@@ -20,6 +25,8 @@ class BattleAction;
 class CBattleInfoCallback;
 class BattleHex;
 class CStack;
+class CSpell;
+class CGHeroInstance;
 class PlayerColor;
 enum class BonusType : uint16_t;
 
@@ -165,6 +172,67 @@ class BattleActionProcessor : boost::noncopyable
 	/// Applies a valid action, or a turn skip of the unit of an invalid unit action. Returns false for an invalid action
 	bool makeBattleActionImpl(const CBattleInfoCallback & battle, const BattleAction & ba);
 	void removeBonuses(const CBattleInfoCallback & battle, const battle::Unit * stack, const BonusList & bonuses);
+	// LotS (Legacy of the Silence) battle abilities
+	void lotsMakeAttack(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * defender, int distance, const BattleHex & targetHex, bool first, bool ranged, bool counter);
+	void lotsPrecisionShot(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target);
+	void lotsStormOnAction(const CBattleInfoCallback & battle, const CStack * stack);
+	void lotsRandomSpellAfterShot(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target);
+	void lotsAddBleed(const CBattleInfoCallback & battle, const CStack * unit, int64_t amount) const;
+	void lotsClearBleed(const CBattleInfoCallback & battle, const CStack * unit) const;
+	void lotsHunger(const CBattleInfoCallback & battle, const CStack * unit) const;
+	void lotsRemoveBonuses(const CBattleInfoCallback & battle, const CStack * unit, const CSelector & selector) const;
+	void lotsDispelOnShot(const CBattleInfoCallback & battle, const CStack * shooter, const CStack * target) const;
+	void lotsChasten(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * target) const;
+	void lotsSwampOnHit(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * target) const;
+	void lotsCastAround(const CBattleInfoCallback & battle, const CStack * caster, const CStack * center, SpellID spell, int count) const;
+	void lotsShootOnMove(const CBattleInfoCallback & battle, const CStack * stack);
+	void lotsBarrage(const CBattleInfoCallback & battle, const CStack * mover);
+	void lotsJoinAdjacentShot(const CBattleInfoCallback & battle, const CStack * shooter, const CStack * target);
+	int64_t lotsPartialDamage(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * victim, int percent) const;
+	void lotsInjure(const CBattleInfoCallback & battle, const CStack * attacker, const std::vector<std::pair<const CStack *, int64_t>> & victims) const;
+	void lotsLog(const CBattleInfoCallback & battle, const CStack * unit, const std::string & textID) const;
+	void lotsAnimation(const CBattleInfoCallback & battle, const CStack * unit, BonusType ability, BattleHex hex) const;
+	void lotsBurrowEmerge(const CBattleInfoCallback & battle, const CStack * stack);
+	void lotsMeleeAfterAttack(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, int64_t targetHealthBefore);
+	void lotsTrample(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, const BattleHexArray & path);
+	void lotsAfterAttack(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, int32_t targetCountBefore);
+	void lotsAfterAttackMore(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, bool ranged);
+	void lotsGuardianStrike(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * target);
+	void lotsStarAbsorb(const CBattleInfoCallback & battle, BattleSide casterSide);
+	void lotsSpellEmpower(const CBattleInfoCallback & battle);
+	void lotsBallistaFollowup(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target);
+	void lotsSpellExtraTargets(const CBattleInfoCallback & battle, const BattleAction & ba, const CSpell * spell, const CGHeroInstance * hero);
+	void lotsIceSlow(const CBattleInfoCallback & battle, const BattleAction & ba, const CSpell * spell, const CGHeroInstance * hero);
+	void lotsHitClone(const CBattleInfoCallback & battle, const CStack * stack);
+	void lotsDoubleRetaliation(const CBattleInfoCallback & battle, const CStack * retaliator, const CStack * attacker);
+	void lotsBombard(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, bool shot);
+	void lotsMoveClone(const CBattleInfoCallback & battle, const CStack * stack, BattleHex startHex);
+	void lotsEchoHeroSpell(const CBattleInfoCallback & battle, const BattleAction & ba, const CSpell * spell);
+	void lotsAwaken(const CBattleInfoCallback & battle, const BattleAction & ba);
+	void lotsSetShield(const CBattleInfoCallback & battle, uint32_t unitId, int64_t points) const;
+	void lotsAbsorbHit(const CBattleInfoCallback & battle, const CStack * def, BattleStackAttacked & bsa) const;
+	void lotsRunesAndMarks(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, int32_t targetCountBefore);
+	void lotsAllySpellOnShot(const CBattleInfoCallback & battle, const CStack * stack);
+	void lotsTeleportToShooter(const CBattleInfoCallback & battle, const CStack * shooter, const CStack * target);
+	/// LotS: what applyBattleEffects adds to one hit (damage modifiers, absorbing, marks); the attacker's state
+	/// takes the LotS heals
+	void lotsModifyHit(const CBattleInfoCallback & battle, BattleAttack & bat, std::shared_ptr<battle::CUnitState> attackerState, const CStack * def, BattleStackAttacked & bsa, bool secondary) const;
+	void lotsAfterHit(const CBattleInfoCallback & battle, BattleAttack & bat, std::shared_ptr<battle::CUnitState> attackerState, const CStack * def, const BattleStackAttacked & bsa, bool secondary) const;
+	/// LotS: before / after the action of a unit (bleeding, dance, clones, heat, stone skin ...)
+	bool lotsBeforeUnitSpell(const CBattleInfoCallback & battle, const CStack * stack, SpellID spellID, const battle::Target & target);
+	void lotsAfterAction(const CBattleInfoCallback & battle, const BattleAction & ba, const CStack * stack, BattleHex startHex);
+	void lotsMeleeAction(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * defender, const BattleHex & targetHex, int distance, bool retaliation);
+	void lotsRangedAction(const CBattleInfoCallback & battle, const CStack * stack, const BattleHex & destination);
+	void lotsAfterHeroSpell(const CBattleInfoCallback & battle, const BattleAction & ba, const CSpell * spell, const CGHeroInstance * hero);
+
+	/// LotS: the action being made (its type and where its unit started)
+	BattleActionID lotsActionType = BattleActionID::NONE;
+	BattleHex lotsActionStart;
+	/// LotS: attacks added to the next attack sequence (devoured corpse, Dire Wolf)
+	int lotsExtraAttacks = 0;
+	BattleAction lotsCurrentAction;
+	BattleHexArray lotsTramplePath;
+
 
 public:
 	explicit BattleActionProcessor(BattleProcessor * owner, CGameHandler * newGameHandler);

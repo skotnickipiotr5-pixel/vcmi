@@ -183,3 +183,31 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - LotS ability animations (user, 2026-12-13): every ability ported from LotS should play its LotS animation where LotS has one (engine: LOTS_ANIMATION + sprites/lotsAbilities/<BONUS>.def). Done for the abilities of 2026-12-13 (Asylum, Death Valley, Forge); still to add for the earlier ones.
 
 - Big list of fixes and new abilities from the user, 2026-12-14: see LOTS_TODO_2026-12-14.md (start on Friday 2026-12-18, together with the remaining towns; one build at the end).
+
+## 25.12.2026 - user's list (do on lots-1.8; mod-only items can also go to 1.7.5)
+1. Recruitment screens: some icons still missing - fill in.
+2. Cathedral T8 Judges: extra move also when the Judge kills the whole stack outright (now only when the
+   enemy drops below 20% HP and is executed).
+3. Star Lord (Władca Gwiazd), Zone of Silence: enemies within 2 hexes lose ALL abilities (double attacks,
+   no retaliation, everything) except undead / mechanical / plant / non-living status. Remove its extra
+   damage when the enemy hero casts.
+4. Inferno T8: Mark of Hell (piętno piekieł) does not work - check.
+5. Glacier T6 Ice Demons: click an enemy wall in movement range -> the demon walks up (moat neither stops nor
+   hurts it) and hits the wall with its claws (melee animation, not a thrown rock).
+6. Bulwark T5: Snow Witches as an alternative to the Shamans.
+7. Return Ship (summons a hero to town): cost 10000 gold + 5 of each resource.
+8. Fairyland T7 Healing Auroras: remove the 2 crystals from the cost.
+9. Icons to fix: T-Rexes, new Yeti, new Mammoths (Bulwark) and others.
+10. Factory T6 Black Hunters (alt. Bounty Hunters): description shows death stare twice - keep only their
+    real ability (the one of the Cove T3 Sea Wolves, works on all units incl. undead).
+11. Tartarus T3: the ice barrier should look like in LotS (now Force Field animation).
+12. Tartarus: a building gives growth to creatures no longer in that dwelling - fix.
+13. Tartarus golems: buff (weak next to the alternative Bismuths) - propose stats first.
+14. Ostoja T8: cannot summon the sword - fix. Ostoja T4: first strike only for the upgraded unit.
+15. Haven (second pirate town): Battle Rats (T1 upgrade) disease 20%; Veteran Rangers (T2) lose the extra
+    retaliation.
+16. Grove: remove the duplicated level-3 units (same units, different ids).
+17. Death Valley grave beasts: max 5 HP (upgraded too), damage 1-2.
+18. Conflux T8 Oracle: weaker summons - one Oracle summons 12 air / 10 water / 8 fire / 6 earth elementals.
+19. Dungeon Medusa Warrior: remove the bow from the animation.
+20. Necropolis infected zombie: weakness aura (suggested before, missing).
