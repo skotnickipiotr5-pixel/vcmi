@@ -1,0 +1,17 @@
+{
+	"name": "Grove: weaker level 3",
+	"description": "For the Grove town. Dryads and Grove Keepers (level 3) deal 3-4 damage.",
+	"polish": {
+		"name": "Gaj: słabszy 3. poziom",
+		"description": "Dla miasta Gaj. Driady i Opiekunowie Gaju (3. poziom) zadają 3-4 obrażeń."
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Compatibility",
+	"depends": [
+		"grove"
+	],
+	"creatures": [
+		"config/lots/creatures/grove-tier3.json"
+	]
+}

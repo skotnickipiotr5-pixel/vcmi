@@ -117,6 +117,10 @@ public:
 	BattleHexArray meleeAttackHexes(const battle::Unit * attacker, const battle::Unit * defender, const BattleHex & attackerPos = BattleHex::INVALID, const BattleHex & defenderPos = BattleHex::INVALID) const;
 	bool isMeleeAttackPossible(const battle::Unit * attacker, const battle::Unit * defender, const BattleHex & attackerPos = BattleHex::INVALID, const BattleHex & defenderPos = BattleHex::INVALID) const;
 	bool battleIsUnitBlocked(const battle::Unit * unit) const; //returns true if there is neighboring enemy stack
+	/// LotS: where the unit can stand next to the target this turn (its own position if it already does), invalid if nowhere
+	BattleHex lotsApproachHex(const battle::Unit * unit, const battle::Unit * target) const;
+	/// LotS: the unit stands within the Zone of Silence (LOTS_SILENCE_ZONE) of an enemy unit
+	bool lotsIsSilenced(const battle::Unit * unit) const;
 	battle::Units battleAdjacentUnits(const battle::Unit * unit) const;
 
 	DamageEstimation calculateDmgRange(const BattleAttackInfo & info) const;
@@ -201,7 +205,7 @@ protected:
 	ReachabilityInfo getFlyingReachability(const ReachabilityInfo::Parameters & params) const;
 	ReachabilityInfo makeBFS(const AccessibilityInfo & accessibility, const ReachabilityInfo::Parameters & params) const;
 	bool isInObstacle(const BattleHex & hex, const BattleHexArray & obstacles, const ReachabilityInfo::Parameters & params) const;
-	BattleHexArray getStoppers(BattleSide whichSidePerspective) const; //get hexes with stopping obstacles (quicksands)
+	BattleHexArray getStoppers(BattleSide whichSidePerspective, bool ignoreMoat = false) const; //get hexes with stopping obstacles (quicksands)
 	/// True if the unit stays in the army of its side once the battle is over
 	static bool isPermanentUnit(const battle::Unit & unit);
 };

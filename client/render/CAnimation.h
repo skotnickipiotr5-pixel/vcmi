@@ -49,6 +49,9 @@ private:
 
 	std::shared_ptr<IImage> getImageImpl(size_t frame, size_t group=0, bool verbose=true);
 public:
+	/// LotS: true if the animation has a picture for this frame (loads it)
+	bool lotsHasFrame(size_t frame, size_t group = 0) { return size(group) > frame && loadFrame(frame, group, false); }
+
 	CAnimation(const AnimationPath & Name, std::map<size_t, std::vector <ImageLocator> > layout, EImageBlitMode mode);
 	~CAnimation();
 

@@ -1,0 +1,91 @@
+{
+	"core:artillery": {
+		"base": {
+			"effects": {
+				"harpoonExtraAttacks": {
+					"subtype": "abyss-town:creature.abyssHarpoon",
+					"type": "HERO_GRANTS_ATTACKS",
+					"valueType": "BASE_NUMBER"
+				},
+				"harpoonManualControl": {
+					"subtype": "abyss-town:creature.abyssHarpoon",
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"valueType": "BASE_NUMBER"
+				},
+				"harpoonDamageCap": {
+					"type": "DAMAGE_RECEIVED_CAP",
+					"propagator": "ARMY",
+					"valueType": "INDEPENDENT_MIN",
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "abyss-town:abyssHarpoon",
+							"includeUpgrades": false
+						}
+					]
+				},
+				"harpoonDoubleChance": {
+					"subtype": "abyss-town:creature.abyssHarpoon",
+					"type": "BONUS_DAMAGE_CHANCE",
+					"valueType": "BASE_NUMBER"
+				},
+				"harpoonDamagePower": {
+					"subtype": "abyss-town:creature.abyssHarpoon",
+					"type": "BONUS_DAMAGE_PERCENTAGE",
+					"val": 100,
+					"valueType": "BASE_NUMBER"
+				}
+			}
+		},
+		"basic": {
+			"effects": {
+				"harpoonExtraAttacks": {
+					"val": 0
+				},
+				"harpoonDamageCap": {
+					"val": 50
+				},
+				"harpoonDoubleChance": {
+					"val": 50
+				}
+			}
+		},
+		"advanced": {
+			"effects": {
+				"harpoonExtraAttacks": {
+					"val": 1
+				},
+				"harpoonDamageCap": {
+					"val": 40
+				},
+				"harpoonDoubleChance": {
+					"val": 75
+				}
+			}
+		},
+		"expert": {
+			"effects": {
+				"harpoonExtraAttacks": {
+					"val": 2
+				},
+				"harpoonDamageCap": {
+					"val": 30
+				},
+				"harpoonDoubleChance": {
+					"val": 100
+				},
+				"harpoonNoDistancePenalty": {
+					"type": "NO_DISTANCE_PENALTY",
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "abyss-town:abyssHarpoon",
+							"includeUpgrades": false
+						}
+					]
+				}
+			}
+		}
+	}
+}

@@ -95,6 +95,16 @@ class CHeroWindow : public CStatusbarWindow, public IGarrisonHolder, public CWin
 
 	std::vector<std::shared_ptr<CLabel>> labels;
 
+	// Legacy of the Silence layout (see LotsHeroWindowExtras.h)
+	bool lotsLayout = false;
+	std::shared_ptr<CLabel> moraleValue;
+	std::shared_ptr<CLabel> luckValue;
+	std::vector<std::shared_ptr<CIntObject>> lotsIcons;
+	std::shared_ptr<LRClickableArea> bonusTableArea;
+	std::shared_ptr<LRClickableArea> classArea;
+	void createLotsLayout();
+	void showClassInfo();
+
 public:
 	const CGHeroInstance * curHero;
 

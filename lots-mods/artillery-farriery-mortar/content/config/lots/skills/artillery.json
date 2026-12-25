@@ -1,0 +1,71 @@
+{
+	"core:artillery": {
+		"base": {
+			"effects": {
+				"mortarExtraAttacks": {
+					"subtype": "farriery-town:creature.faMortira",
+					"type": "HERO_GRANTS_ATTACKS",
+					"valueType": "BASE_NUMBER"
+				},
+				"mortarManualControl": {
+					"subtype": "farriery-town:creature.faMortira",
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"valueType": "BASE_NUMBER"
+				},
+				"mortarDamageCap": {
+					"type": "DAMAGE_RECEIVED_CAP",
+					"propagator": "ARMY",
+					"valueType": "INDEPENDENT_MIN",
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "farriery-town:faMortira",
+							"includeUpgrades": false
+						}
+					]
+				}
+			}
+		},
+		"basic": {
+			"effects": {
+				"mortarExtraAttacks": {
+					"val": 0
+				},
+				"mortarDamageCap": {
+					"val": 50
+				}
+			}
+		},
+		"advanced": {
+			"effects": {
+				"mortarExtraAttacks": {
+					"val": 1
+				},
+				"mortarDamageCap": {
+					"val": 40
+				}
+			}
+		},
+		"expert": {
+			"effects": {
+				"mortarExtraAttacks": {
+					"val": 2
+				},
+				"mortarDamageCap": {
+					"val": 30
+				},
+				"mortarNoDistancePenalty": {
+					"type": "NO_DISTANCE_PENALTY",
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "farriery-town:faMortira",
+							"includeUpgrades": false
+						}
+					]
+				}
+			}
+		}
+	}
+}

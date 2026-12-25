@@ -308,6 +308,21 @@ void CTownHandler::loadBuilding(LibraryLoadContext & context, CTown * town, cons
 	}
 
 	ret->manualHeroVisit = source["manualHeroVisit"].Bool();
+	ret->lotsRandomResource = source["lotsRandomResource"].Integer();
+	ret->lotsSummonHero = source["lotsSummonHero"].Bool();
+	ret->lotsSiegeFear = source["lotsSiegeFear"].Bool();
+	ret->lotsSiegeNoCatapult = source["lotsSiegeNoCatapult"].Bool();
+	ret->lotsKeepMovement = source["lotsKeepMovement"].Bool();
+	ret->lotsRandomTeleport = source["lotsRandomTeleport"].Bool();
+	if(!source["lotsSiegeSummon"].isNull())
+	{
+		ret->lotsSiegeSummonCount = std::max<int>(1, source["lotsSiegeSummon"]["count"].Integer());
+		ret->lotsSiegeSummonPerLevels = source["lotsSiegeSummon"]["perHeroLevels"].Integer();
+		LIBRARY->identifiers()->requestIdentifier("creature", source["lotsSiegeSummon"]["creature"], [=](si32 identifier)
+		{
+			ret->lotsSiegeSummon = CreatureID(identifier);
+		});
+	}
 	ret->upgradeReplacesBonuses = source["upgradeReplacesBonuses"].Bool();
 
 	const JsonNode & fortifications = source["fortifications"];
@@ -359,6 +374,8 @@ void CTownHandler::loadBuilding(LibraryLoadContext & context, CTown * town, cons
 		ret->rewardableObjectInfo.init(context, source["configuration"], ret->getBaseTextID());
 
 	loadBuildingRequirements(ret, source["requires"], requirementsToLoad);
+	if(source["lotsRequiresAllDwellings"].Bool())
+		lotsAllDwellingsToLoad.push_back({JsonNode(), ret, town});
 
 	if (!source["warMachine"].isNull())
 	{
@@ -635,6 +652,9 @@ void CTownHandler::loadClientData(LibraryLoadContext & context, CTown &town, con
 	loadStringOrVector(info.guildWindow, source["guildWindow"], ImagePath::fromJson);
 
 	loadTownHall(context, town,   source["hallSlots"]);
+	if(source["lotsHallRowFrames"].isStruct())
+		for(const auto & [row, from] : source["lotsHallRowFrames"].Struct())
+			info.lotsHallRowCopies[std::stoi(row)] = static_cast<int>(from.Integer());
 	loadStructures(context, town, source["structures"]);
 	loadSiegeScreen(context, town, source["siege"]);
 }
@@ -974,6 +994,97 @@ void CTownHandler::beforeValidate(JsonNode & object)
 void CTownHandler::afterLoadFinalization(LibraryLoadContext & context)
 {
 	initializeRequirements(context);
+	lotsFinalizeTopLevelDwellings();
+}
+
+void CTownHandler::lotsFinalizeTopLevelDwellings()
+{
+	// 1. "lotsRequiresAllDwellings": the castle plus, for every lower level, any of its dwellings (so alternative
+	// dwellings added by any mod count too). Generated here because every town has its own set of alternatives.
+	for(auto & entry : lotsAllDwellingsToLoad)
+	{
+		CBuilding::TRequired::OperatorAll all;
+		all.expressions.emplace_back(BuildingID(BuildingID::CASTLE));
+		int ownLevel = entry.building->bid.isDwelling() ? BuildingID::getLevelIndexFromDwelling(entry.building->bid) : 7;
+		for(int level = 0; level < ownLevel; ++level)
+		{
+			CBuilding::TRequired::OperatorAny any;
+			for(const auto & [bid, building] : entry.town->buildings)
+				if(bid.isDwelling() && BuildingID::getLevelIndexFromDwelling(bid) == level && building->upgrade == BuildingID::NONE)
+					any.expressions.emplace_back(bid);
+			if(!any.expressions.empty())
+				all.expressions.emplace_back(any);
+		}
+		entry.building->requirements = CBuilding::TRequired(all);
+	}
+	lotsAllDwellingsToLoad.clear();
+
+	for(auto & faction : objects)
+	{
+		if(!faction || !faction->town)
+			continue;
+		CTown & town = *faction->town;
+		if(!town.buildings.count(BuildingID::DWELL_LVL_8))
+			continue;
+		const CBuilding * dwelling = town.buildings.at(BuildingID::DWELL_LVL_8).get();
+
+		// 2. town hall: a town whose hall layout has no slot for its 8th-level dwelling gets one - at the end of the
+		// last row if it has room, otherwise of the third row (special buildings), otherwise of any row
+		auto & rows = town.clientInfo.hallSlots;
+		bool inHall = false;
+		for(const auto & row : rows)
+			for(const auto & box : row)
+				if(vstd::contains(box, BuildingID(BuildingID::DWELL_LVL_8)))
+					inHall = true;
+		if(!inHall && !rows.empty())
+		{
+			std::vector<size_t> order = {rows.size() - 1};
+			if(rows.size() > 2)
+				order.push_back(2);
+			for(size_t r = rows.size(); r-- > 0;)
+				order.push_back(r);
+			for(size_t r : order)
+			{
+				if(rows[r].size() < 4)
+				{
+					rows[r].push_back({BuildingID(BuildingID::DWELL_LVL_8)});
+					// frames of a row with as many slots to draw over this one: the nearest row below, else above
+					const size_t wanted = rows[r].size();
+					for(size_t s = r + 1; s < rows.size() && town.clientInfo.lotsHallRowSource < 0; ++s)
+						if(rows[s].size() == wanted)
+							town.clientInfo.lotsHallRowSource = static_cast<int>(s);
+					for(size_t s = r; s-- > 0 && town.clientInfo.lotsHallRowSource < 0;)
+						if(rows[s].size() == wanted)
+							town.clientInfo.lotsHallRowSource = static_cast<int>(s);
+					if(town.clientInfo.lotsHallRowSource >= 0)
+						town.clientInfo.lotsHallRowFixed = static_cast<int>(r);
+					break;
+				}
+			}
+		}
+
+		// 3. town screen: without a picture of its own the dwelling is drawn in place of the grail
+		bool hasStructure = false;
+		const CStructure * grail = nullptr;
+		for(const auto & structure : town.clientInfo.structures)
+		{
+			if(structure->building == dwelling)
+				hasStructure = true;
+			if(structure->building && structure->building->bid == BuildingID::GRAIL)
+				grail = structure.get();
+		}
+		if(!hasStructure && grail)
+		{
+			auto * copy = new CStructure(*grail);
+			copy->building = dwelling;
+			copy->buildable = nullptr;
+			copy->identifier = "dwellingLvl8";
+			copy->campaignBonus = ImagePath();
+			// same depth as the grail (added after it, so drawn above it): +1 lifted it over buildings the grail
+			// art is meant to stay behind, e.g. the Bulwark castle
+			town.clientInfo.structures.emplace_back(copy);
+		}
+	}
 }
 
 void CTownHandler::initializeRequirements(LibraryLoadContext & context)

@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../../lib/mapObjects/CGHeroInstance.h"
 #include "BattleFlowProcessor.h"
 
 #include "BattleProcessor.h"
@@ -21,13 +22,18 @@
 #include "../../lib/battle/CBattleInfoCallback.h"
 #include "../../lib/battle/IBattleState.h"
 #include "../../lib/battle/actions/AutomaticActions.h"
+#include "../../lib/bonuses/BonusCustomTypes.h"
 #include "../../lib/bonuses/BonusParameters.h"
 #include "../../lib/callback/GameRandomizer.h"
 #include "../../lib/callback/IGameInfoCallback.h"
 #include "../../lib/entities/building/TownFortifications.h"
 #include "../../lib/mapObjects/CGTownInstance.h"
 #include "../../lib/networkPacks/PacksForClient.h"
+#include "../../lib/entities/building/CBuilding.h"
+#include "../../lib/entities/faction/CTown.h"
 #include "../../lib/networkPacks/PacksForClientBattle.h"
+#include "../../lib/networkPacks/SetStackEffect.h"
+#include "../../lib/spells/AbilityCaster.h"
 #include "../../lib/spells/BonusCaster.h"
 #include "../../lib/spells/ISpellMechanics.h"
 #include "../../lib/spells/ObstacleCasterProxy.h"
@@ -124,6 +130,80 @@ void BattleFlowProcessor::onTacticsEnded(const CBattleInfoCallback & battle)
 		owner->processBattleEventTriggers(battle, BattleEventType::BATTLE_START, stack, nullptr);
 	}
 
+	// LotS: artifacts acting when the battle starts (summons, shields, spells)
+	lotsArtifactEffects(battle, true);
+
+	// LotS: LOTS_GUARD_STANCE - extra defense from the start of combat until the unit attacks (Mountain Guard)
+	for (const CStack * stack : initialStacks)
+	{
+		if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_GUARD_STANCE))
+			continue;
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		Bonus stance(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, stack->valOfBonuses(BonusType::LOTS_GUARD_STANCE),
+			BonusSourceID(BonusCustomSource::lotsGuard), BonusSubtypeID(PrimarySkill::DEFENSE));
+		sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{stance});
+		gameHandler->sendAndApply(sse);
+	}
+
+	// LotS: LOTS_SHIP_SPEED - more speed in a battle on a ship (the "ship" and "ship_to_ship" battlefields)
+	if(battle.battleGetBattlefieldType().encode(battle.battleGetBattlefieldType().getNum()).find("ship") != std::string::npos)
+	{
+		for(const CStack * stack : initialStacks)
+		{
+			if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_SHIP_SPEED))
+				continue;
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			const int extra = stack->getMovementRange() * stack->valOfBonuses(BonusType::LOTS_SHIP_SPEED) / 100;
+			Bonus speed(BonusDuration::ONE_BATTLE, BonusType::STACKS_SPEED, BonusSource::OTHER, std::max(1, extra),
+				BonusSourceID(BonusCustomSource::lotsGuard));
+			sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{speed});
+			gameHandler->sendAndApply(sse);
+		}
+	}
+
+	// LotS: LOTS_DRAGON_MORALE - more morale for the battle when the enemy army has a dragon (Dragonslayer)
+	for (const CStack * stack : initialStacks)
+	{
+		if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_DRAGON_MORALE))
+			continue;
+		bool dragon = false;
+		for(const CStack * enemy : initialStacks)
+			dragon = dragon || (enemy->alive() && enemy->unitSide() != stack->unitSide() && enemy->hasBonusOfType(BonusType::DRAGON_NATURE));
+		if(!dragon)
+			continue;
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		Bonus morale(BonusDuration::ONE_BATTLE, BonusType::MORALE, BonusSource::OTHER, stack->valOfBonuses(BonusType::LOTS_DRAGON_MORALE),
+			BonusSourceID(BonusCustomSource::lotsGuard));
+		sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{morale});
+		gameHandler->sendAndApply(sse);
+	}
+
+	// LotS: LOTS_SWAMP_AROUND_START - the unit casts a swamp spell on the free hexes around itself (Sea Snake)
+	for (const CStack * stack : initialStacks)
+	{
+		if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_SWAMP_AROUND_START))
+			continue;
+		SpellID swampSpell = stack->getBonus(Selector::type()(BonusType::LOTS_SWAMP_AROUND_START))->subtype.as<SpellID>();
+		if(!swampSpell.hasValue())
+			continue;
+		const CSpell * spell = swampSpell.toSpell();
+		if(!spell)
+			continue;
+		for(const auto & hex : stack->getSurroundingHexes())
+		{
+			if(!hex.isAvailable() || battle.battleGetUnitByPos(hex, true) || !battle.battleGetAllObstaclesOnPos(hex, false).empty())
+				continue;
+			spells::AbilityCaster caster(stack, 1);
+			spells::Target spellTarget;
+			spellTarget.emplace_back(hex);
+			spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
+			parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
+		}
+	}
+
 	castOpeningSpells(battle);
 	owner->flushPendingEvents(battle);
 
@@ -151,12 +231,543 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 			removeObstacle(battle, *obstPtr);
 	}
 
+	// LotS: LOTS_MARTYR (spell Martyr) - the martyr heals and revives val x the Power of its side's hero every round
+	for(const auto * stack : battle.battleGetAllStacks(true))
+	{
+		if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_MARTYR))
+			continue;
+		const auto * martyrHero = battle.battleGetFightingHero(stack->unitSide());
+		int64_t toHeal = static_cast<int64_t>(stack->valOfBonuses(BonusType::LOTS_MARTYR)) * (martyrHero ? std::max(1, martyrHero->getPrimSkillLevel(PrimarySkill::SPELL_POWER)) : 1);
+		auto state = stack->acquire();
+		auto healed = state->heal(toHeal, EHealLevel::RESURRECT, EHealPower::PERMANENT);
+		if(healed.healedHealthPoints > 0)
+		{
+			BattleUnitsChanged pack;
+			pack.battleID = battle.getBattle()->getBattleID();
+			UnitChanges info(state->unitId(), UnitChanges::EOperation::RESET_STATE);
+			info.healthDelta = healed.healedHealthPoints;
+			state->save(info.data);
+			pack.changedStacks.push_back(info);
+			gameHandler->sendAndApply(pack);
+		}
+	}
+
 	// first round is covered by the battle start triggers, which ran just before this
 	if(!isFirstRound)
 	{
 		for(const auto * stack : battle.battleGetAllStacks(true))
 			if(stack->alive())
 				owner->processBattleEventTriggers(battle, BattleEventType::ROUND_START, stack, nullptr);
+	}
+
+	// LotS: LOTS_RANDOM_MODULE (Dalek) - every round a random module for this round: +3*val Attack, +3*val Defense
+	// or +2*val Speed
+	for(const auto * stack : battle.battleGetAllStacks(false))
+	{
+		if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_RANDOM_MODULE))
+			continue;
+		const int mult = std::max(1, stack->valOfBonuses(BonusType::LOTS_RANDOM_MODULE));
+		const int roll = gameHandler->getRandomGenerator().nextInt(0, 2);
+		Bonus module = roll == 2
+			? Bonus(BonusDuration::N_TURNS, BonusType::STACKS_SPEED, BonusSource::OTHER, 2 * mult, BonusSourceID(BonusCustomSource::lotsModule))
+			: Bonus(BonusDuration::N_TURNS, BonusType::PRIMARY_SKILL, BonusSource::OTHER, 3 * mult, BonusSourceID(BonusCustomSource::lotsModule),
+				BonusSubtypeID(roll == 0 ? PrimarySkill::ATTACK : PrimarySkill::DEFENSE));
+		module.turnsRemain = 1;
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{module});
+		gameHandler->sendAndApply(sse);
+		BattleLogMessage blm;
+		blm.battleID = battle.getBattle()->getBattleID();
+		MetaString text;
+		text.appendTextID(roll == 0 ? "vcmi.lotsBattle.moduleAssault" : roll == 1 ? "vcmi.lotsBattle.moduleProtection" : "vcmi.lotsBattle.moduleMobility");
+		stack->addNameReplacement(text);
+		blm.lines.push_back(text);
+		gameHandler->sendAndApply(blm);
+	}
+
+	// LotS: LOTS_MOON_PHASES (Moon Reaper) - the phase of this round: new, crescent, full, waning (a marker for 1 round)
+	for(const auto * stack : battle.battleGetAllStacks(false))
+	{
+		if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_MOON_PHASES))
+			continue;
+		static const BonusType phases[] = {BonusType::LOTS_MOON_NEW, BonusType::LOTS_MOON_CRESCENT, BonusType::LOTS_MOON_FULL, BonusType::LOTS_MOON_WANING};
+		const int round = std::max(0, battle.battleGetRound());
+		Bonus phase(BonusDuration::N_TURNS, phases[round % 4], BonusSource::OTHER, 1, BonusSourceID(BonusCustomSource::lotsModule));
+		phase.turnsRemain = 1;
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{phase});
+		gameHandler->sendAndApply(sse);
+	}
+
+	// LotS: LOTS_ROUND_SUMMON (Iris / Aurora) - every few rounds summons creatures next to itself
+	for(const auto * stack : battle.battleGetAllStacks(false))
+	{
+		if(!stack->alive() || stack->isClone() || !stack->hasBonusOfType(BonusType::LOTS_ROUND_SUMMON))
+			continue;
+		auto summon = stack->getBonus(Selector::type()(BonusType::LOTS_ROUND_SUMMON));
+		int period = 2;
+		try
+		{
+			if(summon->parameters)
+				period = std::max(1, summon->parameters->toNumber());
+		}
+		catch(const std::runtime_error &)
+		{
+		}
+		if(battle.battleGetRound() < 1 || battle.battleGetRound() % period != 0)
+			continue;
+		CreatureID creature = summon->subtype.as<CreatureID>();
+		if(!creature.hasValue())
+			continue;
+		const bool big = creature.toCreature()->isDoubleWide();
+		auto accessibility = battle.getAccessibility();
+		for(const auto & hex : stack->getSurroundingHexes())
+		{
+			if(!accessibility.accessible(hex, big, stack->unitSide()))
+				continue;
+			battle::UnitInfo info;
+			info.id = battle.battleNextUnitId();
+			info.count = std::max(1, stack->getCount() * summon->val / 100);
+			info.type = creature;
+			info.side = stack->unitSide();
+			info.position = hex;
+			info.summoned = true;
+			BattleUnitsChanged pack;
+			pack.battleID = battle.getBattle()->getBattleID();
+			pack.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
+			info.save(pack.changedStacks.back().data);
+			gameHandler->sendAndApply(pack);
+			BattleLogMessage blm;
+			blm.battleID = battle.getBattle()->getBattleID();
+			MetaString text;
+			text.appendTextID("vcmi.lotsBattle.summon");
+			stack->addNameReplacement(text);
+			blm.lines.push_back(text);
+			gameHandler->sendAndApply(blm);
+			StacksInjured fakeEvent; // forces the client to play the pending animations
+			fakeEvent.battleID = battle.getBattle()->getBattleID();
+			gameHandler->sendAndApply(fakeEvent);
+			break;
+		}
+	}
+
+	// LotS: LOTS_ROUND_SPELL_ALLIES (Blue / White Dragons, "divine energy") - every round the unit casts its spells
+	// on the adjacent allied units
+	for(const auto * stack : battle.battleGetAllStacks(false))
+	{
+		if(!stack->alive() || stack->isClone() || !stack->hasBonusOfType(BonusType::LOTS_ROUND_SPELL_ALLIES))
+			continue;
+		std::vector<const battle::Unit *> allies;
+		for(const auto * unit : battle.battleAdjacentUnits(stack))
+			if(unit->alive() && unit->unitSide() == stack->unitSide() && unit->unitId() != stack->unitId())
+				allies.push_back(unit);
+		if(allies.empty())
+			continue;
+		BattleTriggerEffect bte;
+		bte.battleID = battle.getBattle()->getBattleID();
+		bte.stackID = stack->unitId();
+		bte.effect = BonusType::LOTS_ANIMATION;
+		bte.val = static_cast<int>(BonusType::LOTS_ROUND_SPELL_ALLIES);
+		bte.additionalInfo = 0;
+		gameHandler->sendAndApply(bte);
+		auto bonuses = stack->getBonusesOfType(BonusType::LOTS_ROUND_SPELL_ALLIES);
+		for(const auto & bonus : *bonuses)
+		{
+			const CSpell * spell = bonus->subtype.as<SpellID>().hasValue() ? bonus->subtype.as<SpellID>().toSpell() : nullptr;
+			if(!spell)
+				continue;
+			for(const auto * ally : allies)
+			{
+				if(!ally->alive())
+					continue;
+				spells::AbilityCaster caster(stack, std::clamp(bonus->val, 0, 3));
+				spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
+				spells::Target target;
+				target.emplace_back(ally);
+				parameters.cast(gameHandler->spellcastEnvironment(), target);
+			}
+		}
+	}
+
+	// LotS: artifacts acting at the start of every round
+	lotsArtifactEffects(battle, false);
+
+	// LotS: Mark of Fear (lotsSiegeFear) - in a siege of the town the attacking creatures cannot move in the first round
+	const CGTownInstance * fearTown = battle.battleGetDefendedTown();
+	if(isFirstRound && fearTown)
+	{
+		bool fear = false;
+		for(const auto & bid : fearTown->getBuildings())
+			if(fearTown->getTown()->buildings.count(bid) && fearTown->getTown()->buildings.at(bid)->lotsSiegeFear)
+				fear = true;
+		if(fear)
+		{
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			for(const auto * unit : battle.battleGetUnitsIf([](const battle::Unit * u){ return u->alive() && u->unitSide() == BattleSide::ATTACKER && !u->hasBonusOfType(BonusType::SIEGE_WEAPON); }))
+			{
+				Bonus stop(BonusDuration::N_TURNS, BonusType::STACKS_SPEED, BonusSource::OTHER, -100, BonusSourceID(), BonusSubtypeID(), BonusValueType::PERCENT_TO_ALL);
+				stop.turnsRemain = 1;
+				stop.stacking = "lotsMarkOfFear";
+				sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{stop});
+			}
+			if(!sse.toAdd.empty())
+				gameHandler->sendAndApply(sse);
+		}
+	}
+
+	// LotS: LOTS_FIRST_ROUND_HASTE (Taa Vaa's Crystal of Time) - in the first round own units get +val speed and act before the enemies
+	if(isFirstRound)
+	{
+		for(auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+		{
+			const auto * hero = battle.battleGetFightingHero(side);
+			if(!hero || !hero->hasBonusOfType(BonusType::LOTS_FIRST_ROUND_HASTE))
+				continue;
+			const int speed = hero->valOfBonuses(BonusType::LOTS_FIRST_ROUND_HASTE);
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			for(const auto * unit : battle.battleGetUnitsIf([side](const battle::Unit * u){ return u->alive() && u->unitSide() == side; }))
+			{
+				std::vector<Bonus> haste;
+				haste.emplace_back(BonusDuration::N_TURNS, BonusType::STACKS_SPEED, BonusSource::OTHER, speed, BonusSourceID());
+				haste.emplace_back(BonusDuration::N_TURNS, BonusType::LOTS_FIRST_ROUND_MARK, BonusSource::OTHER, 1, BonusSourceID());
+				for(auto & b : haste)
+				{
+					b.turnsRemain = 1;
+					b.stacking = "lotsCrystalOfTime";
+				}
+				sse.toAdd.emplace_back(unit->unitId(), haste);
+			}
+			if(!sse.toAdd.empty())
+				gameHandler->sendAndApply(sse);
+		}
+	}
+}
+
+// LotS: hero artifacts acting at the start of the battle (battleStart) or of every round
+void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle, bool battleStart)
+{
+	auto param = [](const auto & b, size_t index, int def) -> int
+	{
+		if(!b->parameters)
+			return def;
+		try
+		{
+			const auto & v = b->parameters->toVector();
+			return index < v.size() ? v[index] : def;
+		}
+		catch(...)
+		{
+			try { return index == 0 ? b->parameters->toNumber() : def; } catch(...) { return def; }
+		}
+	};
+	auto & rng = gameHandler->getRandomGenerator();
+
+	// LotS town buildings in a siege: a creature joins the defenders, the attacker loses the Catapult
+	const CGTownInstance * siegedTown = battle.battleGetDefendedTown();
+	if(battleStart && siegedTown)
+	{
+		for(const auto & bid : siegedTown->getBuildings())
+		{
+			if(!siegedTown->getTown()->buildings.count(bid))
+				continue;
+			const auto & building = siegedTown->getTown()->buildings.at(bid);
+			if(building->lotsSiegeSummon.hasValue())
+			{
+				const CreatureID creature = building->lotsSiegeSummon;
+				const bool big = creature.toCreature()->isDoubleWide();
+				auto accessibility = battle.getAccessibility();
+				BattleHex place;
+				for(int column = 0; column < GameConstants::BFIELD_WIDTH && !place.isValid(); ++column)
+				{
+					const int x = GameConstants::BFIELD_WIDTH - 2 - column;
+					if(x < 1)
+						break;
+					for(int y = 0; y < GameConstants::BFIELD_HEIGHT; ++y)
+					{
+						BattleHex hex(x, y);
+						if(hex.isAvailable() && accessibility.accessible(hex, big, BattleSide::DEFENDER))
+						{
+							place = hex;
+							break;
+						}
+					}
+				}
+				if(place.isValid())
+				{
+					battle::UnitInfo info;
+					info.id = battle.battleNextUnitId();
+					info.count = building->lotsSiegeSummonCount;
+					const auto * defHero = battle.battleGetFightingHero(BattleSide::DEFENDER);
+					if(building->lotsSiegeSummonPerLevels > 0 && defHero)
+						info.count = std::max<int>(info.count, static_cast<int>(defHero->level) / building->lotsSiegeSummonPerLevels);
+					info.type = creature;
+					info.side = BattleSide::DEFENDER;
+					info.position = place;
+					info.summoned = true;
+					BattleUnitsChanged pack;
+					pack.battleID = battle.getBattle()->getBattleID();
+					pack.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
+					info.save(pack.changedStacks.back().data);
+					gameHandler->sendAndApply(pack);
+				}
+			}
+			if(building->lotsSiegeNoCatapult)
+			{
+				BattleUnitsChanged pack;
+				pack.battleID = battle.getBattle()->getBattleID();
+				for(const auto * unit : battle.battleGetUnitsIf([](const battle::Unit * u){ return u->unitSide() == BattleSide::ATTACKER && u->creatureId() == CreatureID::CATAPULT; }))
+					pack.changedStacks.emplace_back(unit->unitId(), UnitChanges::EOperation::REMOVE);
+				if(!pack.changedStacks.empty())
+					gameHandler->sendAndApply(pack);
+			}
+		}
+	}
+
+	if(battleStart)
+	{
+		const CGHeroInstance * heroes[2] = {battle.battleGetFightingHero(BattleSide::ATTACKER), battle.battleGetFightingHero(BattleSide::DEFENDER)};
+
+		// LOTS_RANDOM_POSITIONS (Jester's Bell Hat) - all units get random places
+		if((heroes[0] && heroes[0]->hasBonusOfType(BonusType::LOTS_RANDOM_POSITIONS)) || (heroes[1] && heroes[1]->hasBonusOfType(BonusType::LOTS_RANDOM_POSITIONS)))
+		{
+			auto units = battle.battleGetUnitsIf([](const battle::Unit * u){ return u->alive() && !u->isTurret() && !u->hasBonusOfType(BonusType::SIEGE_WEAPON); });
+			RandomGeneratorUtil::randomShuffle(units, rng);
+			for(const auto * unit : units)
+			{
+				auto accessibility = battle.getAccessibility(unit);
+				std::vector<BattleHex> free;
+				for(int x = 1; x < GameConstants::BFIELD_WIDTH - 1; ++x)
+					for(int y = 0; y < GameConstants::BFIELD_HEIGHT; ++y)
+					{
+						BattleHex hex(x, y);
+						if(hex.isAvailable() && accessibility.accessible(hex, unit))
+							free.push_back(hex);
+					}
+				if(free.empty())
+					continue;
+				BattleStackMoved move;
+				move.battleID = battle.getBattle()->getBattleID();
+				move.stack = unit->unitId();
+				move.tilesToMove.insert(*RandomGeneratorUtil::nextItem(free, rng));
+				move.distance = 0;
+				move.teleporting = true;
+				gameHandler->sendAndApply(move);
+			}
+		}
+
+		// LOTS_SWAP_HEROES (Cloak of Despair) - a chance that the troops fight with the other hero's skills
+		// and the heroes swap their mana
+		for(int s = 0; s < 2; ++s)
+		{
+			const CGHeroInstance * owner = heroes[s];
+			const CGHeroInstance * other = heroes[1 - s];
+			if(!owner || !other || !owner->hasBonusOfType(BonusType::LOTS_SWAP_HEROES))
+				continue;
+			if(rng.nextInt(1, 100) > owner->valOfBonuses(BonusType::LOTS_SWAP_HEROES))
+				break;
+			for(int t = 0; t < 2; ++t)
+			{
+				const CGHeroInstance * mine = heroes[t];
+				const CGHeroInstance * theirs = heroes[1 - t];
+				const BattleSide side = t == 0 ? BattleSide::ATTACKER : BattleSide::DEFENDER;
+				const int attack = theirs->getPrimSkillLevel(PrimarySkill::ATTACK) - mine->getPrimSkillLevel(PrimarySkill::ATTACK);
+				const int defence = theirs->getPrimSkillLevel(PrimarySkill::DEFENSE) - mine->getPrimSkillLevel(PrimarySkill::DEFENSE);
+				SetStackEffect sse;
+				sse.battleID = battle.getBattle()->getBattleID();
+				for(const auto * unit : battle.battleGetUnitsIf([side](const battle::Unit * u){ return u->alive() && u->unitSide() == side; }))
+				{
+					std::vector<Bonus> swap;
+					swap.emplace_back(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, attack, BonusSourceID(), BonusSubtypeID(PrimarySkill::ATTACK));
+					swap.emplace_back(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, defence, BonusSourceID(), BonusSubtypeID(PrimarySkill::DEFENSE));
+					sse.toAdd.emplace_back(unit->unitId(), swap);
+				}
+				if(!sse.toAdd.empty())
+					gameHandler->sendAndApply(sse);
+			}
+			const int manaA = heroes[0]->mana;
+			const int manaD = heroes[1]->mana;
+			gameHandler->setManaPoints(heroes[0]->id, manaD);
+			gameHandler->setManaPoints(heroes[1]->id, manaA);
+			break;
+		}
+	}
+
+	for(auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+	{
+		const CGHeroInstance * hero = battle.battleGetFightingHero(side);
+		if(!hero)
+			continue;
+		const BattleSide enemySide = side == BattleSide::ATTACKER ? BattleSide::DEFENDER : BattleSide::ATTACKER;
+
+		if(battleStart)
+		{
+			// LOTS_ART_SUMMON - summoned stacks next to the own starting columns
+			for(const auto & b : *hero->getBonusesOfType(BonusType::LOTS_ART_SUMMON))
+			{
+				CreatureID creature = b->subtype.as<CreatureID>();
+				if(!creature.hasValue())
+					continue;
+				int count = b->val;
+				const int mode = param(b, 0, 0);
+				const int mult = param(b, 1, 0);
+				const int divisor = std::max(1, param(b, 2, 1));
+				if(mode == 1)
+					count += mult * hero->getPrimSkillLevel(PrimarySkill::SPELL_POWER) / divisor;
+				else if(mode == 2)
+					count += mult * static_cast<int>(hero->level) / divisor;
+				if(count <= 0)
+					continue;
+				const bool big = creature.toCreature()->isDoubleWide();
+				auto accessibility = battle.getAccessibility();
+				BattleHex place;
+				// columns closest to the own edge first
+				for(int column = 0; column < GameConstants::BFIELD_WIDTH && !place.isValid(); ++column)
+				{
+					const int x = side == BattleSide::ATTACKER ? 1 + column : GameConstants::BFIELD_WIDTH - 2 - column;
+					if(x < 1 || x > GameConstants::BFIELD_WIDTH - 2)
+						continue;
+					for(int y = 0; y < GameConstants::BFIELD_HEIGHT; ++y)
+					{
+						BattleHex hex(x, y);
+						if(hex.isAvailable() && accessibility.accessible(hex, big, side))
+						{
+							place = hex;
+							break;
+						}
+					}
+				}
+				if(!place.isValid())
+					continue;
+				battle::UnitInfo info;
+				info.id = battle.battleNextUnitId();
+				info.count = count;
+				info.type = creature;
+				info.side = side;
+				info.position = place;
+				info.summoned = true;
+				BattleUnitsChanged pack;
+				pack.battleID = battle.getBattle()->getBattleID();
+				pack.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
+				info.save(pack.changedStacks.back().data);
+				gameHandler->sendAndApply(pack);
+			}
+
+			// LOTS_ART_SHIELD - shield worth a part of the total health of every own unit
+			if(hero->hasBonusOfType(BonusType::LOTS_ART_SHIELD))
+			{
+				const int percent = hero->valOfBonuses(BonusType::LOTS_ART_SHIELD);
+				SetStackEffect sse;
+				sse.battleID = battle.getBattle()->getBattleID();
+				for(const auto * unit : battle.battleGetUnitsIf([side](const battle::Unit * u){ return u->alive() && u->unitSide() == side && !u->isClone(); }))
+				{
+					const int64_t total = unit->getAvailableHealth();
+					const int points = static_cast<int>(std::min<int64_t>(total * percent / 100, 1000000000));
+					if(points <= 0)
+						continue;
+					Bonus shield(BonusDuration::ONE_BATTLE, BonusType::LOTS_SHIELD, BonusSource::OTHER, points, BonusSourceID());
+					sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{shield});
+				}
+				if(!sse.toAdd.empty())
+					gameHandler->sendAndApply(sse);
+			}
+		}
+
+		// LOTS_ROUND_GROWTH (Warlord's Helmet) - every round own units get stronger until the battle ends
+		if(!battleStart && hero->hasBonusOfType(BonusType::LOTS_ROUND_GROWTH))
+		{
+			const int growth = hero->valOfBonuses(BonusType::LOTS_ROUND_GROWTH);
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			for(const auto * unit : battle.battleGetUnitsIf([side](const battle::Unit * u){ return u->alive() && u->unitSide() == side; }))
+			{
+				std::vector<Bonus> grow;
+				grow.emplace_back(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, growth, BonusSourceID(), BonusSubtypeID(PrimarySkill::ATTACK));
+				grow.emplace_back(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, growth, BonusSourceID(), BonusSubtypeID(PrimarySkill::DEFENSE));
+				grow[0].stacking = grow[1].stacking = "lotsRoundGrowth" + std::to_string(battle.battleGetRound());
+				sse.toAdd.emplace_back(unit->unitId(), grow);
+			}
+			if(!sse.toAdd.empty())
+				gameHandler->sendAndApply(sse);
+		}
+
+		// LOTS_ART_SPELL - spells on own / enemy units
+		for(const auto & b : *hero->getBonusesOfType(BonusType::LOTS_ART_SPELL))
+		{
+			const int when = param(b, 0, 0);
+			if((when == 0) != battleStart)
+				continue;
+			const SpellID spellID = b->subtype.as<SpellID>();
+			if(!spellID.hasValue())
+				continue;
+			const CSpell * spell = spellID.toSpell();
+			const BattleSide targetSide = param(b, 1, 0) == 1 ? enemySide : side;
+			const int targets = param(b, 2, 0);
+			int rounds = param(b, 3, 0);
+			if(rounds <= 0)
+				rounds = std::max(1, hero->getPrimSkillLevel(PrimarySkill::SPELL_POWER));
+
+			if(targets == -3)
+			{
+				// a spell without a target (e.g. Land Mine)
+				spells::BattleCast parameters(&battle, hero, spells::Mode::PASSIVE, spell);
+				parameters.setSpellLevel(std::clamp(b->val, 0, 3));
+				parameters.setEffectDuration(rounds);
+				parameters.castIfPossible(gameHandler->spellcastEnvironment(), spells::Target());
+				continue;
+			}
+			if(targets == -2)
+			{
+				// the middle of the battlefield (e.g. Force Field)
+				spells::BattleCast parameters(&battle, hero, spells::Mode::PASSIVE, spell);
+				parameters.setSpellLevel(std::clamp(b->val, 0, 3));
+				parameters.setEffectDuration(rounds);
+				spells::Target target;
+				target.emplace_back(BattleHex(GameConstants::BFIELD_WIDTH / 2, GameConstants::BFIELD_HEIGHT / 2));
+				parameters.castIfPossible(gameHandler->spellcastEnvironment(), target);
+				continue;
+			}
+			std::vector<const battle::Unit *> units;
+			if(targets == -1)
+			{
+				// the enemy unit that acts first
+				std::vector<battle::Units> q;
+				battle.battleGetTurnOrder(q, 50, 0);
+				for(const auto & turn : q)
+				{
+					for(const auto * u : turn)
+						if(u->alive() && u->unitSide() == targetSide && !u->isClone() && !u->hasBonusOfType(BonusType::SIEGE_WEAPON))
+						{
+							units.push_back(u);
+							break;
+						}
+					if(!units.empty())
+						break;
+				}
+			}
+			else
+			{
+				auto all = battle.battleGetUnitsIf([targetSide](const battle::Unit * u){ return u->alive() && u->unitSide() == targetSide && !u->isClone(); });
+				units.assign(all.begin(), all.end());
+				RandomGeneratorUtil::randomShuffle(units, rng);
+				if(targets > 0 && static_cast<int>(units.size()) > targets)
+					units.resize(targets);
+			}
+			for(const auto * unit : units)
+			{
+				if(!unit->alive())
+					continue;
+				spells::BattleCast parameters(&battle, hero, spells::Mode::PASSIVE, spell);
+				parameters.setSpellLevel(std::clamp(b->val, 0, 3));
+				parameters.setEffectDuration(rounds);
+				spells::Target target;
+				target.emplace_back(unit);
+				parameters.castIfPossible(gameHandler->spellcastEnvironment(), target);
+			}
+		}
 	}
 }
 
@@ -217,6 +828,25 @@ const CStack * BattleFlowProcessor::getNextStack(const CBattleInfoCallback & bat
 		const int32_t lostHealth = static_cast<int32_t>(stack->getMaxHealth()) - stack->getFirstHPleft();
 		if(stack->hasBonusOfType(BonusType::HP_REGENERATION) && lostHealth > 0)
 			bte.val = std::min(lostHealth, stack->valOfBonuses(BonusType::HP_REGENERATION));
+
+		// LotS: LOTS_REGEN_RESURRECT - the regeneration beyond the first unit's health brings units back
+		if(stack->hasBonusOfType(BonusType::HP_REGENERATION) && stack->hasBonusOfType(BonusType::LOTS_REGEN_RESURRECT))
+		{
+			auto state = stack->acquire();
+			int64_t toHeal = stack->valOfBonuses(BonusType::HP_REGENERATION);
+			auto healed = state->heal(toHeal, EHealLevel::RESURRECT, EHealPower::PERMANENT);
+			if(healed.healedHealthPoints > 0)
+			{
+				BattleUnitsChanged pack;
+				pack.battleID = battle.getBattle()->getBattleID();
+				UnitChanges info(state->unitId(), UnitChanges::EOperation::RESET_STATE);
+				info.healthDelta = healed.healedHealthPoints;
+				state->save(info.data);
+				pack.changedStacks.push_back(info);
+				gameHandler->sendAndApply(pack);
+			}
+			bte.val = 0;
+		}
 
 		if(bte.val > 0) // anything to heal
 			gameHandler->sendAndApply(bte);
@@ -340,6 +970,59 @@ void BattleFlowProcessor::onActionMade(const CBattleInfoCallback & battle, const
 
 	//we're after action, all results applied
 
+	// LotS: LOTS_LAMENT (Dark Mourner) - every whole unit that died within 3 hexes of it: +val% damage for the battle
+	// (up to addInfo%), and the enemies next to it -1 morale for a turn
+	for(const auto * dead : battle.battleGetUnitsIf([](const battle::Unit * u)
+		{
+			return !u->alive() && !u->isGhost() && !u->hasBonusOfType(BonusType::LOTS_LAMENTED);
+		}))
+	{
+		SetStackEffect mark;
+		mark.battleID = battle.getBattle()->getBattleID();
+		mark.toAdd.emplace_back(dead->unitId(), std::vector<Bonus>{
+			Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_LAMENTED, BonusSource::OTHER, 1, BonusSourceID())});
+		gameHandler->sendAndApply(mark);
+		for(const auto * mourner : battle.battleGetUnitsIf([](const battle::Unit * u)
+			{
+				return u->alive() && !u->isGhost() && u->hasBonusOfType(BonusType::LOTS_LAMENT);
+			}))
+		{
+			if(BattleHex::getDistance(mourner->getPosition(), dead->getPosition()) > 3)
+				continue;
+			auto lament = mourner->getBonus(Selector::type()(BonusType::LOTS_LAMENT));
+			int cap = 50;
+			if(lament && lament->parameters)
+			{
+				try { cap = lament->parameters->toNumber(); } catch(...) {}
+			}
+			const int have = mourner->valOfBonuses(BonusType::LOTS_LAMENT_STACKS);
+			const int add = std::min(lament ? lament->val : 10, cap - have);
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			if(add > 0)
+				sse.toAdd.emplace_back(mourner->unitId(), std::vector<Bonus>{
+					Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_LAMENT_STACKS, BonusSource::OTHER, add, BonusSourceID()),
+					Bonus(BonusDuration::ONE_BATTLE, BonusType::GENERAL_DAMAGE_PREMY, BonusSource::OTHER, add, BonusSourceID())});
+			for(const auto * enemy : battle.battleGetUnitsIf([mourner](const battle::Unit * u)
+				{
+					return u->alive() && !u->isGhost() && u->unitSide() != mourner->unitSide();
+				}))
+			{
+				bool next = false;
+				for(const auto & a : mourner->getHexes())
+					for(const auto & b : enemy->getHexes())
+						next = next || BattleHex::mutualPosition(a, b) != BattleHex::NONE;
+				if(!next)
+					continue;
+				Bonus morale(BonusDuration::N_TURNS, BonusType::MORALE, BonusSource::OTHER, -1, BonusSourceID());
+				morale.turnsRemain = 1;
+				sse.toAdd.emplace_back(enemy->unitId(), std::vector<Bonus>{morale});
+			}
+			if(!sse.toAdd.empty())
+				gameHandler->sendAndApply(sse);
+		}
+	}
+
 	// check whether action has ended the battle
 	if(owner->checkBattleStateChanges(battle))
 		return;
@@ -369,6 +1052,52 @@ void BattleFlowProcessor::onActionMade(const CBattleInfoCallback & battle, const
 	{
 		assert(activeStack != nullptr);
 		assert(actedStack != nullptr);
+
+		// LotS: LOTS_ACT_AGAIN_WHEN_WHIPPED - the unit an ally cast the whip spell on acts at once (Ammut)
+		if(ba.actionType == EActionType::MONSTER_SPELL && ba.spell.hasValue())
+		{
+			auto targets = ba.getTarget(&battle);
+			const battle::Unit * whipped = targets.empty() ? nullptr : targets.front().unitValue;
+			if(!whipped && !targets.empty())
+				whipped = battle.battleGetUnitByPos(targets.front().hexValue, true);
+			const CStack * whippedStack = whipped ? battle.battleGetStackByID(whipped->unitId()) : nullptr;
+			if(whippedStack && whippedStack->alive() && whippedStack->unitId() != actedStack->unitId()
+				&& whippedStack->unitSide() == actedStack->unitSide()
+				&& whippedStack->hasBonusOfType(BonusType::LOTS_ACT_AGAIN_WHEN_WHIPPED, BonusSubtypeID(ba.spell)))
+			{
+				setActiveStack(battle, whippedStack, BattleUnitTurnReason::MORALE);
+				return;
+			}
+		}
+
+		// LotS: LOTS_EXTRA_TURN (e.g. the Judge after an execution) - the unit acts again
+		if(actedStack->alive() && actedStack->hasBonusOfType(BonusType::LOTS_EXTRA_TURN))
+		{
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			std::vector<Bonus> remove;
+			for(const auto & bonus : *actedStack->getBonusesOfType(BonusType::LOTS_EXTRA_TURN))
+				remove.push_back(*bonus);
+			sse.toRemove.emplace_back(actedStack->unitId(), remove);
+			gameHandler->sendAndApply(sse);
+			setActiveStack(battle, actedStack, BattleUnitTurnReason::MORALE);
+			return;
+		}
+
+		// LotS: LOTS_ACT_TWICE - a second action each round (after a move, attack, shot or creature spell)
+		if(actedStack->alive() && actedStack->hasBonusOfType(BonusType::LOTS_ACT_TWICE) && !actedStack->hasBonusOfType(BonusType::LOTS_ACTED_TWICE)
+			&& (ba.actionType == EActionType::WALK || ba.actionType == EActionType::WALK_AND_ATTACK || ba.actionType == EActionType::SHOOT
+				|| ba.actionType == EActionType::MONSTER_SPELL))
+		{
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			Bonus used(BonusDuration::N_TURNS, BonusType::LOTS_ACTED_TWICE, BonusSource::OTHER, 1, BonusSourceID());
+			used.turnsRemain = 1;
+			sse.toAdd.emplace_back(actedStack->unitId(), std::vector<Bonus>{used});
+			gameHandler->sendAndApply(sse);
+			setActiveStack(battle, actedStack, BattleUnitTurnReason::MORALE);
+			return;
+		}
 
 		if (rollGoodMorale(battle, actedStack))
 		{

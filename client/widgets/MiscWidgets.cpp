@@ -647,6 +647,10 @@ void MoraleLuckBox::set(const AFactionMember * node)
 		std::string addInfo = "";
 		for(auto & bonus : * modifierList)
 		{
+			// LotS fork: the advanced classes mod marks the hero's class with LUCK bonuses that have no effect
+			// (INDEPENDENT_MIN 99); the LotS hero window shows them in the class icon instead
+			if(bonus->valType == BonusValueType::INDEPENDENT_MIN && bonus->val >= 99)
+				continue;
 			if(GAME->interface() && bonus->val) {
 				const std::string& bonusDescription = bonus->Description(GAME->interface()->cb.get());
 				//arraytxt already contains \n
@@ -667,7 +671,7 @@ void MoraleLuckBox::set(const AFactionMember * node)
 
 	image = std::make_shared<CAnimImage>(AnimationPath::builtin(imageName), std::clamp(*component.value + 3, 0, 6));
 	image->moveBy(Point(pos.w/2 - image->pos.w/2, pos.h/2 - image->pos.h/2)); //center icon
-	if(settings["general"]["enableUiEnhancements"].Bool())
+	if(settings["general"]["enableUiEnhancements"].Bool() && showValueLabel)
 		label = std::make_shared<CLabel>((image->pos.topLeft() - pos.topLeft()).x + (small ? 28 : 40), (image->pos.topLeft() - pos.topLeft()).y + (small ? 20 : 38), EFonts::FONT_TINY, ETextAlignment::BOTTOMRIGHT, Colors::WHITE, std::to_string(modifierList->totalValue()));
 }
 

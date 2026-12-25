@@ -148,6 +148,7 @@ set(vcmiclientcommon_SRCS
 	windows/CExchangeWindow.cpp
 	windows/CHeroOverview.cpp
 	windows/CHeroWindow.cpp
+	windows/LotsHeroWindowExtras.cpp
 	windows/CKingdomInterface.cpp
 	windows/CMapOverview.cpp
 	windows/CMarketWindow.cpp
@@ -379,6 +380,7 @@ set(vcmiclientcommon_HEADERS
 	windows/CExchangeWindow.h
 	windows/CHeroOverview.h
 	windows/CHeroWindow.h
+	windows/LotsHeroWindowExtras.h
 	windows/CKingdomInterface.h
 	windows/CMessage.h
 	windows/CMapOverview.h

@@ -37,6 +37,7 @@
 #include "../entities/artifact/ArtifactUtils.h"
 #include "../entities/artifact/CArtifact.h"
 #include "../entities/faction/CTownHandler.h"
+#include "../entities/faction/CTown.h"
 #include "../entities/hero/CHeroHandler.h"
 #include "../entities/hero/CHeroClass.h"
 #include "../entities/ResourceTypeHandler.h"
@@ -176,7 +177,9 @@ bool CGHeroInstance::canLearnSkill() const
 
 bool CGHeroInstance::canLearnSkill(const SecondarySkill & which) const
 {
-	return cb->isAllowed(which) && canLearnSkillIgnoringBans(which);
+	// LotS: "special" skills (e.g. the Courtyard Alchemy) stay out of witch huts, universities and random rewards,
+	// but heroes whose class has a chance for them still learn them on level-up
+	return (cb->isAllowed(which) || which.toSkill()->special) && canLearnSkillIgnoringBans(which);
 }
 
 bool CGHeroInstance::canLearnSkillOnLevelUp(const SecondarySkill & which) const
@@ -789,6 +792,9 @@ void CGHeroInstance::setPropertyDer(ObjProperty what, ObjPropertyID identifier)
 
 int CGHeroInstance::getPrimSkillLevel(PrimarySkill id) const
 {
+	// LotS: LOTS_POWER_FROM_KNOWLEDGE (Sealed Wizard's Robe) - a part of Knowledge is added to Spell Power
+	if(id == PrimarySkill::SPELL_POWER && hasBonusOfType(BonusType::LOTS_POWER_FROM_KNOWLEDGE))
+		return primarySkills.getSkill(id) + primarySkills.getSkill(PrimarySkill::KNOWLEDGE) * valOfBonuses(BonusType::LOTS_POWER_FROM_KNOWLEDGE) / 100;
 	return primarySkills.getSkill(id);
 }
 
@@ -910,6 +916,9 @@ int32_t CGHeroInstance::getSpellSchoolLevel(const spells::Spell * spell, SpellSc
 	vstd::amax(skill, valOfBonuses(BonusType::SPELL, BonusSubtypeID(spell->getId()))); //given by artifact or other effect
 
 	vstd::amax(skill, 0); //in case we don't know any school
+	// LotS: LOTS_ADVENTURE_EXPERT (Ancient Rune) - adventure spells at expert level
+	if(spell->isAdventure() && hasBonusOfType(BonusType::LOTS_ADVENTURE_EXPERT))
+		skill = 3;
 	vstd::amin(skill, 3);
 	return skill;
 }
@@ -972,7 +981,9 @@ int32_t CGHeroInstance::getEnchantPower(const spells::Spell * spell) const
 	int32_t durationCommon = valOfBonuses(BonusType::SPELL_DURATION, BonusSubtypeID());
 	int32_t durationSpecific = valOfBonuses(BonusType::SPELL_DURATION, BonusSubtypeID(spell->getId()));
 
-	return spellpower + durationCommon + durationSpecific;
+	// LotS: LOTS_SPELL_DURATION_PERCENT (Deyja's Hallow) - hero-cast spell of the subtype lasts val% longer
+	const int32_t lotsPercent = valOfBonuses(BonusType::LOTS_SPELL_DURATION_PERCENT, BonusSubtypeID(spell->getId()));
+	return (spellpower + durationCommon + durationSpecific) * (100 + lotsPercent) / 100;
 }
 
 int64_t CGHeroInstance::getEffectValue(const spells::Spell * spell) const
@@ -1605,7 +1616,8 @@ int CGHeroInstance::movementPointsAfterEmbark(int MPsBefore, int basicCost, EPat
 
 EDiggingStatus CGHeroInstance::diggingStatus() const
 {
-	if(static_cast<int>(movement) < movementPointsLimit())
+	const int lotsDigCost = hasBonusOfType(BonusType::LOTS_DIG_HAMMER) ? movementPointsLimit(true) / 2 : movementPointsLimit(true);
+	if(static_cast<int>(movement) < lotsDigCost)
 		return EDiggingStatus::LACK_OF_MOVEMENT;
 	if(!ArtifactID(ArtifactID::GRAIL).toArtifact()->canBePutAt(this))
 		return EDiggingStatus::BACKPACK_IS_FULL;
@@ -1640,6 +1652,12 @@ void CGHeroInstance::setExperience(si64 value, ChangeValueMode mode)
 	if(mode == ChangeValueMode::ABSOLUTE)
 	{
 		exp = value;
+		// LotS (Fountain of Youth): a lower absolute experience also lowers the level; skills stay
+		if(exp < LIBRARY->heroh->reqExp(level))
+		{
+			level = std::max<ui32>(1, LIBRARY->heroh->level(exp));
+			nodeHasChanged();
+		}
 	}
 	else
 	{
@@ -2055,6 +2073,31 @@ void CGHeroInstance::fillUpgradeInfo(UpgradeInfo & info, const CStackInstance & 
 			if(upgradeID != stack.getId()) //in very specific case the upgrade is available by default (?)
 				// SPECIAL_UPGRADE value adjusts the default 100% cost; clamp the final modifier to 0%.
 				info.addUpgrade(upgradeID, stack.getType(), std::max(0, 100 + bonus->val));
+		}
+	}
+
+	// LotS: LOTS_FOREIGN_UPGRADE (Seal of Xenotheca) - creatures of other towns become the matching creature of the hero's town
+	if(hasBonusOfType(BonusType::LOTS_FOREIGN_UPGRADE))
+	{
+		const FactionID own = getFactionID();
+		const FactionID other = stack.getType()->getFactionID();
+		if(own.hasValue() && other.hasValue() && own != other && other != FactionID::NEUTRAL)
+		{
+			const auto * ownTown = own.toFaction()->town.get();
+			const auto * otherTown = other.toFaction()->town.get();
+			const int tier = stack.getType()->getLevel() - 1;
+			if(ownTown && otherTown && tier >= 0 && tier < static_cast<int>(ownTown->creatures.size()) && tier < static_cast<int>(otherTown->creatures.size()))
+			{
+				const auto & from = otherTown->creatures[tier];
+				const auto & to = ownTown->creatures[tier];
+				auto it = std::find(from.begin(), from.end(), stack.getId());
+				if(it != from.end() && !to.empty())
+				{
+					const size_t idx = std::min<size_t>(std::distance(from.begin(), it), to.size() - 1);
+					if(to[idx] != stack.getId())
+						info.addUpgrade(to[idx], stack.getType());
+				}
+			}
 		}
 	}
 }

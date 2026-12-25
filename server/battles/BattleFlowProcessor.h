@@ -38,6 +38,7 @@ class BattleFlowProcessor : boost::noncopyable
 	bool tryMakeAutomaticAction(const CBattleInfoCallback & battle, const CStack * stack);
 	bool tryActivateBerserkPenalty(const CBattleInfoCallback & battle, const CStack * stack);
 
+	void lotsArtifactEffects(const CBattleInfoCallback & battle, bool battleStart); // LotS artifacts: spells, summons, shields
 	void tryPlaceMoats(const CBattleInfoCallback & battle);
 	void castOpeningSpells(const CBattleInfoCallback & battle);
 	void activateNextStack(const CBattleInfoCallback & battle);

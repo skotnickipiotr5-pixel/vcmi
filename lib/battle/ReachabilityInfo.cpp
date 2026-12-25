@@ -18,7 +18,8 @@ ReachabilityInfo::Parameters::Parameters(BattleSide perspective, const battle::U
 	doubleWide(Stack->doubleWide()),
 	side(Stack->unitSide()),
 	canUseGate(Stack->controllingSide() == BattleSide::DEFENDER),
-	flying(Stack->hasBonusOfType(BonusType::FLYING)),
+	flying(Stack->hasBonusOfType(BonusType::FLYING) && !Stack->hasBonusOfType(BonusType::LOTS_GROUNDED)), // LotS: grounded units walk
+	ignoreMoat(Stack->hasBonusOfType(BonusType::LOTS_MOAT_WALKER)),
 	knownAccessible(&accessibleHexes)
 {
 	destructibleEnemyTurns.fill(-1);

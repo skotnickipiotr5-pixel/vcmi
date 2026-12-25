@@ -1,0 +1,23 @@
+{
+	"name": "Artifacts",
+	"description": "140 artifacts from Legacy of the Silence (ERA ids 171-285), with their set bonuses. Effects VCMI cannot do are left out or replaced; each artifact says so in its description.",
+	"polish": {
+		"name": "Artefakty",
+		"description": "140 artefaktów z Legacy of the Silence (numery ERA 171-285) z premiami za zestawy. Efekty, których VCMI nie potrafi, są pominięte albo zastąpione; opis każdego artefaktu o tym mówi.",
+		"translations": [
+			"config/lots/artifacts/texts-polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Port of Legacy of the Silence (kongsuni) / Advanced Classes Mod (Perry R, AlfWithCake, anti-victor)",
+	"modType": "Artifacts",
+	"artifacts": [
+		"config/lots/artifacts/artifacts.json"
+	],
+	"spells": [
+		"config/lots/artifacts/spells.json"
+	],
+	"creatures": [
+		"config/lots/artifacts/creatures.json"
+	]
+}

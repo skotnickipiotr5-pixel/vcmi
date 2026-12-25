@@ -315,7 +315,8 @@ void BaseMechanics::describeSpellLevelLimit(const Caster * caster, Problem & tar
 	MetaString text;
 	const auto * hero = dynamic_cast<const CGHeroInstance *>(caster);
 	//Recanter's Cloak or similar effect. Try to retrieve bonus
-	const auto b = hero ? hero->getFirstBonus(Selector::type()(BonusType::BLOCK_MAGIC_ABOVE)) : nullptr;
+	// LotS: LOTS_IGNORE_MAGIC_BLOCK - limits from artifacts do not apply to the hero
+	const auto b = hero ? hero->getFirstBonus(Selector::type()(BonusType::BLOCK_MAGIC_ABOVE).And(hero->hasBonusOfType(BonusType::LOTS_IGNORE_MAGIC_BLOCK) ? Selector::sourceTypeSel(BonusSource::ARTIFACT).Not() : Selector::all)) : nullptr;
 
 	//TODO what about other values and non-artifact sources?
 	if(b && b->val == 2 && b->source == BonusSource::ARTIFACT)

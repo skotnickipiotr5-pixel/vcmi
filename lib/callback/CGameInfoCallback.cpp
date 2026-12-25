@@ -584,7 +584,7 @@ EBuildingState CGameInfoCallback::canBuildStructure( const CGTownInstance *t, Bu
 			}
 		}
 	}
-	else if(ID == BuildingID::SHIPYARD)
+	else if(ID == BuildingID::SHIPYARD && !building->lotsSummonHero && !building->lotsRandomTeleport) // LotS: a Return Ship / Dimensional Ship needs no water
 	{
 		const TerrainTile *tile = tryGetTile(t->bestLocation());
 

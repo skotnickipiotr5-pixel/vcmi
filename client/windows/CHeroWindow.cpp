@@ -9,6 +9,7 @@
  */
 #include "StdInc.h"
 #include "CHeroWindow.h"
+#include "LotsHeroWindowExtras.h"
 #include "wiki/WikiWindow.h"
 
 #include "CCreatureWindow.h"
@@ -71,8 +72,9 @@ CHeroSwitcher::CHeroSwitcher(CHeroWindow * owner_, Point pos_, const CGHeroInsta
 }
 
 CHeroWindow::CHeroWindow(const CGHeroInstance * hero)
-	: CWindowObject(PLAYER_COLORED, ImagePath::builtin(ENGINE->isRoeData() ? "HeroScr3" : "HeroScr4"))
+	: CWindowObject(PLAYER_COLORED, ImagePath::builtin(LotsHeroWindow::isEnabled() ? "lotsHeroWindow/background" : (ENGINE->isRoeData() ? "HeroScr3" : "HeroScr4")))
 {
+	lotsLayout = LotsHeroWindow::isEnabled();
 
 	OBJECT_CONSTRUCTION;
 	curHero = hero;
@@ -85,7 +87,7 @@ CHeroWindow::CHeroWindow(const CGHeroInstance * hero)
 
 	quitButton = std::make_shared<CButton>(Point(609, 516), AnimationPath::builtin("hsbtns.def"), CButton::tooltip(LIBRARY->generaltexth->translate("core.heroscrn.17")), [this](){ close(); }, EShortcut::GLOBAL_RETURN);
 
-	if(settings["general"]["enableUiEnhancements"].Bool())
+	if(settings["general"]["enableUiEnhancements"].Bool() || lotsLayout)
 	{
 		questlogButton = std::make_shared<CButton>(Point(314, 429), AnimationPath::builtin("hsbtns4.def"), CButton::tooltip(LIBRARY->generaltexth->translate("core.heroscrn.0")), [](){ GAME->interface()->showJournal(); }, EShortcut::ADVENTURE_QUEST_LOG);
 		backpackButton = std::make_shared<CButton>(Point(424, 429), AnimationPath::builtin("heroBackpack"), CButton::tooltipLocalized("vcmi.heroWindow.openBackpack"), [this](){ createBackpackWindow(); }, EShortcut::HERO_BACKPACK);
@@ -106,7 +108,7 @@ CHeroWindow::CHeroWindow(const CGHeroInstance * hero)
 	formations->addToggle(0, std::make_shared<CToggleButton>(Point(481, 483), AnimationPath::builtin("hsbtns6.def"), std::make_pair(LIBRARY->generaltexth->translate("core.heroscrn.23"), LIBRARY->generaltexth->translate("core.heroscrn.29")), 0, EShortcut::HERO_TIGHT_FORMATION));
 	formations->addToggle(1, std::make_shared<CToggleButton>(Point(481, 519), AnimationPath::builtin("hsbtns7.def"), std::make_pair(LIBRARY->generaltexth->translate("core.heroscrn.24"), LIBRARY->generaltexth->translate("core.heroscrn.30")), 0, EShortcut::HERO_LOOSE_FORMATION));
 
-	if(hero->getCommander())
+	if(hero->getCommander() && !lotsLayout)
 	{
 		commanderButton = std::make_shared<CButton>(Point(317, 18), AnimationPath::builtin("heroCommander"), CButton::tooltipLocalized("vcmi.heroWindow.openCommander"), [&](){ commanderWindow(); }, EShortcut::HERO_COMMANDER);
 		commanderButton->setOverlay(std::make_shared<CPicture>(ImagePath::builtin("heroWindow/commanderButtonIcon")));
@@ -127,75 +129,172 @@ CHeroWindow::CHeroWindow(const CGHeroInstance * hero)
 			WikiEntryKey{WikiCategory::HERO, curHero->getHeroType()->getJsonKey()});
 	});
 
-	for(int v = 0; v < GameConstants::PRIMARY_SKILLS; ++v)
+	if(lotsLayout)
+		createLotsLayout();
+	else
 	{
-		auto area = std::make_shared<LRClickableAreaWTextComp>(Rect(30 + 70 * v, 109, 42, 64), ComponentType::PRIM_SKILL);
-		area->text = GAME->translator().translate("core.arraytxt", 2+v);
-		area->component.subType = PrimarySkill(v);
-		MetaString hoverText;
-		hoverText.appendTextID("core.heroscrn.1");
-		hoverText.replaceTextID("core.priskill", v);
-		area->hoverText = hoverText.toString(&GAME->translator());
-		primSkillAreas.push_back(area);
+		for(int v = 0; v < GameConstants::PRIMARY_SKILLS; ++v)
+		{
+			auto area = std::make_shared<LRClickableAreaWTextComp>(Rect(30 + 70 * v, 109, 42, 64), ComponentType::PRIM_SKILL);
+			area->text = GAME->translator().translate("core.arraytxt", 2+v);
+			area->component.subType = PrimarySkill(v);
+			MetaString hoverText;
+			hoverText.appendTextID("core.heroscrn.1");
+			hoverText.replaceTextID("core.priskill", v);
+			area->hoverText = hoverText.toString(&GAME->translator());
+			primSkillAreas.push_back(area);
 
-		auto value = std::make_shared<CLabel>(53 + 70 * v, 166, FONT_SMALL, ETextAlignment::CENTER);
-		primSkillValues.push_back(value);
+			auto value = std::make_shared<CLabel>(53 + 70 * v, 166, FONT_SMALL, ETextAlignment::CENTER);
+			primSkillValues.push_back(value);
+		}
+
+		primSkillImages.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 0, 0, 32, 111));
+		primSkillImages.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 1, 0, 102, 111));
+		primSkillImages.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 2, 0, 172, 111));
+		primSkillImages.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 3, 0, 162, 230));
+		primSkillImages.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 4, 0, 20, 230));
+		primSkillImages.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 5, 0, 242, 111));
+
+		specImage = std::make_shared<CAnimImage>(AnimationPath::builtin("UN44"), 0, 0, 18, 180);
+		specArea = std::make_shared<LRClickableAreaWText>(Rect(18, 180, 136, 42), LIBRARY->generaltexth->translate("core.heroscrn.27"));
+		specName = std::make_shared<CLabel>(69, 205);
+
+		expArea = std::make_shared<LRClickableAreaWText>(Rect(18, 228, 136, 42), LIBRARY->generaltexth->translate("core.heroscrn.9"));
+		morale = std::make_shared<MoraleLuckBox>(true, Rect(175, 179, 53, 45));
+		luck = std::make_shared<MoraleLuckBox>(false, Rect(233, 179, 53, 45));
+		spellPointsArea = std::make_shared<LRClickableAreaWText>(Rect(162,228, 136, 42), LIBRARY->generaltexth->translate("core.heroscrn.22"));
+
+		expValue = std::make_shared<CLabel>(68, 252);
+		manaValue = std::make_shared<CLabel>(211, 252);
+
+		if(hero->secSkills.size() > 8)
+		{
+			auto divisionRoundUp = [](int x, int y){ return (x + (y - 1)) / y; };
+			int lines = divisionRoundUp(hero->secSkills.size(), 2);
+			secSkillSlider = std::make_shared<CSlider>(Point(284, 276), 189, [this](int val){ CHeroWindow::updateArtifacts(); }, 4, lines, 0, Orientation::VERTICAL, CSlider::BROWN);
+			secSkillSlider->setPanningStep(48);
+			secSkillSlider->setScrollBounds(Rect(-266, 0, secSkillSlider->pos.x - pos.x + secSkillSlider->pos.w, secSkillSlider->pos.h));
+		}
+
+		for(int i = 0; i < std::min<size_t>(hero->secSkills.size(), 8u); ++i)
+		{
+			bool isSmallBox = (secSkillSlider && i%2 == 1);
+			Rect r(i%2 == 0  ?  18  :  162,  276 + 48 * (i/2), isSmallBox ? 120 : 136,  42);
+			secSkills.emplace_back(std::make_shared<CSecSkillPlace>(r.topLeft(), CSecSkillPlace::ImageSize::MEDIUM));
+
+			int x = (i % 2) ? 212 : 68;
+			int y = 280 + 48 * (i/2);
+			int width = isSmallBox ? 71 : 87;
+
+			secSkillValues.push_back(std::make_shared<CLabel>(x, y, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::WHITE, "", width));
+			secSkillNames.push_back(std::make_shared<CLabel>(x, y+20, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::WHITE, "", width));
+		}
+
+		// various texts
+		labels.push_back(std::make_shared<CLabel>(52, 99, FONT_SMALL, ETextAlignment::CENTER, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.1")));
+		labels.push_back(std::make_shared<CLabel>(123, 99, FONT_SMALL, ETextAlignment::CENTER, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.2")));
+		labels.push_back(std::make_shared<CLabel>(193, 99, FONT_SMALL, ETextAlignment::CENTER, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.3")));
+		labels.push_back(std::make_shared<CLabel>(262, 99, FONT_SMALL, ETextAlignment::CENTER, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.4")));
+
+		labels.push_back(std::make_shared<CLabel>(69, 183, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.5")));
+		labels.push_back(std::make_shared<CLabel>(69, 232, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.6")));
+		labels.push_back(std::make_shared<CLabel>(213, 232, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.7")));
 	}
-
-	primSkillImages.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 0, 0, 32, 111));
-	primSkillImages.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 1, 0, 102, 111));
-	primSkillImages.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 2, 0, 172, 111));
-	primSkillImages.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 3, 0, 162, 230));
-	primSkillImages.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 4, 0, 20, 230));
-	primSkillImages.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 5, 0, 242, 111));
-
-	specImage = std::make_shared<CAnimImage>(AnimationPath::builtin("UN44"), 0, 0, 18, 180);
-	specArea = std::make_shared<LRClickableAreaWText>(Rect(18, 180, 136, 42), LIBRARY->generaltexth->translate("core.heroscrn.27"));
-	specName = std::make_shared<CLabel>(69, 205);
-
-	expArea = std::make_shared<LRClickableAreaWText>(Rect(18, 228, 136, 42), LIBRARY->generaltexth->translate("core.heroscrn.9"));
-	morale = std::make_shared<MoraleLuckBox>(true, Rect(175, 179, 53, 45));
-	luck = std::make_shared<MoraleLuckBox>(false, Rect(233, 179, 53, 45));
-	spellPointsArea = std::make_shared<LRClickableAreaWText>(Rect(162,228, 136, 42), LIBRARY->generaltexth->translate("core.heroscrn.22"));
-
-	expValue = std::make_shared<CLabel>(68, 252);
-	manaValue = std::make_shared<CLabel>(211, 252);
-
-	if(hero->secSkills.size() > 8)
-	{
-		auto divisionRoundUp = [](int x, int y){ return (x + (y - 1)) / y; };
-		int lines = divisionRoundUp(hero->secSkills.size(), 2);
-		secSkillSlider = std::make_shared<CSlider>(Point(284, 276), 189, [this](int val){ CHeroWindow::updateArtifacts(); }, 4, lines, 0, Orientation::VERTICAL, CSlider::BROWN);
-		secSkillSlider->setPanningStep(48);
-		secSkillSlider->setScrollBounds(Rect(-266, 0, secSkillSlider->pos.x - pos.x + secSkillSlider->pos.w, secSkillSlider->pos.h));
-	}
-
-	for(int i = 0; i < std::min<size_t>(hero->secSkills.size(), 8u); ++i)
-	{
-		bool isSmallBox = (secSkillSlider && i%2 == 1);
-		Rect r(i%2 == 0  ?  18  :  162,  276 + 48 * (i/2), isSmallBox ? 120 : 136,  42);
-		secSkills.emplace_back(std::make_shared<CSecSkillPlace>(r.topLeft(), CSecSkillPlace::ImageSize::MEDIUM));
-
-		int x = (i % 2) ? 212 : 68;
-		int y = 280 + 48 * (i/2);
-		int width = isSmallBox ? 71 : 87;
-
-		secSkillValues.push_back(std::make_shared<CLabel>(x, y, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::WHITE, "", width));
-		secSkillNames.push_back(std::make_shared<CLabel>(x, y+20, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::WHITE, "", width));
-	}
-
-	// various texts
-	labels.push_back(std::make_shared<CLabel>(52, 99, FONT_SMALL, ETextAlignment::CENTER, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.1")));
-	labels.push_back(std::make_shared<CLabel>(123, 99, FONT_SMALL, ETextAlignment::CENTER, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.2")));
-	labels.push_back(std::make_shared<CLabel>(193, 99, FONT_SMALL, ETextAlignment::CENTER, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.3")));
-	labels.push_back(std::make_shared<CLabel>(262, 99, FONT_SMALL, ETextAlignment::CENTER, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.4")));
-
-	labels.push_back(std::make_shared<CLabel>(69, 183, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.5")));
-	labels.push_back(std::make_shared<CLabel>(69, 232, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.6")));
-	labels.push_back(std::make_shared<CLabel>(213, 232, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, LIBRARY->generaltexth->translate("core.jktext.7")));
 
 	addUsedEvents(KEYBOARD);
 	CHeroWindow::updateArtifacts();
+}
+
+void CHeroWindow::createLotsLayout()
+{
+	// Layout of the Legacy of the Silence hero screen. Coordinates match its background image.
+	OBJECT_CONSTRUCTION;
+	const auto & heroscrn = LIBRARY->generaltexth->heroscrn;
+
+	name = std::make_shared<CLabel>(165, 40, EFonts::FONT_BIG, ETextAlignment::CENTER, Colors::YELLOW);
+	title = std::make_shared<CLabel>(165, 65, EFonts::FONT_MEDIUM, ETextAlignment::CENTER, Colors::WHITE);
+
+	// specialty, right of the name
+	specImage = std::make_shared<CAnimImage>(AnimationPath::builtin("UN44"), 0, 0, 250, 31);
+	specArea = std::make_shared<LRClickableAreaWText>(Rect(250, 31, 44, 44), heroscrn[27]);
+
+	// attack, defense, power, knowledge, morale, luck
+	const std::array<int, 4> skillFrames = {0, 1, 2, 5};
+	for(int v = 0; v < GameConstants::PRIMARY_SKILLS; ++v)
+	{
+		int x = 20 + 47 * v;
+		primSkillImages.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), skillFrames[v], 0, x + 1, 96));
+		auto area = std::make_shared<LRClickableAreaWTextComp>(Rect(x, 94, 44, 62), ComponentType::PRIM_SKILL);
+		area->text = LIBRARY->generaltexth->arraytxt[2+v];
+		area->component.subType = PrimarySkill(v);
+		area->hoverText = boost::str(boost::format(heroscrn[1]) % LIBRARY->generaltexth->primarySkillNames[v]);
+		primSkillAreas.push_back(area);
+		primSkillValues.push_back(std::make_shared<CLabel>(x + 22, 150, FONT_SMALL, ETextAlignment::CENTER));
+	}
+	morale = std::make_shared<MoraleLuckBox>(true, Rect(208, 94, 44, 46));
+	luck = std::make_shared<MoraleLuckBox>(false, Rect(255, 94, 44, 46));
+	morale->showValueLabel = false;
+	luck->showValueLabel = false;
+	moraleValue = std::make_shared<CLabel>(230, 150, FONT_SMALL, ETextAlignment::CENTER);
+	luckValue = std::make_shared<CLabel>(277, 150, FONT_SMALL, ETextAlignment::CENTER);
+
+	// experience, bonus table, class
+	lotsIcons.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 4, 0, 21, 171));
+	expArea = std::make_shared<LRClickableAreaWText>(Rect(20, 170, 44, 44), heroscrn[9]);
+	lotsIcons.push_back(std::make_shared<CPicture>(ImagePath::builtin("lotsHeroWindow/bonusTable"), 66, 171));
+	bonusTableArea = std::make_shared<LRClickableArea>(Rect(66, 170, 44, 44),
+		[this](){ ENGINE->windows().createAndPushWindow<LotsBonusTableWindow>(curHero, false); },
+		[this](){ ENGINE->windows().createAndPushWindow<LotsBonusTableWindow>(curHero, true); });
+	lotsIcons.push_back(std::make_shared<CPicture>(ImagePath::builtin("lotsHeroWindow/classTable"), 112, 171));
+	classArea = std::make_shared<LRClickableArea>(Rect(112, 170, 44, 44),
+		[this](){ showClassInfo(); },
+		[this](){ ENGINE->windows().createAndPushWindow<LotsClassTableWindow>(curHero, true); });
+
+	// spell points
+	lotsIcons.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), 3, 0, 165, 172));
+	spellPointsArea = std::make_shared<LRClickableAreaWText>(Rect(163, 170, 136, 44), heroscrn[22]);
+	labels.push_back(std::make_shared<CLabel>(211, 180, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, LIBRARY->generaltexth->jktexts[7]));
+	manaValue = std::make_shared<CLabel>(211, 198, FONT_SMALL, ETextAlignment::TOPLEFT);
+
+	// 10 secondary skills, slider if the hero has more
+	const int visibleSkills = 10;
+	const int knownSkills = static_cast<int>(curHero->secSkills.size());
+	if(knownSkills > visibleSkills)
+	{
+		int lines = (knownSkills + 1) / 2;
+		secSkillSlider = std::make_shared<CSlider>(Point(284, 228), 237, [this](int val){ CHeroWindow::updateArtifacts(); }, 5, lines, 0, Orientation::VERTICAL, CSlider::BLUE);
+		secSkillSlider->setPanningStep(48);
+		secSkillSlider->setScrollBounds(Rect(-266, 0, secSkillSlider->pos.x - pos.x + secSkillSlider->pos.w, secSkillSlider->pos.h));
+	}
+	for(int i = 0; i < visibleSkills; ++i)
+	{
+		bool isSmallBox = (secSkillSlider && i%2 == 1);
+		Point p(i%2 == 0 ? 18 : 162, 228 + 48 * (i/2));
+		secSkills.emplace_back(std::make_shared<CSecSkillPlace>(p, CSecSkillPlace::ImageSize::MEDIUM));
+		int x = (i % 2) ? 212 : 68;
+		int y = 232 + 48 * (i/2);
+		int width = isSmallBox ? 71 : 87;
+		secSkillValues.push_back(std::make_shared<CLabel>(x, y, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::WHITE, "", width));
+		secSkillNames.push_back(std::make_shared<CLabel>(x, y+20, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::WHITE, "", width));
+	}
+}
+
+void CHeroWindow::showClassInfo()
+{
+	if(!LotsHeroWindow::classSystemPresent())
+	{
+		GAME->interface()->showInfoDialog(LIBRARY->generaltexth->translate("vcmi.lotsHeroWindow.noClassMod"));
+		return;
+	}
+	GAME->interface()->showInfoDialog(LotsHeroWindow::classDescription(curHero));
+}
+
+void CHeroWindow::keyPressed(EShortcut key)
+{
+	if(key == EShortcut::ADVENTURE_OPEN_WIKI)
+		ENGINE->windows().createAndPushWindow<WikiWindow>(
+			WikiWindow::Style::BROWN,
+			WikiEntryKey{WikiCategory::HERO, curHero->getHeroType()->getJsonKey()});
 }
 
 void CHeroWindow::keyPressed(EShortcut key)
@@ -229,7 +328,8 @@ void CHeroWindow::updateArtifacts()
 
 	specArea->text = curHero->getHeroType()->getSpecialtyDescriptionTranslated();
 	specImage->setFrame(curHero->getHeroType()->imageIndex);
-	specName->setText(curHero->getHeroType()->getSpecialtyNameTranslated());
+	if(specName)
+		specName->setText(curHero->getHeroType()->getSpecialtyNameTranslated());
 
 	tacticsButton = std::make_shared<CToggleButton>(Point(539, 483), AnimationPath::builtin("hsbtns8.def"), std::make_pair(LIBRARY->generaltexth->translate("core.heroscrn.26"), LIBRARY->generaltexth->translate("core.heroscrn.31")), 0, EShortcut::HERO_TOGGLE_TACTICS);
 	tacticsButton->addHoverText(EButtonState::HIGHLIGHTED, LIBRARY->generaltexth->translate("core.heroscrn.25"));
@@ -264,6 +364,17 @@ void CHeroWindow::updateArtifacts()
 			arts->showPopupCallback = [this](CArtPlace & artPlace, const Point & cursorPosition){showArtifactPopup(*arts, artPlace, cursorPosition);};
 			arts->gestureCallback = [this](const CArtPlace & artPlace, const Point & cursorPosition){showQuickBackpackWindow(curHero, artPlace.slot, cursorPosition);};
 			arts->setHero(curHero);
+			if(lotsLayout)
+			{
+				// LotS background has the misc slots in a 2-column grid
+				const std::vector<std::pair<ArtifactPosition, Point>> lotsMisc = {
+					{ArtifactPosition::MISC1, Point(318, 135)}, {ArtifactPosition::MISC2, Point(368, 135)},
+					{ArtifactPosition::MISC3, Point(318, 185)}, {ArtifactPosition::MISC4, Point(368, 185)},
+					{ArtifactPosition::MISC5, Point(318, 236)}};
+				for(const auto & [slot, p] : lotsMisc)
+					if(auto place = arts->getArtPlace(slot))
+						place->moveTo(pos.topLeft() + p);
+			}
 			addSet(arts);
 			enableKeyboardShortcuts();
 		}
@@ -292,7 +403,7 @@ void CHeroWindow::updateArtifacts()
 			secSkillNames[g]->setText("");
 			secSkillValues[g]->setText("");
 			secSkills[g]->setSkill(SecondarySkill::NONE);
-			break;
+			continue;
 		}
 		SecondarySkill skill = curHero->secSkills[g + offset].first;
 		int	level = curHero->getSecSkillLevel(skill);
@@ -304,9 +415,8 @@ void CHeroWindow::updateArtifacts()
 		secSkills[g]->setSkill(skill, level);
 	}
 
-	std::ostringstream expstr;
-	expstr << curHero->exp;
-	expValue->setText(expstr.str());
+	if(expValue)
+		expValue->setText(std::to_string(curHero->exp));
 
 	std::ostringstream manastr;
 	manastr << curHero->mana << '/' << curHero->manaLimit();
@@ -356,6 +466,10 @@ void CHeroWindow::updateArtifacts()
 
 	morale->set(curHero);
 	luck->set(curHero);
+	if(moraleValue)
+		moraleValue->setText(std::to_string(*morale->component.value));
+	if(luckValue)
+		luckValue->setText(std::to_string(*luck->component.value));
 
 	redraw();
 }

@@ -46,6 +46,8 @@
 #include "../lib/entities/ResourceTypeHandler.h"
 #include "../lib/entities/artifact/ArtifactUtils.h"
 #include "../lib/entities/artifact/CArtifact.h"
+#include "../lib/entities/artifact/CArtHandler.h"
+#include "queries/CQuery.h"
 #include "../lib/entities/artifact/CArtifactFittingSet.h"
 #include "../lib/entities/building/CBuilding.h"
 #include "../lib/entities/faction/CTownHandler.h"
@@ -285,6 +287,18 @@ void CGameHandler::giveExperience(const CGHeroInstance * hero, TExpType amountTo
 
 void CGameHandler::giveExperienceWithoutLevelUp(const CGHeroInstance * hero, TExpType amountToGain)
 {
+	// LotS: LOTS_EXP_REGRESSION (Cloak of Regression) - the experience is taken away instead
+	if(amountToGain > 0 && hero->hasBonusOfType(BonusType::LOTS_EXP_REGRESSION))
+	{
+		SetHeroExperience she;
+		she.id = hero->id;
+		she.mode = ChangeValueMode::RELATIVE;
+		she.val = -std::min<TExpType>(amountToGain, hero->exp);
+		if(she.val != 0)
+			sendAndApply(she);
+		return;
+	}
+
 	TExpType maxExp = LIBRARY->heroh->reqExp(gameState().getHeroLevelLimit());
 	TExpType currHeroExp = hero->exp;
 
@@ -1096,6 +1110,11 @@ bool CGameHandler::moveHero(ObjectInstanceID hid, int3 dst, EMovementMode moveme
 		// the save before visit must not include whether ending the turn is allowed on the destination tile
 		turnTimerHandler->setEndTurnAllowed(h->getOwner(), !movingOntoWater && !movingOntoObstacle);
 		statistics->getPlayerAccumulator(asker).movementPointsUsed += tmh.movePoints;
+
+		// LotS fork: Scouting events, only on plain steps (no guards, no object to visit)
+		const bool guarded = lookForGuards == CHECK_FOR_GUARDS && gameInfo().isInTheMap(guardPos);
+		if(!guarded && !objectToVisit)
+			lotsScoutingStep(gameInfo().getHero(hid));
 		return true;
 	}
 }
@@ -1108,15 +1127,78 @@ bool CGameHandler::teleportHero(ObjectInstanceID hid, ObjectInstanceID dstid, ui
 	if (!h || !t)
 		COMPLAIN_RET("Invalid call to teleportHero!");
 
+	// LotS: source 2 - a lotsSummonHero building in the destination town pulls the hero in from the adventure map
+	if (source == 2)
+	{
+		bool hasSummoner = false;
+		for(const auto & b : t->getBuildings())
+			if(t->getTown()->buildings.count(b) && t->getTown()->buildings.at(b)->lotsSummonHero)
+				hasSummoner = true;
+
+		if(h->getOwner() != t->getOwner())
+			COMPLAIN_RET("Cannot summon hero to another player's town");
+		if(!hasSummoner)
+			COMPLAIN_RET("Town has no building that can summon heroes");
+		if(t->getVisitingHero())
+			COMPLAIN_RET("Town already has a visiting hero");
+		if(h->inBoat())
+			COMPLAIN_RET("Hero on a boat cannot be summoned");
+		if(h->isGarrisoned())
+			COMPLAIN_RET("Garrisoned hero cannot be summoned");
+		if(h->getVisitedTown() == t)
+			COMPLAIN_RET("Hero is already in this town");
+		const auto * playerState = gameInfo().getPlayerState(t->getOwner());
+		if(playerState)
+			for(const auto & b : *playerState->getBonusesOfType(BonusType::LOTS_SUMMONED_TODAY))
+				if(b->val == t->id.getNum())
+					COMPLAIN_RET("This town already summoned a hero today");
+
+		int3 pos = h->convertFromVisitablePos(t->visitablePos());
+		moveHero(hid, pos, EMovementMode::CASTLE_GATE);
+		// once per day for each town
+		GiveBonus summoned(GiveBonus::ETarget::PLAYER, t->getOwner(),
+			Bonus(BonusDuration::ONE_DAY, BonusType::LOTS_SUMMONED_TODAY, BonusSource::OTHER, t->id.getNum(), BonusSourceID()));
+		sendAndApply(summoned);
+		return true;
+	}
+
+	// LotS: source 3 - a lotsRandomTeleport building (Dimensional Ship) sends the visiting hero to a random place
+	if (source == 3)
+	{
+		bool hasShip = false;
+		for(const auto & b : t->getBuildings())
+			if(t->getTown()->buildings.count(b) && t->getTown()->buildings.at(b)->lotsRandomTeleport)
+				hasShip = true;
+		if(!hasShip)
+			COMPLAIN_RET("Town has no building that can send heroes away");
+		if(h->getVisitedTown() != t || h->getOwner() != t->getOwner())
+			COMPLAIN_RET("Only an own visiting hero can be sent away");
+		std::vector<int3> tiles;
+		gameState().getFreeTiles(tiles, true);
+		RandomGeneratorUtil::randomShuffle(tiles, getRandomGenerator());
+		for(const auto & tile : tiles)
+		{
+			const TerrainTile * tt = gameInfo().getTile(tile);
+			if(!tt || tt->isWater() || tt->blocked() || tt->visitable())
+				continue;
+			moveHero(hid, h->convertFromVisitablePos(tile), EMovementMode::CASTLE_GATE);
+			return true;
+		}
+		COMPLAIN_RET("No free place for the hero");
+	}
+
 	const CGTownInstance *from = h->getVisitedTown();
+	if (!from)
+		COMPLAIN_RET("Hero must be in a town to use the Castle Gate!");
 	if (((h->getOwner() != t->getOwner())
 		&& complain("Cannot teleport hero to another player"))
 
+	// LotS (the user, 20.12): the Castle Gate sends the hero to any own town, of any faction, with or without a gate
 	|| ((!from || !from->hasBuilt(BuildingSubID::CASTLE_GATE))
 		&& complain("Hero must be in town with Castle gate for teleporting"))
 
-	|| (!t->hasBuilt(BuildingSubID::CASTLE_GATE)
-		&& complain("Cannot teleport hero to town without Castle gate in it")))
+	|| (t->getVisitingHero()
+		&& complain("Town already has a visiting hero")))
 			return false;
 
 	int3 pos = h->convertFromVisitablePos(t->visitablePos());
@@ -3046,6 +3128,56 @@ bool CGameHandler::moveArtifact(const PlayerColor & player, const ArtifactLocati
 	if(src.artHolder != dst.artHolder && !isDstSlotBackpack)
 		ma.artsPack0.back().askAssemble = true;
 	sendAndApply(ma);
+
+	// LotS: LOTS_WAR_BANNER - the player picks the two bonuses of the banner put on a stack
+	if(hero && dst.creature.has_value() && !lotsWarBannerQuiet && srcArtifact->getType()->getExportedBonusList().getFirst(Selector::type()(BonusType::LOTS_WAR_BANNER)))
+		lotsWarBannerChoose(hero, *dst.creature, -1);
+
+	// LotS: LOTS_CONSUME_ON_EQUIP - one-use artifacts act and vanish when the hero puts them on
+	if(hero && !isDstSlotBackpack && srcArtifact->hasBonusOfType(BonusType::LOTS_CONSUME_ON_EQUIP))
+	{
+		const int effect = srcArtifact->valOfBonuses(BonusType::LOTS_CONSUME_ON_EQUIP);
+		if(effect == 1)
+			setManaPoints(hero->id, std::max<int>(hero->mana, hero->manaLimit() * 2));
+		else if(effect == 2)
+		{
+			for(const auto * obj : gameState().getMap().getObjects())
+				if(obj && obj->ID == Obj::DRAGON_UTOPIA)
+					changeFogOfWar(obj->visitablePos(), 3, hero->getOwner(), ETileVisibility::REVEALED);
+		}
+		else if(effect == 3)
+		{
+			// Taa Vaa's Crystal: every stack in the armies of the player's heroes reaches the top rank
+			for(const auto * h : gameState().getPlayerState(hero->getOwner())->getHeroes())
+			{
+				for(int i = 0; i < 50; ++i)
+				{
+					GiveStackExperience gse;
+					gse.id = h->id;
+					for(const auto & stack : h->Slots())
+					{
+						const int lvl = std::clamp(stack.second->getLevel(), 1, 7);
+						if(stack.second->getTotalExperience() < static_cast<TExpType>(LIBRARY->creh->expRanks[lvl].back()) * stack.second->getCount())
+							gse.val[stack.first] = LIBRARY->creh->expRanks[lvl].back();
+					}
+					if(gse.val.empty())
+						break;
+					sendAndApply(gse);
+				}
+			}
+		}
+		else if(effect == 4)
+		{
+			// Fountain of Youth: the hero gets 5 levels younger, keeps skills and stats, and can gain the level-ups again
+			const ui32 newLevel = std::max<ui32>(1, hero->level > 5 ? hero->level - 5 : 1);
+			SetHeroExperience she;
+			she.id = hero->id;
+			she.mode = ChangeValueMode::ABSOLUTE;
+			she.val = LIBRARY->heroh->reqExp(newLevel);
+			sendAndApply(she);
+		}
+		removeArtifact(ArtifactLocation(hero->id, dstSlot));
+	}
 	return true;
 }
 
@@ -4148,10 +4280,13 @@ bool CGameHandler::dig(const CGHeroInstance *h)
 
 	createHole(h->visitablePos(), h->getOwner());
 
+	// LotS: LOTS_DIG_HAMMER (Dwarven Hammer) - digging takes half of the movement
+	const bool lotsHammer = h->hasBonusOfType(BonusType::LOTS_DIG_HAMMER);
+
 	//take MPs
 	SetMovePoints smp;
 	smp.hid = h->id;
-	smp.val = 0;
+	smp.val = lotsHammer ? std::max<int>(0, static_cast<int>(h->movementPointsRemaining()) - h->movementPointsLimit(true) / 2) : 0;
 	sendAndApply(smp);
 
 	InfoWindow iw;
@@ -4177,6 +4312,21 @@ bool CGameHandler::dig(const CGHeroInstance *h)
 	{
 		iw.text.appendTextID("core.genrltxt.59"); //"Nothing here. \n Where could it be?"
 		iw.soundID = soundBase::Dig;
+		if(lotsHammer)
+		{
+			// the hammer finds some resources
+			auto & rand = getRandomGenerator();
+			const GameResID res(rand.nextInt(0, 6));
+			int amount = 0;
+			if(res == GameResID(GameResID::WOOD) || res == GameResID(GameResID::ORE))
+				amount = rand.nextInt(3, 6);
+			else if(res == GameResID(GameResID::GOLD))
+				amount = rand.nextInt(5, 10) * 100;
+			else
+				amount = rand.nextInt(1, 3);
+			giveResource(h->getOwner(), res, amount);
+			iw.components.emplace_back(ComponentType::RESOURCE, res, amount);
+		}
 		sendAndApply(iw);
 	}
 
@@ -4572,6 +4722,71 @@ bool CGameHandler::giveHeroNewArtifact(
 
 	sendAndApply(na);
 	return true;
+}
+
+// LotS: War Banner. The options are hidden artifacts with LOTS_WAR_BANNER_OPTION (val = option number), shown in the dialog;
+// a chosen pair (a < b) is the banner artifact with LOTS_WAR_BANNER val 100 + 10 * a + b, the unchosen banner has val 0.
+void CGameHandler::lotsWarBannerChoose(const CGHeroInstance * hero, SlotID creatureSlot, int first)
+{
+	const auto findArt = [](BonusType type, int val) -> const CArtifact *
+	{
+		for(const auto & art : LIBRARY->arth->objects)
+		{
+			if(!art)
+				continue;
+			const auto b = art->getExportedBonusList().getFirst(Selector::type()(type));
+			if(b && b->val == val)
+				return art.get();
+		}
+		return nullptr;
+	};
+
+	std::vector<int> options;
+	for(int n = 0; n < 10; ++n)
+		if(n != first && findArt(BonusType::LOTS_WAR_BANNER_OPTION, n))
+			options.push_back(n);
+	if(options.size() < 2)
+		return;
+
+	BlockingDialog dialog(true, true);
+	dialog.player = hero->getOwner();
+	dialog.text.appendTextID(first < 0 ? "vcmi.lotsWarBanner.first" : "vcmi.lotsWarBanner.second");
+	for(int n : options)
+		dialog.components.emplace_back(ComponentType::ARTIFACT, findArt(BonusType::LOTS_WAR_BANNER_OPTION, n)->getId());
+
+	const ObjectInstanceID heroID = hero->id;
+	auto query = std::make_shared<CGenericQuery>(this, hero->getOwner(), [this, heroID, creatureSlot, first, options, findArt](std::optional<int32_t> answer)
+	{
+		if(!answer || *answer < 1 || *answer > static_cast<int32_t>(options.size()))
+			return; // cancelled: the banner keeps its bonuses
+		const CGHeroInstance * h = gameInfo().getHero(heroID);
+		if(!h || !h->hasStackAtSlot(creatureSlot))
+			return;
+		const int picked = options.at(*answer - 1);
+		if(first < 0)
+		{
+			lotsWarBannerChoose(h, creatureSlot, picked);
+			return;
+		}
+		const CArtifact * variant = findArt(BonusType::LOTS_WAR_BANNER, 100 + 10 * std::min(first, picked) + std::max(first, picked));
+		const ArtifactLocation onStack(heroID, std::optional<SlotID>(creatureSlot), ArtifactPosition::CREATURE_SLOT);
+		if(!variant || !gameState().getArtSet(onStack) || !gameState().getArtSet(onStack)->getArt(ArtifactPosition::CREATURE_SLOT))
+			return;
+		// the banner on the stack is replaced by the one with the chosen bonuses, through the backpack
+		removeArtifact(onStack);
+		const ArtifactPosition backpackPos = ArtifactUtils::getArtBackpackPosition(h, variant->getId());
+		if(!giveHeroNewArtifact(h, variant->getId(), backpackPos))
+			return;
+		const CGHeroInstance * h2 = gameInfo().getHero(heroID);
+		if(!h2)
+			return;
+		lotsWarBannerQuiet = true;
+		moveArtifact(h2->getOwner(), ArtifactLocation(heroID, ArtifactPosition(ArtifactPosition::BACKPACK_START + h2->artifactsInBackpack.size() - 1)), onStack);
+		lotsWarBannerQuiet = false;
+	});
+	dialog.queryID = query->queryID;
+	queries->addQuery(query);
+	sendAndApply(dialog);
 }
 
 bool CGameHandler::giveHeroNewArtifact(const CGHeroInstance * h, const ArtifactID & artId, const ArtifactPosition & pos)

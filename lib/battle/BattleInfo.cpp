@@ -1020,6 +1020,13 @@ bool CMP_stack::operator()(const battle::Unit * a, const battle::Unit * b) const
 	case 2:
 	case 3:
 		{
+			// LotS: LOTS_ACTS_FIRST (Mark of Time Coordinator) - the unit in the first army slot acts first
+			// LOTS_FIRST_ROUND_HASTE on a unit (Crystal of Time, first round only): the whole army acts first
+			const bool aFirst = (a->unitSlot() == SlotID(0) && a->hasBonusOfType(BonusType::LOTS_ACTS_FIRST)) || a->hasBonusOfType(BonusType::LOTS_FIRST_ROUND_MARK);
+			const bool bFirst = (b->unitSlot() == SlotID(0) && b->hasBonusOfType(BonusType::LOTS_ACTS_FIRST)) || b->hasBonusOfType(BonusType::LOTS_FIRST_ROUND_MARK);
+			if(aFirst != bFirst)
+				return aFirst;
+
 			int as = a->getInitiative(turn);
 			int bs = b->getInitiative(turn);
 

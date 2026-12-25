@@ -1,0 +1,12 @@
+{
+	"spell.legacy-of-the-silence.spells.lotsMartyr.name": "Męczennik",
+	"spell.legacy-of-the-silence.spells.lotsMartyr.description.none": "{Męczennik}\n\nWybrany sojuszniczy oddział przyjmuje obrażenia, które otrzymałyby inne sojusznicze oddziały. Co rundę leczy się i wskrzesza o 5 x Moc bohatera.",
+	"spell.legacy-of-the-silence.spells.lotsMartyr.description.basic": "{Męczennik}\n\nWybrany sojuszniczy oddział przyjmuje obrażenia, które otrzymałyby inne sojusznicze oddziały. Co rundę leczy się i wskrzesza o 5 x Moc bohatera.",
+	"spell.legacy-of-the-silence.spells.lotsMartyr.description.advanced": "{Męczennik}\n\nWybrany sojuszniczy oddział przyjmuje obrażenia, które otrzymałyby inne sojusznicze oddziały. Co rundę leczy się i wskrzesza o 10 x Moc bohatera.",
+	"spell.legacy-of-the-silence.spells.lotsMartyr.description.expert": "{Męczennik}\n\nWybrany sojuszniczy oddział przyjmuje obrażenia, które otrzymałyby inne sojusznicze oddziały. Co rundę leczy się i wskrzesza o 10 x Moc bohatera.",
+	"spell.legacy-of-the-silence.spells.lotsAwakening.name": "Przebudzenie",
+	"spell.legacy-of-the-silence.spells.lotsAwakening.description.none": "{Przebudzenie}\n\nSojuszniczy oddział, który wykonał już ruch w tej rundzie, może działać jeszcze raz.",
+	"spell.legacy-of-the-silence.spells.lotsAwakening.description.basic": "{Przebudzenie}\n\nSojuszniczy oddział, który wykonał już ruch w tej rundzie, może działać jeszcze raz.",
+	"spell.legacy-of-the-silence.spells.lotsAwakening.description.advanced": "{Przebudzenie}\n\nSojuszniczy oddział, który wykonał już ruch w tej rundzie, może działać jeszcze raz.",
+	"spell.legacy-of-the-silence.spells.lotsAwakening.description.expert": "{Przebudzenie}\n\nSojuszniczy oddział, który wykonał już ruch w tej rundzie, może działać jeszcze raz."
+}

@@ -33,11 +33,14 @@ class DLL_LINKAGE CTownHandler : public CHandlerBase<FactionID, Faction, CFactio
 	};
 
 	std::vector<BuildingRequirementsHelper> requirementsToLoad;
+	/// LotS: buildings with "lotsRequiresAllDwellings" - they require the castle and a dwelling of every lower level
+	std::vector<BuildingRequirementsHelper> lotsAllDwellingsToLoad;
 	std::vector<BuildingRequirementsHelper> overriddenBidsToLoad; //list of buildings, which bonuses should be overridden.
 
 	static const TPropagatorPtr & emptyPropagator();
 
 	void initializeRequirements(LibraryLoadContext & context);
+	void lotsFinalizeTopLevelDwellings();
 
 	/// loads CBuilding's into town
 	void loadBuildingRequirements(CBuilding * building, const JsonNode & source, std::vector<BuildingRequirementsHelper> & bidsToLoad) const;

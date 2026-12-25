@@ -55,6 +55,10 @@
 			"enum" : [ "normal", "auto", "special", "grail" ],
 			"description" : "Mode in which this building will be built"
 		},
+		"lotsRequiresAllDwellings" : {
+			"type" : "boolean",
+			"description" : "LotS: requires the castle and a dwelling (any alternative) of every lower creature level"
+		},
 		"requires" : {
 			"$ref" : "#/definitions/buildingRequirement",
 			"description" : "List of town buildings that must be built before this one"
@@ -66,6 +70,34 @@
 		"upgradeReplacesBonuses" : {
 			"description" : "If set to true, this building will replace all bonuses from base building, leaving only bonuses defined by this building",
 			"type" : "boolean"
+		},
+		"lotsSummonHero" : {
+			"type" : "boolean",
+			"description" : "LotS: clicking the building teleports a chosen own hero (not on a boat) into the town"
+		},
+		"lotsSiegeSummon" : {
+			"type" : "object",
+			"description" : "LotS: {creature, count} joins the defenders of a siege of the town"
+		},
+		"lotsSiegeFear" : {
+			"type" : "boolean",
+			"description" : "LotS: in a siege of the town the attacking creatures cannot move in the first round"
+		},
+		"lotsSiegeNoCatapult" : {
+			"type" : "boolean",
+			"description" : "LotS: the attacker has no Catapult in a siege of the town"
+		},
+		"lotsRandomTeleport" : {
+			"type" : "boolean",
+			"description" : "LotS: clicking the building sends the visiting hero to a random place on the map"
+		},
+		"lotsKeepMovement" : {
+			"type" : "boolean",
+			"description" : "LotS: a hero ending the day in the town keeps the unused movement for the next day"
+		},
+		"lotsRandomResource" : {
+			"type" : "number",
+			"description" : "LotS: the town gets this many random resources (not gold) each day"
 		},
 		"manualHeroVisit" : {
 			"description" : "If set to true, this building will not automatically activate on new day or on entering town and needs to be activated manually on click",

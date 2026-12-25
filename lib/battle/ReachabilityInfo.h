@@ -30,6 +30,7 @@ struct ReachabilityInfo
 		/// Defending units pass through the gate, including attacking units hypnotized by the defender
 		bool canUseGate = false;
 		bool flying = false;
+	bool ignoreMoat = false; // LotS: LOTS_MOAT_WALKER, the moat does not stop the unit
 		bool ignoreKnownAccessible = false; //Ignore obstacles if it is in accessible hexes
 		bool bypassEnemyStacks = false; // in case of true will count amount of turns needed to kill enemy and thus move forward
 		const BattleHexArray * knownAccessible; //hexes that will be treated as accessible, even if they're occupied by stack (by default - tiles occupied by stack we do reachability for, so it doesn't block itself)

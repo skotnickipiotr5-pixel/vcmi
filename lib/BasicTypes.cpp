@@ -73,12 +73,14 @@ int AFactionMember::moraleValAndBonusList(TConstBonusListPtr & bonusList) const
 {
 	int32_t maxGoodMorale = LIBRARY->engineSettings()->getVector(EGameSettings::COMBAT_GOOD_MORALE_CHANCE).size();
 	int32_t maxBadMorale = - (int32_t) LIBRARY->engineSettings()->getVector(EGameSettings::COMBAT_BAD_MORALE_CHANCE).size();
+	if(getBonusBearer()->hasBonusOfType(BonusType::LOTS_OMENED)) // LotS: Ill Omen - no good morale
+		maxGoodMorale = 0;
 
 	if(getBonusBearer()->hasBonusOfType(BonusType::MAX_MORALE))
 	{
 		if(bonusList && !bonusList->empty())
 			bonusList = std::make_shared<const BonusList>();
-		return maxGoodMorale;
+		return maxGoodMorale; // 0 when omened
 	}
 
 	if(unaffectedByMorale())
@@ -97,6 +99,8 @@ int AFactionMember::luckValAndBonusList(TConstBonusListPtr & bonusList) const
 {
 	int32_t maxGoodLuck = LIBRARY->engineSettings()->getVector(EGameSettings::COMBAT_GOOD_LUCK_CHANCE).size();
 	int32_t maxBadLuck = - (int32_t) LIBRARY->engineSettings()->getVector(EGameSettings::COMBAT_BAD_LUCK_CHANCE).size();
+	if(getBonusBearer()->hasBonusOfType(BonusType::LOTS_OMENED)) // LotS: Ill Omen - no good luck
+		maxGoodLuck = 0;
 
 	if(getBonusBearer()->hasBonusOfType(BonusType::MAX_LUCK))
 	{
@@ -105,16 +109,19 @@ int AFactionMember::luckValAndBonusList(TConstBonusListPtr & bonusList) const
 		return maxGoodLuck;
 	}
 
+	// LotS: LOTS_MIN_LUCK - luck never drops below val, even where luck is disabled
+	int32_t minLuck = getBonusBearer()->valOfBonuses(BonusType::LOTS_MIN_LUCK);
+
 	if(getBonusBearer()->hasBonusOfType(BonusType::NO_LUCK))
 	{
 		if(bonusList && !bonusList->empty())
 			bonusList = std::make_shared<const BonusList>();
-		return 0;
+		return std::clamp<int32_t>(minLuck, 0, maxGoodLuck);
 	}
 
 	bonusList = getBonusBearer()->getBonusesOfType(BonusType::LUCK);
 
-	return std::clamp(bonusList->totalValue(), maxBadLuck, maxGoodLuck);
+	return std::clamp(std::max(bonusList->totalValue(), minLuck), maxBadLuck, maxGoodLuck);
 }
 
 int AFactionMember::moraleVal() const

@@ -1,0 +1,91 @@
+{
+	"core:artillery": {
+		"base": {
+			"effects": {
+				"goldenLionExtraAttacks": {
+					"subtype": "retreat-town:creature.atGoldenLion",
+					"type": "HERO_GRANTS_ATTACKS",
+					"valueType": "BASE_NUMBER"
+				},
+				"goldenLionManualControl": {
+					"subtype": "retreat-town:creature.atGoldenLion",
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"valueType": "BASE_NUMBER"
+				},
+				"goldenLionDamageCap": {
+					"type": "DAMAGE_RECEIVED_CAP",
+					"propagator": "ARMY",
+					"valueType": "INDEPENDENT_MIN",
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "retreat-town:atGoldenLion",
+							"includeUpgrades": false
+						}
+					]
+				},
+				"goldenLionDoubleChance": {
+					"subtype": "retreat-town:creature.atGoldenLion",
+					"type": "BONUS_DAMAGE_CHANCE",
+					"valueType": "BASE_NUMBER"
+				},
+				"goldenLionDamagePower": {
+					"subtype": "retreat-town:creature.atGoldenLion",
+					"type": "BONUS_DAMAGE_PERCENTAGE",
+					"val": 100,
+					"valueType": "BASE_NUMBER"
+				}
+			}
+		},
+		"basic": {
+			"effects": {
+				"goldenLionExtraAttacks": {
+					"val": 0
+				},
+				"goldenLionDamageCap": {
+					"val": 50
+				},
+				"goldenLionDoubleChance": {
+					"val": 50
+				}
+			}
+		},
+		"advanced": {
+			"effects": {
+				"goldenLionExtraAttacks": {
+					"val": 1
+				},
+				"goldenLionDamageCap": {
+					"val": 40
+				},
+				"goldenLionDoubleChance": {
+					"val": 75
+				}
+			}
+		},
+		"expert": {
+			"effects": {
+				"goldenLionExtraAttacks": {
+					"val": 2
+				},
+				"goldenLionDamageCap": {
+					"val": 30
+				},
+				"goldenLionDoubleChance": {
+					"val": 100
+				},
+				"goldenLionNoDistancePenalty": {
+					"type": "NO_DISTANCE_PENALTY",
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "retreat-town:atGoldenLion",
+							"includeUpgrades": false
+						}
+					]
+				}
+			}
+		}
+	}
+}

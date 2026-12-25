@@ -149,7 +149,11 @@ ESpellCastProblem CBattleInfoCallback::battleCanCastSpell(const spells::Caster *
 			return ESpellCastProblem::NO_HERO_TO_CAST_SPELL;
 		if(!hero->canCastSpells())
 			return ESpellCastProblem::NO_SPELLBOOK;
-		if(battleCastSpells(side) >= hero->valOfBonuses(BonusType::HERO_SPELL_CASTS_PER_COMBAT_TURN))
+		// LotS: LOTS_NO_HERO_SPELLS (Mark of the Barbarian Lord) - no spells in combat
+		if(hero->hasBonusOfType(BonusType::LOTS_NO_HERO_SPELLS))
+			return ESpellCastProblem::MAGIC_IS_BLOCKED;
+		if(battleCastSpells(side) >= hero->valOfBonuses(BonusType::HERO_SPELL_CASTS_PER_COMBAT_TURN) + hero->valOfBonuses(BonusType::LOTS_EXTRA_POTION)
+			+ hero->valOfBonuses(BonusType::LOTS_EXTRA_OFFENSIVE_CAST))
 			return ESpellCastProblem::CASTS_PER_TURN_LIMIT;
 	}
 		break;
@@ -165,7 +169,10 @@ ESpellCastProblem CBattleInfoCallback::battleCanCastSpell(const spells::Caster *
 		const IBonusBearer * casterBonuses = caster->getHeroCaster();
 		if(!casterBonuses)
 			casterBonuses = battleGetUnitByID(caster->getCasterUnitId());
-		if(casterBonuses && casterBonuses->hasBonusOfType(BonusType::BLOCK_ALL_MAGIC))
+		// LotS: LOTS_IGNORE_MAGIC_BLOCK (Forgotten Sorcerer's Ring) - artifacts like the Orb of Inhibition do not block
+		if(casterBonuses && (casterBonuses->hasBonusOfType(BonusType::LOTS_IGNORE_MAGIC_BLOCK)
+			? casterBonuses->hasBonus(Selector::type()(BonusType::BLOCK_ALL_MAGIC).And(Selector::sourceTypeSel(BonusSource::ARTIFACT).Not()))
+			: casterBonuses->hasBonusOfType(BonusType::BLOCK_ALL_MAGIC)))
 			return ESpellCastProblem::MAGIC_IS_BLOCKED;
 	}
 
@@ -362,6 +369,26 @@ static const battle::Unit * takeOneUnit(battle::Units & allUnits, const int turn
 
 		auto currentUnit = allUnits[i];
 		currentUnitInitiative = currentUnit->getInitiative(turn);
+
+		// LotS: Mark of Time Coordinator (first army slot) and Crystal of Time (first round) act before everyone
+		if(phase == BattlePhases::NORMAL)
+		{
+			const auto lotsPriority = [](const battle::Unit * u)
+			{
+				return (u->unitSlot() == SlotID(0) && u->hasBonusOfType(BonusType::LOTS_ACTS_FIRST)) || u->hasBonusOfType(BonusType::LOTS_FIRST_ROUND_MARK);
+			};
+			const bool currentPriority = lotsPriority(currentUnit);
+			const bool returnedPriority = returnedUnit && lotsPriority(returnedUnit);
+			if(currentPriority != returnedPriority)
+			{
+				if(currentPriority)
+				{
+					returnedUnit = currentUnit;
+					currentUnitIndex = i;
+				}
+				continue;
+			}
+		}
 
 		switch(phase)
 		{
@@ -733,11 +760,11 @@ bool CBattleInfoCallback::battleCanAttackFromHex(const BattleHexArray & availabl
 	//if the movement ends in an obstacle, check if the obstacle allows attacking from that position
 	if (attacker->getPosition() != fromHex)
 	{
-		if (!attacker->hasBonusOfType(BonusType::FLYING))
+		if (!attacker->hasBonusOfType(BonusType::FLYING) || attacker->hasBonusOfType(BonusType::LOTS_GROUNDED))
 		{
 			// a unit controlled by another player, including a hypnotized one, is judged by our own knowledge
 			const BattleSide perspective = battleDoWeKnowAbout(attacker->controllingSide()) ? attacker->controllingSide() : battleGetMySide();
-			const auto stoppers = getStoppers(perspective);
+			const auto stoppers = getStoppers(perspective, attacker->hasBonusOfType(BonusType::LOTS_MOAT_WALKER)); // LotS: moat walkers
 			const bool oneHexMove = LIBRARY->engineSettings()->getBoolean(EGameSettings::COMBAT_ONE_HEX_TRIGGERS_OBSTACLES)
 				&& (fromHex == attacker->occupiedHex() || attacker->getPosition() == attacker->occupiedHex(fromHex));
 			// obstacles under the starting position do not stop the unit, matching server-side movement
@@ -805,7 +832,54 @@ bool CBattleInfoCallback::battleCanShoot(const battle::Unit * attacker) const
 	if (!attacker->canShoot())
 		return false;
 
+	// LotS: LOTS_BLOCK_ROW_SHOOTING - enemies within val rows of the unit (Sphinx) cannot shoot
+	for(const auto * blocker : battleGetUnitsIf([attacker](const battle::Unit * unit)
+		{
+			return unit->alive() && unit->unitSide() != attacker->unitSide() && unit->hasBonusOfType(BonusType::LOTS_BLOCK_ROW_SHOOTING);
+		}))
+	{
+		int rows = blocker->valOfBonuses(BonusType::LOTS_BLOCK_ROW_SHOOTING);
+		if(std::abs(blocker->getPosition().getY() - attacker->getPosition().getY()) <= rows)
+			return false;
+	}
+
 	return attacker->canShootBlocked() || !battleIsUnitBlocked(attacker);
+}
+
+BattleHex CBattleInfoCallback::lotsApproachHex(const battle::Unit * unit, const battle::Unit * target) const
+{
+	if(!unit || !target)
+		return BattleHex();
+	auto adjacentAt = [unit, target](const BattleHex & pos)
+	{
+		for(const auto & mine : battle::Unit::getHexes(pos, unit->doubleWide(), unit->unitSide()))
+			for(const auto & theirs : target->getHexes())
+				if(BattleHex::getDistance(mine, theirs) == 1)
+					return true;
+		return false;
+	};
+	if(adjacentAt(unit->getPosition()))
+		return unit->getPosition();
+
+	auto reach = getReachability(unit);
+	const int range = unit->getMovementRange(0);
+	BattleHex best;
+	int bestDistance = std::numeric_limits<int>::max();
+	for(int i = 0; i < GameConstants::BFIELD_SIZE; ++i)
+	{
+		BattleHex pos(i);
+		if(!pos.isAvailable() || !reach.isReachable(pos))
+			continue;
+		const int distance = static_cast<int>(reach.distances[pos.toInt()]);
+		if(distance > range || distance >= bestDistance)
+			continue;
+		if(adjacentAt(pos))
+		{
+			best = pos;
+			bestDistance = distance;
+		}
+	}
+	return best;
 }
 
 bool CBattleInfoCallback::battleCanTargetEmptyHex(const battle::Unit * attacker) const
@@ -1107,7 +1181,7 @@ DamageEstimation CBattleInfoCallback::battleEstimateDamage(const BattleAttackInf
 	if (!bai.defender->ableToRetaliateAfterBeingAttacked())
 		return ret;
 
-	if (bai.attacker->hasBonusOfType(BonusType::BLOCKS_RETALIATION) || bai.attacker->isInvincible() || isLongWeaponAttack(bai.attacker, bai.defender, bai.attackerPos))
+	if ((bai.attacker->hasBonusOfType(BonusType::BLOCKS_RETALIATION) && !bai.defender->hasBonusOfType(BonusType::LOTS_IGNORES_RETALIATION_BLOCK)) || bai.attacker->isInvincible() || isLongWeaponAttack(bai.attacker, bai.defender))
 		return ret;
 
 	//TODO: rewire once more using interval-based fuzzy arithmetic
@@ -1183,6 +1257,10 @@ bool CBattleInfoCallback::handleObstacleTriggersForUnit(SpellCastEnvironment & s
 	bool movementStopped = false;
 	for(auto & obstacle : getAllAffectedObstaclesByStack(&unit, passed))
 	{
+		// LotS: a moat walker goes on through the moat, hurt by it only once on the way
+		if(obstacle->obstacleType == CObstacleInstance::MOAT && unit.hasBonusOfType(BonusType::LOTS_MOAT_WALKER)
+			&& vstd::contains_if(obstacle->getAffectedTiles(), [&passed](const BattleHex & h){ return passed.contains(h); }))
+			continue;
 		//helper info
 		const SpellCreatedObstacle * spellObstacle = dynamic_cast<const SpellCreatedObstacle *>(obstacle.get());
 
@@ -1235,7 +1313,8 @@ bool CBattleInfoCallback::handleObstacleTriggersForUnit(SpellCastEnvironment & s
 		if(!unit.alive())
 			return false;
 
-		if(obstacle->stopsMovement() && !unit.hasBonusOfType(BonusType::FLYING))
+		if(obstacle->stopsMovement() && !(unit.hasBonusOfType(BonusType::FLYING) && !unit.hasBonusOfType(BonusType::LOTS_GROUNDED))
+			&& !(obstacle->obstacleType == CObstacleInstance::MOAT && unit.hasBonusOfType(BonusType::LOTS_MOAT_WALKER)))
 			movementStopped = true;
 	}
 
@@ -1349,7 +1428,7 @@ ReachabilityInfo CBattleInfoCallback::makeBFS(const AccessibilityInfo & accessib
 	if(!params.startPosition.isValid()) //if got call for arrow turrets
 		return ret;
 
-	const BattleHexArray obstacles = getStoppers(params.perspective);
+	const BattleHexArray obstacles = getStoppers(params.perspective, params.ignoreMoat);
 	auto checkParams = params;
 	checkParams.ignoreKnownAccessible = true; //Ignore starting hexes obstacles
 
@@ -1428,7 +1507,7 @@ bool CBattleInfoCallback::isInObstacle(
 	return false;
 }
 
-BattleHexArray CBattleInfoCallback::getStoppers(BattleSide whichSidePerspective) const
+BattleHexArray CBattleInfoCallback::getStoppers(BattleSide whichSidePerspective, bool ignoreMoat) const
 {
 	BattleHexArray ret;
 	THROW_IF_NOT_BATTLE();
@@ -1436,6 +1515,8 @@ BattleHexArray CBattleInfoCallback::getStoppers(BattleSide whichSidePerspective)
 	for(auto &oi : battleGetAllObstacles(whichSidePerspective))
 	{
 		if(!battleIsObstacleVisibleForSide(*oi, whichSidePerspective))
+			continue;
+		if(ignoreMoat && oi->obstacleType == CObstacleInstance::MOAT)
 			continue;
 
 		for(const auto & hex : oi->getStoppingTile())
@@ -1453,7 +1534,7 @@ BattleHexArray CBattleInfoCallback::getStoppers(BattleSide whichSidePerspective)
 
 BattleHex CBattleInfoCallback::getClosestHexToTargetInRange(const ReachabilityInfo & cache, const Unit & unit, const BattleHex & targetHex) const
 {
-	if (unit.hasBonusOfType(BonusType::FLYING))
+	if (unit.hasBonusOfType(BonusType::FLYING) && !unit.hasBonusOfType(BonusType::LOTS_GROUNDED))
 	{
 		BattleHexArray reachableHexes = battleGetAvailableHexes(cache, &unit, false);
 		if(reachableHexes.empty())
@@ -1624,7 +1705,8 @@ AttackableTiles CBattleInfoCallback::getPotentiallyAttackableHexes(
 	
 	defenderPos = (defenderPos.toInt() != BattleHex::INVALID) ? defenderPos : defender->getPosition(); //real or hypothetical (cursor) position
 	
-	if(attacker->hasBonusOfType(BonusType::ATTACKS_ALL_ADJACENT))
+	// LotS: LOTS_ADJACENT_SMALL (Sword of Anduran) - only 1-hex units attack all adjacent enemies
+	if(attacker->hasBonusOfType(BonusType::ATTACKS_ALL_ADJACENT) || (!attacker->doubleWide() && attacker->hasBonusOfType(BonusType::LOTS_ADJACENT_SMALL)))
 		at.hostileCreaturePositions.insert(attacker->getSurroundingHexes(attackerPos));
 
 	// If attacker is double-wide and its head is not adjacent to enemy we need to turn around
@@ -1710,6 +1792,49 @@ AttackableTiles CBattleInfoCallback::getPotentiallyShootableHexes(const battle::
 	{
 		at.hostileCreaturePositions.insert(destinationTile.getNeighbouringTiles());
 		at.hostileCreaturePositions.insert(destinationTile);
+	}
+
+	// LotS: LOTS_PIERCING_SHOT - the hex right behind the target on the line of the shot (any unit there is hit)
+	const BattleHex shooterPos = attackerPos.isValid() ? attackerPos : attacker->getPosition();
+	if(attacker->hasBonusOfType(BonusType::LOTS_PIERCING_SHOT) && shooterPos.isValid() && destinationTile.isValid())
+	{
+		auto centre = [](const BattleHex & hex)
+		{
+			return std::make_pair(hex.getX() + ((hex.getY() % 2) ? 0.0 : 0.5), hex.getY() * 0.866);
+		};
+		const auto * target = battleGetUnitByPos(destinationTile, true);
+		const auto [ax, ay] = centre(shooterPos);
+		const auto [tx, ty] = centre(destinationTile);
+		const double dx = tx - ax;
+		const double dy = ty - ay;
+		BattleHex from = destinationTile;
+		for(int step = 0; step < 3; ++step)
+		{
+			BattleHex best;
+			double bestDot = 0;
+			for(const auto & neighbour : from.getAllNeighbouringTiles())
+			{
+				if(!neighbour.isValid())
+					continue;
+				const auto [nx, ny] = centre(neighbour);
+				const auto [fx, fy] = centre(from);
+				const double dot = (nx - fx) * dx + (ny - fy) * dy;
+				if(dot > bestDot)
+				{
+					bestDot = dot;
+					best = neighbour;
+				}
+			}
+			if(!best.isValid())
+				break;
+			if(target && target->coversPos(best))
+			{
+				from = best; // past the second hex of a 2-hex target
+				continue;
+			}
+			at.friendlyCreaturePositions.insert(best);
+			break;
+		}
 	}
 
 	return at;
@@ -1998,7 +2123,11 @@ int32_t CBattleInfoCallback::battleGetSpellCost(const spells::Spell * sp, const 
 			vstd::amax(manaIncrease, unit->valOfBonuses(BonusType::CHANGES_SPELL_COST_FOR_ENEMY));
 	}
 
-	return std::max(0, ret - manaReduction + manaIncrease);
+	int32_t result = std::max(0, ret - manaReduction + manaIncrease);
+	// LotS: LOTS_SPELL_COST (Sealed Wizard's Robe) - combat spells cost val% less (100 = free)
+	if(caster->hasBonusOfType(BonusType::LOTS_SPELL_COST))
+		result = result * (100 - std::clamp(caster->valOfBonuses(BonusType::LOTS_SPELL_COST), 0, 100)) / 100;
+	return result;
 }
 
 bool CBattleInfoCallback::battleHasShootingPenalty(const battle::Unit * shooter, const BattleHex & destHex) const
@@ -2128,6 +2257,9 @@ si8 CBattleInfoCallback::battleMaxSpellLevel(BattleSide side) const
 
 	//We can't "just get value" - it'd be 0 if there are bonuses (and all would be blocked)
 	auto b = node->getBonusesOfType(BonusType::BLOCK_MAGIC_ABOVE);
+	// LotS: LOTS_IGNORE_MAGIC_BLOCK - artifacts like the Recanter's Cloak do not limit the hero
+	if(node->hasBonusOfType(BonusType::LOTS_IGNORE_MAGIC_BLOCK))
+		b = node->getBonuses(Selector::type()(BonusType::BLOCK_MAGIC_ABOVE).And(Selector::sourceTypeSel(BonusSource::ARTIFACT).Not()));
 	if(b->size())
 		return b->totalValue();
 
@@ -2190,4 +2322,22 @@ bool CBattleInfoCallback::isPermanentUnit(const battle::Unit & unit)
 const scripting::Pool & CBattleInfoCallback::getScriptContextPool() const
 {
 	return getBattle()->getScriptContextPool();
+}
+
+bool CBattleInfoCallback::lotsIsSilenced(const battle::Unit * unit) const
+{
+	if(!unit)
+		return false;
+	for(const auto * other : battleGetUnitsIf([unit](const battle::Unit * u)
+		{
+			return u->alive() && !u->isGhost() && u->unitSide() != unit->unitSide() && u->hasBonusOfType(BonusType::LOTS_SILENCE_ZONE);
+		}))
+	{
+		const int radius = other->valOfBonuses(BonusType::LOTS_SILENCE_ZONE);
+		for(const auto & a : other->getHexes())
+			for(const auto & b : unit->getHexes())
+				if(BattleHex::getDistance(a, b) <= radius)
+					return true;
+	}
+	return false;
 }

@@ -1,0 +1,14 @@
+{
+	"name": "Polish texts",
+	"description": "Polish translation of names and descriptions from the other installed mods that had no Polish text (creatures, buildings, spells, heroes, artifacts, map objects).",
+	"polish": {
+		"name": "Polskie teksty",
+		"description": "Polskie nazwy i opisy z pozostałych zainstalowanych modów, które nie miały polskiego tłumaczenia (istoty, budynki, czary, bohaterowie, artefakty, obiekty mapy).",
+		"translations": [
+			"config/lots/polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Other"
+}

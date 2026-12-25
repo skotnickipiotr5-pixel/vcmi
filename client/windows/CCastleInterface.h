@@ -151,6 +151,7 @@ class CCastleBuildings : public CIntObject
 	void enterBlacksmith(BuildingID building, ArtifactID artifactID);//support for blacksmith + ballista yard
 	void enterBuilding(BuildingID building);//for buildings with simple description + pic left-click messages
 	void enterCastleGate(BuildingID building);
+	void enterLotsSummonHero(BuildingID building);
 	void enterFountain(const BuildingID & building, BuildingSubID::EBuildingSubID subID, BuildingID upgrades);//Rampart's fountains
 	
 	void openMagesGuild();
@@ -281,6 +282,7 @@ class CHallInterface : public CStatusbarWindow
 
 		std::shared_ptr<CAnimImage> header;
 		std::shared_ptr<CAnimImage> icon;
+		std::shared_ptr<CAnimImage> lotsPortrait;
 		std::shared_ptr<CAnimImage> mark;
 		std::shared_ptr<CLabel> name;
 	public:
@@ -292,6 +294,8 @@ class CHallInterface : public CStatusbarWindow
 	const CGTownInstance * town;
 
 	std::vector<std::vector<std::shared_ptr<CBuildingBox>>> boxes;
+	std::shared_ptr<CPicture> lotsRowFrames;
+	std::vector<std::shared_ptr<CPicture>> lotsMoreRowFrames;
 	std::shared_ptr<CLabel> title;
 	std::shared_ptr<CMinorResDataBar> resdatabar;
 	std::shared_ptr<CButton> exit;
@@ -307,6 +311,7 @@ class CBuildWindow: public CStatusbarWindow
 	const CBuilding * building;
 
 	std::shared_ptr<CAnimImage> icon;
+	std::shared_ptr<CAnimImage> lotsPortrait;
 	std::shared_ptr<CLabel> name;
 	std::shared_ptr<CTextBox> description;
 	std::shared_ptr<CTextBox> stateText;
@@ -349,6 +354,7 @@ class CFortScreen : public CStatusbarWindow
 		std::vector<std::shared_ptr<LabeledValue>> values;
 		std::shared_ptr<CPicture> icons;
 		std::shared_ptr<CAnimImage> buildingIcon;
+		std::shared_ptr<CAnimImage> lotsPortrait;
 		std::shared_ptr<CLabel> buildingName;
 
 		const CCreature * getMyCreature();

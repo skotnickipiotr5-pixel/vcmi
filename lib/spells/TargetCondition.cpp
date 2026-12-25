@@ -23,6 +23,7 @@
 #include "../bonuses/Limiters.h"
 #include "../json/JsonBonus.h"
 #include "../modding/IdentifierResolver.h"
+#include "../mapObjects/CGHeroInstance.h"
 #include "../modding/IdentifierStorage.h"
 #include "../modding/ModUtility.h"
 #include "../serializer/JsonSerializeFormat.h"
@@ -105,6 +106,11 @@ protected:
 	bool check(const Mechanics * m, const battle::Unit * target) const override
 	{
 		if(m->isPositiveSpell()) //Always pass on positive
+			return true;
+
+		// LotS: LOTS_IGNORE_RESISTANCE - the hero's spell ignores magic resistance
+		const auto * hero = m->caster ? m->caster->getHeroCaster() : nullptr;
+		if(hero && hero->hasBonusOfType(BonusType::LOTS_IGNORE_RESISTANCE, BonusSubtypeID(m->getSpellId())))
 			return true;
 
 		return target->magicResistance() < 100;

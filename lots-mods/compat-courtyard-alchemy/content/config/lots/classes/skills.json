@@ -1,0 +1,91 @@
+{
+	"legacy-of-the-silence.town-tweaks.courtyard-alchemy:alchemy": {
+		"basic": {
+			"effects": {
+				"lotsClassWarrior": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"subtype": "legacy-of-the-silence.advanced-classes:lotsClassWarrior",
+					"val": 1,
+					"valueType": "BASE_NUMBER",
+					"stacking": "ALWAYS",
+					"hidden": true
+				},
+				"lotsClassMage": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"subtype": "legacy-of-the-silence.advanced-classes:lotsClassMage",
+					"val": 2,
+					"valueType": "BASE_NUMBER",
+					"stacking": "ALWAYS",
+					"hidden": true
+				},
+				"lotsClassAdventurer": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"subtype": "legacy-of-the-silence.advanced-classes:lotsClassAdventurer",
+					"val": 8,
+					"valueType": "BASE_NUMBER",
+					"stacking": "ALWAYS",
+					"hidden": true
+				}
+			},
+			"description": "{Basic Alchemy}\n\nThe Potion Cart brews basic-level potions and gives Dragon Draught, Elixir of Fury and Blood Elixir.\n\n{Class points (Legacy of the Silence):}\nWarrior +1, Mage +2, Adventurer +8"
+		},
+		"advanced": {
+			"effects": {
+				"lotsClassWarrior": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"subtype": "legacy-of-the-silence.advanced-classes:lotsClassWarrior",
+					"val": 1,
+					"valueType": "BASE_NUMBER",
+					"stacking": "ALWAYS",
+					"hidden": true
+				},
+				"lotsClassMage": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"subtype": "legacy-of-the-silence.advanced-classes:lotsClassMage",
+					"val": 2,
+					"valueType": "BASE_NUMBER",
+					"stacking": "ALWAYS",
+					"hidden": true
+				},
+				"lotsClassAdventurer": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"subtype": "legacy-of-the-silence.advanced-classes:lotsClassAdventurer",
+					"val": 8,
+					"valueType": "BASE_NUMBER",
+					"stacking": "ALWAYS",
+					"hidden": true
+				}
+			},
+			"description": "{Advanced Alchemy}\n\nThe Potion Cart brews advanced-level potions and also gives Tonic of Toughness, Stoneskin Draught and Elixir of Precision. Potions last 1 round longer, the Potion Cart has +50% health.\n\n{Class points (Legacy of the Silence):}\nWarrior +1, Mage +2, Adventurer +8"
+		},
+		"expert": {
+			"effects": {
+				"lotsClassWarrior": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"subtype": "legacy-of-the-silence.advanced-classes:lotsClassWarrior",
+					"val": 1,
+					"valueType": "BASE_NUMBER",
+					"stacking": "ALWAYS",
+					"hidden": true
+				},
+				"lotsClassMage": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"subtype": "legacy-of-the-silence.advanced-classes:lotsClassMage",
+					"val": 2,
+					"valueType": "BASE_NUMBER",
+					"stacking": "ALWAYS",
+					"hidden": true
+				},
+				"lotsClassAdventurer": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"subtype": "legacy-of-the-silence.advanced-classes:lotsClassAdventurer",
+					"val": 10,
+					"valueType": "BASE_NUMBER",
+					"stacking": "ALWAYS",
+					"hidden": true
+				}
+			},
+			"description": "{Expert Alchemy}\n\nThe Potion Cart brews expert-level potions and also gives Etheral Extract and Tincture of Clear Mind. Potions last 1 round longer, the Potion Cart has +50% health, the hero can use one extra potion per combat round.\n\n{Class points (Legacy of the Silence):}\nWarrior +1, Mage +2, Adventurer +10"
+		}
+	}
+}

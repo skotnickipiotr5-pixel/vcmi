@@ -25,7 +25,7 @@ class DLL_LINKAGE CGResource : public CArmedInstance
 	uint32_t amount = RANDOM_AMOUNT; //0 if random
 
 	int getAmountMultiplier() const;
-	void collectRes(IGameEventCallback & gameEvents, const PlayerColor & player) const;
+	void collectRes(IGameEventCallback & gameEvents, const PlayerColor & player, const CGHeroInstance * hero = nullptr) const;
 	void serializeJsonOptions(JsonSerializeFormat & handler) override;
 
 public:

@@ -1,0 +1,17 @@
+{
+	"name": "Artifacts: class effects",
+	"description": "Class points and class-only effects of LotS artifacts. Turns on automatically together with Advanced Classes.",
+	"polish": {
+		"name": "Artefakty: efekty klas",
+		"description": "Punkty klas i efekty tylko dla klas z artefaktów LotS. Działa razem z modułem Zaawansowane klasy."
+	},
+	"version": "0.1.0",
+	"author": "Port of Legacy of the Silence (kongsuni) / Advanced Classes Mod (Perry R, AlfWithCake, anti-victor)",
+	"modType": "Compatibility",
+	"depends": [
+		"legacy-of-the-silence.advanced-classes"
+	],
+	"artifacts": [
+		"config/lots/artifacts/classArtifacts.json"
+	]
+}

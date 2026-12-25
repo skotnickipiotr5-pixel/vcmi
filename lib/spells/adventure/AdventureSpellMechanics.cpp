@@ -111,7 +111,11 @@ int AdventureSpellMechanics::getCastsLimit(const spells::Caster * caster, const 
 	const auto & level = getLevel(caster);
 	bool mapSizeIsAtLeastXL = mapSize.x * mapSize.y * mapSize.z >= GameConstants::TOURNAMENT_RULES_DD_MAP_TILES_THRESHOLD;
 	bool useAlternativeLimit = mapSizeIsAtLeastXL && level.castsPerDayXL != 0;
-	return useAlternativeLimit ? level.castsPerDayXL : level.castsPerDay;
+	int limit = useAlternativeLimit ? level.castsPerDayXL : level.castsPerDay;
+	// LotS: LOTS_EXTRA_ADVENTURE_CAST (Parrot of Wind) - more casts per day of the subtype spell
+	if(limit > 0 && caster->getHeroCaster())
+		limit += caster->getHeroCaster()->valOfBonuses(BonusType::LOTS_EXTRA_ADVENTURE_CAST, BonusSubtypeID(owner->id));
+	return limit;
 }
 
 int AdventureSpellMechanics::getCastsAlreadyPerformed(const spells::Caster * caster) const

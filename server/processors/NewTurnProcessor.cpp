@@ -37,6 +37,7 @@
 #include "../../lib/mapping/CCastleEvent.h"
 #include "../../lib/networkPacks/PacksForClient.h"
 #include "../../lib/networkPacks/StackLocation.h"
+#include "../../lib/bonuses/BonusParameters.h"
 #include "../../lib/pathfinder/TurnInfo.h"
 #include "../../lib/texts/CGeneralTextHandler.h"
 
@@ -183,6 +184,55 @@ void NewTurnProcessor::handleTurnStartEvents(PlayerColor which)
 	handleTimeEvents(which);
 	for (const auto * t : playerState->getTowns())
 		handleTownEvents(t);
+
+	// LotS: daily artifact effects - LOTS_DAILY_UPGRADE (Dragon Fury, Twilight Earrings, Harvest Dagger) and
+	// LOTS_DAILY_CREATURES (Plow of Plenty)
+	for (const auto * hero : playerState->getHeroes())
+	{
+		for (const auto & bonus : *hero->getBonusesOfType(BonusType::LOTS_DAILY_UPGRADE))
+		{
+			const CreatureID from = bonus->subtype.as<CreatureID>();
+			CreatureID to;
+			if (bonus->parameters)
+			{
+				try { to = bonus->parameters->toCreature(); } catch (...) {}
+			}
+			if (!from.hasValue() || !to.hasValue())
+				continue;
+			for (const auto & slot : hero->Slots())
+				if (slot.second->getCreatureID() == from)
+					gameHandler->changeStackType(StackLocation(hero->id, slot.first), to.toCreature());
+		}
+		for (const auto & bonus : *hero->getBonusesOfType(BonusType::LOTS_DAILY_CREATURES))
+		{
+			const CreatureID creature = bonus->subtype.as<CreatureID>();
+			const int count = bonus->val * static_cast<int>(hero->level);
+			if (!creature.hasValue() || count <= 0)
+				continue;
+			const SlotID slot = hero->getSlotFor(creature);
+			if (slot.validSlot())
+				gameHandler->addToSlot(StackLocation(hero->id, slot), creature.toCreature(), count);
+		}
+
+		// LOTS_WEEKLY_CREATURE (Dragon Relic): one creature drawn from the candidates on the first day of the week
+		if (gameHandler->gameInfo().getDate(Date::DAY_OF_WEEK) == 1 && gameHandler->gameInfo().getDate(Date::DAY) > 1)
+		{
+			std::vector<std::pair<CreatureID, int>> candidates;
+			for (const auto & bonus : *hero->getBonusesOfType(BonusType::LOTS_WEEKLY_CREATURE))
+			{
+				const CreatureID creature = bonus->subtype.as<CreatureID>();
+				if (creature.hasValue() && bonus->val > 0)
+					candidates.emplace_back(creature, bonus->val);
+			}
+			if (!candidates.empty())
+			{
+				const auto & pick = *RandomGeneratorUtil::nextItem(candidates, gameHandler->getRandomGenerator());
+				const SlotID slot = hero->getSlotFor(pick.first);
+				if (slot.validSlot())
+					gameHandler->addToSlot(StackLocation(hero->id, slot), pick.first.toCreature(), pick.second);
+			}
+		}
+	}
 }
 
 void NewTurnProcessor::onPlayerTurnEnded(PlayerColor which)
@@ -280,6 +330,20 @@ ResourceSet NewTurnProcessor::generatePlayerIncome(PlayerColor playerID, bool ne
 	for (const auto * obj :	state.getOwnedObjects())
 		incomeHandicapped += obj->asOwnable()->dailyIncome();
 
+	// LotS: buildings that give random resources each day (e.g. the Seashell Pile of the Abyss)
+	for(const auto & town : state.getTowns())
+	{
+		for(const auto & buildingID : town->getBuildings())
+		{
+			auto it = town->getTown()->buildings.find(buildingID);
+			if(it == town->getTown()->buildings.end() || it->second->lotsRandomResource <= 0)
+				continue;
+			static const std::array<EGameResID, 6> rares = {EGameResID::WOOD, EGameResID::MERCURY, EGameResID::ORE, EGameResID::SULFUR, EGameResID::CRYSTAL, EGameResID::GEMS};
+			for(int i = 0; i < it->second->lotsRandomResource; ++i)
+				incomeHandicapped[rares[gameHandler->getRandomGenerator().nextInt(0, 5)]] += 1;
+		}
+	}
+
 	if (!state.isHuman())
 	{
 		// Initialize bonuses for different resources
@@ -345,11 +409,16 @@ SetAvailableCreatures NewTurnProcessor::generateTownGrowth(const CGTownInstance 
 		if (!player.isValidPlayer() && !firstDay)
 			creatureGrowth /= 2;
 
+		// LotS: top-level creatures grow by at most one per week, special weeks included
+		const bool lotsTopLevel = cre->getLevel() >= LOTS_TOP_LEVEL;
+		if (lotsTopLevel)
+			creatureGrowth = std::min<uint32_t>(creatureGrowth, LOTS_TOP_LEVEL_GROWTH);
+
 		uint32_t resultingCreatures = 0;
 
 		if (weekType == EWeekType::PLAGUE)
 			resultingCreatures = creaturesBefore / 2;
-		else if (weekType == EWeekType::DOUBLE_GROWTH && vstd::contains(t->creatures.at(k).second, creatureWeek))
+		else if (!lotsTopLevel && weekType == EWeekType::DOUBLE_GROWTH && vstd::contains(t->creatures.at(k).second, creatureWeek))
 			resultingCreatures = (creaturesBefore + creatureGrowth) * 2;
 		else
 			resultingCreatures = creaturesBefore + creatureGrowth;
@@ -722,6 +791,16 @@ std::vector<SetMovePoints> NewTurnProcessor::updateHeroesMovementPoints()
 			else
 				// NOTE: this code executed when bonuses of previous day not yet updated (this happen in NewTurn::applyGs). See issue 2356
 				newMovementPoints = h->movementPointsLimitCached(EPathfindingLayer::LAND, ti.get());
+
+			// LotS: Lunar Haven (lotsKeepMovement) - a hero ending the day in the town keeps the unused movement
+			const CGTownInstance * haven = h->getVisitedTown();
+			if(haven && haven->getOwner() == h->getOwner())
+				for(const auto & bid : haven->getBuildings())
+					if(haven->getTown()->buildings.count(bid) && haven->getTown()->buildings.at(bid)->lotsKeepMovement)
+					{
+						newMovementPoints += h->movementPointsRemaining();
+						break;
+					}
 
 			if (newMovementPoints != h->movementPointsRemaining())
 				result.emplace_back(h->id, newMovementPoints);

@@ -24,6 +24,10 @@ struct DamageRange;
 template<typename ContainedClass>
 class LogicalExpression;
 
+/// LotS: creatures of this level and above can grow by at most LOTS_TOP_LEVEL_GROWTH per week
+constexpr int LOTS_TOP_LEVEL = 8;
+constexpr int LOTS_TOP_LEVEL_GROWTH = 1;
+
 struct DLL_LINKAGE GrowthInfo
 {
 	struct Entry

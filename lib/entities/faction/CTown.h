@@ -101,6 +101,12 @@ public:
 		ImagePath hallBackground;
 		/// vector[row][column] = list of buildings in this slot
 		std::vector< std::vector< std::vector<BuildingID> > > hallSlots;
+		/// LotS: row that got one more slot for the 8th-level dwelling, and a row with as many slots whose picture
+		/// the hall draws over it (backgrounds with frames painted for the original layout), -1 if none
+		int lotsHallRowFixed = -1;
+		int lotsHallRowSource = -1;
+		/// LotS: more rows drawn with the frames of another row ("lotsHallRowFrames": {"target row": source row}, 0-based)
+		std::map<int, int> lotsHallRowCopies;
 
 		/// list of town screen structures.
 		/// NOTE: index in vector is meaningless. Vector used instead of list for a bit faster access

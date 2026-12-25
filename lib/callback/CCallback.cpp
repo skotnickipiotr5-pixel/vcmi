@@ -20,9 +20,9 @@
 #include "../networkPacks/SaveLocalState.h"
 
 
-bool CCallback::teleportHero(const CGHeroInstance *who, const CGTownInstance *where)
+bool CCallback::teleportHero(const CGHeroInstance *who, const CGTownInstance *where, ui8 source)
 {
-	CastleTeleportHero pack(who->id, where->id, 1);
+	CastleTeleportHero pack(who->id, where->id, source);
 	sendRequest(pack);
 	return true;
 }

@@ -1,0 +1,63 @@
+ARTEFAKTY LOTS – CO NIE DZIAŁA W VCMI TAK JAK W LEGACY OF THE SILENCE
+======================================================================
+
+1. NIEPRZENIESIONE (efekt główny niemożliwy w VCMI 1.7 bez programowania silnika)
+
+  213 – Mark of Dimension Traveler: pominięty celowo: artefakt dowódcy
+  255 – Mark of the Creator of Space: darmowy teleport prawym klikiem w bitwie
+  262 – Nighon's Gate: zamiana bohaterów klawiszem
+  271 – Enrothian Hallow: jednorazowy (zmiana frakcji miasta)
+  274 – Heart of the Yearning: jednorazowy (wybór umiejętności)
+  275 – Phoenix Feather: pominięty celowo: artefakt dowódcy
+  285 – Lumen of Scion: wybór klasy klawiszem
+
+2. PRZENIESIONE CZĘŚCIOWO (część efektu działa, reszty brak)
+
+  185 – Legend Mage's Robe: Brak efektu dla Legendarnego Maga (Dewastacja).
+  186 – Boots of the Beast Lord: Brak efektu dla Władcy Bestii (Komunia).
+  187 – Shield of the Reaver: Brak efektu dla Łupieżcy.
+  202 – Deyja's Hallow: Wampiryzm z Tears of Ashan 2 rzucany przez bohatera trwa dwa razy dłużej (potrzebny ten mod).
+  219 – Principles of Magic: Brak +30 skuteczności magii wspierającej.
+  222 – Dwarf Mine: Zaawansowane Pole Minowe na początku bitwy (druga wersja Dwarven Mine z Witchking Artifacts).
+  241 – Helmet of Agony: Zestaw (4 części): bez Liszy z Ofiary.
+  247 – Statue of the Troglodyte Enthusiast: Po wygranej bitwie zniszczone oddziały powstają jako Troglodyci o tej samej łącznej liczbie punktów życia; szczęście zawsze 0.
+  248 – Sealed Pendant: Brak zdejmowania pieczęci (Shift+klik).
+  251 – Ring of Agony: Zestaw (4 części): bez Liszy z Ofiary.
+  257 – Twilight Earrings: Anioły zamieniają się w Diabły (w VCMI nie ma Szatanów).
+  269 – Dwarven Hammer: Kopanie zabiera połowę ruchu i daje surowce; bez ataku spod ziemi, Graal nie jest niszczony.
+  272 – Fountain of Youth: Bohater traci 5 poziomów.
+  282 – Cloak of Regression: Doświadczenie z każdego źródła jest odbierane zamiast dawane.
+
+3. PRZENIESIONE Z ZAMIENNIKIEM (podobny efekt zamiast oryginalnego)
+
+  181 – Cloak of Despair: Zamiana dotyczy Ataku i Obrony, z którymi walczą oddziały, oraz many; bohaterowie zachowują swoją Moc.
+  184 – Legend Adventurer's Boots: +200 ruchu; Legendarny Poszukiwacz Przygód: kolejne +300 ruchu (LotS: ruch przy zdobyciu miasta).
+  188 – Pendant of Heretic: Heretyk: na początku bitwy dodatkowo Spowolnienie, Smutek i Zapomnienie na wrogach (bez Berserka).
+  193 – Undead King's Shield: Legion Szkieletów: 10 + 3 x poziom bohatera Szkieletów-Wojowników i 1 + poziom / 3 Liszy.
+  195 – Thunder Rune: Obrażenia pioruna zależą od liczebności oddziału, nie od poziomu bohatera.
+  197 – Elemental Ring: Przywołuje po jednym oddziale każdego z czterech Żywiołaków: Moc bohatera / 2 każdego.
+  200 – Dominion's Axe: Zamiast dwóch dodatkowych balist balista strzela 3 razy.
+  203 – Armor of Power: Zaczarowanie: +3 ataku i obrony oraz +20% odporności na magię na tyle rund, ile wynosi Moc bohatera.
+  204 – Sword of Frost: Pierścień Mrozu zamiast Zamieci (Zamieci nie ma w VCMI).
+  212 – Field Marshal's Cloak: Feldmarszałek: eksperckie Pole Siłowe na środku pola bitwy na 3 rundy.
+  217 – Ruler's Medal: +250 złota dziennie (taki sam zamiennik jak zdolność klasowa Władca).
+  218 – Staff of the Afterlife: Duchy (tyle, ile Mocy bohatera) pochodzą z Tears of Ashan 2 (potrzebny ten mod).
+  220 – Lightning Sword: Ataki wręcz rzucają Łańcuch Piorunów (inna siła niż w LotS).
+  224 – Dwarf King's Armor: Bohater dostaje czar Krasnoludzkie Miny (jak Pole Minowe, 3 poziom Ziemi), który przywołuje Krasnoludy zamiast min.
+  232 – Evangelist: Ścieżka Wojny = +200 ruchu (taki sam zamiennik jak zdolność klasowa).
+  235 – Antagarich's Armor: Smocza Siła: +4 ataku i +25% obrażeń na jedną rundę.
+  245 – Ring of Freedom: +20% ruchu na lądzie (jak Zaawansowana Logistyka), także z Logistyką; wolne jednostki nadal spowalniają.
+  250 – Dragon Relic: Nowy efekt zamiast Smoczej Furii z LotS.
+  253 – Elf King's Arrow: Losowe osłabienie to jedno z: Osłabienie, Spowolnienie, Przekleństwo, Pech, Smutek, Zapomnienie (poziom zaawansowany).
+  261 – Plow of Plenty: Dodatkowe obrażenia Chłopów równe ich liczbie: +1 obrażeń na każdego Chłopa.
+  265 – Helm of Protection: Oddanie: Emisariusz przyjmuje połowę obrażeń zadawanych sąsiednim sojusznikom. Jego zdrowie rośnie o 100 na poziom bohatera.
+  273 – Crystal of Time: Nowy efekt zamiast doświadczenia oddziałów (wyłączonego w tej grze).
+  281 – Empyrean Boots: Każda wygrana bitwa trwale dodaje 0-100 ruchu na lądzie.
+  284 – Ring of Transcendence: Ekspercka Brama Wymiarów zamiast codziennego skoku w dowolne miejsce.
+
+UWAGI OGÓLNE
+- Czary rzucane na początku bitwy trwają 5 rund (LotS liczy czas z Mocy bohatera).
+- Zestawy Barbarian Lord's Set, Anduran's Legacy, Death Set i Guardian Set nie mają premii za komplet (efekty niemożliwe w VCMI); pozostałe zestawy działają w zakresie statystyk.
+- Premie za zestaw Regnan's Glory (artefakty HotA) nie zostały dodane.
+- Artefakty z efektami dla klas (Watażka, Heretyk, Legendarny Wojownik, Legendarny Poszukiwacz) i zmieniające punkty klas działają tylko z modułem Zaawansowane klasy.
+- Nieprzetestowane w grze; mogą wymagać poprawek po pierwszym uruchomieniu.

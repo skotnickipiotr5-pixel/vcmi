@@ -300,6 +300,14 @@
 		"onSelectMessage" : {
 			"$ref" : "#/definitions/message"
 		},
+		"lotsForgetSkill" : {
+			"type" : "object",
+			"description" : "LotS: adds one reward per secondary skill in the game that makes the hero forget that skill (only skills the hero has are offered)",
+			"additionalProperties" : false,
+			"properties" : {
+				"message" : { "$ref" : "#/definitions/message" }
+			}
+		},
 		"description" : {
 			"$ref" : "#/definitions/message"
 		},

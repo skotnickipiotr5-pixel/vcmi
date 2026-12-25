@@ -39,7 +39,7 @@ public:
 //commands
 	void moveHero(const CGHeroInstance *h, const std::vector<int3> & path, bool transit, const EPathfindingLayer & layer) override;
 	void moveHero(const CGHeroInstance *h, const int3 & destination, bool transit, const EPathfindingLayer & layer = EPathfindingLayer::AUTO) override;
-	bool teleportHero(const CGHeroInstance *who, const CGTownInstance *where);
+	bool teleportHero(const CGHeroInstance *who, const CGTownInstance *where, ui8 source = 1);
 	int selectionMade(int selection, QuestionID questionID) override;
 	int sendQuestionAnswer(std::optional<int32_t> reply, QuestionID questionID) override;
 	int swapCreatures(const CArmedInstance *s1, const CArmedInstance *s2, SlotID p1, SlotID p2) override;

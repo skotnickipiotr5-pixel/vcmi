@@ -187,6 +187,16 @@ GrowthInfo CGTownInstance::getGrowthInfo(int level) const
 	if(hasBuilt(BuildingID::GRAIL)) //grail - +50% to ALL (so far added) growth
 		ret.entries.emplace_back(subID, BuildingID::GRAIL, ret.totalGrowth() / 2);
 
+	// LotS: creatures of level 8 and above grow by at most one per week, whatever buildings the town has
+	if(creature->getLevel() >= LOTS_TOP_LEVEL)
+	{
+		int sum = 0;
+		for(const auto & entry : ret.entries)
+			sum += entry.count;
+		if(sum > LOTS_TOP_LEVEL_GROWTH)
+			ret.entries.emplace_back(LOTS_TOP_LEVEL_GROWTH - sum, "\n" + LIBRARY->generaltexth->translate("vcmi.lotsTown.topLevelGrowthLimit"));
+	}
+
 	return ret;
 }
 
@@ -423,7 +433,9 @@ void CGTownInstance::initializeConfigurableBuildings(IGameRandomizer & gameRando
 		{
 			std::string buildingConfig = kvp.second->rewardableObjectInfo.getParameters().toCompactString();
 			std::replace(buildingConfig.begin(), buildingConfig.end(), '\n', ' ');
-			throw std::runtime_error("Failed to load rewardable building data for " + kvp.second->getJsonKey() + " Reason: " + e.what() + ", config was: " + buildingConfig);
+			// LotS: a broken building of one mod (e.g. a reward naming a skill of a mod that is not active) used to
+			// stop the whole map from loading; now the building only loses its reward
+			logMod->error("Failed to load rewardable building data for %s, the building will give no reward. Reason: %s, config was: %s", kvp.second->getJsonKey(), e.what(), buildingConfig);
 		}
 	}
 }

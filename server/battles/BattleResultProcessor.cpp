@@ -30,6 +30,14 @@
 #include "../../lib/mapping/CMap.h"
 #include "../../lib/mapObjects/CGTownInstance.h"
 #include "../../lib/networkPacks/PacksForClientBattle.h"
+#include "../../lib/spells/CSpellHandler.h"
+#include "../../lib/lots/LotsSkillRules.h"
+#include "../../lib/networkPacks/PacksForClient.h"
+#include "../../lib/mapObjects/army/CStackInstance.h"
+#include "../../lib/entities/faction/CFaction.h"
+#include "../../lib/CCreatureHandler.h"
+#include "../../lib/mapObjects/CGHeroInstance.h"
+#include "../../lib/networkPacks/StackLocation.h"
 
 #include <vcmi/spells/Spell.h>
 
@@ -44,6 +52,12 @@ CasualtiesAfterBattle::CasualtiesAfterBattle(const CBattleInfoCallback & battle,
 	heroWithDeadCommander = ObjectInstanceID();
 
 	PlayerColor color = battle.sideToPlayer(sideInBattle);
+
+	// LotS: LOTS_RESURRECT_AFTER_BATTLE (Cardinal's Shield) - after a won battle all fallen units come back
+	const CGHeroInstance * lotsHero = battle.battleGetFightingHero(sideInBattle);
+	const auto lotsWinner = battle.battleIsFinished();
+	const bool lotsResurrectAll = lotsHero && lotsHero->hasBonusOfType(BonusType::LOTS_RESURRECT_AFTER_BATTLE)
+		&& lotsWinner.has_value() && lotsWinner.value() == sideInBattle;
 
 	auto allStacks = battle.battleGetStacksIf([color](const CStack * stack){
 
@@ -136,6 +150,10 @@ CasualtiesAfterBattle::CasualtiesAfterBattle(const CBattleInfoCallback & battle,
 				else
 					logGlobal->error("Stack with invalid instance in commander slot. Stack: %s", st->nodeName());
 			}
+		}
+		else if(lotsResurrectAll && st->base && !army->slotEmpty(st->unitSlot()))
+		{
+			logGlobal->debug("LotS: the stack in slot %d comes back after the battle.", st->unitSlot().getNum());
 		}
 		else if(st->base && !army->slotEmpty(st->unitSlot()))
 		{
@@ -315,6 +333,39 @@ void BattleResultProcessor::endBattleConfirm(const CBattleInfoCallback & battle)
 
 	cab1.updateArmy(gameHandler);
 	cab2.updateArmy(gameHandler); //take casualties after battle is deleted
+
+	// LotS: LOTS_BATTLE_MOVEMENT (Empyrean Boots) - every won battle may add up to val land movement for good
+	if(!finishingBattle->isDraw())
+	{
+		const auto * moveHero = battle.battleGetFightingHero(finishingBattle->winnerSide);
+		if(moveHero && moveHero->hasBonusOfType(BonusType::LOTS_BATTLE_MOVEMENT))
+		{
+			const int gain = gameHandler->getRandomGenerator().nextInt(0, moveHero->valOfBonuses(BonusType::LOTS_BATTLE_MOVEMENT));
+			if(gain > 0)
+			{
+				GiveBonus gb(GiveBonus::ETarget::OBJECT, moveHero->id,
+					Bonus(BonusDuration::PERMANENT, BonusType::MOVEMENT, BonusSource::OTHER, gain, BonusSourceID(), BonusCustomSubtype::heroMovementLand));
+				gameHandler->sendAndApply(gb);
+			}
+		}
+	}
+
+	// LotS: LOTS_TROGLODYTE_RISE (Statue of the Troglodyte Enthusiast) - destroyed stacks rise as Troglodytes
+	if(!finishingBattle->isDraw())
+	{
+		const auto * riseHero = battle.battleGetFightingHero(finishingBattle->winnerSide);
+		if(riseHero && riseHero->hasBonusOfType(BonusType::LOTS_TROGLODYTE_RISE))
+		{
+			int64_t health = 0;
+			for(const auto * st : battle.battleGetStacksIf([](const CStack * s){ return !s->alive() && !s->summoned && !s->isTurret() && !s->isClone() && !s->hasBonusOfType(BonusType::SIEGE_WEAPON); }))
+				health += static_cast<int64_t>(st->getKilled()) * st->getMaxHealth();
+			const CCreature * trog = CreatureID(CreatureID::TROGLODYTES).toCreature();
+			const int count = static_cast<int>(health / std::max<int64_t>(1, trog->getMaxHealth()));
+			const SlotID slot = riseHero->getSlotFor(trog->getId());
+			if(count > 0 && slot.validSlot())
+				gameHandler->addToSlot(StackLocation(riseHero->id, slot), trog, count);
+		}
+	}
 
 	const auto attackerHero = battle.battleGetFightingHero(BattleSide::ATTACKER);
 	const auto defenderHero = battle.battleGetFightingHero(BattleSide::DEFENDER);
@@ -593,6 +644,54 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 	resultsApplied.loser = finishingBattle->loser;
 	//BattleResultsApplied does not end the battle, it only applies most of its consequences
 	gameHandler->sendAndApply(resultsApplied);
+
+	// LotS fork: end of a Scouting encounter (reward, then the monsters disappear)
+	for(const ObjectInstanceID & id : {finishingBattle->winnerId, finishingBattle->loserId})
+	{
+		if(!gameHandler->lotsScoutingMonsters.count(id))
+			continue;
+		const bool heroWon = winnerHero && winnerHasUnitsLeft && finishingBattle->winnerId != id;
+		gameHandler->lotsScoutingFightFinished(heroWon ? winnerHero : nullptr, id);
+	}
+
+	// LotS fork: LOTS_PLUNDER - after a won battle the plunderers in the winner's army bring gold
+	if(winnerHero && winnerHasUnitsLeft)
+	{
+		int plunder = 0;
+		for(const auto & slot : winnerHero->Slots())
+			if(slot.second && slot.second->getCount() > 0)
+				plunder += slot.second->valOfBonuses(BonusType::LOTS_PLUNDER) * slot.second->getCount();
+		if(plunder > 0)
+		{
+			TResources loot;
+			loot[GameResID::GOLD] = plunder;
+			gameHandler->giveResources(winnerHero->getOwner(), loot);
+			InfoWindow iw;
+			iw.player = winnerHero->getOwner();
+			iw.type = EInfoWindowMode::INFO;
+			iw.text.appendTextID("vcmi.lotsBattle.plunder");
+			iw.components.emplace_back(ComponentType::RESOURCE, GameResID(GameResID::GOLD), plunder);
+			gameHandler->sendAndApply(iw);
+		}
+	}
+
+	// LotS fork: Estates gives extra loot after every won battle
+	if(winnerHero && winnerHasUnitsLeft)
+	{
+		TResources loot = LotsSkillRules::estatesBattleLoot(winnerHero, gameHandler->getRandomGenerator());
+		if(loot.nonZero())
+		{
+			gameHandler->giveResources(winnerHero->getOwner(), loot);
+			InfoWindow iw;
+			iw.player = winnerHero->getOwner();
+			iw.type = EInfoWindowMode::INFO;
+			iw.text.appendTextID("vcmi.lotsSkills.estatesLoot");
+			for(int res = GameResID::WOOD; res <= GameResID::GOLD; ++res)
+				if(loot[res] > 0)
+					iw.components.emplace_back(ComponentType::RESOURCE, GameResID(res), loot[res]);
+			gameHandler->sendAndApply(iw);
+		}
+	}
 
 	// Remove beaten hero
 	if(loserHero)

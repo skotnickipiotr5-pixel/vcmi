@@ -1,0 +1,185 @@
+# Legacy of the Silence fork: wish list
+
+Ideas from the user, with a first estimate: **mod** = can be done in the `legacy-of-the-silence` mod (JSON/graphics),
+**engine** = needs a change in this fork. Done items move to `LOTS_CHANGES.md`.
+
+| # | Idea | Estimate | Notes |
+|---|---|---|---|
+| 1 | LotS hero screen | engine + mod | In progress (see LOTS_CHANGES.md). |
+| 2 | Morale and luck from -5 to +5, 5% per point (bad luck too) | mod | Done in sub-mod `game-rules` (`settings.combat`, dice 20, chances 1..5). |
+| 3 | First Aid at Expert: First Aid Tent also raises killed creatures permanently (HoMM5 style) | mod, maybe engine | VCMI's tent casts the `firstAid` spell; its Expert level can probably use heal level `resurrect` + `permanent`. To check. |
+| 4 | Keep VCMI's pre-game town/hero selection | – | Nothing to change. |
+| 5 | LotS "Quick Combat Battle Options" (quick battle with or without magic) | engine | Need the exact LotS options. |
+| 6 | Scouting as in LotS (random joiners, found resources, strong random enemies) | engine | Needs exact LotS rules (chances, values). |
+| 7 | Estates as in LotS (extra loot after each won battle) | engine | Needs exact LotS rules. |
+| 8 | All LotS adventure map buildings (e.g. Palace of Dreams) | mostly mod | VCMI rewardable objects + LotS graphics; some may need engine features. |
+| 9 | War banners for creatures with selectable bonuses, expensive | engine (choice UI) or mod (fixed banners) | VCMI already has creature artifacts. |
+| 10 | Advanced classes exactly as in LotS | engine, per ability | Stand-ins listed in `work/classes/class_abilities.md` of the mod tools. |
+| 11 | Artifacts exactly as in LotS, with set bonuses | mod + engine | Check what VCMI combined artifacts can do for partial sets. |
+| 12 | LotS spells missing in VCMI | mostly mod | Some effects may need engine. |
+| 13 | All LotS creature abilities; towns mix VCMI and LotS units | engine, per ability | User will give the per-town list later. |
+| 14 | 8th-level dwelling in every town, built in a grail-like slot | mod, maybe engine | Same cost everywhere: 50 000 gold, 60 wood, 60 ore, 30 of each rare resource. One creature, no upgrade. Creatures: as in LotS for Castle, Rampart, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conflux, Cathedral, Preserve (VCMI town kept, LotS 8th level), Sanctuary (Ostoja), Death Valley, Asylum, Haven, Crypt, Abyss, Ruins, Cetatea, Pavilion, Fairy town (Latawica, abilities as in LotS). Tower: Titan (from LotS Tartarus). Inferno: Cages move into the Kennels upgrade chain (after Cerberi) to free a slot. Check VCMI support for creature level 8 in towns. |
+| 18 | Every LotS town building ability available in VCMI, so towns can mix LotS and VCMI buildings | mod + engine | Per town list to come from the user. |
+| 15 | Resource silo gives the resource needed by the town's level 7 (exceptions like Tower) | mod | Town building config (`town-tweaks`). |
+| 16 | Keep VCMI's AI | – | Nothing to change. |
+| 17 | Witch Hut teaches a new skill every month | mod | Rewardable object reset period. To check. |
+
+## Towns: user's detailed guidelines (2026-12-11)
+
+- Castle, Rampart: exactly as in VCMI, plus the 8th-level dwelling with the LotS 8th-level creature.
+- Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conflux: identical to the current VCMI version; the only addition is the 8th-level dwelling (plus the tier moves below that free level 8).
+- Up to 8 creatures per level (engine change done: `DWELL_LVL_n_UP6/UP7`).
+- Stronghold: cyclops (5 versions) and couatls (2) both on level 6, mutually exclusive; level 8 freed for the LotS 8th-level creature.
+- Tower: titans and drake golems both on level 7, mutually exclusive; level 8 = LotS Titan (Lord of Titans?) from Tartarus.
+- Fortress: level 5 gorgons or trolls (mutually exclusive), level 6 wyverns, level 7 hydras, level 8 LotS creature.
+- 8th-level dwelling uses the town's grail graphic. The real Grail can still be built in every town with all its effects; it just adds no second picture (both buildings share the same town-screen image).
+- Courtyard (Dwór): level 8 = LotS Tower 8th-level creature, Escaton's Crystal (LotS creature 267).
+- Kremlin (Gród): level 8 = Wolot (an existing creature, "already in Alchemia" per the user; find it in the installed mods).
+- Cradle (Kolebka): level 8 = Lord of the Stars (existing VCMI creature; find it in the installed mods).
+- Glacier (Lodowiec): level 8 = LotS Sea Dragon (Abyss 8th level in LotS, creature 513), renamed Ice Dragon, same stats and abilities, colours shifted to look icy. (Moved here from Tartarus by the user.)
+- Abyss (Głębia): level 8 = Deep Worm ("czerwie głębinowe", existing VCMI creature; find it in the installed mods).
+- Sanctuary (Ostoja): remove the third versions (second upgrades) of its creatures; keep only base + upgraded. The third versions stay in the game as neutral creatures. Level 8 as in LotS.
+
+## Creatures per tier in other towns (user, 2026-12-11)
+
+Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conflux and Cove keep their VCMI creatures unchanged (only the level-8 additions and tier moves noted above). Cove: level 8 = LotS Evil Sorceress (creature 509), unchanged from LotS.
+
+- Cathedral (done 2026-12-12, level8 `cathedral` sub, TOWN_LINEUPS in the build script: Couatls/Sextons with LotS stats and abilities, Wrathful Chastener = LotS Chastener as an exclusive alternative upgrade, building dwellingUp2Lvl7): tiers 1-3 as in VCMI; tiers 4-5 as in LotS; tier 6 as in VCMI; tier 7 as in VCMI plus an alternative upgrade that works like the LotS tier 7 (recoloured graphics); level 8 as in LotS.
+- Preserve: town 100% as in VCMI; level 8 as in LotS.
+- Ruins (done 2026-12-12, level8 `ruins` sub; Gar'kangtua stats to approve; other towns wait until the user has tested the build):
+  - tier 1 as in LotS, but its ability can be used only once per battle;
+  - tiers 2-3 as in LotS;
+  - tiers 4-5 as in VCMI (tier 5 has two creatures to choose from); the Peryton keeps its VCMI place but gets its LotS abilities;
+  - tier 6: one creature combining the LotS and VCMI abilities;
+  - tier 7: both the LotS and the VCMI version, as alternatives; the second one uses the model of the existing VCMI creature "Kamienni Władcy" (Stone Lords) so the two don't look the same;
+  - level 8 as in LotS.
+- Abyss (Głębia):
+  - tier 1 as in VCMI, but its ability chance drops to 5%;
+  - tiers 2-4 as in LotS;
+  - tiers 5-6 as in VCMI;
+  - tier 7 as in LotS, but the sand fields it creates around itself last only 2 rounds;
+  - level 8 = Deep Worm (see above).
+- Haven (Przystań, pirate town, not Cove) [done 2026-12-13; Rat Grenadier stats approved, range 8 hexes]:
+  - tier 1 as in VCMI (rat model);
+  - tier 2: LotS abilities on the rat-man model, plus an alternative upgrade "rat-man bombardier" (model already in VCMI);
+  - clarified 2026-12-13: with the "Replace: Haven Alternative T1 and T2" submod of Fixes and Spices (keep it), tier 1 shows as Battle Rats (rats) and tier 2 (havC03 Diver / havC04 Deep One) as Wererat / Wererat Ragers (rat-men). Tier 2 gets the LotS abilities with these models; the Neutral Rats "Rat Grenadier" model becomes an alternative upgrade of the tier-2 Wererat (same cost as the Rager, stats close, table for approval).
+  - tiers 3-5 as in VCMI;
+  - tier 6: the turtle with LotS abilities, keeping the alternative mage upgrade as in VCMI;
+  - tier 7 as in VCMI;
+  - level 8 as in LotS.
+- Fairy town (Wróżkolandia, LotS "Fairy"):
+  - faction-wide ability as in LotS: Cure cast on any Fairy creature also resurrects with the same power;
+  - tier 1 as in VCMI, with the dragon icon (not the LotS icon);
+  - tier 2 as in VCMI;
+  - tier 3: both versions as alternatives - LotS Moon Elk and VCMI Moon/Sun Deer (Księżycowy/Słoneczny Jeleń); one of them uses the deer model from Sanctuary (Ostoja) so they look different;
+  - tiers 4-5 as in LotS;
+  - tier 6 as in VCMI;
+  - tier 7 as in LotS;
+  - level 8 = Latawica, working as in LotS.
+- Pavilion (done 2026-12-13, level8 `pavilion` sub; Divine Anubis stats to approve):
+  - tiers 1-2 as in LotS;
+  - tier 3 as in VCMI;
+  - tier 4 as in LotS;
+  - tier 5 as in LotS, but its "ignores defense" ability is replaced by the ability of the VCMI version;
+  - tier 6 as in LotS;
+  - tier 7: both the VCMI and the LotS version as alternatives; the alternative upgrade uses the extra VCMI model "Anubiańscy Mistrzowie Ostrzy" (Anubian Blade Masters);
+  - level 8 as in LotS.
+- Highlands (mod `highlands-town`, Polish "Warownia"; done 2026-12-13, level8 `highlands` sub):
+  - tier 1 as in LotS;
+  - tier 2 as in VCMI;
+  - tier 3 as in LotS;
+  - tier 4 as in VCMI;
+  - tier 5 as in LotS, plus 100% immunity to fire spells;
+  - tier 6 as in VCMI, plus an alternative dwelling (mutually exclusive) that gives the LotS tier 6 creatures with their own LotS model;
+  - tier 7 as in VCMI;
+  - level 8 as in LotS.
+- Tartarus (tiers 1-3 done 2026-12-13, level8 `tartarus` sub; the Uroxes use the Frozen Tower picture):
+  - tier 1 as in LotS, abilities and model;
+  - tier 2: both versions as alternative dwellings - aurochs ("uroksy") or ice golems;
+  - tier 3 as in LotS, but its ability works once per battle and only if the stack has at least 10 creatures;
+  - tier 4 as in VCMI;
+  - tier 5 as in LotS, abilities and model;
+  - tiers 6 and 7 use the models of VCMI's tiers 5 and 6 (moved up one level);
+  - level 8 = "lodowi baronowie" (Ice Barons, model of VCMI's tier 7);
+  - stats and abilities of tiers 6-8 still to be discussed.
+- Death Valley [done 2026-12-13; alternative stats to approve]:
+  - tiers 1-3 as in VCMI;
+  - tier 4 as in VCMI, plus an alternative upgrade working as in LotS (slightly recoloured);
+  - tier 5 as in LotS;
+  - tier 6: two alternatives, one as in LotS, one as in VCMI;
+  - tier 7: two alternatives, one as in LotS, one as in VCMI;
+  - level 8 = the LotS dragon of this town.
+- Asylum (Azyl) [done 2026-12-13]:
+  - every creature of the faction: morale always neutral and immune to mind spells;
+  - tiers 1-2 as in VCMI;
+  - tier 3 as in LotS (same model);
+  - tier 4 as in LotS, but leaving a clone after moving works at most 2 times per battle;
+  - tier 5 as in VCMI;
+  - tier 6 as in LotS, plus the spell "Oko grozy" (eye of terror, from the VCMI version); its damage may be lowered later;
+  - tier 7 as in LotS;
+  - level 8 as in LotS.
+- Crypt ("as in VCMI" = as in our current port):
+  - tier 1 as now;
+  - tier 2 as in LotS;
+  - tiers 3-4 as now; Death Mark of the tier-4 upgrade must hit only the attacked unit (fixed 2026-12-12: its spell was mass at Expert level);
+  - tier 5 as now;
+  - tier 6: the LotS sphinx (retaliation block, as in LotS) plus an alternative version working as now (curse on attack + Tomb Curator), recoloured so the two differ;
+  - tier 7 as now;
+  - level 8 as in LotS (Dark Lord, creature 512).
+- All mods active in the current launcher must work in the fork; inactive ones stay off (the fork uses the same user data folder and mod settings, so this holds automatically; check each new engine change against the preset).
+- Heroes-o-pedia: add a full section on the advanced classes (what each class does, how it is reached, its abilities).
+- Bleeding: done in the engine by the LotS rules (half the damage of each hit accumulates for 5 rounds, dealt when the unit acts, defending stops it); Cetatea's bleeding creatures use it. Still to do: bleeding creatures of other mods, if any.
+- Cetatea (the user calls it "Kasztel") - done 2026-12-12 (level8 `cetatea` sub: Court of Blood with Arbiters/Proxies exclusive with level 7, Infernal Witch on level 8; wolves with LotS stats and abilities in the town-tweaks bleeding part):
+  - tier 1 as in LotS;
+  - tiers 2-7 as in VCMI;
+  - plus an alternative level-7 dwelling (mutually exclusive) with the LotS tier 7 creatures;
+  - level 8 as in LotS.
+- Grove (Gaj) [done 2026-12-13: Scouts/Assassins on tier 2, VCMI Moon Hunters/Slayers moved to tier 3 as LotS Moon Keepers/Hunters, Dryads out of the town]:
+  - tier 1 as in VCMI;
+  - tier 2 moved from LotS, with its LotS model;
+  - tiers 3-5 as in LotS;
+  - tier 6 as in VCMI, with its model;
+  - tier 7: the crystal dragon (level 7 in VCMI, level 6 in LotS) stays on level 7 with its VCMI model, but gets its LotS abilities;
+  - level 8 as in LotS.
+- Sanctuary (Ostoja) creatures [done 2026-12-14]:
+  - tiers 1-2 as in VCMI;
+  - tiers 3 and 4 swap places to match LotS (LotS: tier 3 "Maid Soldiers" = VCMI's club-wielding bears, tier 4 Martial Artists = VCMI's cultivators): new tier 3 works as in LotS, new tier 4 (cultivators) keeps its own VCMI abilities;
+  - tier 5 as in LotS, with the LotS model;
+  - tiers 6-7 as in LotS, abilities and models;
+  - level 8 as in LotS; third versions become neutral (see above).
+- Forge ("Porcz"; the plain Forge, not Forge 2000) [done 2026-12-13]:
+  - every creature except tier 1 is non-living;
+  - tier 1 as in VCMI plus new ability "Great Shield": the unit and adjacent allies take 30% less ranged damage (adjacent aura: needs a working adjacency limiter, engine);
+  - tiers 2-4 as in VCMI; the upgraded Biomutant gets the LotS repair ability;
+  - tier 5 as in LotS;
+  - tier 6 as in VCMI;
+  - tier 7 as in LotS;
+  - level 8: left empty for now.
+- Farriery (mod `farriery-town`, Polish "Kuźnia"; the user first said "Forge 2000" by mistake - Heavenly Forge 2000 stays disabled):
+  - creatures as in VCMI, except tier 5: the Jumpers ("skoczkowie") are removed from the town and replaced by the neutral creature "Daleki" (Daleks?) in its two versions (base + upgrade);
+  - level 8: a mechanical dragon named "Hydrauliczny smok" (Hydraulic Dragon); find the existing creature in the installed mods.
+  - the Jumpers are removed from the game entirely;
+  - the Hydraulic Dragon already exists in one of the installed mods (it was in another town/version before); move it to level 8 of Farriery.
+- If a town's hall has no free slot for the 8th-level dwelling, tell the user before changing anything (the user decides what to move, as with Inferno's Cages).
+- Nevermore: level 8 = Lord Cieni (Lord of Shadows), an existing VCMI creature; find it in the installed mods.
+- Bulwark (HotA, Polish "Warownia" in HotA): level 8 = "Centamuty Łowcy" (Centaur Hunters? centaur-like club wielder, attack/defense 18, damage 36-46, 180 HP, speed 7, ability "Mistrzowski Król"; existing creature, user sent a screenshot); plus an alternative to the Great Shaman's level: Snow Witch and Ice Sorceress (existing VCMI creatures) as an alternative dwelling.
+- Factory (HotA): level 8 = "T-Rex" (existing VCMI creature; NOT the similarly named "Tyrannosaurus").
+
+## Alternatives within a level (user, 2026-12-12)
+
+- Two versions of the same creature on one level (e.g. a VCMI and a LotS tier 7) are two alternative upgrades of the same base creature, both from the one upgrade building (the second upgrade's building is an automatic, free building), not exclusive, same cost; stats brought close to each other (table for approval).
+
+## Balance rule
+
+- Level-8 creatures should have roughly balanced stats. Creatures that clearly stand out (e.g. moved up from lower levels) get HP, defense, damage etc. raised to fit their new level. Same for any creature moved between levels in any town. Stats should be similar, not identical: creatures keep their character (one tougher, another faster or harder-hitting). Before applying, show the user a table: creature, old stats, proposed stats, reference values for that level.
+- Factory (HotA): couatls and dreadnoughts become mutually exclusive alternatives on level 7 (VCMI currently puts dreadnoughts on level 8); level 8 freed for the T-Rex.
+
+## 8th-level dwellings - status (2026-12-12)
+- Done (mod `level8`): Castle, Rampart, Inferno, Necropolis, Dungeon, Conflux (Tears of Ashan 2 layouts), and through the generic engine support: Cathedral, Preserve, Sanctuary (retreat), Grove, Death Valley, Asylum, Pavilion, Cove, Haven, Crypt, Glacier (ark), Ruins, Cetatea, Courtyard, Kremlin (rusVolot), Cradle (cradle_lvl8), Nevermore (shadowLord), Bulwark (centamonthHunter).
+- Factory: Couatls / Dreadnoughts are exclusive level-7 alternatives (ids 50/57), T-Rex on level 8. Highlands: Fire Dragons / Amazons-Valkyries exclusive on level 7, Sasquatch on level 8.
+- Tartarus: LotS level 5 (Frost/Deadly Spawn), Arachnids level 6, Gelugons level 7, Beelzebub level 8. Building names/pictures of levels 5-7 still the old ones.
+- Tower: Cloud Temple (Giants/Titans/Colossi) or Dragon Factory (Drake/Dragon Golems, Dragolems) exclusive on level 7, LotS Titan on level 8. Stronghold: Cyclops Cave or Ziggurat (Couatls) exclusive on level 6, Mega Dragon on level 8. Fortress (Tears of Ashan 2 layout: level 5 Gorgons or Trolls, 6 Wyverns, 7 Hydras): Crypted on level 8. Built on Tears of Ashan 2 without the town-tweaks toa2-tower/-stronghold/-fortress parts (off in the user's launcher).
+- Abyss: abKrakken; Fairy: flugel (New Creatures); Farriery: falv7up only. Stats of the VCMI 8th-level creatures still to balance (T-Rex 24/27 250 HP is weak).
+- LotS ability animations (user, 2026-12-13): every ability ported from LotS should play its LotS animation where LotS has one (engine: LOTS_ANIMATION + sprites/lotsAbilities/<BONUS>.def). Done for the abilities of 2026-12-13 (Asylum, Death Valley, Forge); still to add for the earlier ones.
+
+- Big list of fixes and new abilities from the user, 2026-12-14: see LOTS_TODO_2026-12-14.md (start on Friday 2026-12-18, together with the remaining towns; one build at the end).

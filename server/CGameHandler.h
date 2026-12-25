@@ -182,6 +182,16 @@ public:
 	void startBattle(const CArmedInstance *army1, const CArmedInstance *army2) override; //if any of armies is hero, hero will be used, visitable tile of second obj is place of battle
 	bool moveHero(ObjectInstanceID hid, int3 dst, EMovementMode movementMode, bool transit = false, PlayerColor asker = PlayerColor::NEUTRAL, const EPathfindingLayer & layer = EPathfindingLayer::AUTO) override;
 	void giveHeroBonus(GiveBonus * bonus) override;
+	/// LotS fork: random Scouting event after a hero's step (server/LotsScouting.cpp)
+	void lotsScoutingStep(const CGHeroInstance * h);
+	void lotsScoutingFight(const CGHeroInstance * h, vstd::RNG & rand);
+	/// winnerHero is null if the hero lost or fled
+	void lotsScoutingFightFinished(const CGHeroInstance * winnerHero, ObjectInstanceID monsterID);
+	/// monsters created for Scouting encounters (not saved: an encounter is short-lived)
+	std::set<ObjectInstanceID> lotsScoutingMonsters;
+	/// LotS War Banner: the player picks two bonuses when the banner is put on a stack
+	bool lotsWarBannerQuiet = false;
+	void lotsWarBannerChoose(const CGHeroInstance * hero, SlotID creatureSlot, int first);
 	void setMovePoints(SetMovePoints * smp) override;
 	void setMovePoints(ObjectInstanceID hid, int val) override;
 	void setManaPoints(ObjectInstanceID hid, int val) override;

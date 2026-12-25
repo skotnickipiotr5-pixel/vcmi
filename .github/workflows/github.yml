@@ -3,6 +3,7 @@ name: Daily Builds and Tests
 on:
   push:
     branches:
+      - 'lots-*'
       - beta
       - master
       - develop
@@ -40,52 +41,6 @@ jobs:
     strategy:
       matrix:
         include:
-          - platform: mac-intel
-            os: macos-26
-            pack: 1
-            upload: 1
-            pack_type: Release
-            extension: dmg
-            before_install: macos.sh
-            preset: macos-conan-ninja-release
-            conan_profile: macos-intel
-            conan_prebuilts: dependencies-mac-intel
-            conan_options: --profile=dependencies/conan_profiles/base/apple-system
-            artifact_platform: intel
-            update_platform: macos-x64
-
-          - platform: mac-arm
-            os: macos-26
-            pack: 1
-            upload: 1
-            pack_type: Release
-            extension: dmg
-            before_install: macos.sh
-            preset: macos-arm-conan-ninja-release
-            conan_profile: macos-arm
-            conan_prebuilts: dependencies-mac-arm
-            conan_options: --profile=dependencies/conan_profiles/base/apple-system
-            artifact_platform: arm
-            update_platform: macos-arm64
-
-          - platform: mac-homebrew
-            os: macos-latest
-            before_install: macos-brew.sh
-            preset: macos-ninja-release
-
-          - platform: ios
-            os: macos-26
-            pack: 1
-            upload: 1
-            pack_type: RelWithDebInfo
-            extension: ipa
-            before_install: macos.sh
-            preset: ios-release-conan-ccache
-            conan_profile: ios-arm64
-            conan_prebuilts: dependencies-ios
-            conan_options: --profile=dependencies/conan_profiles/base/apple-system
-            update_platform: ios-arm64
-
           - platform: msvc-x64
             arch: x64
             toolset: '14.29'
@@ -100,92 +55,6 @@ jobs:
             conan_options: -s "&:build_type=RelWithDebInfo" -o "&:target_pre_windows10=True"
             artifact_platform: x64
             update_platform: windows-x64
-
-          - platform: msvc-x86
-            arch: amd64_x86
-            toolset: '14.29'
-            os: windows-2025-vs2026
-            pack: 1
-            upload: 1
-            pack_type: RelWithDebInfo
-            extension: zip
-            preset: windows-msvc-ninja-release-x86
-            conan_profile: msvc-x86
-            conan_prebuilts: dependencies-windows-x86
-            conan_options: -s "&:build_type=RelWithDebInfo" -o "&:target_pre_windows10=True"
-            artifact_platform: x86
-            update_platform: windows-x86
-
-          - platform: msvc-arm64
-            arch: arm64
-            os: windows-11-vs2026-arm
-            pack: 1
-            upload: 1
-            pack_type: RelWithDebInfo
-            extension: zip
-            preset: windows-msvc-ninja-release-arm64
-            conan_profile: msvc-arm64
-            conan_prebuilts: dependencies-windows-arm64
-            conan_options: -s "&:build_type=RelWithDebInfo"
-            artifact_platform: arm64
-            update_platform: windows-arm64
-
-          - platform: android-32
-            os: ubuntu-24.04
-            upload: 1
-            extension: apk
-            preset: android-conan-ninja-release
-            conan_profile: android-32
-            conan_prebuilts: dependencies-android-armeabi-v7a
-            conan_options: --profile=dependencies/conan_profiles/base/android-system
-            artifact_platform: armeabi-v7a
-            update_platform: android-arm32
-
-          - platform: android-64
-            os: ubuntu-24.04
-            upload: 1
-            extension: apk
-            preset: android-conan-ninja-release
-            conan_profile: android-64
-            conan_prebuilts: dependencies-android-arm64-v8a
-            conan_options: --profile=dependencies/conan_profiles/base/android-system --options="&:qt_version=None"
-            aqt_arch: android_arm64_v8a
-            artifact_platform: arm64-v8a
-            update_platform: android-arm64
-
-          - platform: android-64-intel
-            os: ubuntu-24.04
-            upload: 1
-            extension: apk
-            preset: android-conan-ninja-release
-            conan_profile: android-x64
-            conan_prebuilts: dependencies-android-x64
-            conan_options: --profile=dependencies/conan_profiles/base/android-system --options="&:qt_version=None"
-            aqt_arch: android_x86_64
-            artifact_platform: x64
-            update_platform: android-x64
-
-          - platform: linux-appimage-x64
-            os: ubuntu-24.04
-            upload: 1
-            preset: linux-gcc-release-appimage
-            conan_profile: linux-x64
-            conan_prebuilts: dependencies-linux-x64
-            before_install: linux_appimage.sh
-            extension: AppImage
-            artifact_platform: x86_64
-            update_platform: linux-x64
-
-          - platform: linux-appimage-arm64
-            os: ubuntu-24.04-arm
-            upload: 1
-            preset: linux-gcc-release-arm64-appimage
-            conan_profile: linux-arm64
-            conan_prebuilts: dependencies-linux-arm64
-            before_install: linux_appimage.sh
-            extension: AppImage
-            artifact_platform: arm64
-            update_platform: linux-arm64
 
     runs-on: ${{ matrix.os }}
     env:
@@ -601,7 +470,7 @@ jobs:
 
   upload-source-package:
     name: Upload Source Code Package
-    if: always() && github.event.number == ''
+    if: false  # LotS fork: only the Windows x64 build is needed
     runs-on: ubuntu-latest
     steps:
         - uses: actions/checkout@v7
@@ -643,6 +512,7 @@ jobs:
             path: .summary/source.json
 
   test:
+    if: false  # LotS fork: only the Windows x64 build is needed
     name: Build+Test (${{ matrix.platform }})
     permissions:
       actions: write
@@ -787,6 +657,7 @@ jobs:
         gh cache delete "$cache_key" --ref "$GITHUB_REF" || true
 
   lobby:
+    if: false  # LotS fork: only the Windows x64 build is needed
     name: Build VCMI Lobby
     # Warning: Lobby .deb must be build on the same Ubuntu version and arch as our server. Do not change to ubuntu-latest
     runs-on: ubuntu-24.04
@@ -827,6 +698,7 @@ jobs:
         path: ${{github.workspace}}/${{ env.VCMI_PACKAGE_FILE_NAME }}.deb
 
   updates:
+    if: false  # LotS fork: only the Windows x64 build is needed
     name: Build VCMI Update Service
     # Same Ubuntu version as the server that hosts updates.vcmi.eu
     runs-on: ubuntu-26.04
@@ -873,16 +745,6 @@ jobs:
             arch: x64
             os: windows-2025
             update_platform: windows-x64
-
-          - platform: msvc-x86
-            arch: x86
-            os: windows-2025
-            update_platform: windows-x86
-
-          - platform: msvc-arm64
-            arch: arm64
-            os: windows-11-arm
-            update_platform: windows-arm64
 
     runs-on: ${{ matrix.os }}
 
@@ -995,7 +857,7 @@ jobs:
 
   validate-code:
     name: Validate Code
-    if: always()
+    if: false  # LotS fork: only the Windows x64 build is needed
     runs-on: ubuntu-24.04
 
     steps:
@@ -1027,7 +889,7 @@ jobs:
     # Runs after all uploads of this run, so that every build listed in the manifest is already on the server.
     # Runs with a failed platform get no manifest, so the update service offers only builds of complete runs
     needs: [build, windows-installer]
-    if: ${{ github.event.number == '' }}
+    if: false  # LotS fork: only the Windows x64 build is needed
     runs-on: ubuntu-latest
     # Without the uploader key nothing was uploaded, so there is no update information and no manifest is created
     steps:
@@ -1060,7 +922,7 @@ jobs:
 
   final-summary:
     name: Build report
-    if: always()
+    if: false  # LotS fork: only the Windows x64 build is needed
     needs: [build, windows-installer, validate-code, test, upload-source-package]
     runs-on: ubuntu-24.04
     permissions:
@@ -1089,7 +951,7 @@ jobs:
 
   draft-release:
     name: Create draft release
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    if: false  # LotS fork: only the Windows x64 build is needed
     needs: [build, windows-installer, upload-source-package]
     runs-on: ubuntu-latest
     permissions:

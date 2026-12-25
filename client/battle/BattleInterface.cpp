@@ -429,7 +429,9 @@ void BattleInterface::spellCast(const BattleSpellCast * sc)
 
 			addToAnimationStage(EAnimationEvents::BEFORE_HIT, [this, casterStack, targetedTile, spell]()
 			{
-				stacksController->addNewAnim(new CastAnimation(*this, casterStack, targetedTile, getBattle()->battleGetStackByPos(targetedTile), spell));
+				// LotS: devouring a corpse has its own animation, played where the creature ends up
+				if(spell->getJsonKey().find("lotsDevour") == std::string::npos)
+					stacksController->addNewAnim(new CastAnimation(*this, casterStack, targetedTile, getBattle()->battleGetStackByPos(targetedTile), spell));
 				displaySpellCast(spell, casterStack->getPosition());
 			});
 		}
@@ -897,11 +899,6 @@ void BattleInterface::waitForAnimations()
 	assert(!hasAnimations());
 	assert(awaitingEvents.empty());
 
-	if (!awaitingEvents.empty())
-	{
-		logGlobal->error("Wait for animations finished but we still have awaiting events!");
-		awaitingEvents.clear();
-	}
 }
 
 bool BattleInterface::hasAnimations()

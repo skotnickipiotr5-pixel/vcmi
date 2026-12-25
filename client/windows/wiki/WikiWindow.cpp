@@ -600,7 +600,7 @@ WikiWindow::WikiWindow(WikiWindow::Style style_, std::optional<WikiEntryKey> ini
 	{
 		const int iSpell = static_cast<int>(WikiCategory::SPELL);
 		for(const auto & spell : LIBRARY->spellh->getObjects())
-			if(spell && !spell->isSpecial() && !spell->isCreatureAbility())
+			if(spell && !spell->isSpecial() && !spell->isCreatureAbility() && !spell->getNameTranslated().empty()) // LotS: nameless internal spells hidden
 			{
 				// Build multi-level description (Basic / Advanced / Expert)
 				std::string desc;

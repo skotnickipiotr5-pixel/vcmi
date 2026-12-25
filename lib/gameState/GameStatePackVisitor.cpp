@@ -1461,6 +1461,8 @@ void GameStatePackVisitor::visitBattleTriggerEffect(BattleTriggerEffect & pack)
 		case BonusType::FEARFUL:
 			st->fear = true;
 			break;
+		case BonusType::LOTS_ANIMATION: // LotS: animation only
+			break;
 		default:
 			logNetwork->error("Unrecognized trigger effect type %d", static_cast<int>(pack.effect));
 	}

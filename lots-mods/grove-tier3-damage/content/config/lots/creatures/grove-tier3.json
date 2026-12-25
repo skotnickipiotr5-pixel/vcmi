@@ -1,0 +1,4 @@
+{
+	"grove:groveguard": { "damage": { "min": 3, "max": 4 } },
+	"grove:grovekeeper": { "damage": { "min": 3, "max": 4 } }
+}

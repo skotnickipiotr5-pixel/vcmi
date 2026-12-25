@@ -16,7 +16,8 @@ function Script:preview(battle, option, context)
 	end
 
 	local unit = context.actor
-	local flying = unit:hasBonuses({ type = "FLYING" })
+	-- LotS: a grounded flyer (LOTS_GROUNDED) walks
+	local flying = unit:hasBonuses({ type = "FLYING" }) and not unit:hasBonuses({ type = "LOTS_GROUNDED" })
 
 	return {
 		cursor = flying and "combatFly" or "combatMove",

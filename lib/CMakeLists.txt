@@ -176,6 +176,7 @@ set(lib_MAIN_SRCS
 	mapObjects/CGObjectInstance.cpp
 	mapObjects/CGPandoraBox.cpp
 	mapObjects/CGResource.cpp
+	lots/LotsSkillRules.cpp
 	mapObjects/TownBuildingInstance.cpp
 	mapObjects/CGTownInstance.cpp
 	mapObjects/Quest.cpp
@@ -649,6 +650,7 @@ set(lib_MAIN_HEADERS
 	mapObjects/CGPandoraBox.h
 	mapObjects/TownBuildingInstance.h
 	mapObjects/CGResource.h
+	lots/LotsSkillRules.h
 	mapObjects/CGTownInstance.h
 	mapObjects/Quest.h
 	mapObjects/CRewardableObject.h

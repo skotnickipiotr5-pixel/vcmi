@@ -214,6 +214,221 @@ class JsonNode;
 	BONUS_NAME(BLOCK_CREATURE_MAGIC) /*blocks casting of magical spells and abilities by creatures, eg. Cursed Ground*/ \
 	BONUS_NAME(BLOCK_NATIVE_TERRAIN_BONUS) /*blocks bonuses of native terrain for creatures, eg. Cursed Ground*/ \
 	BONUS_NAME(GRANTS_SPELLBOOK) /*equipped artifact grants a Spell Book if hero does not already have one*/\
+	BONUS_NAME(LOTS_HIT_SHIELD) /* LotS: the unit takes no damage from its first val hits (attacks) in a battle */ \
+	BONUS_NAME(LOTS_HIT_SHIELD_DEFEND) /* LotS: defending gives back val charges of LOTS_HIT_SHIELD */ \
+	BONUS_NAME(LOTS_HIT_SHIELD_USED) /* LotS, internal: used charges of LOTS_HIT_SHIELD (negative values give charges back) */ \
+	BONUS_NAME(LOTS_HIT_CLONE) /* LotS: once per turn, when attacked and still alive, the unit leaves a clone and moves to a random place */ \
+	BONUS_NAME(LOTS_HIT_CLONE_USED) /* LotS, internal: LOTS_HIT_CLONE already worked this turn */ \
+	BONUS_NAME(LOTS_SPELL_EMPOWER) /* LotS: whenever a hero casts a spell in battle, the unit regenerates and its next attack deals val% more damage */ \
+	BONUS_NAME(LOTS_EXECUTE) /* LotS: an attacked stack left with val% or less of its starting count dies at once; then the unit acts again */ \
+	BONUS_NAME(LOTS_EXTRA_TURN) /* LotS, internal: the unit acts again after its current action */ \
+	BONUS_NAME(LOTS_ALLIED_VOLLEY) /* LotS: when the unit attacks, all allied shooters shoot its target */ \
+	BONUS_NAME(LOTS_RAISE_KILLED) /* LotS: an enemy stack annihilated by the unit's attack rises as an allied stack */ \
+	BONUS_NAME(LOTS_RANDOM_EXTRA_TARGETS) /* LotS: the unit also attacks val random other enemy stacks */ \
+	BONUS_NAME(LOTS_NO_RETALIATION_AFTER_HIT) /* LotS: the attacked target cannot retaliate for one turn */ \
+	BONUS_NAME(LOTS_IGNORES_RETALIATION_BLOCK) /* LotS: retaliates also against attackers that block retaliation */ \
+	BONUS_NAME(LOTS_SUMMONS_JOIN_ATTACK) /* LotS: when the unit attacks, all allied stacks of creature subtype strike its target too */ \
+	BONUS_NAME(LOTS_RANDOM_SPELL_AFTER_SHOT) /* LotS: after a shot, one of these spells (subtype spell, val spell level) is cast at random */ \
+	BONUS_NAME(LOTS_BERSERK_DAMAGE) /* LotS: while berserk, the unit deals val% more damage */ \
+	BONUS_NAME(LOTS_CHARM) /* LotS: an attacked enemy stack whose total health is at most (own total health * val/100 + addInfo) is hypnotized for 2 turns */ \
+	BONUS_NAME(LOTS_SPELL_CASTS_LIMIT) /* LotS: the unit can cast the spell of the subtype at most val times per battle */ \
+	BONUS_NAME(LOTS_SPELL_CASTS_USED) /* LotS, internal: casts of the spell of the subtype already used in this battle */ \
+	BONUS_NAME(LOTS_SHIELD_FROM_DAMAGE) /* LotS: the unit gains a shield of val% of the damage its attacks deal */ \
+	BONUS_NAME(LOTS_SHIELD) /* LotS: shield points that absorb damage of attacks */ \
+	BONUS_NAME(LOTS_STAR_ABSORB) /* LotS: every spell of the enemy hero gives the unit back one spell cast and +val% damage for the battle */ \
+	BONUS_NAME(LOTS_TRAMPLE) /* LotS: enemy stacks next to the path of the unit's charge take val% of its damage */ \
+	BONUS_NAME(LOTS_RUNE) /* LotS: active rune of the unit (val 1 Frost, 2 Fire, 3 Stone), set by the effect core:lotsRuneCycle */ \
+	BONUS_NAME(LOTS_SWALLOW) /* LotS: an attacked stack with less total health than one creature of this unit is swallowed whole; the unit heals */ \
+	BONUS_NAME(LOTS_TAIL_SWIPE) /* LotS: a melee attack also hits enemies right behind the unit for val% of its damage */ \
+	BONUS_NAME(LOTS_HUNGER) /* LotS: every hit taken gives +val% damage to its next attack, up to addInfo% */ \
+	BONUS_NAME(LOTS_BURROW_EMERGE) /* LotS: after moving, enemies next to the unit take val% of its damage, addInfo% chance each to lose retaliation for a turn (subtype: spell shown as the animation) */ \
+	BONUS_NAME(LOTS_ACID_BLOOD) /* LotS: a melee attacker takes val% of the damage it dealt and loses addInfo Defense for the battle */ \
+	BONUS_NAME(LOTS_SPAWN_ON_DEATH) /* LotS: for every creature of the stack killed by an attack, val/100 creatures of the subtype are summoned */ \
+	BONUS_NAME(LOTS_PRECISION_KILL) /* LotS: every shot also kills val% of the shooters' count in target creatures (remainder by chance) */ \
+	BONUS_NAME(LOTS_MARKED_HEX) /* LotS, internal: hex chosen by the unit (val = hex + 1), set by core:lotsMarkHex */ \
+	BONUS_NAME(LOTS_STORM_ON_ACTION) /* LotS: after each of its actions the unit casts the spell of the subtype (level val) at its marked hex */ \
+	BONUS_NAME(LOTS_JOINS_ALLY_ATTACKS) /* LotS: whenever an allied stack attacks, the unit shoots the same target */ \
+	BONUS_NAME(LOTS_EVADE) /* LotS: val% chance that an attack on the unit deals no damage */ \
+	BONUS_NAME(LOTS_BLEEDING) /* LotS: the unit bleeds; val = accumulated bleeding damage, dealt when the unit acts */ \
+	BONUS_NAME(LOTS_BLOODLESS) /* LotS: the unit cannot bleed */ \
+	BONUS_NAME(LOTS_FLESH_MARK) /* LotS: the unit can bleed although it is not living */ \
+	BONUS_NAME(LOTS_INFLICT_BLEED) /* LotS: the unit's attacks make living targets bleed for val% of the damage dealt */ \
+	BONUS_NAME(LOTS_DOUBLE_ATTACK_BLEEDING) /* LotS: attacks twice when attacking a bleeding enemy */ \
+	BONUS_NAME(LOTS_STRIKE_ALL_BLEEDING) /* LotS: when attacking, all other bleeding enemies take val% of its damage */ \
+	BONUS_NAME(LOTS_CHAIN_ATTACK) /* LotS: the attack jumps to val more enemy stacks, each jump halving the damage */ \
+	BONUS_NAME(LOTS_BLEED_FIRE) /* LotS: bleeding targets of its attack take extra fire damage equal to their bleeding */ \
+	BONUS_NAME(LOTS_STORE_DAMAGE) /* LotS: val% of the damage the unit takes is added to its next melee attack */ \
+	BONUS_NAME(LOTS_STORED_DAMAGE) /* LotS: damage stored by LOTS_STORE_DAMAGE (val) */ \
+	BONUS_NAME(LOTS_DISPEL_ON_SHOT) /* LotS: its shots remove the effects of spell (subtype) from the target */ \
+	BONUS_NAME(LOTS_CHASTEN) /* LotS: enemies marked by its spell (subtype) also take damage whenever it attacks in melee */ \
+	BONUS_NAME(LOTS_CHASTENED) /* LotS: the unit was marked by LOTS_CHASTEN */ \
+	BONUS_NAME(LOTS_POINT_BLANK) /* LotS: +val% damage to targets within 4 hexes when shooting */ \
+	BONUS_NAME(LOTS_STONE_SKIN) /* LotS: physical damage taken is stored and taken when the unit acts; val% of it when it defends */ \
+	BONUS_NAME(LOTS_STONE_STORED) /* LotS: damage stored by LOTS_STONE_SKIN (val) */ \
+	BONUS_NAME(LOTS_GROUNDS_TARGET) /* LotS: its melee attacks take the flying ability from the target for the battle */ \
+	BONUS_NAME(LOTS_GROUNDED) /* LotS: the unit cannot fly */ \
+	BONUS_NAME(LOTS_SWAMP_ON_HIT) /* LotS: after its melee attack, casts spell (subtype) on val random free hexes next to the target */ \
+	BONUS_NAME(LOTS_ABSORB_ADJACENT) /* LotS: physical damage dealt to adjacent allies is taken by this unit instead */ \
+	BONUS_NAME(LOTS_ACT_TWICE) /* LotS: the unit acts twice per round (after a move, attack, shot or creature spell) */ \
+	BONUS_NAME(LOTS_ACTED_TWICE) /* LotS, internal: the second action of LOTS_ACT_TWICE was used this round */ \
+	BONUS_NAME(LOTS_JOIN_ADJACENT_SHOT) /* LotS: when an adjacent allied unit shoots, this unit shoots the same target */ \
+	BONUS_NAME(LOTS_SHOOT_ON_MOVE) /* LotS: after a move without attack, shoots the designated (spell subtype) or a random enemy */ \
+	BONUS_NAME(LOTS_DESIGNATED) /* LotS: the unit is the designated target of LOTS_SHOOT_ON_MOVE */ \
+	BONUS_NAME(LOTS_SWAMP_AROUND_START) /* LotS: at the start of the battle, casts spell (subtype) on the free hexes around itself */ \
+	BONUS_NAME(LOTS_SWAMP_AROUND_MOVE) /* LotS: after a move or attack, casts spell (subtype) on the free hexes around itself */ \
+	BONUS_NAME(LOTS_MIN_LUCK) /* LotS: luck is never lower than val (also on cursed ground) */ \
+	BONUS_NAME(LOTS_RUNE_OF_FLAME) /* LotS: its attacks mark the target with the Rune of Flame for 2 rounds (val damage per creature); hitting the marked unit damages the units around it */ \
+	BONUS_NAME(LOTS_RUNE_OF_LIGHTNING) /* LotS: its attacks mark the target with the Rune of Lightning for 2 rounds (val damage per creature); hitting the marked unit deals that damage again */ \
+	BONUS_NAME(LOTS_FLAME_RUNE_MARK) /* LotS, internal: Rune of Flame on the unit (val damage) */ \
+	BONUS_NAME(LOTS_LIGHTNING_RUNE_MARK) /* LotS, internal: Rune of Lightning on the unit (val damage) */ \
+	BONUS_NAME(LOTS_ANUBIS_MARK) /* LotS: its attacks mark the target; a marked stack that is annihilated rises as the creature (subtype) on the marker's side */ \
+	BONUS_NAME(LOTS_ANUBIS_MARKED) /* LotS, internal: Anubis mark (subtype: the creature it rises as) */ \
+	BONUS_NAME(LOTS_ALLY_SPELL_ON_SHOT) /* LotS: after a shot, val% chance to cast the spell (subtype) on every allied unit */ \
+	BONUS_NAME(LOTS_BLOCK_ROW_SHOOTING) /* LotS: enemies standing within val rows of the unit (0: the same row) cannot shoot */ \
+	BONUS_NAME(LOTS_GUARD_STANCE) /* LotS: +val defense from the start of combat until the unit attacks */ \
+	BONUS_NAME(LOTS_DEFEND_BLOCK) /* LotS: after defending, the next attack on the unit deals no damage */ \
+	BONUS_NAME(LOTS_BLOCK_NEXT_ATTACK) /* LotS, internal: the next attack on the unit deals no damage */ \
+	BONUS_NAME(LOTS_SPELL_WHEN_HIT) /* LotS: when hit, the unit casts the spell (subtype) on itself */ \
+	BONUS_NAME(LOTS_TELEPORT_TO_SHOOTER) /* LotS: when shot, the unit moves next to the shooter */ \
+	BONUS_NAME(LOTS_ACT_AGAIN_WHEN_WHIPPED) /* LotS: when an ally casts the spell (subtype) on the unit, the unit acts at once */ \
+	BONUS_NAME(LOTS_HARDEN) /* LotS: every hit taken reduces the damage of further hits this round by val% more (up to 100%) */ \
+	BONUS_NAME(LOTS_HARDENED) /* LotS, internal: current damage reduction of LOTS_HARDEN this round (val %) */ \
+	BONUS_NAME(LOTS_LONG_SHOT) /* LotS: its shots deal +val% damage per hex of distance to the target */ \
+	BONUS_NAME(LOTS_MOVE_CLONE) /* LotS: when the unit moves, it leaves a clone on its starting hex; at most val times per battle (0: no limit) */ \
+	BONUS_NAME(LOTS_MOVE_CLONE_USED) /* LotS, internal: clones left by LOTS_MOVE_CLONE in this battle */ \
+	BONUS_NAME(LOTS_REVENGE) /* LotS: +val% damage against the enemy unit that hit it most recently */ \
+	BONUS_NAME(LOTS_REVENGE_TARGET) /* LotS, internal: the enemy unit of LOTS_REVENGE (val = unit id + 1) */ \
+	BONUS_NAME(LOTS_RESISTANCE_DRAIN) /* LotS: adjacent enemy units have val points less magic resistance */ \
+	BONUS_NAME(LOTS_ECHO_HERO_SPELL) /* LotS: whenever its hero casts a spell, the unit casts it too (expert, power from CREATURE_SPELL_POWER) */ \
+	BONUS_NAME(LOTS_DEATH_MARK) /* LotS: its shots put a Death Mark on the target for val rounds (allied melee attackers drain life from it) */ \
+	BONUS_NAME(LOTS_DEATH_MARKED) /* LotS, internal: Death Mark - melee attackers of the other side heal val% of the damage they deal */ \
+	BONUS_NAME(LOTS_CORPSE_EXPLOSION) /* LotS: an enemy stack annihilated by its attack explodes: enemies next to it take val% of its health */ \
+	BONUS_NAME(LOTS_SUMMON_WHEN_HIT) /* LotS: when hit, summons val/100 creatures (subtype) per own creature next to itself; one random bonus of this type */ \
+	BONUS_NAME(LOTS_DESTROY_CORPSES) /* LotS: enemy stacks annihilated by its attacks cannot be resurrected */ \
+	BONUS_NAME(LOTS_CORPSE_DESTROYED) /* LotS, internal: the corpse of the unit was destroyed - no resurrection */ \
+	BONUS_NAME(LOTS_ARROW_SHIELD_AURA) /* LotS: the unit and adjacent allies take val% less damage from shots (strongest aura counts) */ \
+	BONUS_NAME(LOTS_BOMBARD) /* LotS: its shots also deal val damage per creature to enemies within 2 hexes of the target */ \
+	BONUS_NAME(LOTS_ROW_BOMBARD) /* LotS: its melee attacks also deal val damage per creature to enemies in the target's row (addInfo: rows above and below) */ \
+	BONUS_NAME(LOTS_ANIMATION) /* LotS, internal: BattleTriggerEffect playing the animation of a LotS ability (val: its bonus type, additionalInfo: hex + 1) */ \
+	BONUS_NAME(LOTS_DOUBLE_RETALIATION) /* LotS: its retaliation strikes the attacker twice */ \
+	BONUS_NAME(LOTS_SUNDER) /* LotS: every attack lowers the target's Defense by val for the rest of the battle (cumulative) */ \
+	BONUS_NAME(LOTS_ROUND_SPELL_ALLIES) /* LotS: at the start of every round casts spell (subtype) on the adjacent allies; val: spell level */ \
+	BONUS_NAME(LOTS_ATTACK_SPELL_ENEMIES) /* LotS: after attacking casts spell (subtype) on the enemies adjacent to itself; val: spell level */ \
+	BONUS_NAME(LOTS_WHIP_STRIKE) /* LotS: casting the spell (subtype), the unit walks up to the allied target and strikes it without damage (Whipper) */ \
+	BONUS_NAME(LOTS_SPELL_MIN_COUNT) /* LotS: the unit can cast the spell (subtype) only when its stack has at least val creatures */ \
+	BONUS_NAME(LOTS_SPELL_SCHOOL_HEAL) /* LotS: damage spells of the school (subtype) heal and resurrect the unit by the damage instead (Shiny Salamander) */ \
+	BONUS_NAME(LOTS_ATTACK_ANIMATION) /* LotS, internal: value of a LOTS_ANIMATION trigger, the unit plays its melee attack at the unit additionalInfo-1 */ \
+	BONUS_NAME(LOTS_BACKSTAB) /* LotS: melee attacks in the target's back (the side it does not face) deal val% more damage */ \
+	BONUS_NAME(LOTS_GIANT_SLAYER) /* LotS: melee and ranged attacks on 2-hex units deal val% more damage */ \
+	BONUS_NAME(LOTS_HUNT_MOVED) /* LotS: attacks on units that moved to another hex this round deal val% more damage */ \
+	BONUS_NAME(LOTS_MOVED_THIS_ROUND) /* LotS: internal: the unit moved to another hex this round */ \
+	BONUS_NAME(LOTS_HORNED_IMPETUS) /* LotS: after moving at least 3 hexes before a melee attack: val% more damage and ignores val% of the target's Defense */ \
+	BONUS_NAME(LOTS_LONE_PREDATOR) /* LotS: +val Attack while no allied unit stands next to it */ \
+	BONUS_NAME(LOTS_AVENGER) /* LotS: val% more damage to units that attacked one of its allies in this battle */ \
+	BONUS_NAME(LOTS_ATTACKED_SIDE) /* LotS: internal: the unit attacked a unit of side val in this battle */ \
+	BONUS_NAME(LOTS_SPEED_WHEN_SHOT) /* LotS: after taking damage from a shooter: +val Speed for the next round */ \
+	BONUS_NAME(LOTS_RAGE_WHEN_ATTACKED) /* LotS: the first time it is attacked in a battle: +val Speed until the battle ends */ \
+	BONUS_NAME(LOTS_RAGE_USED) /* LotS: internal: LOTS_RAGE_WHEN_ATTACKED was used */ \
+	BONUS_NAME(LOTS_RANDOM_MODULE) /* LotS: each round a random module: +3*val Attack, +3*val Defense or +2*val Speed */ \
+	BONUS_NAME(LOTS_KNOCKBACK) /* LotS: val% chance that its shot pushes the target 1 hex back (if the hex is free) */ \
+	BONUS_NAME(LOTS_STEAL_SPEED) /* LotS: its melee attack takes val Speed from the target (until the end of the battle) and gives it to itself */ \
+	BONUS_NAME(LOTS_PLANT) /* LotS: plant unit, only a marker with its description; the +50% fire / -50% water spell damage are separate hidden SPELL_DAMAGE_REDUCTION bonuses */ \
+	BONUS_NAME(LOTS_DEFEND_GROWTH) /* LotS: every Defend action gives +val Defense until the battle ends */ \
+	BONUS_NAME(LOTS_GUARDIAN_STRIKE) /* LotS: strikes an enemy that attacked in melee an ally adjacent to both of them */ \
+	BONUS_NAME(LOTS_SHARE_DAMAGE) /* LotS: takes val% of the damage dealt to adjacent allies (attacks and spells) */ \
+	BONUS_NAME(LOTS_HATE_EVIL) /* LotS: +val% damage against creatures of evil towns */ \
+	BONUS_NAME(LOTS_PLUNDER) /* LotS: after a won battle every unit of the stack in the winner's army brings val gold */ \
+	BONUS_NAME(LOTS_WEAKNESS_AURA) /* LotS: enemies next to the unit have -val Attack and -val Defense */ \
+	BONUS_NAME(LOTS_SHIELD_WALL) /* LotS: allies next to the unit have +val Defense; the unit itself +val Defense per adjacent ally */ \
+	BONUS_NAME(LOTS_EMPATHY) /* LotS: +val% damage against living units that are not immune to mind spells */ \
+	BONUS_NAME(LOTS_SHELL_HARDEN) /* LotS: every attack on the unit gives it +val Defense until its next turn */ \
+	BONUS_NAME(LOTS_DANCE) /* LotS: after moving: until its next turn val% less melee damage and 2*val% less ranged damage per hex moved */ \
+	BONUS_NAME(LOTS_DANCE_HEXES) /* LotS: internal: hexes moved this turn by a LOTS_DANCE unit */ \
+	BONUS_NAME(LOTS_PINCERS) /* LotS: its melee attack locks it and the target in place until one of them dies */ \
+	BONUS_NAME(LOTS_REGEN_RESURRECT) /* LotS: its regeneration beyond the health of the first unit resurrects units of the stack */ \
+	BONUS_NAME(LOTS_CURE_RESURRECT) /* LotS: the Cure spell also resurrects units of this stack */ \
+	BONUS_NAME(LOTS_ROUND_SUMMON) /* LotS: every addInfo rounds (default 2) summons creatures (subtype) next to itself, val% of its count (at least 1) */ \
+	BONUS_NAME(LOTS_STEAL_BUFFS) /* LotS: its attacks take the positive spell effects from the target and give them to itself */ \
+	BONUS_NAME(LOTS_RETALIATE_SHOOTERS) /* LotS: when shot by an enemy within its movement range, it strikes back (uses its retaliation) */ \
+	BONUS_NAME(LOTS_SUMMONED_TODAY) /* LotS, internal (player): the town with id val already summoned a hero today */ \
+	BONUS_NAME(LOTS_DEVOUR_STRIKES) /* LotS: the next own attack has val extra strikes (corpse devoured) */ \
+	BONUS_NAME(LOTS_ART_SPELL) /* LotS artifact, hero: casts subtype spell at mastery val; addInfo [when 0 battle start / 1 every round, side 0 own / 1 enemy, targets 0 all / N random / -1 first-acting enemy / -2 middle hex / -3 no target, rounds (0 = hero power)] */ \
+	BONUS_NAME(LOTS_ART_SUMMON) /* LotS artifact, hero: at battle start summons subtype creature: val + addInfo[1] x (addInfo[0]: 0 nothing, 1 hero power, 2 hero level) / addInfo[2] */ \
+	BONUS_NAME(LOTS_ART_SHIELD) /* LotS artifact, hero: at battle start every own unit gets a shield worth val% of its total health */ \
+	BONUS_NAME(LOTS_NO_HERO_SPELLS) /* LotS artifact, hero: cannot cast spells in combat */ \
+	BONUS_NAME(LOTS_SPELL_COST) /* LotS artifact, hero: combat spells cost val% less mana (100 = free) */ \
+	BONUS_NAME(LOTS_POWER_FROM_KNOWLEDGE) /* LotS artifact, hero: +val% of Knowledge to Spell Power */ \
+	BONUS_NAME(LOTS_ADJACENT_SMALL) /* LotS artifact: 1-hex units attack all adjacent enemies */ \
+	BONUS_NAME(LOTS_UNDEAD_SLAYER) /* LotS artifact: +val% damage against undead */ \
+	BONUS_NAME(LOTS_RETALIATION_DAMAGE) /* LotS artifact: +val% damage of retaliations */ \
+	BONUS_NAME(LOTS_BALLISTA_FOLLOWUP) /* LotS artifact, hero: own Ballista shoots the target of every melee attack of an own unit */ \
+	BONUS_NAME(LOTS_EXTRA_OFFENSIVE_CAST) /* LotS artifact, hero: val extra spell casts per combat turn, offensive (damage) spells only */ \
+	BONUS_NAME(LOTS_IGNORE_RESISTANCE) /* LotS artifact, hero: subtype spell ignores magic resistance (and immunities when val 1) of enemy units */ \
+	BONUS_NAME(LOTS_IGNORE_MAGIC_BLOCK) /* LotS artifact, hero: enemy Orb of Inhibition / Recanter's Cloak do not affect the hero */ \
+	BONUS_NAME(LOTS_SPELL_EXTRA_TARGETS) /* LotS artifact, hero: subtype spell is also cast on val more targets (0 = all), addInfo uses per battle (0 unlimited) */ \
+	BONUS_NAME(LOTS_ICE_SLOW) /* LotS artifact, hero: Ice Bolt / Frost Ring also lower the target's speed by val */ \
+	BONUS_NAME(LOTS_RANDOM_POSITIONS) /* LotS artifact, hero: at battle start all units of both sides get random positions */ \
+	BONUS_NAME(LOTS_SPELL_ANY_TARGET) /* LotS artifact, hero: subtype spell can also target enemy units (smart targeting off) */ \
+	BONUS_NAME(LOTS_CLONE_EXTRA) /* LotS artifact, hero: Clone makes val more copies */ \
+	BONUS_NAME(LOTS_SUMMON_EXTRA) /* LotS artifact, hero: summoning spells summon val more creatures */ \
+	BONUS_NAME(LOTS_ROUND_GROWTH) /* LotS artifact, hero: at the start of every round own units get +val Attack and Defense until the battle ends */ \
+	BONUS_NAME(LOTS_RESURRECT_AFTER_BATTLE) /* LotS artifact, hero: after a won battle all fallen units of the army come back */ \
+	BONUS_NAME(LOTS_SWAP_HEROES) /* LotS artifact, hero: val% chance at battle start that the primary skills affecting the troops and the mana of the two heroes are swapped */ \
+	BONUS_NAME(LOTS_DAILY_UPGRADE) /* LotS artifact, hero: every day turns subtype creatures in the army into the addInfo creature */ \
+	BONUS_NAME(LOTS_WEEKLY_CREATURE) /* LotS artifact, hero: on the first day of every week val creatures of one subtype join, the subtype drawn among all such bonuses of the hero */ \
+	BONUS_NAME(LOTS_FIRST_ROUND_HASTE) /* LotS artifact, hero: in the first round own units get +val speed and act before the enemies */ \
+	BONUS_NAME(LOTS_FIRST_ROUND_MARK) /* LotS: unit marker of LOTS_FIRST_ROUND_HASTE for the first round turn order */ \
+	BONUS_NAME(LOTS_SPELL_DURATION_PERCENT) /* LotS artifact, hero: hero-cast spells of the subtype last val% longer */ \
+	BONUS_NAME(LOTS_EXTRA_ADVENTURE_CAST) /* LotS artifact, hero: val more casts per day of the subtype adventure spell (when it has a daily limit) */ \
+	BONUS_NAME(LOTS_BATTLE_MOVEMENT) /* LotS artifact, hero: every won battle adds 0..val land movement for good */ \
+	BONUS_NAME(LOTS_MARTYR) /* LotS spell Martyr, unit: takes the damage of all allies; heals and revives val x hero Power every round */ \
+	BONUS_NAME(LOTS_AWAKENED) /* LotS spell Awakening, unit: if it has acted this round, it may act once more */ \
+	BONUS_NAME(LOTS_WAR_BANNER) /* LotS War Banner (stack artifact): val 0 = no bonuses chosen yet, 100 + 10a + b = options a and b */ \
+	BONUS_NAME(LOTS_WAR_BANNER_OPTION) /* LotS War Banner: a hidden artifact standing for option val in the choice dialog */ \
+	BONUS_NAME(LOTS_PARTIAL_BLOCK) /* LotS: val% chance to block half of the damage of an attack */ \
+	BONUS_NAME(LOTS_DAILY_CREATURES) /* LotS artifact, hero: every day val x hero level subtype creatures join the army */ \
+	BONUS_NAME(LOTS_ADVENTURE_EXPERT) /* LotS artifact, hero: adventure spells are cast at expert level */ \
+	BONUS_NAME(LOTS_ACTS_FIRST) /* LotS artifact: the unit in the first army slot acts first in every round */ \
+	BONUS_NAME(LOTS_CONSUME_ON_EQUIP) /* LotS artifact: used up when equipped; val 1 = mana up to twice the maximum, 2 = reveals all Dragon Utopias, 3 = all stacks of the player reach the top experience rank, 4 = hero loses 5 levels (keeps skills) */ \
+	BONUS_NAME(LOTS_TROGLODYTE_RISE) /* LotS artifact: after a won battle every destroyed stack (both sides) rises as Troglodytes of equal total health */ \
+	BONUS_NAME(LOTS_FOREIGN_UPGRADE) /* LotS artifact: creatures of other towns can be upgraded into the matching creature of the hero's town */ \
+	BONUS_NAME(LOTS_EXP_REGRESSION) /* LotS artifact: experience the hero gets is taken away instead */ \
+	BONUS_NAME(LOTS_DIG_HAMMER) /* LotS artifact: digging needs half of the movement and finds resources */ \
+	BONUS_NAME(LOTS_EXTRA_POTION) /* LotS, hero: val extra spell casts per combat turn, potions only (Alchemy) */ \
+	BONUS_NAME(LOTS_ADAPTATION) /* LotS: every attack of a given unit on it gives val% resistance to that unit's next attacks, up to addInfo% (Cyber Dead / Zombie) */ \
+	BONUS_NAME(LOTS_ADAPTED) /* LotS, internal: one marker per attack taken, val = attacker id + 1 */ \
+	BONUS_NAME(LOTS_PURGE) /* LotS: its attacks remove the target's positive spells (val 0: one random, 1: all) and deal +addInfo% to undead, non-living and plants (Incinerator / Purifier) */ \
+	BONUS_NAME(LOTS_BARRAGE) /* LotS: once per round a free shot at an enemy that ends its move next to an ally within 2 hexes of the unit (Farriery soldiers) */ \
+	BONUS_NAME(LOTS_BARRAGE_USED) /* LotS, internal: the barrage was fired this round */ \
+	BONUS_NAME(LOTS_HEAT_UP) /* LotS: +val% damage for every turn in a row with an attack, up to addInfo% (Pyros) */ \
+	BONUS_NAME(LOTS_HEAT) /* LotS: the heat gathered so far (+val% damage) */ \
+	BONUS_NAME(LOTS_ILL_OMEN) /* LotS: its attacks mark the target for val turns: no good morale or luck (Ancient Harbinger) */ \
+	BONUS_NAME(LOTS_OMENED) /* LotS: marked by an Ill Omen - morale and luck cannot be positive */ \
+	BONUS_NAME(LOTS_LAMENT) /* LotS: a whole unit dying within 3 hexes gives +val% damage for the battle (up to addInfo%), enemies next to it -1 morale for a turn (Dark Mourner) */ \
+	BONUS_NAME(LOTS_LAMENTED) /* LotS, internal: the dead unit was already mourned */ \
+	BONUS_NAME(LOTS_LAMENT_STACKS) /* LotS, internal: the Lament damage gathered so far (%) */ \
+	BONUS_NAME(LOTS_MOON_PHASES) /* LotS: the phase of the moon changes every round: new, crescent, full, waning (Moon Reaper) */ \
+	BONUS_NAME(LOTS_MOON_NEW) /* LotS: new moon this round - ignores 30% of the target's Defense */ \
+	BONUS_NAME(LOTS_MOON_CRESCENT) /* LotS: crescent this round - drains 20% of the damage dealt as health */ \
+	BONUS_NAME(LOTS_MOON_FULL) /* LotS: full moon this round - +30% damage */ \
+	BONUS_NAME(LOTS_MOON_WANING) /* LotS: waning moon this round - adjacent enemies deal 20% less damage */ \
+	BONUS_NAME(LOTS_SILENCE_ZONE) /* LotS: enemies within val hexes lose their active abilities and cannot cast spells (Lord of the Stars) */ \
+	BONUS_NAME(LOTS_CAST_ADJACENT) /* LotS: the spell (subtype) can be cast only at a hex next to the unit (Ice Demons strike the walls in melee) */ \
+	BONUS_NAME(LOTS_STEAL_FLIGHT) /* LotS: its melee attack takes the flying ability from the target for the battle, and the attacker gains it */ \
+	BONUS_NAME(LOTS_PIERCING_SHOT) /* LotS: a shot also hits the unit right behind the target (any side), like a breath at range */ \
+	BONUS_NAME(LOTS_DEVOUR_ON_ATTACK) /* LotS: a melee attack from a hex with a corpse eats it first: +val strikes in that attack (Olgoi-Khorkhoi) */ \
+	BONUS_NAME(LOTS_FLEE_WHEN_SHOT) /* LotS: after a ranged attack on it the unit moves away from the shooter as far as it can (Pacifism) */ \
+	BONUS_NAME(LOTS_SHIP_SPEED) /* LotS: +val% speed in a battle on a ship (Seaman, Swashbuckler) */ \
+	BONUS_NAME(LOTS_CAST_USES_SHOT) /* LotS: casting the spell (subtype) needs and uses one shot, like a shot (Scattered Shot) */ \
+	BONUS_NAME(LOTS_APPROACH_CAST) /* LotS: casting the spell (subtype), the unit first walks up to the target (Holy Champion) */ \
+	BONUS_NAME(LOTS_CHAMPION_CHARGE) /* LotS: breath attack; units behind (and a 2-hex target hit again) take val% damage */ \
+	BONUS_NAME(LOTS_EXECUTIONER) /* LotS: +val% damage against units with fewer than half of their starting count */ \
+	BONUS_NAME(LOTS_FIRST_HIT_GUARD) /* LotS: the first attack against the unit each round deals val% less damage */ \
+	BONUS_NAME(LOTS_FIRST_HIT_TAKEN) /* LotS, internal: the unit was already attacked this round */ \
+	BONUS_NAME(LOTS_DRAGON_MORALE) /* LotS: +val morale when the enemy army has a dragon */ \
+	BONUS_NAME(LOTS_FATE_ARROW) /* LotS: every second shot ignores val% of the target's Defense */ \
+	BONUS_NAME(LOTS_FATE_ARROW_READY) /* LotS, internal: the next shot is the Arrow of Fate */ \
+	BONUS_NAME(LOTS_MOAT_WALKER) /* LotS: entering the castle moat does not end its movement */ \
 
 	/* end of list */
 

@@ -534,6 +534,933 @@
 	{
 	},
 
+	"LOTS_HIT_SHIELD":
+	{
+	},
+
+	"LOTS_HIT_SHIELD_DEFEND":
+	{
+	},
+
+	"LOTS_HIT_SHIELD_USED":
+	{
+		"hidden": true
+	},
+
+	"LOTS_HIT_CLONE":
+	{
+	},
+
+	"LOTS_HIT_CLONE_USED":
+	{
+		"hidden": true
+	},
+
+	"LOTS_SPELL_EMPOWER":
+	{
+	},
+
+	"LOTS_EXECUTE":
+	{
+	},
+
+	"LOTS_EXTRA_TURN":
+	{
+		"hidden": true
+	},
+
+	"LOTS_ALLIED_VOLLEY":
+	{
+	},
+
+	"LOTS_RAISE_KILLED":
+	{
+	},
+
+	"LOTS_RANDOM_EXTRA_TARGETS":
+	{
+	},
+
+	"LOTS_NO_RETALIATION_AFTER_HIT":
+	{
+	},
+
+	"LOTS_IGNORES_RETALIATION_BLOCK":
+	{
+	},
+
+	"LOTS_SUMMONS_JOIN_ATTACK":
+	{
+	},
+
+	"LOTS_RANDOM_SPELL_AFTER_SHOT":
+	{
+	},
+
+	"LOTS_BERSERK_DAMAGE":
+	{
+	},
+
+	"LOTS_CHARM":
+	{
+	},
+
+	"LOTS_SPELL_CASTS_LIMIT":
+	{
+	},
+
+	"LOTS_SPELL_CASTS_USED":
+	{
+		"hidden": true
+	},
+
+	"LOTS_SHIELD_FROM_DAMAGE":
+	{
+	},
+
+	"LOTS_SHIELD":
+	{
+	},
+
+	"LOTS_STAR_ABSORB":
+	{
+	},
+
+	"LOTS_TRAMPLE":
+	{
+	},
+
+	"LOTS_RUNE":
+	{
+	},
+
+	"LOTS_SWALLOW":
+	{
+	},
+
+	"LOTS_TAIL_SWIPE":
+	{
+	},
+
+	"LOTS_HUNGER":
+	{
+	},
+
+	"LOTS_BURROW_EMERGE":
+	{
+	},
+
+	"LOTS_ACID_BLOOD":
+	{
+	},
+
+	"LOTS_SPAWN_ON_DEATH":
+	{
+	},
+
+	"LOTS_PRECISION_KILL":
+	{
+	},
+
+	"LOTS_MARKED_HEX":
+	{
+		"hidden": true
+	},
+
+	"LOTS_STORM_ON_ACTION":
+	{
+	},
+
+	"LOTS_JOINS_ALLY_ATTACKS":
+	{
+	},
+
+	"LOTS_EVADE":
+	{
+	},
+
+	"LOTS_BLEEDING":
+	{
+	},
+
+	"LOTS_BLOODLESS":
+	{
+	},
+
+	"LOTS_FLESH_MARK":
+	{
+	},
+
+	"LOTS_INFLICT_BLEED":
+	{
+	},
+
+	"LOTS_DOUBLE_ATTACK_BLEEDING":
+	{
+	},
+
+	"LOTS_STRIKE_ALL_BLEEDING":
+	{
+	},
+
+	"LOTS_CHAIN_ATTACK":
+	{
+	},
+
+	"LOTS_BLEED_FIRE":
+	{
+	},
+
+	"LOTS_STORE_DAMAGE":
+	{
+	},
+
+	"LOTS_STORED_DAMAGE":
+	{
+	},
+
+	"LOTS_DISPEL_ON_SHOT":
+	{
+	},
+
+	"LOTS_CHASTEN":
+	{
+	},
+
+	"LOTS_CHASTENED":
+	{
+	},
+
+	"LOTS_RUNE_OF_FLAME":
+	{
+	},
+
+	"LOTS_RUNE_OF_LIGHTNING":
+	{
+	},
+
+	"LOTS_FLAME_RUNE_MARK":
+	{
+	},
+
+	"LOTS_LIGHTNING_RUNE_MARK":
+	{
+	},
+
+	"LOTS_ANUBIS_MARK":
+	{
+	},
+
+	"LOTS_ANUBIS_MARKED":
+	{
+	},
+
+	"LOTS_ALLY_SPELL_ON_SHOT":
+	{
+	},
+
+	"LOTS_BLOCK_ROW_SHOOTING":
+	{
+	},
+
+	"LOTS_GUARD_STANCE":
+	{
+	},
+
+	"LOTS_DEFEND_BLOCK":
+	{
+	},
+
+	"LOTS_BLOCK_NEXT_ATTACK":
+	{
+	},
+
+	"LOTS_SPELL_WHEN_HIT":
+	{
+	},
+
+	"LOTS_TELEPORT_TO_SHOOTER":
+	{
+	},
+
+	"LOTS_ACT_AGAIN_WHEN_WHIPPED":
+	{
+	},
+
+	"LOTS_HARDEN":
+	{
+	},
+
+	"LOTS_HARDENED":
+	{
+		"hidden": true
+	},
+
+	"LOTS_LONG_SHOT":
+	{
+	},
+
+	"LOTS_MOVE_CLONE":
+	{
+	},
+
+	"LOTS_MOVE_CLONE_USED":
+	{
+		"hidden": true
+	},
+
+	"LOTS_REVENGE":
+	{
+	},
+
+	"LOTS_REVENGE_TARGET":
+	{
+		"hidden": true
+	},
+
+	"LOTS_RESISTANCE_DRAIN":
+	{
+	},
+
+	"LOTS_ECHO_HERO_SPELL":
+	{
+	},
+
+	"LOTS_DEATH_MARK":
+	{
+	},
+
+	"LOTS_DEATH_MARKED":
+	{
+	},
+
+	"LOTS_CORPSE_EXPLOSION":
+	{
+	},
+
+	"LOTS_SUMMON_WHEN_HIT":
+	{
+	},
+
+	"LOTS_DESTROY_CORPSES":
+	{
+	},
+
+	"LOTS_CORPSE_DESTROYED":
+	{
+		"hidden": true
+	},
+
+	"LOTS_ARROW_SHIELD_AURA":
+	{
+	},
+
+	"LOTS_BOMBARD":
+	{
+	},
+
+	"LOTS_ROW_BOMBARD":
+	{
+	},
+
+	"LOTS_ANIMATION":
+	{
+		"hidden": true
+	},
+
+	"LOTS_DOUBLE_RETALIATION":
+	{
+	},
+
+	"LOTS_SUNDER":
+	{
+	},
+
+	"LOTS_ROUND_SPELL_ALLIES":
+	{
+	},
+
+	"LOTS_ATTACK_SPELL_ENEMIES":
+	{
+	},
+
+	"LOTS_WHIP_STRIKE":
+	{
+	},
+
+	"LOTS_SPELL_MIN_COUNT":
+	{
+	},
+
+	"LOTS_SPELL_SCHOOL_HEAL":
+	{
+	},
+
+	"LOTS_PLANT":
+	{
+	},
+
+	"LOTS_GIANT_SLAYER":
+	{
+	},
+
+	"LOTS_HUNT_MOVED":
+	{
+	},
+
+	"LOTS_MOVED_THIS_ROUND":
+	{
+		"hidden": true
+	},
+
+	"LOTS_HORNED_IMPETUS":
+	{
+	},
+
+	"LOTS_LONE_PREDATOR":
+	{
+	},
+
+	"LOTS_AVENGER":
+	{
+	},
+
+	"LOTS_ATTACKED_SIDE":
+	{
+		"hidden": true
+	},
+
+	"LOTS_SPEED_WHEN_SHOT":
+	{
+	},
+
+	"LOTS_RAGE_WHEN_ATTACKED":
+	{
+	},
+
+	"LOTS_RAGE_USED":
+	{
+		"hidden": true
+	},
+
+	"LOTS_RANDOM_MODULE":
+	{
+	},
+
+	"LOTS_KNOCKBACK":
+	{
+	},
+
+	"LOTS_STEAL_SPEED":
+	{
+	},
+
+	"LOTS_BACKSTAB":
+	{
+	},
+
+	"LOTS_MOAT_WALKER":
+	{
+	},
+
+	"LOTS_ART_SPELL":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ART_SUMMON":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ART_SHIELD":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_NO_HERO_SPELLS":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_SPELL_COST":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_POWER_FROM_KNOWLEDGE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ADJACENT_SMALL":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_UNDEAD_SLAYER":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_RETALIATION_DAMAGE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_BALLISTA_FOLLOWUP":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_EXTRA_OFFENSIVE_CAST":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_IGNORE_RESISTANCE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_IGNORE_MAGIC_BLOCK":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_SPELL_EXTRA_TARGETS":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ICE_SLOW":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_RANDOM_POSITIONS":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_SPELL_ANY_TARGET":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_CLONE_EXTRA":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_SUMMON_EXTRA":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ROUND_GROWTH":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_RESURRECT_AFTER_BATTLE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_SWAP_HEROES":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_DAILY_UPGRADE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_DAILY_CREATURES":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ADVENTURE_EXPERT":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ACTS_FIRST":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_CONSUME_ON_EQUIP":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_TROGLODYTE_RISE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_FOREIGN_UPGRADE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_EXP_REGRESSION":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_DIG_HAMMER":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_WEEKLY_CREATURE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_FIRST_ROUND_HASTE":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_FIRST_ROUND_MARK":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_SPELL_DURATION_PERCENT":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_EXTRA_ADVENTURE_CAST":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_BATTLE_MOVEMENT":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_MARTYR":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_AWAKENED":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_WAR_BANNER":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_WAR_BANNER_OPTION":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_PARTIAL_BLOCK":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_EXTRA_POTION":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ADAPTATION":
+	{
+	},
+
+	"LOTS_ADAPTED":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_PURGE":
+	{
+	},
+
+	"LOTS_BARRAGE":
+	{
+	},
+
+	"LOTS_BARRAGE_USED":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_HEAT_UP":
+	{
+	},
+
+	"LOTS_HEAT":
+	{
+	},
+
+	"LOTS_ILL_OMEN":
+	{
+	},
+
+	"LOTS_OMENED":
+	{
+	},
+
+	"LOTS_LAMENT":
+	{
+	},
+
+	"LOTS_LAMENT_STACKS":
+	{
+	},
+
+	"LOTS_MOON_PHASES":
+	{
+	},
+
+	"LOTS_MOON_NEW":
+	{
+	},
+
+	"LOTS_MOON_CRESCENT":
+	{
+	},
+
+	"LOTS_MOON_FULL":
+	{
+	},
+
+	"LOTS_MOON_WANING":
+	{
+	},
+
+	"LOTS_LAMENTED":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_SILENCE_ZONE":
+	{
+	},
+
+	"LOTS_CAST_ADJACENT":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_STEAL_FLIGHT":
+	{
+	},
+
+	"LOTS_PIERCING_SHOT":
+	{
+	},
+
+	"LOTS_DEVOUR_ON_ATTACK":
+	{
+	},
+
+	"LOTS_FLEE_WHEN_SHOT":
+	{
+	},
+
+	"LOTS_SHIP_SPEED":
+	{
+	},
+
+	"LOTS_CAST_USES_SHOT":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_APPROACH_CAST":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_CHAMPION_CHARGE":
+	{
+	},
+
+	"LOTS_EXECUTIONER":
+	{
+	},
+
+	"LOTS_FIRST_HIT_GUARD":
+	{
+	},
+
+	"LOTS_FIRST_HIT_TAKEN":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_DRAGON_MORALE":
+	{
+	},
+
+	"LOTS_FATE_ARROW":
+	{
+	},
+
+	"LOTS_FATE_ARROW_READY":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_DEVOUR_STRIKES":
+	{
+	},
+
+	"LOTS_SUMMONED_TODAY":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_ROUND_SUMMON":
+	{
+	},
+
+	"LOTS_STEAL_BUFFS":
+	{
+	},
+
+	"LOTS_RETALIATE_SHOOTERS":
+	{
+	},
+
+	"LOTS_CURE_RESURRECT":
+	{
+	},
+
+	"LOTS_REGEN_RESURRECT":
+	{
+	},
+
+	"LOTS_PINCERS":
+	{
+	},
+
+	"LOTS_WEAKNESS_AURA":
+	{
+	},
+
+	"LOTS_SHIELD_WALL":
+	{
+	},
+
+	"LOTS_EMPATHY":
+	{
+	},
+
+	"LOTS_SHELL_HARDEN":
+	{
+	},
+
+	"LOTS_DANCE":
+	{
+	},
+
+	"LOTS_DANCE_HEXES":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_HATE_EVIL":
+	{
+	},
+
+	"LOTS_PLUNDER":
+	{
+	},
+
+	"LOTS_DEFEND_GROWTH":
+	{
+	},
+
+	"LOTS_GUARDIAN_STRIKE":
+	{
+	},
+
+	"LOTS_SHARE_DAMAGE":
+	{
+	},
+
+	"LOTS_ATTACK_ANIMATION":
+	{
+		"hidden": true
+	},
+
+	"LOTS_MIN_LUCK":
+	{
+	},
+
+	"LOTS_POINT_BLANK":
+	{
+	},
+
+	"LOTS_STONE_SKIN":
+	{
+	},
+
+	"LOTS_STONE_STORED":
+	{
+	},
+
+	"LOTS_GROUNDS_TARGET":
+	{
+	},
+
+	"LOTS_GROUNDED":
+	{
+	},
+
+	"LOTS_SWAMP_ON_HIT":
+	{
+	},
+
+	"LOTS_ABSORB_ADJACENT":
+	{
+	},
+
+	"LOTS_ACT_TWICE":
+	{
+	},
+
+	"LOTS_ACTED_TWICE":
+	{
+	},
+
+	"LOTS_JOIN_ADJACENT_SHOT":
+	{
+	},
+
+	"LOTS_SHOOT_ON_MOVE":
+	{
+	},
+
+	"LOTS_DESIGNATED":
+	{
+	},
+
+	"LOTS_SWAMP_AROUND_START":
+	{
+	},
+
+	"LOTS_SWAMP_AROUND_MOVE":
+	{
+	},
+
 	"PRISM_HEX_ATTACK_BREATH":
 	{
 	},

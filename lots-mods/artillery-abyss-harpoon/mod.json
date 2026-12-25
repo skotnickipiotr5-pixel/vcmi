@@ -1,0 +1,21 @@
+{
+	"name": "Artillery works with the Harpoon Cannon (Abyss)",
+	"description": "Artillery now works with the Harpoon Cannon (Abyss) like with the Ballista: manual control, 50% / 75% / 100% chance of double damage, extra shots (Advanced: 2 shots, Expert: 3 shots), damage cap 50% / 40% / 30% per hit and no range penalty at Expert.",
+	"polish": {
+		"name": "Artyleria działa z: Wyrzutnia harpunów (Otchłań)",
+		"description": "Artyleria działa teraz z tą machiną tak jak z Balistą: ręczne sterowanie, 50% / 75% / 100% szansy na podwójne obrażenia, dodatkowe strzały (zaawansowana: 2 strzały, mistrzowska: 3 strzały), utrata najwyżej 50% / 40% / 30% życia od jednego trafienia i brak kary za odległość na poziomie mistrzowskim."
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Compatibility",
+	"depends": [
+		"abyss-town"
+	],
+	"softDepends": [
+		"tears-of-ashan2",
+		"hirki-plus-patch"
+	],
+	"skills": [
+		"config/lots/skills/artillery.json"
+	]
+}

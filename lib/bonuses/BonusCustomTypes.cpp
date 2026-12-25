@@ -36,6 +36,16 @@ const BonusCustomSubtype BonusCustomSubtype::freeShootingNoPenalty(0);
 const BonusCustomSubtype BonusCustomSubtype::freeShootingExceptAdjacent(1);
 
 const BonusCustomSource BonusCustomSource::undeadMoraleDebuff(-2);
+const BonusCustomSource BonusCustomSource::lotsHunger(-10);
+const BonusCustomSource BonusCustomSource::lotsBleed(-11);
+const BonusCustomSource BonusCustomSource::lotsStore(-12);
+const BonusCustomSource BonusCustomSource::lotsStone(-13);
+const BonusCustomSource BonusCustomSource::lotsGuard(-14);
+const BonusCustomSource BonusCustomSource::lotsSunder(-15);
+const BonusCustomSource BonusCustomSource::lotsBurst(-16);
+const BonusCustomSource BonusCustomSource::lotsModule(-17);
+const BonusCustomSource BonusCustomSource::lotsSpeedTheft(-18);
+const BonusCustomSource BonusCustomSource::lotsPincers(-19);
 
 BonusCustomSubtype BonusCustomSubtype::spellLevel(int level)
 {
@@ -97,6 +107,7 @@ EntityTypeEnum bonusSubtypeEntityType(BonusType type)
 		case BonusType::SPELL_DAMAGE_REDUCTION:
 		case BonusType::SPELL_SCHOOL_IMMUNITY:
 		case BonusType::NEGATIVE_EFFECTS_IMMUNITY:
+		case BonusType::LOTS_SPELL_SCHOOL_HEAL:
 			return EntityTypeEnum::SPELL_SCHOOL;
 
 		case BonusType::HATES_TRAIT:
@@ -119,6 +130,15 @@ EntityTypeEnum bonusSubtypeEntityType(BonusType type)
 		case BonusType::MANUAL_CONTROL:
 		case BonusType::SKELETON_TRANSFORMER_TARGET:
 		case BonusType::DEITYOFFIRE:
+		case BonusType::LOTS_DAILY_UPGRADE:
+		case BonusType::LOTS_SPAWN_ON_DEATH:
+		case BonusType::LOTS_ART_SUMMON:
+		case BonusType::LOTS_DAILY_CREATURES:
+		case BonusType::LOTS_WEEKLY_CREATURE:
+		case BonusType::LOTS_SUMMONS_JOIN_ATTACK:
+		case BonusType::LOTS_ANUBIS_MARK:
+		case BonusType::LOTS_ANUBIS_MARKED:
+		case BonusType::LOTS_SUMMON_WHEN_HIT:
 			return EntityTypeEnum::CREATURE;
 
 		case BonusType::SPELL_IMMUNITY:
@@ -144,6 +164,33 @@ EntityTypeEnum bonusSubtypeEntityType(BonusType type)
 		case BonusType::MORE_DAMAGE_FROM_SPELL:
 		case BonusType::ADJACENT_SPELLCASTER:
 		case BonusType::NOT_ACTIVE:
+		case BonusType::LOTS_BURROW_EMERGE:
+		case BonusType::LOTS_CHASTEN:
+		case BonusType::LOTS_DISPEL_ON_SHOT:
+		case BonusType::LOTS_SHOOT_ON_MOVE:
+		case BonusType::LOTS_ROUND_SPELL_ALLIES:
+		case BonusType::LOTS_ATTACK_SPELL_ENEMIES:
+		case BonusType::LOTS_SPELL_CASTS_LIMIT:
+		case BonusType::LOTS_SPELL_CASTS_USED:
+		case BonusType::LOTS_STORM_ON_ACTION:
+		case BonusType::LOTS_SWAMP_AROUND_MOVE:
+		case BonusType::LOTS_SWAMP_AROUND_START:
+		case BonusType::LOTS_SWAMP_ON_HIT:
+		case BonusType::LOTS_RANDOM_SPELL_AFTER_SHOT:
+		case BonusType::LOTS_ALLY_SPELL_ON_SHOT:
+		case BonusType::LOTS_SPELL_WHEN_HIT:
+		case BonusType::LOTS_ACT_AGAIN_WHEN_WHIPPED:
+		case BonusType::LOTS_SPELL_MIN_COUNT:
+		case BonusType::LOTS_WHIP_STRIKE:
+		case BonusType::LOTS_APPROACH_CAST:
+		case BonusType::LOTS_ART_SPELL:
+		case BonusType::LOTS_SPELL_DURATION_PERCENT:
+		case BonusType::LOTS_EXTRA_ADVENTURE_CAST:
+		case BonusType::LOTS_SPELL_ANY_TARGET:
+		case BonusType::LOTS_IGNORE_RESISTANCE:
+		case BonusType::LOTS_SPELL_EXTRA_TARGETS:
+		case BonusType::LOTS_CAST_USES_SHOT:
+		case BonusType::LOTS_CAST_ADJACENT:
 			return EntityTypeEnum::SPELL;
 
 		case BonusType::GENERATE_RESOURCE:

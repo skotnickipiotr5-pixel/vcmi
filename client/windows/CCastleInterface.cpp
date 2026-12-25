@@ -203,6 +203,48 @@ CSpellResearchDialog::CSpellResearchDialog(const std::string & textToShow, const
 	statusbar = CGStatusBar::create(std::make_shared<CPicture>(background->getSurface(), Rect(8, pos.h - 26, pos.w - 16, 19), 8, pos.h - 26));
 }
 
+namespace
+{
+/// LotS: hall icon frame of a building. A dwelling whose icon animation has no frame of its own (extra upgrades
+/// and alternative dwellings added by mods) shows the picture of the same level's lower dwelling; an 8th-level
+/// dwelling with no frame (most mod towns) shows the grail picture, with the creature's portrait added by
+/// lotsBuildingPortrait
+int lotsBuildingIconFrame(const CGTownInstance * town, BuildingID bid)
+{
+	if(!bid.isDwelling())
+		return bid.getNum();
+	auto anim = ENGINE->renderHandler().loadAnimation(town->getTown()->clientInfo.buildingsIcons, EImageBlitMode::OPAQUE);
+	auto has = [&anim](int frame)
+	{
+		return anim && frame >= 0 && anim->lotsHasFrame(frame);
+	};
+	if(has(bid.getNum()))
+		return bid.getNum();
+	int level = BuildingID::getLevelIndexFromDwelling(bid);
+	if(level >= 7)
+		return BuildingID::GRAIL;
+	for(int up = BuildingID::getUpgradeNoFromDwelling(bid) - 1; up >= 0; --up)
+	{
+		BuildingID lower = BuildingID::getDwellingFromLevel(level, up);
+		if(lower != BuildingID::NONE && has(lower.getNum()))
+			return lower.getNum();
+	}
+	return bid.getNum();
+}
+
+/// LotS: portrait of the creature of an 8th-level dwelling drawn over the grail icon (see lotsBuildingIconFrame)
+std::shared_ptr<CAnimImage> lotsBuildingPortrait(const CGTownInstance * town, BuildingID bid, int x, int y)
+{
+	if(lotsBuildingIconFrame(town, bid) != BuildingID::GRAIL)
+		return nullptr;
+	int level = BuildingID::getLevelIndexFromDwelling(bid);
+	const auto & creatures = town->getTown()->creatures;
+	if(level >= creatures.size() || creatures[level].empty())
+		return nullptr;
+	return std::make_shared<CAnimImage>(AnimationPath::builtin("CPRSMALL"), creatures[level].front().toCreature()->getIconIndex(), 0, x + 150 - 34, y + 2);
+}
+}
+
 CBuildingRect::CBuildingRect(CCastleBuildings * Par, const CGTownInstance * Town, const CStructure * Str)
 	: CShowableAnim(0, 0, Str->defName, CShowableAnim::BASE, BUILDING_FRAME_TIME),
 	  owner(Par),
@@ -968,6 +1010,33 @@ bool CCastleBuildings::buildingTryActivateCustomUI(BuildingID buildingToTest, Bu
 		}
 	}
 
+	if (b->lotsRandomTeleport)
+	{
+		const CGHeroInstance * visitor = town->getVisitingHero();
+		if (GAME->interface()->makingTurn && town->getOwner() == GAME->interface()->playerID && visitor)
+		{
+			GAME->interface()->showYesNoDialog(b->getDescriptionTranslated(), [this, visitor]()
+			{
+				GAME->interface()->localState->setSelection(visitor);
+				GAME->interface()->localState->erasePath(visitor);
+				GAME->interface()->cb->teleportHero(visitor, town, 3);
+			}, nullptr);
+			return true;
+		}
+		GAME->interface()->showInfoDialog(boost::str(boost::format(LIBRARY->generaltexth->allTexts[273]) % b->getNameTranslated())); //Only visiting heroes may use the %s.
+		return true;
+	}
+
+	if (b->lotsSummonHero)
+	{
+		if (GAME->interface()->makingTurn && town->getOwner() == GAME->interface()->playerID)
+		{
+			enterLotsSummonHero(buildingToTest);
+			return true;
+		}
+		return false;
+	}
+
 	if (town->rewardableBuildings.count(buildingToTest) && town->getTown()->buildings.at(buildingToTest)->manualHeroVisit)
 	{
 		enterRewardable(buildingToTest);
@@ -1127,8 +1196,7 @@ void CCastleBuildings::enterCastleGate(BuildingID building)
 	for(auto & Town : Towns)
 	{
 		const CGTownInstance *t = Town;
-		if (t->id != this->town->id && t->getVisitingHero() == nullptr && //another town, empty and this is
-			t->hasBuilt(BuildingSubID::CASTLE_GATE)) //and the town has a castle gate
+		if (t->id != this->town->id && t->getVisitingHero() == nullptr) //another town, empty (LotS: any faction, no gate needed there)
 		{
 			availableTowns.push_back(t->id.getNum());//add to the list
 			if(settings["general"]["enableUiEnhancements"].Bool())
@@ -1145,6 +1213,47 @@ void CCastleBuildings::enterCastleGate(BuildingID building)
 		GAME->interface()->castleInt->castleTeleport(availableTowns[index]);
 	}, 0, images);
 	wnd->onPopup = [availableTowns](int index) { CRClickPopup::createAndPush(GAME->interface()->cb->getObjInstance(ObjectInstanceID(availableTowns[index])), ENGINE->getCursorPosition()); };
+	ENGINE->windows().pushWindow(wnd);
+}
+
+void CCastleBuildings::enterLotsSummonHero(BuildingID building)
+{
+	if (town->getVisitingHero())
+	{
+		GAME->interface()->showInfoDialog(LIBRARY->generaltexth->translate("vcmi.lotsTown.summonHero.occupied"));
+		return;
+	}
+
+	std::vector<int> heroIds;
+	for(const auto * h : GAME->interface()->localState->getWanderingHeroes())
+	{
+		if(h->inBoat() || h->isGarrisoned() || h->getVisitedTown() == town)
+			continue;
+		heroIds.push_back(h->id.getNum());
+	}
+
+	if(heroIds.empty())
+	{
+		GAME->interface()->showInfoDialog(LIBRARY->generaltexth->translate("vcmi.lotsTown.summonHero.none"));
+		return;
+	}
+
+	const CGTownInstance * destTown = town;
+	auto icon = std::make_shared<CAnimImage>(town->getTown()->clientInfo.buildingsIcons, building.getNum());
+	auto wnd = std::make_shared<CObjectListWindow>(heroIds, icon,
+		LIBRARY->generaltexth->translate("vcmi.lotsTown.summonHero.title"),
+		LIBRARY->generaltexth->translate("vcmi.lotsTown.summonHero.description"),
+		[heroIds, destTown](int index)
+		{
+			const auto * hero = GAME->interface()->cb->getHero(ObjectInstanceID(heroIds[index]));
+			if(!hero)
+				return;
+			// same order as the Castle Gate: select the hero and drop its path before the server moves it
+			GAME->interface()->localState->setSelection(hero);
+			GAME->interface()->localState->erasePath(hero);
+			GAME->interface()->cb->teleportHero(hero, destTown, 2);
+		}, 0);
+	wnd->onPopup = [heroIds](int index) { CRClickPopup::createAndPush(GAME->interface()->cb->getObjInstance(ObjectInstanceID(heroIds[index])), ENGINE->getCursorPosition()); };
 	ENGINE->windows().pushWindow(wnd);
 }
 
@@ -1886,7 +1995,8 @@ CHallInterface::CBuildingBox::CBuildingBox(int x, int y, const CGTownInstance * 
 		-1, -1, -1, 0, 0, 1, 2, -1, 1, 1, -1, -1
 	};
 
-	icon = std::make_shared<CAnimImage>(town->getTown()->clientInfo.buildingsIcons, building->bid.getNum(), 0, 2, 2);
+	icon = std::make_shared<CAnimImage>(town->getTown()->clientInfo.buildingsIcons, lotsBuildingIconFrame(town, building->bid), 0, 2, 2);
+	lotsPortrait = lotsBuildingPortrait(town, building->bid, 2, 2);
 	header = std::make_shared<CAnimImage>(AnimationPath::builtin("TPTHBAR"), panelIndex[static_cast<int>(state)], 0, 1, 73);
 	if(iconIndex[static_cast<int>(state)] >=0)
 		mark = std::make_shared<CAnimImage>(AnimationPath::builtin("TPTHCHK"), iconIndex[static_cast<int>(state)], 0, 136, 56);
@@ -1943,6 +2053,15 @@ CHallInterface::CHallInterface(const CGTownInstance * Town):
 	title = std::make_shared<CLabel>(399, 12, FONT_MEDIUM, ETextAlignment::CENTER, Colors::WHITE, town->getTown()->buildings.at(BuildingID(town->hallLevel()+BuildingID::VILLAGE_HALL))->getNameTranslated());
 	exit = std::make_shared<CButton>(Point(748, 556), AnimationPath::builtin("TPMAGE1.DEF"), CButton::tooltip(LIBRARY->generaltexth->translate("core.hallinfo.8")), [&](){close();}, EShortcut::GLOBAL_RETURN);
 
+	// LotS: a row that got a slot for the 8th-level dwelling shows the frames of a row of the background with as many slots
+	// (some backgrounds have frames painted for the original layout). Rows are 104 px apart; the right margin is
+	// left out, where some backgrounds draw arrows joining alternative dwellings.
+	const auto & info = town->getTown()->clientInfo;
+	if(info.lotsHallRowFixed >= 0 && info.lotsHallRowSource >= 0)
+		lotsRowFrames = std::make_shared<CPicture>(background->getSurface(), Rect(0, 30 + 104 * info.lotsHallRowSource, 769, 104), 0, 30 + 104 * info.lotsHallRowFixed);
+	for(const auto & [row, from] : info.lotsHallRowCopies)
+		lotsMoreRowFrames.push_back(std::make_shared<CPicture>(background->getSurface(), Rect(0, 30 + 104 * from, 769, 104), 0, 30 + 104 * row));
+
 	auto & boxList = town->getTown()->clientInfo.hallSlots;
 	boxes.resize(boxList.size());
 	for(size_t row=0; row<boxList.size(); row++) //for each row
@@ -1992,7 +2111,8 @@ CBuildWindow::CBuildWindow(const CGTownInstance *Town, const CBuilding * Buildin
 	pos.h = 520;
 	updateShadow();
 
-	icon = std::make_shared<CAnimImage>(town->getTown()->clientInfo.buildingsIcons, building->bid.getNum(), 0, 125, 50);
+	icon = std::make_shared<CAnimImage>(town->getTown()->clientInfo.buildingsIcons, lotsBuildingIconFrame(town, building->bid), 0, 125, 50);
+	lotsPortrait = lotsBuildingPortrait(town, building->bid, 125, 50);
 	auto statusbarBackground = std::make_shared<CPicture>(background->getSurface(), Rect(8, pos.h - 26, pos.w - 16, 19), 8, pos.h - 26);
 	statusbar = CGStatusBar::create(statusbarBackground);
 
@@ -2245,7 +2365,8 @@ CFortScreen::RecruitArea::RecruitArea(int posX, int posY, const CGTownInstance *
 
 	if(getMyBuilding() != nullptr)
 	{
-		buildingIcon = std::make_shared<CAnimImage>(town->getTown()->clientInfo.buildingsIcons, getMyBuilding()->bid, 0, 4, 21);
+		buildingIcon = std::make_shared<CAnimImage>(town->getTown()->clientInfo.buildingsIcons, lotsBuildingIconFrame(town, getMyBuilding()->bid), 0, 4, 21);
+		lotsPortrait = lotsBuildingPortrait(town, getMyBuilding()->bid, 4, 21);
 		buildingName = std::make_shared<CLabel>(78, 101, FONT_SMALL, ETextAlignment::CENTER, Colors::WHITE, getMyBuilding()->getNameTranslated(), 152);
 
 		if(town->hasBuilt(getMyBuilding()->bid))

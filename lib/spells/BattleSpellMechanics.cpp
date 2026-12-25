@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../mapObjects/CGHeroInstance.h"
 
 #include "BattleSpellMechanics.h"
 
@@ -176,6 +177,43 @@ void BattleSpellMechanics::applyEffects(ServerCallback * server, const Target & 
 	effects->forEachEffect(getEffectLevel(), callback);
 }
 
+// LotS: potions of the Courtyard and of the Alchemy skill
+static bool lotsIsPotion(const CSpell * spell)
+{
+	return boost::algorithm::icontains(spell->getJsonKey(), "potion");
+}
+
+
+// LotS: whether this cast fits the hero's casts this round: the normal limit for any spell, plus LOTS_EXTRA_POTION
+// casts for potions and LOTS_EXTRA_OFFENSIVE_CAST casts for damage spells
+static bool lotsSpellFitsExtraCast(const CGHeroInstance * hero, const CSpell * spell, const CBattleInfoCallback * cb, BattleSide side)
+{
+	const int normal = hero->valOfBonuses(BonusType::HERO_SPELL_CASTS_PER_COMBAT_TURN);
+	const int potions = hero->valOfBonuses(BonusType::LOTS_EXTRA_POTION);
+	const int offensive = hero->valOfBonuses(BonusType::LOTS_EXTRA_OFFENSIVE_CAST);
+	const int castThisTurn = cb->battleCastSpells(side);
+	const auto history = cb->getBattle()->getUsedSpells(side);
+	std::vector<int> kinds; // 0 other, 1 potion, 2 offensive
+	for(int i = std::max<int>(0, static_cast<int>(history.size()) - castThisTurn); i < static_cast<int>(history.size()); ++i)
+	{
+		const CSpell * s = history[i].hasValue() ? history[i].toSpell() : nullptr;
+		kinds.push_back(!s ? 0 : lotsIsPotion(s) ? 1 : s->isDamage() ? 2 : 0);
+	}
+	kinds.push_back(lotsIsPotion(spell) ? 1 : spell->isDamage() ? 2 : 0);
+	// greedy: special casts first use their own extra slots, the rest goes to the normal limit
+	int freePotion = potions, freeOffensive = offensive, usedNormal = 0;
+	for(int k : kinds)
+	{
+		if(k == 1 && freePotion > 0)
+			--freePotion;
+		else if(k == 2 && freeOffensive > 0)
+			--freeOffensive;
+		else
+			++usedNormal;
+	}
+	return usedNormal <= normal;
+}
+
 bool BattleSpellMechanics::canBeCast(Problem & problem) const
 {
 	auto genProblem = battle()->battleCanCastSpell(caster, mode);
@@ -197,10 +235,32 @@ bool BattleSpellMechanics::canBeCast(Problem & problem) const
 			}
 			else if(!castingHero->canCastThisSpell(owner))
 				genProblem = ESpellCastProblem::HERO_DOESNT_KNOW_SPELL;
+			// LotS: LOTS_EXTRA_POTION (Alchemy) - extra casts per turn for potions only; LOTS_EXTRA_OFFENSIVE_CAST
+			// (Forgotten Mage's Staff) - for damage spells only; other spells keep the normal limit
+			else if((castingHero->hasBonusOfType(BonusType::LOTS_EXTRA_POTION) || castingHero->hasBonusOfType(BonusType::LOTS_EXTRA_OFFENSIVE_CAST))
+				&& !lotsSpellFitsExtraCast(castingHero, owner, battle(), battle()->playerToSide(castingHero->getOwner())))
+				genProblem = ESpellCastProblem::CASTS_PER_TURN_LIMIT;
 			else if(castingHero->mana < battle()->battleGetSpellCost(owner, castingHero)) //not enough mana
 				genProblem = ESpellCastProblem::NOT_ENOUGH_MANA;
 		}
 		break;
+	}
+
+	// LotS: LOTS_SPELL_CASTS_LIMIT - a creature can cast this spell only so many times per battle
+	if(mode == Mode::CREATURE_ACTIVE)
+	{
+		const auto * casterUnit = dynamic_cast<const battle::Unit *>(caster);
+		// LotS: LOTS_SILENCE_ZONE - no casting in the enemy's Zone of Silence
+		if(casterUnit && battle()->lotsIsSilenced(casterUnit))
+			genProblem = ESpellCastProblem::NOT_ENOUGH_MANA;
+		if(casterUnit && casterUnit->hasBonusOfType(BonusType::LOTS_SPELL_CASTS_LIMIT, BonusSubtypeID(owner->getId()))
+			&& casterUnit->valOfBonuses(BonusType::LOTS_SPELL_CASTS_USED, BonusSubtypeID(owner->getId()))
+				>= casterUnit->valOfBonuses(BonusType::LOTS_SPELL_CASTS_LIMIT, BonusSubtypeID(owner->getId())))
+			genProblem = ESpellCastProblem::NOT_ENOUGH_MANA;
+		// LotS: LOTS_SPELL_MIN_COUNT - only a stack of at least val creatures can cast the spell
+		if(casterUnit && casterUnit->hasBonusOfType(BonusType::LOTS_SPELL_MIN_COUNT, BonusSubtypeID(owner->getId()))
+			&& casterUnit->getCount() < casterUnit->valOfBonuses(BonusType::LOTS_SPELL_MIN_COUNT, BonusSubtypeID(owner->getId())))
+			genProblem = ESpellCastProblem::NOT_ENOUGH_MANA;
 	}
 
 	if(genProblem != ESpellCastProblem::OK)
@@ -301,6 +361,40 @@ bool BattleSpellMechanics::canBeCastAt(const Target & target, Problem & problem)
 
 	if(!canCastAtTarget(mainTarget))
 		return false;
+
+	// LotS: LOTS_CAST_ADJACENT - only at a hex next to the casting unit (a melee strike at the walls)
+	if(mode == Mode::CREATURE_ACTIVE && spellTarget.front().hexValue.isValid())
+	{
+		const auto * casterUnit = dynamic_cast<const battle::Unit *>(caster);
+		if(casterUnit && casterUnit->hasBonusOfType(BonusType::LOTS_CAST_ADJACENT, BonusSubtypeID(getSpellId())))
+		{
+			bool next = false;
+			for(const auto & hex : casterUnit->getHexes())
+				next = next || BattleHex::mutualPosition(hex, spellTarget.front().hexValue) != BattleHex::NONE;
+			// the hex must be an attackable part of the walls
+			if(!next || !battle()->isWallPartAttackable(battle()->battleHexToWallPart(spellTarget.front().hexValue)))
+				return false;
+		}
+	}
+
+	// LotS: LOTS_WHIP_STRIKE - the unit walks up to the target to strike it, so it must be able to reach it this turn
+	if(mode == Mode::CREATURE_ACTIVE && mainTarget)
+	{
+		const auto * casterUnit = dynamic_cast<const battle::Unit *>(caster);
+		if(casterUnit && (casterUnit->hasBonusOfType(BonusType::LOTS_WHIP_STRIKE, BonusSubtypeID(getSpellId()))
+				|| casterUnit->hasBonusOfType(BonusType::LOTS_APPROACH_CAST, BonusSubtypeID(getSpellId())))
+			&& !battle()->lotsApproachHex(casterUnit, mainTarget).isValid())
+			return false;
+	}
+
+	// LotS: LOTS_CAST_USES_SHOT - the volley is a shot: it needs ammunition and a free shooter (no enemy next to it)
+	if(mode == Mode::CREATURE_ACTIVE)
+	{
+		const auto * casterUnit = dynamic_cast<const battle::Unit *>(caster);
+		if(casterUnit && casterUnit->hasBonusOfType(BonusType::LOTS_CAST_USES_SHOT, BonusSubtypeID(getSpellId()))
+			&& (!casterUnit->canShoot() || battle()->battleIsUnitBlocked(casterUnit)))
+			return false;
+	}
 
 	if (!getSpell()->canCastOnSelf() && !getSpell()->canCastOnlyOnSelf())
 	{
@@ -483,7 +577,10 @@ void BattleSpellMechanics::beforeCast(BattleSpellCast & sc, vstd::RNG & rng, con
 	std::vector <const battle::Unit *> resisted;
 
 	resistantUnitIds.clear();
-	if(isNegativeSpell() && isMagicalEffect())
+	// LotS: LOTS_IGNORE_RESISTANCE (Skyforged Armor, Ramiel Visor) - the hero's spell ignores magic resistance
+	const auto * lotsHero = caster ? caster->getHeroCaster() : nullptr;
+	const bool lotsIgnoreResistance = lotsHero && lotsHero->hasBonusOfType(BonusType::LOTS_IGNORE_RESISTANCE, BonusSubtypeID(owner->getId()));
+	if(isNegativeSpell() && isMagicalEffect() && !lotsIgnoreResistance)
 	{
 		//magic resistance
 		for (const auto * unit : battle()->battleGetAllUnits(false))
