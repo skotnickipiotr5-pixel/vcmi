@@ -10,15 +10,19 @@ battle events (`scripts/battleEvent`). VCMI_LIB_NAMESPACE macros and the legacy 
 ## Status
 - [x] Merge of lots-1.7.5 into 1.8.0, conflicts resolved (towns, hall, castle gate, bonuses, subtypes,
       hero window, battle UI, adventure casts, hero skills, new turn, experience)
-- [ ] server/battles/BattleActionProcessor: took 1.8; re-add the lots* helpers (from lots-1.7.5) and their
+- [x] server/battles/BattleActionProcessor: took 1.8; re-added the lots* helpers (from lots-1.7.5) and their
       call sites in the new structure (makeAttack / performAttackSequence / makeRangedAttack / moveStack /
       applyBattleEffects / makeBattleActionImpl / hero & unit spell casting) - see /tmp funcdiff notes:
       doHeroSpellAction, doWalkAction, doDefendAction, doAttackAction, doShootAction, doUnitSpellAction,
       makeBattleActionImpl, moveStack (LOTS_GROUNDED), makeAttack, attackCasting, handleAfterAttackCasting,
       applyBattleEffects, processBattleEventTriggers
-- [ ] DamageCalculator LotS modifiers -> Lua patch of damageCalculator (scripts/damage/lots*.lua)
+- [x] DamageCalculator LotS modifiers -> scripts/damage/lots.lua (patch registered in config/scriptsBattleEvents.json; Creature:lotsIsEvil Lua binding)
 - [ ] Spell effects -> Lua: lotsVolley, lotsPull, lotsShieldTransfer, lotsThrow, lotsRuneCycle, lotsMarkHex,
       lotsSwampStep, lotsDevour, lotsDevourAlly; and the LotS changes of damage/heal/summon/timed/obstacle/
       clone/unitEffect
 - [ ] Compile locally (Linux build in /home/claude/build18), then CI Windows
 - [ ] Mods: check against 1.8 schemas (spell effect types "core:lots*" -> scripts)
+- [x] Own data folder for the LotS build: config/dirs.json -> Documents\My Games\vcmi-lots; launcher
+      updateOnStartup off by default (the official release keeps %LOCALAPPDATA%\vcmi)
+- Known gaps: LOTS_SILENCE_ZONE does not stop death stare / acid breath any more (now Lua battle events);
+  the Volot throw two-step aiming (client) must use describeTargetStep of the Lua effect.
