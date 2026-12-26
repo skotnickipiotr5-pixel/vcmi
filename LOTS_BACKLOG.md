@@ -239,3 +239,6 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   (creatures json + bonuses + Lua/script effects), not from the in-game short descriptions.
 - Duel balance simulator (row 19 above).
 - Polish translation still to do: aom-shenzhou (+aom-relics, started), aom-takamagahara.
+
+## 26.12.2026 - next (before the rest of the list)
+- LotS artifacts: go through every ported artifact and make it work exactly as in Legacy, engine changes allowed (e.g. Axe of Dominion summons 2 extra Ballistas). Skip the Dragon Relic (already done its own way).

@@ -207,6 +207,11 @@ bool CGHeroInstance::canLearnSkillIgnoringBans(const SecondarySkill & which) con
 	if ( !canLearnSkill())
 		return false;
 
+	// LotS: a skill tagged "lotsRemoved" (e.g. Ballistics, merged into Artillery) is never learned again,
+	// not even on level-up by classes that still list a chance for it
+	if (which.toSkill()->hasTag("lotsRemoved"))
+		return false;
+
 	if (getSecSkillLevel(which) > 0)
 		return false;
 

@@ -360,7 +360,8 @@ std::vector<SecondarySkill> GameRandomizer::rollSecondarySkills(const CGHeroInst
 
 	for(const auto & elem : hero->secSkills)
 	{
-		if(elem.second < MasteryLevel::EXPERT)
+		// LotS: a removed skill (e.g. Ballistics) a hero still has is not offered for upgrade either
+		if(elem.second < MasteryLevel::EXPERT && !elem.first.toSkill()->hasTag("lotsRemoved"))
 			basicAndAdv.insert(elem.first);
 		none.erase(elem.first);
 	}

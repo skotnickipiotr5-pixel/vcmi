@@ -416,21 +416,26 @@ LotsReserveWindow::LotsReserveWindow(const CGHeroInstance * h)
 	: CWindowObject(BORDERED)
 {
 	OBJECT_CONSTRUCTION;
-	pos.w = 560;
-	pos.h = 300;
+	// the two rows are drawn on a cut of the town screen's garrison panel (leather slots with the gold rope between them),
+	// so the reserve looks like the town garrison / visiting hero rows
+	const Rect panelCut(301, 9, 440, 168); // TOWNSCRN: first slot of the upper row at (305, 13), lower row 96 px lower
+	const Point panelPos(30, 64);
+	pos.w = panelCut.w + 2 * panelPos.x;
+	pos.h = 320;
 	background = makeBackground(Rect(0, 0, pos.w, pos.h));
 
 	std::string title = boost::str(boost::format(tr("reserve.title")) % GAME->translator().translate(h->getNameTextID()));
 	widgets.push_back(std::make_shared<CLabel>(pos.w / 2, 24, FONT_BIG, ETextAlignment::CENTER, Colors::YELLOW, title));
-	widgets.push_back(std::make_shared<CLabel>(30, 50, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, tr("reserve.reserveRow")));
-	widgets.push_back(std::make_shared<CLabel>(30, 148, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, tr("reserve.armyRow")));
+	widgets.push_back(std::make_shared<CLabel>(panelPos.x, panelPos.y - 18, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, tr("reserve.reserveRow")));
+	widgets.push_back(std::make_shared<CPicture>(ImagePath::builtin("TOWNSCRN"), panelCut, panelPos.x, panelPos.y));
+	widgets.push_back(std::make_shared<CLabel>(panelPos.x, panelPos.y + panelCut.h + 4, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, tr("reserve.armyRow")));
 	widgets.push_back(std::make_shared<LRClickableAreaWText>(Rect(0, 0, pos.w, 44), tr("reserve.button"), tr("reserve.help")));
 
 	bool removable = h->getOwner() == GAME->interface()->playerID;
-	garrison = std::make_shared<CGarrisonInt>(Point(30, 70), 8, Point(0, 98), h, h, removable);
+	garrison = std::make_shared<CGarrisonInt>(panelPos + Point(4, 4), 4, Point(0, 96), h, h, removable);
 	garrison->lotsSetSlotOffset(EGarrisonType::UPPER, GameConstants::ARMY_SIZE);
 
-	split = std::make_shared<CButton>(Point(30, pos.h - 50), AnimationPath::builtin("hsbtns9.def"), CButton::tooltip(LIBRARY->generaltexth->translate("core.heroscrn.20")), [this](){ garrison->splitClick(); }, EShortcut::HERO_ARMY_SPLIT);
+	split = std::make_shared<CButton>(Point(panelPos.x, pos.h - 50), AnimationPath::builtin("hsbtns9.def"), CButton::tooltip(LIBRARY->generaltexth->translate("core.heroscrn.20")), [this](){ garrison->splitClick(); }, EShortcut::HERO_ARMY_SPLIT);
 	garrison->addSplitBtn(split, "core.heroscrn.20");
 	ok = std::make_shared<CButton>(Point(pos.w - 90, pos.h - 50), AnimationPath::builtin("IOKAY.DEF"), CButton::tooltip(), [this](){ close(); }, EShortcut::GLOBAL_ACCEPT);
 	center();
