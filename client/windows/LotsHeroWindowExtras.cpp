@@ -19,6 +19,7 @@
 #include "../widgets/Slider.h"
 #include "../widgets/TextControls.h"
 #include "../widgets/MiscWidgets.h"
+#include "../widgets/CGarrisonInt.h"
 
 #include "../../lib/CSkillHandler.h"
 #include "../../lib/GameLibrary.h"
@@ -407,6 +408,30 @@ LotsClassWindow::LotsClassWindow(const CGHeroInstance * h)
 		}
 	}
 
+	ok = std::make_shared<CButton>(Point(pos.w - 90, pos.h - 50), AnimationPath::builtin("IOKAY.DEF"), CButton::tooltip(), [this](){ close(); }, EShortcut::GLOBAL_ACCEPT);
+	center();
+}
+
+LotsReserveWindow::LotsReserveWindow(const CGHeroInstance * h)
+	: CWindowObject(BORDERED)
+{
+	OBJECT_CONSTRUCTION;
+	pos.w = 560;
+	pos.h = 300;
+	background = makeBackground(Rect(0, 0, pos.w, pos.h));
+
+	std::string title = boost::str(boost::format(tr("reserve.title")) % GAME->translator().translate(h->getNameTextID()));
+	widgets.push_back(std::make_shared<CLabel>(pos.w / 2, 24, FONT_BIG, ETextAlignment::CENTER, Colors::YELLOW, title));
+	widgets.push_back(std::make_shared<CLabel>(30, 50, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, tr("reserve.reserveRow")));
+	widgets.push_back(std::make_shared<CLabel>(30, 148, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::YELLOW, tr("reserve.armyRow")));
+	widgets.push_back(std::make_shared<LRClickableAreaWText>(Rect(0, 0, pos.w, 44), tr("reserve.button"), tr("reserve.help")));
+
+	bool removable = h->getOwner() == GAME->interface()->playerID;
+	garrison = std::make_shared<CGarrisonInt>(Point(30, 70), 8, Point(0, 98), h, h, removable);
+	garrison->lotsSetSlotOffset(EGarrisonType::UPPER, GameConstants::ARMY_SIZE);
+
+	split = std::make_shared<CButton>(Point(30, pos.h - 50), AnimationPath::builtin("hsbtns9.def"), CButton::tooltip(LIBRARY->generaltexth->translate("core.heroscrn.20")), [this](){ garrison->splitClick(); }, EShortcut::HERO_ARMY_SPLIT);
+	garrison->addSplitBtn(split, "core.heroscrn.20");
 	ok = std::make_shared<CButton>(Point(pos.w - 90, pos.h - 50), AnimationPath::builtin("IOKAY.DEF"), CButton::tooltip(), [this](){ close(); }, EShortcut::GLOBAL_ACCEPT);
 	center();
 }

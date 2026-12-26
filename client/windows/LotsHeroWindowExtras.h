@@ -21,6 +21,7 @@ class CButton;
 class FilledTexturePlayerColored;
 class CSlider;
 class CAnimImage;
+class CGarrisonInt;
 class CPicture;
 class LRClickableAreaWText;
 class LRClickableArea;
@@ -89,4 +90,16 @@ public:
 	LotsClassWindow(const CGHeroInstance * hero);
 	/// Translated name of the hero's current class, empty when the hero has none (or the data is missing)
 	static std::string currentClassName(const CGHeroInstance * hero);
+};
+
+/// LotS: the hero's troop reserve (units that travel with the hero but do not fight)
+class LotsReserveWindow : public CWindowObject
+{
+	std::shared_ptr<FilledTexturePlayerColored> background;
+	std::vector<std::shared_ptr<CIntObject>> widgets;
+	std::shared_ptr<CGarrisonInt> garrison;
+	std::shared_ptr<CButton> split;
+	std::shared_ptr<CButton> ok;
+public:
+	LotsReserveWindow(const CGHeroInstance * hero);
 };

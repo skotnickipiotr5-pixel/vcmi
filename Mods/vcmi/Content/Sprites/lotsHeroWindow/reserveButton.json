@@ -1,0 +1,25 @@
+{
+	"basepath": "lotsHeroWindow/",
+	"images": [
+		{
+			"group": 0,
+			"frame": 0,
+			"file": "reserveButton0.png"
+		},
+		{
+			"group": 0,
+			"frame": 1,
+			"file": "reserveButton1.png"
+		},
+		{
+			"group": 0,
+			"frame": 2,
+			"file": "reserveButton2.png"
+		},
+		{
+			"group": 0,
+			"frame": 3,
+			"file": "reserveButton3.png"
+		}
+	]
+}

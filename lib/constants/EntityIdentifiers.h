@@ -149,7 +149,13 @@ public:
 
 	bool validSlot() const
 	{
-		return getNum() >= 0  &&  getNum() < GameConstants::ARMY_SIZE;
+		return getNum() >= 0  &&  getNum() < GameConstants::ARMY_SIZE + GameConstants::LOTS_RESERVE_SIZE;
+	}
+
+	/// LotS: a reserve slot of a hero (its units do not fight)
+	bool lotsIsReserve() const
+	{
+		return getNum() >= GameConstants::ARMY_SIZE && getNum() < GameConstants::ARMY_SIZE + GameConstants::LOTS_RESERVE_SIZE;
 	}
 };
 

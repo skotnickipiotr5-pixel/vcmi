@@ -102,6 +102,7 @@ class CHeroWindow : public CStatusbarWindow, public IGarrisonHolder, public CWin
 	std::vector<std::shared_ptr<CIntObject>> lotsIcons;
 	std::shared_ptr<CLabel> lotsClassLabel;
 	std::shared_ptr<LRClickableArea> lotsClassArea;
+	std::shared_ptr<CButton> lotsReserveButton;
 	std::shared_ptr<LRClickableArea> bonusTableArea;
 	std::shared_ptr<LRClickableArea> classArea;
 	void createLotsLayout();

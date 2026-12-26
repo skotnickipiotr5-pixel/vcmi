@@ -215,6 +215,10 @@ void CHeroWindow::createLotsLayout()
 	// LotS: the hero's advanced class under the title; clicking it opens the class screen
 	lotsClassLabel = std::make_shared<CLabel>(165, 84, EFonts::FONT_MEDIUM, ETextAlignment::CENTER, Colors::YELLOW);
 	lotsClassArea = std::make_shared<LRClickableArea>(Rect(70, 75, 190, 20), [this](){ showClassInfo(); });
+	// LotS: troop reserve
+	lotsReserveButton = std::make_shared<CButton>(Point(369, 429), AnimationPath::builtin("lotsHeroWindow/reserveButton"),
+		CButton::tooltip(LIBRARY->generaltexth->translate("vcmi.lotsHeroWindow.reserve.button"), LIBRARY->generaltexth->translate("vcmi.lotsHeroWindow.reserve.help")),
+		[this](){ ENGINE->windows().createAndPushWindow<LotsReserveWindow>(curHero); });
 
 	// specialty, right of the name
 	specImage = std::make_shared<CAnimImage>(AnimationPath::builtin("UN44"), 0, 0, 250, 31);

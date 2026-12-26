@@ -97,6 +97,7 @@ class CGarrisonInt :public CIntObject
 	bool showStackTransferError(const CGarrisonSlot * selected) const;
 
 	std::map<EGarrisonType, const CArmedInstance*> armedObjs;
+	std::map<EGarrisonType, int> lotsSlotOffset; ///< LotS: first slot shown by a garrison row (hero reserve)
 
 public:
 	enum class ESlotsLayout
@@ -130,6 +131,8 @@ public:
 	void addSplitBtn(std::shared_ptr<CButton> button, const std::string & hoverTextID = {});
 
 	void recreateSlots();
+	/// LotS: the row shows the slots from this one on (GameConstants::ARMY_SIZE = the hero's reserve)
+	void lotsSetSlotOffset(EGarrisonType type, int offset);
 
 	const CArmedInstance* upperArmy() const;
 	const CArmedInstance* lowerArmy() const;

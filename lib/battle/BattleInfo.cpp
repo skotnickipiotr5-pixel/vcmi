@@ -353,18 +353,23 @@ std::unique_ptr<BattleInfo> BattleInfo::setupBattle(IGameInfoCallback *cb, const
 	//battleStartpos read
 	for(BattleSide side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
 	{
-		int formationNo = armies[side]->stacksCount() - 1;
+		int formationNo = armies[side]->lotsBattleStacksCount() - 1;
 		vstd::abetween(formationNo, 0, GameConstants::ARMY_SIZE - 1);
 
 		int k = 0; //stack serial
-		for(auto i = armies[side]->Slots().begin(); i != armies[side]->Slots().end(); i++, k++)
+		for(auto i = armies[side]->Slots().begin(); i != armies[side]->Slots().end(); i++)
 		{
+			if(i->first.lotsIsReserve())
+				continue; // LotS: reserve units do not fight
+			if(k >= GameConstants::ARMY_SIZE)
+				break;
 			const BattleHex & pos = layout.units.at(side).at(k);
 
 			if (pos.isValid())
 				currentBattle->generateNewStack(currentBattle->nextUnitId(), *i->second, side, i->first, pos);
 			else
 				logMod->warn("Invalid battlefield layout! Failed to find position for unit %d for %s", k, side == BattleSide::ATTACKER ? "attacker" : "defender");
+			++k;
 		}
 	}
 

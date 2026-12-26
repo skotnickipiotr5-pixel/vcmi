@@ -125,6 +125,8 @@ public:
 	bool validTypes(bool allowUnrandomized = false) const; //checks if all types of creatures are set properly
 	bool slotEmpty(const SlotID & slot) const;
 	int stacksCount() const;
+	/// LotS: stacks that go into battle (not in the reserve slots of a hero)
+	int lotsBattleStacksCount() const;
 	virtual bool needsLastStack() const; //true if last stack cannot be taken
 	ui64 getArmyStrength() const; //sum of AI values of creatures
 	/// Combat value of this army, estimated from creature stats and abilities instead of configured AI value

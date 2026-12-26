@@ -481,7 +481,7 @@ SlotID CCreatureSet::findStack(const CStackInstance * stack) const
 
 void CCreatureSet::putStack(const SlotID & slot, std::unique_ptr<CStackInstance> stack)
 {
-	assert(slot.getNum() < GameConstants::ARMY_SIZE);
+	assert(slot.validSlot());
 	assert(!hasStackAtSlot(slot));
 
 	stacks[slot] = std::move(stack);
@@ -680,4 +680,13 @@ void CCreatureSet::serializeJson(JsonSerializeFormat & handler, const std::strin
 			}
 		}
 	}
+}
+
+int CCreatureSet::lotsBattleStacksCount() const
+{
+	int count = 0;
+	for(const auto & elem : stacks)
+		if(!elem.first.lotsIsReserve())
+			++count;
+	return count;
 }

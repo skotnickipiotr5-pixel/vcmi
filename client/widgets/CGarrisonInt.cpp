@@ -609,7 +609,7 @@ void CGarrisonInt::createSlots()
 					position += Point(36, 0);
 				}
 			}
-			SlotID slot(j);
+			SlotID slot(j + (lotsSlotOffset.count(i) ? lotsSlotOffset.at(i) : 0));
 			availableSlots.push_back(std::make_shared<CGarrisonSlot>(this, position.x, position.y, slot, i, army(i) ? army(i)->getStackPtr(slot) : nullptr));
 		}
 	}
@@ -851,7 +851,20 @@ bool CGarrisonInt::getSplittingMode()
 SlotID CGarrisonInt::getEmptySlot(EGarrisonType type) const
 {
 	assert(army(type));
-	return army(type) ? army(type)->getFreeSlot() : SlotID();
+	if(!army(type))
+		return SlotID();
+	const int offset = lotsSlotOffset.count(type) ? lotsSlotOffset.at(type) : 0;
+	for(int j = 0; j < GameConstants::ARMY_SIZE; ++j)
+		if(!army(type)->hasStackAtSlot(SlotID(j + offset)))
+			return SlotID(j + offset);
+	return SlotID();
+}
+
+void CGarrisonInt::lotsSetSlotOffset(EGarrisonType type, int offset)
+{
+	OBJECT_CONSTRUCTION;
+	lotsSlotOffset[type] = offset;
+	createSlots();
 }
 
 bool CGarrisonInt::hasEmptySlot(EGarrisonType type) const

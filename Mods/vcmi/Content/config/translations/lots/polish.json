@@ -262,5 +262,10 @@
 	"vcmi.lotsBattle.knockback": "%s zostaje odrzucony do tyłu.",
 	"vcmi.lotsBattle.moduleAssault": "%s: moduł szturmowy (+atak w tej rundzie).",
 	"vcmi.lotsBattle.moduleProtection": "%s: moduł ochronny (+obrona w tej rundzie).",
-	"vcmi.lotsBattle.moduleMobility": "%s: moduł mobilności (+szybkość w tej rundzie)."
+	"vcmi.lotsBattle.moduleMobility": "%s: moduł mobilności (+szybkość w tej rundzie).",
+	"vcmi.lotsHeroWindow.reserve.button": "Rezerwa wojsk",
+	"vcmi.lotsHeroWindow.reserve.title": "Rezerwa wojsk: %s",
+	"vcmi.lotsHeroWindow.reserve.reserveRow": "Rezerwa (nie walczy)",
+	"vcmi.lotsHeroWindow.reserve.armyRow": "Armia",
+	"vcmi.lotsHeroWindow.reserve.help": "{Rezerwa wojsk}\n\nJednostki w rezerwie podróżują z bohaterem, ale nie biorą udziału w bitwach. Wolne jednostki w rezerwie nadal spowalniają bohatera."
 }

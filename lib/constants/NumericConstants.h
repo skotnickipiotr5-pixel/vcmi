@@ -32,6 +32,8 @@ namespace GameConstants
 	constexpr int BATTLE_RETREAT_RESTRICTION = 10; // how much a single restriction, e.g. defending a besieged town, reduces permission to leave combat
 	constexpr int BATTLE_RETREAT_BLOCK = 100; // permission penalty that can not be overcome by any bonus, used by shackles of war
 	constexpr int ARMY_SIZE = 7;
+	/// LotS: reserve slots of a hero (slots ARMY_SIZE ... ARMY_SIZE + LOTS_RESERVE_SIZE - 1), not taken into battle
+	constexpr int LOTS_RESERVE_SIZE = 7;
 	constexpr ui32 HERO_HIGH_LEVEL = 10; // affects primary skill upgrade order
 
 	constexpr int SKILL_QUANTITY=28;

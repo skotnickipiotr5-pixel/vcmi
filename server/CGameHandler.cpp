@@ -2407,6 +2407,66 @@ bool CGameHandler::arrangeStacks(ObjectInstanceID id1, ObjectInstanceID id2, ui8
 	if (sl1.army == sl2.army && sl1.slot == sl2.slot)
 		COMPLAIN_RET("Cannot arrange stacks - slots are the same!");
 
+	// LotS: reserve slots exist only in heroes, and a hero always keeps at least one unit that can fight
+	{
+		const auto * h1 = dynamic_cast<const CGHeroInstance *>(s1);
+		const auto * h2 = dynamic_cast<const CGHeroInstance *>(s2);
+		if((p1.lotsIsReserve() && !h1) || (p2.lotsIsReserve() && !h2))
+			COMPLAIN_RET("Only heroes have reserve slots!");
+
+		auto mainCount = [](const CArmedInstance * army)
+		{
+			return army->lotsBattleStacksCount();
+		};
+		auto has = [](const CArmedInstance * army, SlotID slot) { return army->hasStackAtSlot(slot) ? 1 : 0; };
+		int after1 = mainCount(s1);
+		int after2 = mainCount(s2);
+		const bool main1 = !p1.lotsIsReserve();
+		const bool main2 = !p2.lotsIsReserve();
+		if(what == 1) // swap
+		{
+			if(id1 == id2)
+				after1 += (main1 ? has(s2, p2) - has(s1, p1) : 0) + (main2 ? has(s1, p1) - has(s2, p2) : 0);
+			else
+			{
+				after1 += main1 ? has(s2, p2) - has(s1, p1) : 0;
+				after2 += main2 ? has(s1, p1) - has(s2, p2) : 0;
+			}
+		}
+		else if(what == 2) // merge: the whole p1 stack goes into p2
+		{
+			after1 -= main1 ? has(s1, p1) : 0;
+		}
+		else if(what == 3) // split / rebalance
+		{
+			const int countToMove = val - s2->getStackCount(p2);
+			const int leftOnSrc = s1->getStackCount(p1) - countToMove;
+			if(id1 == id2)
+			{
+				if(main1 && leftOnSrc <= 0)
+					--after1;
+				if(main2 && val <= 0)
+					--after1;
+				if(main2 && !has(s2, p2) && val > 0)
+					++after1;
+			}
+			else
+			{
+				if(main1 && leftOnSrc <= 0)
+					--after1;
+				if(main2 && !has(s2, p2) && val > 0)
+					++after2;
+			}
+		}
+		// only when the hero would be left with reserve units and no fighting ones (giving away the very last unit
+		// is handled by the usual "last stack" rules)
+		const int total1 = s1->stacksCount() - (what != 1 && id1 != id2 && has(s1, p1) && (what == 2 || s1->getStackCount(p1) - (val - s2->getStackCount(p2)) <= 0) ? 1 : 0);
+		if(h1 && mainCount(s1) > 0 && after1 <= 0 && total1 > 0)
+			COMPLAIN_RET("A hero must keep at least one unit outside of the reserve!");
+		if(h2 && id1 != id2 && mainCount(s2) > 0 && after2 <= 0)
+			COMPLAIN_RET("A hero must keep at least one unit outside of the reserve!");
+	}
+
 	// We can always put stacks into locked garrison, but not take them out of it
 	auto notRemovable = [&](const CArmedInstance * army)
 	{
