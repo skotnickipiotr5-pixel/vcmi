@@ -33,3 +33,11 @@ Flag -> class (from KO_ dispatch, line ~13109):
 - GM Warrior Commander -> all troops +20% A/D/HP/damage/speed (user's choice: troops instead of commander).
 - Master Warrior Hard Training 15% (extra hidden +5% bonus lots_hardTrainingMW).
 ## Still to read in the ERM: lines 15800-16473 (Cardinal special, legend reduce, Warlord special, Avenger penalty), Natural Healer (First Aid section ~8273-8934), Warpath/Battle Fortune (AC_Goblin_Support), Death Call / Divine Intervention precasts (12500-13040), Instructor (Hillfort), Devastation (Ignition), Strength in Numbers weekly troops.
+
+## Secret classes (class choice code ~line 3830): Legend > Slayer/Avenger/Guardian > hybrids; General (all three >= Master) overrides Legend; Mystic (Illusionist) = wearing arts 213+255+263 overrides all; art 285 lets the player pick the class (key X).
+- Slayer: W>=GM, M>=GM, A<Master. Avenger: W>=GM, A>=GM, M<Master. Guardian: M>=GM, A>=GM, W<Master.
+- Avenger (confirmed by user screenshots, Legacy: Grandmaster Warrior 63 / Expert Mage 23 / Grandmaster Adventurer 65):
+  - Perfect Blitz: at battle start every enemy stack is flagged "already acted" (bit 0x4000000) -> enemies do not act in round 1; own stacks (not war machines/commanders) +66 speed in round 1 (removed in round 2) -> can reach any hex.
+  - Alert: at the start of round 3 every own stack gets Blind (2 rounds, power 3), Weakness (3 rounds, expert) and Slow (3 rounds, expert).
+- Guardian: every round each own damaged stack is resurrected/healed (Resurrection spell 38 cast by hero, hero mana preserved) + own stacks become living (alive flag), lose mind/other immunities (bits 1024/131072/262144 cleared); KO_Avenger_Penalty actually targets Guardian: -1 Attack and -1 Defense to own stacks every round (not below 0).
+- Slayer: Dark Ritual (+5% physical dmg per Mage skill, +5% spell dmg per Warrior skill; right-click marks an enemy target which also takes damage whenever another enemy takes damage), awakening spell 57 handling (~12030-12100).
