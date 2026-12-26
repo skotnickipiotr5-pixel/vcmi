@@ -11,6 +11,12 @@
 		"speed": 6,
 		"growth": 9,
 		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
 			"gold": 150
 		},
 		"faction": "castle",
@@ -44,6 +50,12 @@
 		"speed": 9,
 		"growth": 7,
 		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
 			"gold": 240
 		},
 		"faction": "castle",
@@ -101,6 +113,12 @@
 		"speed": 9,
 		"growth": 7,
 		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
 			"gold": 240
 		},
 		"faction": "castle",
@@ -158,6 +176,12 @@
 		"speed": 6,
 		"growth": 4,
 		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
 			"gold": 400
 		},
 		"faction": "castle",
@@ -192,6 +216,12 @@
 		"speed": 5,
 		"growth": 4,
 		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
 			"gold": 400
 		},
 		"faction": "castle",
@@ -226,6 +256,12 @@
 		"speed": 7,
 		"growth": 3,
 		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
 			"gold": 550
 		},
 		"faction": "castle",
@@ -259,6 +295,12 @@
 		"speed": 6,
 		"growth": 3,
 		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
 			"gold": 550
 		},
 		"faction": "castle",
@@ -297,6 +339,12 @@
 		"speed": 8,
 		"growth": 2,
 		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
 			"gold": 1200
 		},
 		"faction": "castle",
@@ -336,9 +384,13 @@
 		"speed": 9,
 		"growth": 2,
 		"cost": {
-			"gold": 1200,
 			"wood": null,
-			"ore": null
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 1200
 		},
 		"faction": "castle",
 		"upgrades": [
@@ -364,9 +416,13 @@
 		"speed": 16,
 		"growth": 1,
 		"cost": {
-			"gold": 5000,
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
 			"gems": 3,
-			"crystal": null
+			"gold": 5000
 		},
 		"faction": "castle",
 		"upgrades": [
@@ -427,7 +483,16 @@
 			"tears-of-ashan2:crossbowmanAU",
 			"tears-of-ashan2:bowman",
 			"heroes-memorial.h5:h5HavenMarksman"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 150
+		}
 	},
 	"core:griffin": {
 		"upgrades": [
@@ -444,7 +509,16 @@
 			"tears-of-ashan2:assaultGriffin",
 			"heroes-memorial.h5:h5HavenRenegatesBattleGriffin",
 			"heroes-memorial.h5:h5HavenRoyalGriffin"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 240
+		}
 	},
 	"core:swordsman": {
 		"upgrades": [
@@ -463,7 +537,16 @@
 			"legacy-of-the-silence.town-tweaks.castle-alternatives:lotsDragonslayer",
 			"heroes-memorial.h5:h5HavenRenegatesVindicator",
 			"heroes-memorial.h5:h5HavenSwordsman"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 400
+		}
 	},
 	"core:monk": {
 		"upgrades": [
@@ -489,7 +572,16 @@
 			"legacy-of-the-silence.town-tweaks.castle-alternatives:lotsHolyChampion",
 			"heroes-memorial.h7:h7HavenCuirassier",
 			"heroes-memorial.h4:h4Champion"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 1200
+		}
 	},
 	"core:angel": {
 		"upgrades": [
@@ -509,33 +601,78 @@
 		"upgrades": [
 			"tears-of-ashan2:glaivierAU",
 			"tears-of-ashan2:veteranPikeman"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 75
+		}
 	},
 	"tears-of-ashan2:glaivierAU": {
 		"upgrades": [
 			"core:halberdier",
 			"tears-of-ashan2:veteranPikeman"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 75
+		}
 	},
 	"tears-of-ashan2:veteranPikeman": {
 		"upgrades": [
 			"core:halberdier",
 			"tears-of-ashan2:glaivierAU"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 75
+		}
 	},
 	"tears-of-ashan2:crossbowmanAU": {
 		"upgrades": [
 			"core:marksman",
 			"tears-of-ashan2:bowman",
 			"heroes-memorial.h5:h5HavenMarksman"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 150
+		}
 	},
 	"tears-of-ashan2:bowman": {
 		"upgrades": [
 			"core:marksman",
 			"tears-of-ashan2:crossbowmanAU",
 			"heroes-memorial.h5:h5HavenMarksman"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 150
+		}
 	},
 	"tears-of-ashan2:battleGriffinAU": {
 		"upgrades": [
@@ -544,6 +681,15 @@
 			"heroes-memorial.h5:h5HavenRenegatesBattleGriffin",
 			"heroes-memorial.h5:h5HavenRoyalGriffin"
 		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 240
+		},
 		"graphics": {
 			"animation": "h6/haven/griffin/griffin.json",
 			"map": "h6/units/h6HavenGriffin/map.json",
@@ -581,6 +727,15 @@
 			"heroes-memorial.h5:h5HavenRenegatesBattleGriffin",
 			"heroes-memorial.h5:h5HavenRoyalGriffin"
 		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 240
+		},
 		"graphics": {
 			"animation": "h6/haven/Griffin_upg/Griffin_upg.json",
 			"map": "h6/units/h6HavenImperialGriffin/map.json",
@@ -618,7 +773,16 @@
 			"legacy-of-the-silence.town-tweaks.castle-alternatives:lotsDragonslayer",
 			"heroes-memorial.h5:h5HavenRenegatesVindicator",
 			"heroes-memorial.h5:h5HavenSwordsman"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 400
+		}
 	},
 	"tears-of-ashan2:vindicator": {
 		"upgrades": [
@@ -627,7 +791,16 @@
 			"legacy-of-the-silence.town-tweaks.castle-alternatives:lotsDragonslayer",
 			"heroes-memorial.h5:h5HavenRenegatesVindicator",
 			"heroes-memorial.h5:h5HavenSwordsman"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 400
+		}
 	},
 	"legacy-of-the-silence.town-tweaks.castle-alternatives:lotsDragonslayer": {
 		"upgrades": [
@@ -636,7 +809,16 @@
 			"tears-of-ashan2:vindicator",
 			"heroes-memorial.h5:h5HavenRenegatesVindicator",
 			"heroes-memorial.h5:h5HavenSwordsman"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 400
+		}
 	},
 	"core:zealot": {
 		"abilities": {
@@ -661,6 +843,15 @@
 			"heroes-memorial.h5:h5HavenRenegatesZealot",
 			"heroes-memorial.h5:h5HavenCleric"
 		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 550
+		},
 		"graphics": {
 			"animation": "h5/Haven_Priest/battle.json",
 			"map": "h5/Haven_Priest/map.json",
@@ -793,7 +984,16 @@
 			"tears-of-ashan2:priestAU",
 			"heroes-memorial.h5:h5HavenRenegatesZealot",
 			"heroes-memorial.h5:h5HavenCleric"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 550
+		}
 	},
 	"tears-of-ashan2:justiciarAU": {
 		"upgrades": [
@@ -802,6 +1002,15 @@
 			"heroes-memorial.h7:h7HavenCuirassier",
 			"heroes-memorial.h4:h4Champion"
 		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 1200
+		},
 		"graphics": {
 			"animation": "h5/Haven_Renegates_Champion/battle.json",
 			"map": "h5/Haven_Renegates_Champion/map.json",
@@ -837,6 +1046,15 @@
 			"heroes-memorial.h7:h7HavenCuirassier",
 			"heroes-memorial.h4:h4Champion"
 		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 1200
+		},
 		"graphics": {
 			"animation": "h5/Haven_Paladin/battle.json",
 			"map": "h5/Haven_Paladin/map.json",
@@ -875,13 +1093,31 @@
 		"upgrades": [
 			"tears-of-ashan2:seraphAU",
 			"heroes-memorial.h5:h5HavenRenegatesSeraph"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": 3,
+			"gold": 5000
+		}
 	},
 	"tears-of-ashan2:seraphAU": {
 		"upgrades": [
 			"core:archangel",
 			"heroes-memorial.h5:h5HavenRenegatesSeraph"
 		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": 3,
+			"gold": 5000
+		},
 		"graphics": {
 			"animation": "lotsCastle/seraph.json",
 			"map": "h5/Haven_Renegates_Seraph/map.json",
@@ -920,6 +1156,15 @@
 		"upgrades": [
 			"tears-of-ashan2:doppelsoldnerAU"
 		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": 2,
+			"gold": 4000
+		},
 		"graphics": {
 			"animation": "h7/Swordmaster/battle.json",
 			"map": "h7/Swordmaster/map.json",
@@ -950,6 +1195,15 @@
 	"tears-of-ashan2:doppelsoldnerAU": {
 		"upgrades": [
 			"tears-of-ashan2:swordMasterAU"
-		]
+		],
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": 2,
+			"gold": 4000
+		}
 	}
 }

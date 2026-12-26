@@ -94,6 +94,17 @@ for base, ups in lines.items():
     for u in ups:
         cr.setdefault(u, {})["upgrades"] = [x for x in ups if x != u]
 
+# every upgraded version of a line costs the same
+line_cost = {"core:pikeman": {"gold": 75}, "core:archer": {"gold": 150}, "core:griffin": {"gold": 240}, "core:swordsman": {"gold": 400},
+             "core:monk": {"gold": 550}, "core:cavalier": {"gold": 1200}, "core:angel": {"gold": 5000, "gems": 3},
+             T+"landsknechtAU": {"gold": 4000, "gems": 2}}
+RES = ["wood", "mercury", "ore", "sulfur", "crystal", "gems"]
+for base, ups in lines.items():
+    for u in ups:
+        c = {r: None for r in RES}
+        c.update(line_cost[base])
+        cr[u]["cost"] = c
+
 # new models of ToA2 units
 def model(cid, src, **kw):
     e = cr.setdefault(cid, {})
@@ -158,7 +169,7 @@ json.dump({"name": "Castle: new upgrades and models",
            "version": "0.1.0", "author": "Legacy of the Silence port", "modType": "Creatures",
            "depends": ["tears-of-ashan2", "heroes-memorial.h4", "heroes-memorial.h5", "heroes-memorial.h6", "heroes-memorial.h7",
                        "new-monsters-pack.kurek-creatures.new-content-for-castle.cherub", "legacy-of-the-silence.town-tweaks.castle-alternatives"],
-           "softDepends": ["hota", "hirki-plus-patch", "legacy-of-the-silence.level8.ashan", "legacy-of-the-silence.town-tweaks.castle-peasants",
+           "softDepends": ["hota", "hirki-plus-patch", "ultimate-balance", "creatures-hidden-potential", "an-expansion", "andruids-expansion", "the-great-expansion", "legacy-of-the-silence.level8.ashan", "legacy-of-the-silence.town-tweaks.castle-peasants",
                            "legacy-of-the-silence.mod-fixes", "heroes-memorial.h4.compat-tears-of-ashan", "heroes-memorial.h5.compat-tears-of-ashan",
                            "heroes-memorial.h6.compat-tears-of-ashan", "heroes-memorial.h7.compat-tears-of-ashan"],
            "factions": ["config/lots/castle/town.json"], "creatures": ["config/lots/castle/creatures.json"]},
