@@ -1,0 +1,723 @@
+{
+	"heroes-memorial.h5:h5HavenMarksman": {
+		"level": 2,
+		"attack": 6,
+		"defense": 4,
+		"damage": {
+			"min": 2,
+			"max": 5
+		},
+		"hitPoints": 10,
+		"speed": 6,
+		"growth": 9,
+		"cost": {
+			"gold": 150
+		},
+		"faction": "castle",
+		"shots": 24,
+		"upgrades": [
+			"core:marksman"
+		],
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 9,
+				"hidden": true
+			}
+		},
+		"name": {
+			"singular": "Bolt Archer",
+			"plural": "Bolt Archers"
+		}
+	},
+	"heroes-memorial.h5:h5HavenRenegatesBattleGriffin": {
+		"level": 3,
+		"attack": 8,
+		"defense": 10,
+		"damage": {
+			"min": 3,
+			"max": 6
+		},
+		"hitPoints": 25,
+		"speed": 9,
+		"growth": 7,
+		"cost": {
+			"gold": 240
+		},
+		"faction": "castle",
+		"upgrades": [
+			"core:royalGriffin"
+		],
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 7,
+				"hidden": true
+			},
+			"unlimitedRetaliations": null,
+			"lotsExtraRetaliation": {
+				"type": "ADDITIONAL_RETALIATION",
+				"val": 1,
+				"description": "{Extra Retaliation}\nRetaliates once more per round"
+			}
+		},
+		"name": {
+			"singular": "War Griffin",
+			"plural": "War Griffins"
+		}
+	},
+	"heroes-memorial.h5:h5HavenRoyalGriffin": {
+		"level": 3,
+		"attack": 10,
+		"defense": 8,
+		"damage": {
+			"min": 3,
+			"max": 7
+		},
+		"hitPoints": 25,
+		"speed": 9,
+		"growth": 7,
+		"cost": {
+			"gold": 240
+		},
+		"faction": "castle",
+		"upgrades": [
+			"core:royalGriffin"
+		],
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 7,
+				"hidden": true
+			},
+			"unlimitedRetaliations": null,
+			"lotsExtraRetaliation": {
+				"type": "ADDITIONAL_RETALIATION",
+				"val": 1,
+				"description": "{Extra Retaliation}\nRetaliates once more per round"
+			}
+		},
+		"name": {
+			"singular": "Imperial Griffin",
+			"plural": "Imperial Griffins"
+		}
+	},
+	"heroes-memorial.h5:h5HavenRenegatesVindicator": {
+		"level": 4,
+		"attack": 12,
+		"defense": 10,
+		"damage": {
+			"min": 7,
+			"max": 10
+		},
+		"hitPoints": 38,
+		"speed": 6,
+		"growth": 4,
+		"cost": {
+			"gold": 400
+		},
+		"faction": "castle",
+		"upgrades": [
+			"core:crusader"
+		],
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 4,
+				"hidden": true
+			}
+		},
+		"name": {
+			"singular": "Defender of Faith",
+			"plural": "Defenders of Faith"
+		}
+	},
+	"heroes-memorial.h5:h5HavenSwordsman": {
+		"level": 4,
+		"attack": 9,
+		"defense": 13,
+		"damage": {
+			"min": 6,
+			"max": 9
+		},
+		"hitPoints": 42,
+		"speed": 5,
+		"growth": 4,
+		"cost": {
+			"gold": 400
+		},
+		"faction": "castle",
+		"upgrades": [
+			"core:crusader"
+		],
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 4,
+				"hidden": true
+			}
+		},
+		"name": {
+			"singular": "Squire",
+			"plural": "Squires"
+		}
+	},
+	"heroes-memorial.h5:h5HavenRenegatesZealot": {
+		"level": 5,
+		"attack": 14,
+		"defense": 11,
+		"damage": {
+			"min": 10,
+			"max": 13
+		},
+		"hitPoints": 38,
+		"speed": 7,
+		"growth": 3,
+		"cost": {
+			"gold": 550
+		},
+		"faction": "castle",
+		"upgrades": [
+			"core:zealot"
+		],
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 3,
+				"hidden": true
+			}
+		},
+		"name": {
+			"singular": "Fervent Zealot",
+			"plural": "Fervent Zealots"
+		}
+	},
+	"heroes-memorial.h5:h5HavenCleric": {
+		"level": 5,
+		"attack": 12,
+		"defense": 13,
+		"damage": {
+			"min": 10,
+			"max": 12
+		},
+		"hitPoints": 40,
+		"speed": 6,
+		"growth": 3,
+		"cost": {
+			"gold": 550
+		},
+		"faction": "castle",
+		"upgrades": [
+			"core:zealot"
+		],
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 3,
+				"hidden": true
+			},
+			"cast_h5AbBless": null,
+			"casts": {
+				"type": "CASTS",
+				"val": 2
+			}
+		},
+		"name": {
+			"singular": "Inquisitor",
+			"plural": "Inquisitors"
+		}
+	},
+	"heroes-memorial.h7:h7HavenCuirassier": {
+		"level": 6,
+		"attack": 16,
+		"defense": 17,
+		"damage": {
+			"min": 18,
+			"max": 25
+		},
+		"hitPoints": 100,
+		"speed": 8,
+		"growth": 2,
+		"cost": {
+			"gold": 1200
+		},
+		"faction": "castle",
+		"upgrades": [
+			"core:champion"
+		],
+		"abilities": {
+			"lotsLuck": {
+				"type": "LUCK",
+				"val": 3,
+				"description": "{Luck +3}\nLucky strikes come more often"
+			}
+		},
+		"name": {
+			"singular": "Cuirassier",
+			"plural": "Cuirassiers"
+		}
+	},
+	"heroes-memorial.h4:h4Champion": {
+		"level": 6,
+		"attack": 16,
+		"defense": 15,
+		"damage": {
+			"min": 20,
+			"max": 28
+		},
+		"hitPoints": 100,
+		"speed": 9,
+		"growth": 2,
+		"cost": {
+			"gold": 1200,
+			"wood": null,
+			"ore": null
+		},
+		"faction": "castle",
+		"upgrades": [
+			"core:champion"
+		],
+		"name": {
+			"singular": "Tourney Champion",
+			"plural": "Tourney Champions"
+		}
+	},
+	"heroes-memorial.h5:h5HavenRenegatesSeraph": {
+		"level": 7,
+		"attack": 28,
+		"defense": 24,
+		"damage": {
+			"min": 40,
+			"max": 60
+		},
+		"hitPoints": 230,
+		"speed": 16,
+		"growth": 1,
+		"cost": {
+			"gold": 5000,
+			"gems": 3,
+			"crystal": null
+		},
+		"faction": "castle",
+		"upgrades": [
+			"core:archangel"
+		],
+		"doubleWide": true,
+		"graphics": {
+			"animation": "lotsCastle/lotsCherubRed.def",
+			"map": "lotsCastle/lotsCherubRedMap.def",
+			"mapMask": [
+				"VVV",
+				"VAV"
+			],
+			"iconSmall": "iconssmall/cherubavatarsmall.png",
+			"iconLarge": "iconsbig/cherubavatarbig.bmp",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1.3,
+				"attack": 1,
+				"idle": 10
+			},
+			"mapAttackFromLeft": null,
+			"mapAttackFromRight": null,
+			"missile": null
+		},
+		"sound": {
+			"attack": "battle1/AAGLATTK1.wav",
+			"defend": "battle1/AAGLDFND1.wav",
+			"killed": "battle1/AAGLKILL1.wav",
+			"move": "battle1/AAGLMOVE1.wav",
+			"wince": "battle1/AAGLWNCE1.wav",
+			"startMoving": "battle1/AAGLSTARTMOVE1.wav",
+			"endMoving": "battle1/AAGLENDMOVE1.wav"
+		},
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 1,
+				"hidden": true
+			}
+		},
+		"name": {
+			"singular": "Fire Cherub",
+			"plural": "Fire Cherubim"
+		}
+	},
+	"core:archer": {
+		"upgrades": [
+			"core:marksman",
+			"tears-of-ashan2:crossbowmanAU",
+			"tears-of-ashan2:bowman",
+			"heroes-memorial.h5:h5HavenMarksman"
+		]
+	},
+	"core:marksman": {
+		"upgrades": [
+			"tears-of-ashan2:crossbowmanAU",
+			"tears-of-ashan2:bowman",
+			"heroes-memorial.h5:h5HavenMarksman"
+		]
+	},
+	"core:griffin": {
+		"upgrades": [
+			"core:royalGriffin",
+			"tears-of-ashan2:battleGriffinAU",
+			"tears-of-ashan2:assaultGriffin",
+			"heroes-memorial.h5:h5HavenRenegatesBattleGriffin",
+			"heroes-memorial.h5:h5HavenRoyalGriffin"
+		]
+	},
+	"core:royalGriffin": {
+		"upgrades": [
+			"tears-of-ashan2:battleGriffinAU",
+			"tears-of-ashan2:assaultGriffin",
+			"heroes-memorial.h5:h5HavenRenegatesBattleGriffin",
+			"heroes-memorial.h5:h5HavenRoyalGriffin"
+		]
+	},
+	"core:swordsman": {
+		"upgrades": [
+			"core:crusader",
+			"tears-of-ashan2:guardsmanAU",
+			"tears-of-ashan2:vindicator",
+			"legacy-of-the-silence.town-tweaks.castle-alternatives:lotsDragonslayer",
+			"heroes-memorial.h5:h5HavenRenegatesVindicator",
+			"heroes-memorial.h5:h5HavenSwordsman"
+		]
+	},
+	"core:crusader": {
+		"upgrades": [
+			"tears-of-ashan2:guardsmanAU",
+			"tears-of-ashan2:vindicator",
+			"legacy-of-the-silence.town-tweaks.castle-alternatives:lotsDragonslayer",
+			"heroes-memorial.h5:h5HavenRenegatesVindicator",
+			"heroes-memorial.h5:h5HavenSwordsman"
+		]
+	},
+	"core:monk": {
+		"upgrades": [
+			"core:zealot",
+			"tears-of-ashan2:priestAU",
+			"tears-of-ashan2:warpriest",
+			"heroes-memorial.h5:h5HavenRenegatesZealot",
+			"heroes-memorial.h5:h5HavenCleric"
+		]
+	},
+	"core:cavalier": {
+		"upgrades": [
+			"core:champion",
+			"tears-of-ashan2:justiciarAU",
+			"legacy-of-the-silence.town-tweaks.castle-alternatives:lotsHolyChampion",
+			"heroes-memorial.h7:h7HavenCuirassier",
+			"heroes-memorial.h4:h4Champion"
+		]
+	},
+	"core:champion": {
+		"upgrades": [
+			"tears-of-ashan2:justiciarAU",
+			"legacy-of-the-silence.town-tweaks.castle-alternatives:lotsHolyChampion",
+			"heroes-memorial.h7:h7HavenCuirassier",
+			"heroes-memorial.h4:h4Champion"
+		]
+	},
+	"core:angel": {
+		"upgrades": [
+			"core:archangel",
+			"tears-of-ashan2:seraphAU",
+			"heroes-memorial.h5:h5HavenRenegatesSeraph"
+		]
+	},
+	"tears-of-ashan2:assaultGriffin": {
+		"graphics": {
+			"animation": "h6/haven/Griffin_upg/Griffin_upg.json",
+			"map": "h6/units/h6HavenImperialGriffin/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h6/units/h6HavenImperialGriffin/map/atkL.png",
+			"mapAttackFromRight": "h6/units/h6HavenImperialGriffin/map/atkR.png",
+			"iconLarge": "h6/units/h6HavenImperialGriffin/iconLarge.png",
+			"iconSmall": "h6/units/h6HavenImperialGriffin/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": null
+		},
+		"sound": {
+			"attack": "h6/haven/Griffin_AttackLaunchMelee.wav",
+			"wince": "h6/haven/Griffin_Hit.wav",
+			"defend": "h6/haven/Griffin_Defend.wav",
+			"killed": "h6/haven/Griffin_Die.wav",
+			"move": "h6/haven/Griffin_Flying1.wav",
+			"startMoving": "h6/haven/Griffin_FlyUp.wav",
+			"endMoving": "h6/haven/Griffin_FlyEnd.wav"
+		},
+		"doubleWide": true
+	},
+	"tears-of-ashan2:battleGriffinAU": {
+		"graphics": {
+			"animation": "h6/haven/griffin/griffin.json",
+			"map": "h6/units/h6HavenGriffin/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h6/units/h6HavenGriffin/map/atkL.png",
+			"mapAttackFromRight": "h6/units/h6HavenGriffin/map/atkR.png",
+			"iconLarge": "h6/units/h6HavenGriffin/iconLarge.png",
+			"iconSmall": "h6/units/h6HavenGriffin/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": null
+		},
+		"sound": {
+			"attack": "h6/haven/Griffin_AttackLaunchMelee.wav",
+			"wince": "h6/haven/Griffin_Hit.wav",
+			"defend": "h6/haven/Griffin_Defend.wav",
+			"killed": "h6/haven/Griffin_Die.wav",
+			"move": "h6/haven/Griffin_Flying1.wav",
+			"startMoving": "h6/haven/Griffin_FlyUp.wav",
+			"endMoving": "h6/haven/Griffin_FlyEnd.wav"
+		},
+		"doubleWide": true
+	},
+	"tears-of-ashan2:priestAU": {
+		"graphics": {
+			"animation": "h5/Haven_Renegates_Zealot/battle.json",
+			"map": "h5/Haven_Renegates_Zealot/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Haven_Renegates_Zealot/map/atkL.png",
+			"mapAttackFromRight": "h5/Haven_Renegates_Zealot/map/atkR.png",
+			"iconLarge": "lotsCastle/lotsRedPriestLarge.png",
+			"iconSmall": "lotsCastle/lotsRedPriestSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": {
+				"frameAngles": [
+					90,
+					60,
+					45,
+					30,
+					0,
+					-30,
+					-45,
+					-60,
+					-90
+				],
+				"offset": {
+					"upperX": 25,
+					"upperY": -85,
+					"middleX": 27,
+					"middleY": -76,
+					"lowerX": 3,
+					"lowerY": -69
+				},
+				"attackClimaxFrame": 6,
+				"ray": [
+					{
+						"start": [
+							127,
+							115,
+							75,
+							160
+						],
+						"end": [
+							85,
+							76,
+							50,
+							60
+						]
+					},
+					{
+						"start": [
+							255,
+							230,
+							150,
+							255
+						],
+						"end": [
+							255,
+							230,
+							150,
+							120
+						]
+					},
+					{
+						"start": [
+							255,
+							255,
+							230,
+							255
+						],
+						"end": [
+							255,
+							230,
+							150,
+							200
+						]
+					},
+					{
+						"start": [
+							255,
+							230,
+							150,
+							255
+						],
+						"end": [
+							255,
+							230,
+							150,
+							120
+						]
+					},
+					{
+						"start": [
+							127,
+							115,
+							75,
+							160
+						],
+						"end": [
+							85,
+							76,
+							50,
+							60
+						]
+					}
+				]
+			}
+		},
+		"sound": {
+			"attack": "h5/h5_ClericAttack00.ogg",
+			"wince": "h5/h5_Cleric_Hit.ogg",
+			"defend": "h5/h5_Cleric_Hit.ogg",
+			"killed": "h5/h5_Priest_Death.ogg",
+			"move": "h5/h5_Cleric_Move.ogg",
+			"shoot": "h5/h5_ClericRangeattack.ogg"
+		},
+		"doubleWide": false
+	},
+	"tears-of-ashan2:justiciarAU": {
+		"graphics": {
+			"animation": "h5/Haven_Renegates_Champion/battle.json",
+			"map": "h5/Haven_Renegates_Champion/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Haven_Renegates_Champion/map/atkL.png",
+			"mapAttackFromRight": "h5/Haven_Renegates_Champion/map/atkR.png",
+			"iconLarge": "h5/Haven_Renegates_Champion/iconLarge.png",
+			"iconSmall": "h5/Haven_Renegates_Champion/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": null
+		},
+		"sound": {
+			"attack": "h5/h5_Cavalier_Attack00.ogg",
+			"wince": "h5/h5_Cavalier_Hit.ogg",
+			"defend": "h5/h5_Cavalier_Hit.ogg",
+			"killed": "h5/h5_Cavalier_Death.ogg",
+			"move": "h5/h5_Cavalier_Move.ogg"
+		},
+		"doubleWide": true
+	},
+	"legacy-of-the-silence.town-tweaks.castle-alternatives:lotsHolyChampion": {
+		"graphics": {
+			"animation": "h5/Haven_Paladin/battle.json",
+			"map": "h5/Haven_Paladin/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Haven_Paladin/map/atkL.png",
+			"mapAttackFromRight": "h5/Haven_Paladin/map/atkR.png",
+			"iconLarge": "h5/Haven_Paladin/iconLarge.png",
+			"iconSmall": "h5/Haven_Paladin/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": null
+		},
+		"sound": {
+			"attack": "h5/h5_Cavalier_Attack00.ogg",
+			"wince": "h5/h5_Cavalier_Hit.ogg",
+			"defend": "h5/h5_Cavalier_Hit.ogg",
+			"killed": "h5/h5_Cavalier_Death.ogg",
+			"move": "h5/h5_Cavalier_Move.ogg"
+		},
+		"doubleWide": true,
+		"abilities": {
+			"lotsImmuneBerserk": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "spell.berserk"
+			}
+		}
+	},
+	"tears-of-ashan2:swordMasterAU": {
+		"graphics": {
+			"animation": "h7/Swordmaster/battle.json",
+			"map": "h7/Swordmaster/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/Swordmaster/map/atkL.png",
+			"mapAttackFromRight": "h7/Swordmaster/map/atkR.png",
+			"iconLarge": "h7/Swordmaster/iconLarge.png",
+			"iconSmall": "h7/Swordmaster/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": null
+		},
+		"sound": {
+			"attack": "h7/creature_swordbearer_attack_01.ogg",
+			"defend": "h7/creature_swordbearer_defend_01.ogg",
+			"wince": "h7/creature_swordbearer_hit_01.ogg",
+			"killed": "h7/creature_swordbearer_die_01.ogg"
+		},
+		"doubleWide": true
+	},
+	"core:zealot": {
+		"abilities": {
+			"zealotBaseCast": null,
+			"zealotExtraCast": null,
+			"zealotThirdCast": null,
+			"zealotCure": null,
+			"zealotBless": null,
+			"zealotBlessDurationBase": null,
+			"zealotBlessDuration8": null,
+			"zealotBlessDuration16": null,
+			"zealotBlessDuration24": null,
+			"zealotBlessDuration36": null,
+			"zealotBlessDuration48": null,
+			"curePower": null
+		}
+	}
+}

@@ -1,0 +1,40 @@
+{
+	"name": "Castle: new upgrades and models",
+	"description": "Castle gets alternative upgrades from Heroes Memorial (Bolt Archer, War and Imperial Griffins, Defender of Faith, Squire, Fervent Zealot, Inquisitor, Cuirassier, Tourney Champion, Fire Cherub) with stats matched to their level, and new models for the Assault and Battle Griffins, the Priest, the Justiciar, the Holy Champion and the Sword Master. The Zealot keeps only Holy Word.",
+	"polish": {
+		"name": "Zamek: nowe ulepszenia i modele",
+		"description": "Zamek dostaje alternatywne ulepszenia z Heroes Memorial (Bełtownik, Gryf wojenny i cesarski, Obrońca wiary, Giermek, Gorliwy zelota, Inkwizytor, Kirasjer, Czempion turniejowy, Cherubin ognia) ze statystykami dopasowanymi do poziomu oraz nowe modele Gryfa szturmowego i bojowego, Kapłana, Justycjariusza, Świętego Czempiona i Mistrza Miecza. Zelota ma tylko Święte słowo.",
+		"translations": [
+			"config/lots/castle/polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Creatures",
+	"depends": [
+		"tears-of-ashan2",
+		"heroes-memorial.h4",
+		"heroes-memorial.h5",
+		"heroes-memorial.h6",
+		"heroes-memorial.h7",
+		"new-monsters-pack.kurek-creatures.new-content-for-castle.cherub"
+	],
+	"softDepends": [
+		"hota",
+		"hirki-plus-patch",
+		"legacy-of-the-silence.town-tweaks.castle-alternatives",
+		"legacy-of-the-silence.level8.ashan",
+		"legacy-of-the-silence.town-tweaks.castle-peasants",
+		"legacy-of-the-silence.mod-fixes",
+		"heroes-memorial.h4.compat-tears-of-ashan",
+		"heroes-memorial.h5.compat-tears-of-ashan",
+		"heroes-memorial.h6.compat-tears-of-ashan",
+		"heroes-memorial.h7.compat-tears-of-ashan"
+	],
+	"factions": [
+		"config/lots/castle/town.json"
+	],
+	"creatures": [
+		"config/lots/castle/creatures.json"
+	]
+}

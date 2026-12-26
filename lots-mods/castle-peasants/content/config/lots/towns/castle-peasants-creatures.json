@@ -1,21 +1,42 @@
 {
 	"heroes-memorial.h5:h5HavenPeasant": {
 		"growth": 28,
-		"horde": 15
+		"horde": 15,
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 28,
+				"hidden": true
+			}
+		}
 	},
 	"heroes-memorial.h5:h5HavenMilitiaman": {
 		"growth": 28,
 		"horde": 15,
 		"upgrades": [
 			"heroes-memorial.h5:h5HavenRenegatesLandlord"
-		]
+		],
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 28,
+				"hidden": true
+			}
+		}
 	},
 	"heroes-memorial.h5:h5HavenRenegatesLandlord": {
 		"growth": 28,
 		"horde": 15,
 		"upgrades": [
 			"heroes-memorial.h5:h5HavenMilitiaman"
-		]
+		],
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 28,
+				"hidden": true
+			}
+		}
 	},
 	"core:pikeman": {
 		"horde": 8

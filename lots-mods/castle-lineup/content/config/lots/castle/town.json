@@ -1,0 +1,261 @@
+{
+	"core:castle": {
+		"town": {
+			"creatures": {
+				"modify@2": [
+					"archer",
+					"marksman",
+					"tears-of-ashan2:crossbowmanAU",
+					"tears-of-ashan2:bowman",
+					"heroes-memorial.h5:h5HavenMarksman"
+				],
+				"modify@3": [
+					"griffin",
+					"royalGriffin",
+					"tears-of-ashan2:battleGriffinAU",
+					"tears-of-ashan2:assaultGriffin",
+					"heroes-memorial.h5:h5HavenRenegatesBattleGriffin",
+					"heroes-memorial.h5:h5HavenRoyalGriffin"
+				],
+				"modify@4": [
+					"swordsman",
+					"crusader",
+					"tears-of-ashan2:guardsmanAU",
+					"tears-of-ashan2:vindicator",
+					"legacy-of-the-silence.town-tweaks.castle-alternatives:lotsDragonslayer",
+					"heroes-memorial.h5:h5HavenRenegatesVindicator",
+					"heroes-memorial.h5:h5HavenSwordsman"
+				],
+				"modify@5": [
+					"monk",
+					"zealot",
+					"tears-of-ashan2:priestAU",
+					"tears-of-ashan2:warpriest",
+					"heroes-memorial.h5:h5HavenRenegatesZealot",
+					"heroes-memorial.h5:h5HavenCleric"
+				],
+				"modify@6": [
+					"cavalier",
+					"champion",
+					"tears-of-ashan2:justiciarAU",
+					"legacy-of-the-silence.town-tweaks.castle-alternatives:lotsHolyChampion",
+					"heroes-memorial.h7:h7HavenCuirassier",
+					"heroes-memorial.h4:h4Champion"
+				],
+				"modify@7": [
+					"angel",
+					"archangel",
+					"tears-of-ashan2:seraphAU",
+					"tears-of-ashan2:landsknechtAU",
+					"tears-of-ashan2:swordMasterAU",
+					"tears-of-ashan2:doppelsoldnerAU",
+					"heroes-memorial.h5:h5HavenRenegatesSeraph"
+				]
+			},
+			"buildings": {
+				"lotsDwellingUp4Lvl2": {
+					"id": 59,
+					"name": "Upg. dwelling",
+					"description": "More upgrades of the dwelling.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl2"
+						]
+					]
+				},
+				"lotsDwellingUp4Lvl3": {
+					"id": 60,
+					"name": "Upg. dwelling",
+					"description": "More upgrades of the dwelling.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl3"
+						]
+					]
+				},
+				"lotsDwellingUp5Lvl3": {
+					"id": 67,
+					"name": "Upg. dwelling",
+					"description": "More upgrades of the dwelling.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl3"
+						]
+					]
+				},
+				"lotsDwellingUp5Lvl4": {
+					"id": 68,
+					"name": "Upg. dwelling",
+					"description": "More upgrades of the dwelling.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl4"
+						]
+					]
+				},
+				"lotsDwellingUp6Lvl4": {
+					"id": 1003,
+					"name": "Upg. dwelling",
+					"description": "More upgrades of the dwelling.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl4"
+						]
+					]
+				},
+				"lotsDwellingUp4Lvl5": {
+					"id": 62,
+					"name": "Upg. dwelling",
+					"description": "More upgrades of the dwelling.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl5"
+						]
+					]
+				},
+				"lotsDwellingUp5Lvl5": {
+					"id": 69,
+					"name": "Upg. dwelling",
+					"description": "More upgrades of the dwelling.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl5"
+						]
+					]
+				},
+				"lotsDwellingUp4Lvl6": {
+					"id": 63,
+					"name": "Upg. dwelling",
+					"description": "More upgrades of the dwelling.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl6"
+						]
+					]
+				},
+				"lotsDwellingUp5Lvl6": {
+					"id": 70,
+					"name": "Upg. dwelling",
+					"description": "More upgrades of the dwelling.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl6"
+						]
+					]
+				},
+				"lotsDwellingUp6Lvl7": {
+					"id": 1006,
+					"name": "Upg. dwelling",
+					"description": "More upgrades of the dwelling.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl7"
+						]
+					]
+				}
+			},
+			"structures": {
+				"lotsDwellingUp4Lvl2": {
+					"animation": "town-screen/cyan",
+					"x": 0,
+					"y": 0,
+					"border": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"hidden": true
+				},
+				"lotsDwellingUp4Lvl3": {
+					"animation": "town-screen/cyan",
+					"x": 0,
+					"y": 0,
+					"border": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"hidden": true
+				},
+				"lotsDwellingUp5Lvl3": {
+					"animation": "town-screen/cyan",
+					"x": 0,
+					"y": 0,
+					"border": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"hidden": true
+				},
+				"lotsDwellingUp5Lvl4": {
+					"animation": "town-screen/cyan",
+					"x": 0,
+					"y": 0,
+					"border": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"hidden": true
+				},
+				"lotsDwellingUp6Lvl4": {
+					"animation": "town-screen/cyan",
+					"x": 0,
+					"y": 0,
+					"border": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"hidden": true
+				},
+				"lotsDwellingUp4Lvl5": {
+					"animation": "town-screen/cyan",
+					"x": 0,
+					"y": 0,
+					"border": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"hidden": true
+				},
+				"lotsDwellingUp5Lvl5": {
+					"animation": "town-screen/cyan",
+					"x": 0,
+					"y": 0,
+					"border": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"hidden": true
+				},
+				"lotsDwellingUp4Lvl6": {
+					"animation": "town-screen/cyan",
+					"x": 0,
+					"y": 0,
+					"border": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"hidden": true
+				},
+				"lotsDwellingUp5Lvl6": {
+					"animation": "town-screen/cyan",
+					"x": 0,
+					"y": 0,
+					"border": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"hidden": true
+				},
+				"lotsDwellingUp6Lvl7": {
+					"animation": "town-screen/cyan",
+					"x": 0,
+					"y": 0,
+					"border": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"hidden": true
+				}
+			}
+		}
+	}
+}
