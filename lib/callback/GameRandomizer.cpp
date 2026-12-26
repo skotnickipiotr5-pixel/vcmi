@@ -398,5 +398,18 @@ std::vector<SecondarySkill> GameRandomizer::rollSecondarySkills(const CGHeroInst
 		skills.push_back(rollSecondarySkillForLevelup(hero, none));
 		none.erase(skills.back());
 	}
+
+	// LotS: on reaching levels 8 and 16 a hero without Wisdom is always offered Wisdom (the last, new-skill slot)
+	const auto newLevel = hero->level + 1;
+	if((newLevel == 8 || newLevel == 16) && hero->getSecSkillLevel(SecondarySkill::WISDOM) == 0
+		&& !vstd::contains(skills, SecondarySkill(SecondarySkill::WISDOM))
+		&& hero->canLearnSkill() && hero->canLearnSkillOnLevelUp(SecondarySkill::WISDOM))
+	{
+		if(skills.size() < static_cast<size_t>(maxTotalSkills))
+			skills.push_back(SecondarySkill::WISDOM);
+		else if(!skills.empty())
+			skills.back() = SecondarySkill::WISDOM;
+		heroRng.wisdomCounter = 0;
+	}
 	return skills;
 }

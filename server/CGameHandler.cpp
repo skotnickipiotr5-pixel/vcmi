@@ -2829,6 +2829,31 @@ bool CGameHandler::spellResearch(ObjectInstanceID tid, SpellID spellAtSlot, bool
 
 	auto it = spells.begin() + t->spellsAtLevel(level, false);
 	std::rotate(it, it + 1, spells.end()); // move to end
+
+	// LotS: guaranteed offers - Town Portal comes up by the 3rd offer at level 4, Dimension Door by the 3rd and
+	// Fly by the 5th at level 5 (counted from the last accepted spell; the first offer counts as the 1st)
+	{
+		const int nextOffer = accepted ? 1 : t->spellResearchPendingRerollsCounters[level] + 2;
+		const size_t offerPos = t->spellsAtLevel(level, false);
+		std::vector<std::pair<SpellID, int>> guaranteed;
+		if(level == 3)
+			guaranteed.emplace_back(SpellID::TOWN_PORTAL, 3);
+		if(level == 4)
+		{
+			guaranteed.emplace_back(SpellID::DIMENSION_DOOR, 3);
+			guaranteed.emplace_back(SpellID::FLY, 5);
+		}
+		for(const auto & [spell, byOffer] : guaranteed)
+		{
+			if(nextOffer != byOffer || offerPos >= spells.size())
+				continue;
+			const auto pos = vstd::find_pos(spells, spell);
+			if(pos < 0 || static_cast<size_t>(pos) <= offerPos)
+				continue; // not available in this town, already in the guild or already offered now
+			auto from = spells.begin() + pos;
+			std::rotate(spells.begin() + offerPos, from, from + 1); // the guaranteed spell becomes the current offer
+		}
+	}
 	setResearchedSpells(t, level, spells, accepted);
 
 	if(accepted)
