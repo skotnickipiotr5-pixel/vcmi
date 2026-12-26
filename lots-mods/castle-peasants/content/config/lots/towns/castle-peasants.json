@@ -111,6 +111,22 @@
 							]
 						]
 					]
+				},
+				"horde2": {
+					"name": "Village",
+					"description": "The Village increases the weekly growth of the level 1 dwelling: +8 Pikemen or +15 Peasants.",
+					"cost": {
+						"gold": 1500
+					},
+					"requires": [
+						"anyOf",
+						[
+							"dwellingLvl1"
+						],
+						[
+							"lotsDwellingLvl1B"
+						]
+					]
 				}
 			},
 			"structures": {
@@ -136,6 +152,14 @@
 					"y": 65,
 					"border": "TOCSPIK2.bmp",
 					"area": "town-screen/cyan"
+				},
+				"horde2": {
+					"animation": "town-screen/cyan",
+					"x": 0,
+					"y": 0,
+					"border": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"hidden": true
 				}
 			},
 			"hallSlots": {
@@ -154,8 +178,31 @@
 						"lotsDwellingLvl1B",
 						"lotsDwellingUpLvl1B"
 					]
+				],
+				"modify@2": [
+					[
+						"marketplace",
+						"resourceSilo"
+					],
+					[
+						"mageGuild1",
+						"mageGuild2",
+						"mageGuild3",
+						"mageGuild4"
+					],
+					[
+						"shipyard",
+						"special1"
+					],
+					[
+						"horde2"
+					]
 				]
-			}
+			},
+			"horde": [
+				2,
+				0
+			]
 		}
 	}
 }

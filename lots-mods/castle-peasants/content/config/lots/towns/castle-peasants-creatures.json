@@ -1,11 +1,26 @@
 {
 	"heroes-memorial.h5:h5HavenPeasant": {
-		"growth": 28
+		"growth": 28,
+		"horde": 15
 	},
 	"heroes-memorial.h5:h5HavenMilitiaman": {
-		"growth": 28
+		"growth": 28,
+		"horde": 15
 	},
 	"heroes-memorial.h5:h5HavenRenegatesLandlord": {
-		"growth": 28
+		"growth": 28,
+		"horde": 15
+	},
+	"core:pikeman": {
+		"horde": 8
+	},
+	"core:halberdier": {
+		"horde": 8
+	},
+	"tears-of-ashan2:glaivierAU": {
+		"horde": 8
+	},
+	"tears-of-ashan2:veteranPikeman": {
+		"horde": 8
 	}
 }
