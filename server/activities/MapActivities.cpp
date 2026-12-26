@@ -112,6 +112,33 @@ bool GarrisonDialogActivity::blocksPack(const CPackForServer * pack) const
 	ourIds.insert(this->exchangingArmies[0]->id);
 	ourIds.insert(this->exchangingArmies[1]->id);
 
+	if(lotsTakeOnly)
+	{
+		const ObjectInstanceID upperId = exchangingArmies[0]->id;
+		const ObjectInstanceID lowerId = exchangingArmies[1]->id;
+		if(auto stacks = dynamic_cast<const ArrangeStacks*>(pack))
+		{
+			if(stacks->id1 != stacks->id2)
+			{
+				// whatever moves into the upper army from the lower one is refused
+				if(stacks->id2 == upperId && stacks->what != 1)
+					return true;
+				if(stacks->what == 1)
+				{
+					const CArmedInstance * army1 = stacks->id1 == upperId ? exchangingArmies[0] : exchangingArmies[1];
+					const CArmedInstance * army2 = stacks->id2 == upperId ? exchangingArmies[0] : exchangingArmies[1];
+					if(stacks->id1 == lowerId && army1->hasStackAtSlot(stacks->p1))
+						return true;
+					if(stacks->id2 == lowerId && army2->hasStackAtSlot(stacks->p2))
+						return true;
+				}
+			}
+		}
+		if(auto stacks = dynamic_cast<const BulkMoveArmy*>(pack))
+			if(stacks->srcArmy == lowerId)
+				return true;
+	}
+
 	if(auto stacks = dynamic_cast<const ArrangeStacks*>(pack))
 		return !vstd::contains(ourIds, stacks->id1) || !vstd::contains(ourIds, stacks->id2);
 

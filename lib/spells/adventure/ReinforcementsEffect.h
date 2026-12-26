@@ -20,6 +20,7 @@ class ReinforcementsEffect final : public spells::adventure::TownRelatedAdventur
 	std::string selectTownTitleTextID;
 	std::string selectTownDescriptionTextID;
 	std::string garrisonTitleTextID;
+	bool lotsTakeOnly; // LotS: creatures can only be taken from the town, not sent to it
 
 public:
 	ReinforcementsEffect(const CSpell * s, const JsonNode & config);

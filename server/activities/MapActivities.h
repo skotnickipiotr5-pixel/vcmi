@@ -67,6 +67,9 @@ public:
 
 	std::array<const CArmedInstance *,2> exchangingArmies;
 
+	/// LotS: Reinforcements at basic level - creatures can only move from the upper army (town) to the lower one (hero)
+	bool lotsTakeOnly = false;
+
 	GarrisonDialogActivity(CGameHandler * owner, PlayerColor initiator, const CArmedInstance *up, const CArmedInstance *down);
 
 	/// Lets the owner of the other army trade too, until the initiator closes the window

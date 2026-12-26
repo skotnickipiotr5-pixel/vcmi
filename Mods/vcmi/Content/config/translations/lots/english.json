@@ -267,5 +267,7 @@
 	"vcmi.lotsHeroWindow.reserve.title": "%s's Troop Reserve",
 	"vcmi.lotsHeroWindow.reserve.reserveRow": "Reserve (does not fight)",
 	"vcmi.lotsHeroWindow.reserve.armyRow": "Army",
-	"vcmi.lotsHeroWindow.reserve.help": "{Troop reserve}\n\nUnits in the reserve travel with the hero but do not take part in battles. Slow units in the reserve still slow the hero down."
+	"vcmi.lotsHeroWindow.reserve.help": "{Troop reserve}\n\nUnits in the reserve travel with the hero but do not take part in battles. Slow units in the reserve still slow the hero down.",
+	"vcmi.lotsHeroWindow.useSkill": "Use %s? It costs 100 movement points.",
+	"vcmi.lotsSpell.notEnoughMovement": "Not enough movement points."
 }

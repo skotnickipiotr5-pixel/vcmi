@@ -26,6 +26,7 @@ ReinforcementsEffect::ReinforcementsEffect(const CSpell * s, const JsonNode & co
 	, selectTownTitleTextID(config["selectTownTitle"].String().starts_with("@") ? config["selectTownTitle"].String().substr(1) : s->getAdventureEffectTextID("reinforcements", "selectTownTitle"))
 	, selectTownDescriptionTextID(config["selectTownDescription"].String().starts_with("@") ? config["selectTownDescription"].String().substr(1) : s->getAdventureEffectTextID("reinforcements", "selectTownDescription"))
 	, garrisonTitleTextID(config["garrisonTitle"].String().starts_with("@") ? config["garrisonTitle"].String().substr(1) : s->getAdventureEffectTextID("reinforcements", "garrisonTitle"))
+	, lotsTakeOnly(config["lotsTakeOnly"].Bool())
 {
 }
 
@@ -89,7 +90,7 @@ ESpellCastResult ReinforcementsEffect::applyAdventureEffects(SpellCastEnvironmen
 	const auto * sourceArmy = destination->getUpperArmy();
 	MetaString garrisonTitle;
 	garrisonTitle.appendTextID(garrisonTitleTextID);
-	env->showGarrisonDialog(sourceArmy->id, ObjectInstanceID(parameters.caster->getCasterUnitId()), garrisonTitle);
+	env->showGarrisonDialog(sourceArmy->id, ObjectInstanceID(parameters.caster->getCasterUnitId()), garrisonTitle, lotsTakeOnly);
 
 	return ESpellCastResult::OK;
 }

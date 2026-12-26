@@ -62,6 +62,7 @@ AdventureSpellMechanics::AdventureSpellMechanics(LibraryLoadContext & context, c
 		levelOptions[level].effect = createAdventureEffect(context, s, config);
 		levelOptions[level].castsPerDay = config["castsPerDay"].Integer();
 		levelOptions[level].castsPerDayXL = config["castsPerDayXL"].Integer();
+		levelOptions[level].lotsMovementCost = config["lotsMovementCost"].Integer();
 
 		for(const auto & [name, bonusNode] : s->getLevelInfo(level).effects.Struct())
 		{
@@ -155,6 +156,13 @@ bool AdventureSpellMechanics::canBeCast(spells::Problem & problem, const IGameIn
 
 		if(heroCaster->mana < cost)
 			return false;
+
+		// LotS: some casts are paid with movement points instead of (or as well as) mana
+		if(getLevel(caster).lotsMovementCost > 0 && heroCaster->movementPointsRemaining() < getLevel(caster).lotsMovementCost)
+		{
+			problem.add(MetaString::createFromTextID("vcmi.lotsSpell.notEnoughMovement"));
+			return false;
+		}
 
 		int castsAlreadyPerformedThisTurn = getCastsAlreadyPerformed(caster);
 		int castsLimit = getCastsLimit(caster, cb->getMapSize());
@@ -264,6 +272,17 @@ void AdventureSpellMechanics::performCast(SpellCastEnvironment * env, const Adve
 	{
 		giveBonuses(env, parameters);
 		parameters.caster->spendMana(env, cost);
+		// LotS: movement cost of the cast
+		if(const int movementCost = getLevel(parameters.caster).lotsMovementCost; movementCost > 0)
+		{
+			if(const auto * hero = parameters.caster->getHeroCaster())
+			{
+				SetMovePoints smp;
+				smp.hid = hero->id;
+				smp.val = std::max(0, static_cast<int>(hero->movementPointsRemaining()) - movementCost);
+				env->apply(smp);
+			}
+		}
 		getLevel(parameters.caster).effect->endCast(env, parameters);
 	}
 }

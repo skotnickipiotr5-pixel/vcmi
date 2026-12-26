@@ -22,6 +22,7 @@ class AdventureSpellMechanics final : public IAdventureSpellMechanics, boost::no
 		std::vector<std::shared_ptr<Bonus>> bonuses;
 		int castsPerDay;
 		int castsPerDayXL;
+		int lotsMovementCost = 0; // LotS: movement points the cast costs (Reinforcements skill)
 	};
 
 	std::array<LevelOptions, GameConstants::SPELL_SCHOOL_LEVELS> levelOptions;

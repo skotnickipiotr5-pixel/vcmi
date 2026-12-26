@@ -267,5 +267,7 @@
 	"vcmi.lotsHeroWindow.reserve.title": "Rezerwa wojsk: %s",
 	"vcmi.lotsHeroWindow.reserve.reserveRow": "Rezerwa (nie walczy)",
 	"vcmi.lotsHeroWindow.reserve.armyRow": "Armia",
-	"vcmi.lotsHeroWindow.reserve.help": "{Rezerwa wojsk}\n\nJednostki w rezerwie podróżują z bohaterem, ale nie biorą udziału w bitwach. Wolne jednostki w rezerwie nadal spowalniają bohatera."
+	"vcmi.lotsHeroWindow.reserve.help": "{Rezerwa wojsk}\n\nJednostki w rezerwie podróżują z bohaterem, ale nie biorą udziału w bitwach. Wolne jednostki w rezerwie nadal spowalniają bohatera.",
+	"vcmi.lotsHeroWindow.useSkill": "Użyć umiejętności %s? Kosztuje to 100 punktów ruchu.",
+	"vcmi.lotsSpell.notEnoughMovement": "Za mało punktów ruchu."
 }

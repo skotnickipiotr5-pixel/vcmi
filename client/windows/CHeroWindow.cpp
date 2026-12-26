@@ -35,6 +35,7 @@
 
 #include "../../lib/CConfigHandler.h"
 #include "../../lib/CSkillHandler.h"
+#include "../../lib/spells/CSpellHandler.h"
 #include "../../lib/GameLibrary.h"
 #include "../../lib/callback/CCallback.h"
 #include "../../lib/entities/artifact/ArtifactUtils.h"
@@ -413,6 +414,43 @@ void CHeroWindow::updateArtifacts()
 		secSkillNames[g]->setText(skillName);
 		secSkillValues[g]->setText(skillValue);
 		secSkills[g]->setSkill(skill, level);
+
+		// LotS: a skill that grants an adventure ability (SPELL bonus from this skill, castable without a spellbook)
+		// is used by clicking its icon; the popup (right click) still shows the description
+		SpellID skillSpell = SpellID::NONE;
+		for(const auto & bonus : *curHero->getBonusesOfType(BonusType::SPELL))
+			if(bonus->source == BonusSource::SECONDARY_SKILL && bonus->sid.as<SecondarySkill>() == skill
+				&& bonus->subtype.as<SpellID>().hasValue() && bonus->subtype.as<SpellID>().toSpell()->isAdventure())
+				skillSpell = bonus->subtype.as<SpellID>();
+
+		auto * place = secSkills[g].get();
+		if(skillSpell.hasValue())
+		{
+			const ObjectInstanceID heroID = curHero->id;
+			secSkills[g]->setClickPressedCallback([this, heroID, skillSpell, skill](const CComponentHolder &, const Point &)
+			{
+				const CGHeroInstance * hero = GAME->interface()->cb->getHero(heroID);
+				if(!hero)
+					return;
+				MetaString question = MetaString::createFromTextID("vcmi.lotsHeroWindow.useSkill");
+				question.replaceTextID(skill.toEntity(LIBRARY)->getNameTextID());
+				GAME->interface()->showYesNoDialog(question.toString(&GAME->translator()), [this, heroID, skillSpell]()
+				{
+					const CGHeroInstance * h = GAME->interface()->cb->getHero(heroID);
+					close();
+					if(h)
+						GAME->interface()->cb->castSpell(h, skillSpell);
+				}, nullptr);
+			});
+		}
+		else
+		{
+			secSkills[g]->setClickPressedCallback([place](const CComponentHolder &, const Point & cursorPosition)
+			{
+				if(place->text.size())
+					place->LRClickableAreaWTextComp::clickPressed(cursorPosition);
+			});
+		}
 	}
 
 	if(expValue)

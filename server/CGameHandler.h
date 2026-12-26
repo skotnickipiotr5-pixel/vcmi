@@ -136,7 +136,7 @@ public:
 	void setVisitState(const CGHeroInstance * hero, const JsonNode & state) override;
 	void showScriptDialog(BlockingDialog *iw) override;
 	void showTeleportDialog(TeleportDialog *iw) override;
-	void showGarrisonDialog(ObjectInstanceID upobj, ObjectInstanceID hid, const MetaString & customTitle) override;
+	void showGarrisonDialog(ObjectInstanceID upobj, ObjectInstanceID hid, const MetaString & customTitle, bool lotsTakeOnly = false) override;
 	void showObjectWindow(const CGObjectInstance * object, EOpenWindowMode window, const CGHeroInstance * visitor, bool addActivity) override;
 
 	/// Runs a converted map event handler under a LuaScriptActivity, so that blocking script

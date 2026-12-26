@@ -86,7 +86,7 @@ public:
 	void setOwner(const CGObjectInstance *, PlayerColor) override {}
 	void changePrimSkill(const CGHeroInstance *, PrimarySkill, si64, ChangeValueMode) override {}
 	void changeSecSkill(const CGHeroInstance *, SecondarySkill, int, ChangeValueMode) override {}
-	void showGarrisonDialog(ObjectInstanceID upobj, ObjectInstanceID hid, const MetaString &) override { garrisonDialogs.emplace_back(upobj, hid); }
+	void showGarrisonDialog(ObjectInstanceID upobj, ObjectInstanceID hid, const MetaString &, bool = false) override { garrisonDialogs.emplace_back(upobj, hid); }
 	void showTeleportDialog(TeleportDialog *) override {}
 	void showObjectWindow(const CGObjectInstance *, EOpenWindowMode, const CGHeroInstance *, bool) override {}
 	bool changeStackType(const StackLocation &, const CCreature *) override { return false; }
