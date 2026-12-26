@@ -110,6 +110,7 @@ TConstBonusListPtr CBonusSystemNode::getAllBonuses(const CSelector &selector, co
 
 				getAllBonusesRec(allBonuses);
 				limitBonuses(allBonuses, cachedBonuses);
+				lotsFilterBonuses(cachedBonuses);
 				cachedBonuses.stackBonuses();
 				cachedLast = nodeChanged;
 				cachedBonuses.getBonuses(*ret, selector);
@@ -146,6 +147,7 @@ TConstBonusListPtr CBonusSystemNode::getAllBonusesWithoutCaching(const CSelector
 	BonusList afterLimiting;
 	getAllBonusesRec(beforeLimiting);
 	limitBonuses(beforeLimiting, afterLimiting);
+	lotsFilterBonuses(afterLimiting);
 	afterLimiting.getBonuses(*ret, selector);
 	ret->stackBonuses();
 	return ret;

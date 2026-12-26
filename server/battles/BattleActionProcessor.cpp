@@ -1687,7 +1687,6 @@ void BattleActionProcessor::lotsEchoHeroSpell(const CBattleInfoCallback & battle
 }
 
 // LotS: LOTS_STAR_ABSORB - a spell of the enemy hero gives the unit back one spell cast (up to its normal number)
-// and +val% damage until the end of the battle
 
 void BattleActionProcessor::lotsStarAbsorb(const CBattleInfoCallback & battle, BattleSide casterSide)
 {
@@ -1707,13 +1706,6 @@ void BattleActionProcessor::lotsStarAbsorb(const CBattleInfoCallback & battle, B
 			changes.changedStacks.back().data = state->save();
 			gameHandler->sendAndApply(changes);
 		}
-
-		SetStackEffect sse;
-		sse.battleID = battle.getBattle()->getBattleID();
-		Bonus boost(BonusDuration::ONE_BATTLE, BonusType::GENERAL_DAMAGE_PREMY, BonusSource::OTHER,
-			unit->valOfBonuses(BonusType::LOTS_STAR_ABSORB), BonusSourceID());
-		sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{boost});
-		gameHandler->sendAndApply(sse);
 
 		BattleLogMessage message;
 		message.battleID = battle.getBattle()->getBattleID();
@@ -2667,16 +2659,18 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		stack->addNameReplacement(text);
 		message.lines.push_back(text);
 		gameHandler->sendAndApply(message);
+	}
 
-		if(!stack->hasBonusOfType(BonusType::LOTS_EXTRA_TURN))
-		{
-			SetStackEffect sse;
-			sse.battleID = battleID;
-			Bonus extraTurn(BonusDuration::N_TURNS, BonusType::LOTS_EXTRA_TURN, BonusSource::OTHER, 0, BonusSourceID());
-			extraTurn.turnsRemain = 1;
-			sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{extraTurn});
-			gameHandler->sendAndApply(sse);
-		}
+	// Judge: the extra move also follows when the attack itself wiped the whole stack out
+	if(stack->alive() && stack->hasBonusOfType(BonusType::LOTS_EXECUTE) && !target->alive() && targetCountBefore > 0
+		&& !stack->hasBonusOfType(BonusType::LOTS_EXTRA_TURN))
+	{
+		SetStackEffect sse;
+		sse.battleID = battleID;
+		Bonus extraTurn(BonusDuration::N_TURNS, BonusType::LOTS_EXTRA_TURN, BonusSource::OTHER, 0, BonusSourceID());
+		extraTurn.turnsRemain = 1;
+		sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{extraTurn});
+		gameHandler->sendAndApply(sse);
 	}
 
 	// Spectral Dragon: an enemy stack annihilated by its attack rises on its side

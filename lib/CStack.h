@@ -66,6 +66,8 @@ public:
 								const std::shared_ptr<battle::CUnitState> & customState); //requires bsa.damageAmount filled
 
 	const CCreature * unitType() const override;
+	/// LotS: in an enemy Zone of Silence (LOTS_SILENCE_ZONE) the unit keeps only its kind and its base stats
+	void lotsFilterBonuses(BonusList & bonuses) const override;
 	int32_t unitBaseAmount() const override;
 
 	uint32_t unitId() const override;

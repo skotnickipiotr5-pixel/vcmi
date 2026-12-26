@@ -318,3 +318,63 @@ void CStack::postDeserialize(const CArmedInstance * army)
 
 	doubleWideCached = battle::CUnitState::doubleWide();
 }
+
+namespace
+{
+/// What a unit keeps in a Zone of Silence: what it is (undead, plant, dragon...) and its base stats
+bool lotsKeptInSilence(BonusType type)
+{
+	switch(type)
+	{
+		case BonusType::PRIMARY_SKILL:
+		case BonusType::STACK_HEALTH:
+		case BonusType::STACKS_SPEED:
+		case BonusType::CREATURE_DAMAGE:
+		case BonusType::SHOTS:
+		case BonusType::SHOOTER:
+		case BonusType::FLYING:
+		case BonusType::UNDEAD:
+		case BonusType::NON_LIVING:
+		case BonusType::MECHANICAL:
+		case BonusType::DRAGON_NATURE:
+		case BonusType::SIEGE_WEAPON:
+		case BonusType::LOTS_PLANT:
+		case BonusType::LOTS_SILENCE_ZONE:
+			return true;
+		default:
+			return false;
+	}
+}
+}
+
+void CStack::lotsFilterBonuses(BonusList & bonuses) const
+{
+	if(!battle || !alive())
+		return;
+
+	bool silenced = false;
+	for(const auto & other : battle->stacks)
+	{
+		if(!other || other.get() == this || !other->alive() || other->isGhost() || other->unitSide() == unitSide())
+			continue;
+		// read from the creature type, so that checking the zone never asks a unit for its own (filtered) bonuses
+		const CCreature * type = other->unitType();
+		const int radius = type ? type->valOfBonuses(BonusType::LOTS_SILENCE_ZONE) : 0;
+		if(radius <= 0)
+			continue;
+		for(const auto & a : other->getHexes())
+			for(const auto & b : getHexes())
+				if(BattleHex::getDistance(a, b) <= radius)
+					silenced = true;
+		if(silenced)
+			break;
+	}
+	if(!silenced)
+		return;
+
+	bonuses.remove_if([](const Bonus * b)
+	{
+		const bool fromCreature = b->source == BonusSource::CREATURE_ABILITY || b->source == BonusSource::STACK_EXPERIENCE;
+		return fromCreature && !lotsKeptInSilence(b->type);
+	});
+}

@@ -50,7 +50,13 @@ private:
 	std::shared_ptr<IImage> getImageImpl(size_t frame, size_t group=0, bool verbose=true);
 public:
 	/// LotS: true if the animation has a picture for this frame (loads it)
-	bool lotsHasFrame(size_t frame, size_t group = 0) { return size(group) > frame && loadFrame(frame, group, false); }
+	/// (a frame left empty between frames a json animation adds, e.g. 150 for the 8th-level hall icon, has none)
+	bool lotsHasFrame(size_t frame, size_t group = 0)
+	{
+		if(size(group) <= frame || source.at(group).at(frame).empty())
+			return false;
+		return loadFrame(frame, group, false);
+	}
 
 	CAnimation(const AnimationPath & Name, std::map<size_t, std::vector <ImageLocator> > layout, EImageBlitMode mode);
 	~CAnimation();

@@ -141,7 +141,10 @@ void BattleEffectsController::battleTriggerEffect(const BattleTriggerEffect & bt
 			if(bte.val == static_cast<int>(BonusType::LOTS_ATTACK_ANIMATION))
 			{
 				const CStack * victim = owner.getBattle()->battleGetStackByID(bte.additionalInfo - 1);
-				if(victim)
+				// a shooter shoots its projectile (Queen of the Forest's volley), anyone else strikes in melee
+				if(victim && stack->isShooter())
+					owner.stacksController->addNewAnim(new ShootingAnimation(owner, stack, victim->getPosition(), victim));
+				else if(victim)
 					owner.stacksController->addNewAnim(new MeleeAttackAnimation(owner, stack, victim->getPosition(), victim, false));
 				break;
 			}

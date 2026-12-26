@@ -83,6 +83,8 @@ function Script:apply(mechanics, server, target)
 	-- a unit hit several times takes the sum at once
 	local order, damage = {}, {}
 	for _, victim in ipairs(victims) do
+		-- every shot is shown: the shooter fires at this victim
+		server:lotsAttackAnimation(battle, shooter, victim)
 		local dealt = math.max(1, math.floor(Lots.rollAttack(server, battle, shooter, victim, true) * percent / 100))
 		if not damage[victim:unitID()] then
 			table.insert(order, victim)
