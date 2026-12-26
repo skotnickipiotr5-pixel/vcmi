@@ -2486,6 +2486,15 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 
 void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, int32_t targetCountBefore)
 {
+	if(!lotsRitualEchoes.empty())
+	{
+		std::vector<std::pair<const CStack *, int64_t>> hit;
+		for(const auto & [markedId, damage] : lotsRitualEchoes)
+			if(const CStack * marked = battle.battleGetStackByID(markedId))
+				hit.emplace_back(marked, damage);
+		lotsRitualEchoes.clear();
+		lotsInjure(battle, nullptr, hit);
+	}
 	// LotS class Mystic: a broken shield hurts the unit that broke it
 	if(!lotsMysticBreaks.empty())
 	{
@@ -3502,6 +3511,16 @@ void BattleActionProcessor::lotsAbsorbHit(const CBattleInfoCallback & battle, co
 		gameHandler->sendAndApply(message);
 	}
 
+	// LotS class Slayer: Dark Ritual - the marked enemy takes the damage dealt to the other enemies
+	if(bsa.damageAmount > 0 && !def->hasBonusOfType(BonusType::LOTS_RITUAL_MARK))
+	{
+		const BattleSide enemySide = def->unitSide() == BattleSide::ATTACKER ? BattleSide::DEFENDER : BattleSide::ATTACKER;
+		if(const auto * slayer = battle.battleGetFightingHero(enemySide); slayer && slayer->hasBonusOfType(BonusType::LOTS_DARK_RITUAL))
+			for(const auto * marked : battle.battleGetUnitsIf([](const battle::Unit * u){ return u->alive() && u->hasBonusOfType(BonusType::LOTS_RITUAL_MARK); }))
+				if(marked->unitSide() == def->unitSide())
+					lotsRitualEchoes.emplace_back(marked->unitId(), bsa.damageAmount);
+	}
+
 	if(bsa.damageAmount <= 0 || !def->hasBonusOfType(BonusType::LOTS_HIT_SHIELD))
 		return;
 	int charges = def->valOfBonuses(BonusType::LOTS_HIT_SHIELD) - def->valOfBonuses(BonusType::LOTS_HIT_SHIELD_USED);
@@ -4158,6 +4177,26 @@ void BattleActionProcessor::lotsRangedAction(const CBattleInfoCallback & battle,
 	const int32_t lotsDefenderCount = destinationStack ? destinationStack->getCount() : 0;
 
 	makeRangedAttack(battle, stack, destination);
+
+	// LotS class Mystic: Illusion Army - an illusion of the shooter shoots too (it uses no ammunition)
+	if(const auto * mystic = battle.battleGetFightingHero(stack->unitSide()); mystic && mystic->hasBonusOfType(BonusType::LOTS_ILLUSION_ARMY)
+		&& stack->alive() && destinationStack && destinationStack->alive())
+	{
+		const int64_t shotsBefore = stack->shots.available();
+		makeRangedAttack(battle, stack, destination);
+		const int64_t used = shotsBefore - stack->shots.available();
+		if(used > 0)
+		{
+			BattleUnitsChanged ammo;
+			ammo.battleID = battle.getBattle()->getBattleID();
+			auto state = stack->acquireState();
+			state->shots.use(-static_cast<int32_t>(used));
+			UnitChanges info(state->unitId(), UnitChanges::EOperation::UPDATE);
+			info.data = state->save();
+			ammo.changedStacks.push_back(info);
+			gameHandler->sendAndApply(ammo);
+		}
+	}
 
 	lotsAfterAttack(battle, stack, destinationStack, lotsDefenderCount);
 	lotsAfterAttackMore(battle, stack, destinationStack, true);

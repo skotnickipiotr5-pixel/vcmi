@@ -189,6 +189,62 @@ void BattleFlowProcessor::onTacticsEnded(const CBattleInfoCallback & battle)
 	// LotS: artifacts acting when the battle starts (summons, shields, spells)
 	lotsArtifactEffects(battle, true);
 
+	// LotS class Slayer: Dark Ritual - the Pact of Balance bonuses grow, and the strongest enemy stack is marked
+	for(auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+	{
+		const auto * slayer = battle.battleGetFightingHero(side);
+		if(!slayer || !slayer->hasBonusOfType(BonusType::LOTS_DARK_RITUAL))
+			continue;
+		const int extra = slayer->valOfBonuses(BonusType::LOTS_DARK_RITUAL);
+		auto pactBonuses = [slayer](BonusType type)
+		{
+			int count = 0;
+			for(const auto & b : *slayer->getBonuses(Selector::type()(type).And(Selector::sourceTypeSel(BonusSource::SECONDARY_SKILL))))
+				if(b->hidden && b->val == 3)
+					++count;
+			return count;
+		};
+		const int physical = pactBonuses(BonusType::GENERAL_DAMAGE_PREMY);
+		const int magical = pactBonuses(BonusType::SPELL_DAMAGE);
+		if(physical > 0)
+		{
+			GiveBonus gb(GiveBonus::ETarget::OBJECT, slayer->id, Bonus(BonusDuration::ONE_BATTLE, BonusType::GENERAL_DAMAGE_PREMY, BonusSource::OTHER, extra * physical, BonusSourceID()));
+			gameHandler->sendAndApply(gb);
+		}
+		if(magical > 0)
+		{
+			GiveBonus gb(GiveBonus::ETarget::OBJECT, slayer->id, Bonus(BonusDuration::ONE_BATTLE, BonusType::SPELL_DAMAGE, BonusSource::OTHER, extra * magical, BonusSourceID(), BonusSubtypeID(SpellSchool::ANY)));
+			gameHandler->sendAndApply(gb);
+		}
+		const CStack * strongest = nullptr;
+		int64_t best = -1;
+		for(const CStack * stack : initialStacks)
+		{
+			if(!stack->alive() || stack->unitSide() == side || stack->isTurret() || stack->unitType()->warMachine.hasValue())
+				continue;
+			const int64_t value = static_cast<int64_t>(stack->getCount()) * stack->unitType()->getAIValue();
+			if(value > best)
+			{
+				best = value;
+				strongest = stack;
+			}
+		}
+		if(strongest)
+		{
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			sse.toAdd.emplace_back(strongest->unitId(), std::vector<Bonus>{Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_RITUAL_MARK, BonusSource::OTHER, 1, BonusSourceID())});
+			gameHandler->sendAndApply(sse);
+			BattleLogMessage blm;
+			blm.battleID = battle.getBattle()->getBattleID();
+			MetaString text;
+			text.appendTextID("vcmi.lotsBattle.darkRitualMark");
+			strongest->addNameReplacement(text);
+			blm.lines.push_back(text);
+			gameHandler->sendAndApply(blm);
+		}
+	}
+
 	// LotS class Mystic: Mystic Protection - every own unit withstands the first attack
 	for (const CStack * stack : initialStacks)
 	{

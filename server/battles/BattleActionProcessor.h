@@ -231,6 +231,7 @@ class BattleActionProcessor : boost::noncopyable
 	BattleHex lotsActionStart;
 	/// LotS: attacks added to the next attack sequence (devoured corpse, Dire Wolf)
 	int lotsExtraAttacks = 0;
+	mutable std::vector<std::pair<uint32_t, int64_t>> lotsRitualEchoes; ///< LotS Dark Ritual: marked unit and damage it takes after the attack
 	mutable std::vector<std::pair<uint32_t, int64_t>> lotsMysticBreaks; ///< LotS Mystic Protection: attacker unit and damage owed for a broken shield
 	BattleAction lotsCurrentAction;
 	BattleHexArray lotsTramplePath;

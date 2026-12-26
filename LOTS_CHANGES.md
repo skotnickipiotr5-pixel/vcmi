@@ -396,3 +396,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - Brak: znacznik celu Mrocznego rytuału, „żywe istoty” Strażnika, Mistyk.
 - LOTS_INSTRUCTOR 150 (Legendarny Poszukiwacz przygód): ulepszenie nieulepszonych jednostek w dowolnym miejscu (okno jednostki w armii bohatera), +50% kosztu. LOTS_DEATH_CALL_RECAST 20 (Heretyk).
 - Mistyk (classes5 + artifacts2): LOTS_MYSTIC_PIECE na 3 Znakach (213, 255 nowy: Teleportacja ekspercka, 263); klasa przy 3 częściach nadpisuje inne. LOTS_ILLUSION_ARMY (+1 atak wręcz), LOTS_MYSTIC_PROTECTION 10 (blok pierwszego ataku, odnawiany Obroną; pęknięcie: 10×Moc w atakującego, odnowienie: w sąsiednich wrogów).
+- Pogromca: LOTS_DARK_RITUAL 2 (Pakt 3%→5%, znacznik LOTS_RITUAL_MARK na najsilniejszym wrogu, echo obrażeń z ataków). Strażnik: LIVING + NEGATE_ALL_NATURAL_IMMUNITIES (immunityEnemyHero). Armia iluzji także dla strzelców (drugi strzał bez amunicji).
