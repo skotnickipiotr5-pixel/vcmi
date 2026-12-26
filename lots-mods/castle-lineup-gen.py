@@ -91,7 +91,7 @@ model(T+"assaultGriffin", H6+"h6HavenImperialGriffin", doubleWide=True)
 model(T+"battleGriffinAU", H6+"h6HavenGriffin", doubleWide=True)
 model(T+"priestAU", H5+"h5HavenPriest", doubleWide=False)
 name(T+"priestAU", "Chaplain", "Chaplains", "Kapelan", "Kapelani")
-model(T+"seraphAU", H5+"h5HavenRenegatesSeraph", doubleWide=True)
+model(T+"seraphAU", H5+"h5HavenRenegatesSeraph", doubleWide=True, graphics={"animation": "lotsCastle/seraph.json"})
 model(T+"justiciarAU", H5+"h5HavenRenegatesChampion", doubleWide=True)
 model(CA+"lotsHolyChampion", H5+"h5HavenPaladin", doubleWide=True)
 cr[CA+"lotsHolyChampion"].setdefault("abilities", {})["lotsImmuneBerserk"] = {"type": "SPELL_IMMUNITY", "subtype": "spell.berserk"}

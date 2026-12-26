@@ -660,7 +660,7 @@
 	},
 	"tears-of-ashan2:seraphAU": {
 		"graphics": {
-			"animation": "h5/Haven_Renegates_Seraph/battle.json",
+			"animation": "lotsCastle/seraph.json",
 			"map": "h5/Haven_Renegates_Seraph/map.json",
 			"mapMask": [
 				"VV",
