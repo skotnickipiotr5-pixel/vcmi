@@ -385,6 +385,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_COMMUNION) /* LotS class Communion, hero: val stacks of random creatures native to the battlefield terrain are summoned at the start of a battle */ \
 	BONUS_NAME(LOTS_RAID) /* LotS class Raid, hero: breath attacks of own units do not hurt allied units */ \
 	BONUS_NAME(LOTS_BATTLE_FORTUNE) /* LotS class Battle Fortune, hero: val% chance of a random reward after a battle won as the attacker */ \
+	BONUS_NAME(LOTS_DEVASTATION) /* LotS class Devastation (Legend Mage), hero: after each spell of the hero a free random damage spell at expert level hits a random enemy */ \
 	BONUS_NAME(LOTS_EXTRA_CAST_USED) /* LotS: hero, one battle - extra casts of LOTS_EXTRA_CAST_PER_BATTLE already used */ \
 	BONUS_NAME(LOTS_EXTRA_OFFENSIVE_CAST) /* LotS artifact, hero: val extra spell casts per combat turn, offensive (damage) spells only */ \
 	BONUS_NAME(LOTS_IGNORE_RESISTANCE) /* LotS artifact, hero: subtype spell ignores magic resistance (and immunities when val 1) of enemy units */ \

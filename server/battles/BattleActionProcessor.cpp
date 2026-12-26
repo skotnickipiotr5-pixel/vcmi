@@ -4152,4 +4152,48 @@ void BattleActionProcessor::lotsAfterHeroSpell(const CBattleInfoCallback & battl
 	lotsAwaken(battle, ba);
 	lotsSpellExtraTargets(battle, ba, s, h);
 	lotsIceSlow(battle, ba, s, h);
+	lotsDevastation(battle, ba, s, h);
+}
+
+// LotS class Devastation: every spell of the hero (but healing and raising ones) is followed by a free damage spell
+// at expert level on a random enemy; spells hitting an area are used only where they would not reach own units
+void BattleActionProcessor::lotsDevastation(const CBattleInfoCallback & battle, const BattleAction & ba, const CSpell * spell, const CGHeroInstance * hero)
+{
+	if(!hero || !hero->hasBonusOfType(BonusType::LOTS_DEVASTATION))
+		return;
+	if(spell->getId() == SpellID::CURE || spell->getId() == SpellID::RESURRECTION || spell->getId() == SpellID::ANIMATE_DEAD || spell->getId() == SpellID::SACRIFICE)
+		return;
+	auto & rng = gameHandler->getRandomGenerator();
+	const BattleSide enemy = ba.side == BattleSide::ATTACKER ? BattleSide::DEFENDER : BattleSide::ATTACKER;
+	auto enemies = battle.battleGetUnitsIf([enemy](const battle::Unit * u)
+	{
+		return u->unitSide() == enemy && u->alive() && !u->isGhost() && !u->isTurret() && !u->creatureId().toCreature()->warMachine.hasValue();
+	});
+	if(enemies.empty())
+		return;
+	const battle::Unit * target = *RandomGeneratorUtil::nextItem(enemies, rng);
+	int nearestAlly = 100;
+	for(const auto * u : battle.battleGetUnitsIf([&ba](const battle::Unit * u){ return u->unitSide() == ba.side && u->alive() && !u->isGhost(); }))
+		nearestAlly = std::min(nearestAlly, static_cast<int>(BattleHex::getDistance(u->getPosition(), target->getPosition())));
+
+	std::vector<SpellID> pool = {SpellID::MAGIC_ARROW, SpellID::ICE_BOLT, SpellID::LIGHTNING_BOLT, SpellID::IMPLOSION};
+	if(nearestAlly > 2)
+		pool.insert(pool.end(), {SpellID::FIREBALL, SpellID::METEOR_SHOWER});
+	if(nearestAlly > 3)
+		pool.insert(pool.end(), {SpellID::INFERNO, SpellID::CHAIN_LIGHTNING});
+	RandomGeneratorUtil::randomShuffle(pool, rng);
+	for(const SpellID id : pool)
+	{
+		const CSpell * extra = id.toSpell();
+		spells::BattleCast parameters(&battle, hero, spells::Mode::PASSIVE, extra);
+		parameters.setSpellLevel(3);
+		spells::Target dest;
+		dest.emplace_back(target);
+		auto mechanics = extra->battleMechanics(&parameters);
+		spells::detail::ProblemImpl problem;
+		if(!mechanics->canBeCastAt(dest, problem))
+			continue;
+		parameters.cast(gameHandler->spellcastEnvironment(), dest);
+		break;
+	}
 }

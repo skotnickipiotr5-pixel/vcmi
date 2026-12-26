@@ -391,3 +391,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - LOTS_RAID (Watażka): zionięcie (WIDE/TWO_HEX/PRISM) trafia tylko wrogów; w modzie dodatkowo TWO_HEX_ATTACK_BREATH dla armii.
 - LOTS_BATTLE_FORTUNE (Mag bitewny, Grabieżca, Heretyk): 21% po wygranej jako atakujący, nagrody jak AC_Goblin_Support.
 - Pliki moda: /mnt/user-data/outputs/pending-engine/classes4 (zastępuje classes3).
+- LOTS_DEVASTATION (Legendarny Mag): po każdym zaklęciu bohatera (bez Uleczenia/Wskrzeszenia/Ożywienia/Poświęcenia) darmowe losowe zaklęcie obrażeń (ekspert) w losowego wroga; obszarowe tylko gdy sojusznicy dalej niż 2–3 pola (Legacy: własne oddziały odporne).
