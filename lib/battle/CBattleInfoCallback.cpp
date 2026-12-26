@@ -153,7 +153,9 @@ ESpellCastProblem CBattleInfoCallback::battleCanCastSpell(const spells::Caster *
 		if(hero->hasBonusOfType(BonusType::LOTS_NO_HERO_SPELLS))
 			return ESpellCastProblem::MAGIC_IS_BLOCKED;
 		if(battleCastSpells(side) >= hero->valOfBonuses(BonusType::HERO_SPELL_CASTS_PER_COMBAT_TURN) + hero->valOfBonuses(BonusType::LOTS_EXTRA_POTION)
-			+ hero->valOfBonuses(BonusType::LOTS_EXTRA_OFFENSIVE_CAST))
+			+ hero->valOfBonuses(BonusType::LOTS_EXTRA_OFFENSIVE_CAST)
+			// LotS: class Extra Cast - extra casts per battle beyond the per-round limit
+			&& hero->valOfBonuses(BonusType::LOTS_EXTRA_CAST_PER_BATTLE) <= hero->valOfBonuses(BonusType::LOTS_EXTRA_CAST_USED))
 			return ESpellCastProblem::CASTS_PER_TURN_LIMIT;
 	}
 		break;
@@ -1056,6 +1058,7 @@ DamageEstimation CBattleInfoCallback::calculateDmgRange(const BattleAttackInfo &
 	payload.unluckyStrike = info.unluckyStrike;
 	payload.deathBlow = info.deathBlow;
 	payload.doubleDamage = info.doubleDamage;
+	payload.lotsCritical = info.lotsCritical;
 	payload.attackFactorPerPoint = LIBRARY->engineSettings()->getDouble(EGameSettings::COMBAT_ATTACK_POINT_DAMAGE_FACTOR);
 	payload.attackFactorCap = LIBRARY->engineSettings()->getDouble(EGameSettings::COMBAT_ATTACK_POINT_DAMAGE_FACTOR_CAP);
 	payload.defenseFactorPerPoint = LIBRARY->engineSettings()->getDouble(EGameSettings::COMBAT_DEFENSE_POINT_DAMAGE_FACTOR);

@@ -238,7 +238,8 @@ bool BattleSpellMechanics::canBeCast(Problem & problem) const
 			// LotS: LOTS_EXTRA_POTION (Alchemy) - extra casts per turn for potions only; LOTS_EXTRA_OFFENSIVE_CAST
 			// (Forgotten Mage's Staff) - for damage spells only; other spells keep the normal limit
 			else if((castingHero->hasBonusOfType(BonusType::LOTS_EXTRA_POTION) || castingHero->hasBonusOfType(BonusType::LOTS_EXTRA_OFFENSIVE_CAST))
-				&& !lotsSpellFitsExtraCast(castingHero, owner, battle(), battle()->playerToSide(castingHero->getOwner())))
+				&& !lotsSpellFitsExtraCast(castingHero, owner, battle(), battle()->playerToSide(castingHero->getOwner()))
+				&& castingHero->valOfBonuses(BonusType::LOTS_EXTRA_CAST_PER_BATTLE) <= castingHero->valOfBonuses(BonusType::LOTS_EXTRA_CAST_USED))
 				genProblem = ESpellCastProblem::CASTS_PER_TURN_LIMIT;
 			else if(castingHero->mana < battle()->battleGetSpellCost(owner, castingHero)) //not enough mana
 				genProblem = ESpellCastProblem::NOT_ENOUGH_MANA;

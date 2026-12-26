@@ -362,6 +362,9 @@ class JsonNode;
 	BONUS_NAME(LOTS_UNDEAD_SLAYER) /* LotS artifact: +val% damage against undead */ \
 	BONUS_NAME(LOTS_RETALIATION_DAMAGE) /* LotS artifact: +val% damage of retaliations */ \
 	BONUS_NAME(LOTS_BALLISTA_FOLLOWUP) /* LotS artifact, hero: own Ballista shoots the target of every melee attack of an own unit */ \
+	BONUS_NAME(LOTS_CRITICAL_STRIKE) /* LotS class Critical Strike: val% chance per attack (also retaliation and shot) to deal +20% damage */ \
+	BONUS_NAME(LOTS_EXTRA_CAST_PER_BATTLE) /* LotS class Extra Cast: val extra hero casts per battle (any spell, beyond the per-round limit) */ \
+	BONUS_NAME(LOTS_EXTRA_CAST_USED) /* LotS: hero, one battle - extra casts of LOTS_EXTRA_CAST_PER_BATTLE already used */ \
 	BONUS_NAME(LOTS_EXTRA_OFFENSIVE_CAST) /* LotS artifact, hero: val extra spell casts per combat turn, offensive (damage) spells only */ \
 	BONUS_NAME(LOTS_IGNORE_RESISTANCE) /* LotS artifact, hero: subtype spell ignores magic resistance (and immunities when val 1) of enemy units */ \
 	BONUS_NAME(LOTS_IGNORE_MAGIC_BLOCK) /* LotS artifact, hero: enemy Orb of Inhibition / Recanter's Cloak do not affect the hero */ \

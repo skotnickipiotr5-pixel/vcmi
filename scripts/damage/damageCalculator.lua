@@ -283,6 +283,11 @@ function Script:getDeathBlowFactor(info)
 	return info.deathBlow and 1.0 or 0
 end
 
+--- LotS class Critical Strike: +20% damage
+function Script:getLotsCriticalFactor(info)
+	return info.lotsCritical and 0.2 or 0
+end
+
 function Script:getDoubleDamageFactor(info)
 	if not info.doubleDamage then return 0 end
 
@@ -446,7 +451,7 @@ end
 
 for _, factor in ipairs({
 	"getAttackDefenseFactor", "getOffenseArcheryFactor", "getBlessFactor", "getLuckFactor",
-	"getJoustingFactor", "getDeathBlowFactor", "getDoubleDamageFactor", "getHateCreatureFactor",
+	"getJoustingFactor", "getDeathBlowFactor", "getLotsCriticalFactor", "getDoubleDamageFactor", "getHateCreatureFactor",
 	"getArmorerFactor", "getMagicShieldFactor", "getRangePenaltyFactor", "getObstacleFactor",
 	"getBlindParalysisFactor", "getUnluckyFactor", "getForgetfulnessFactor", "getPetrificationFactor"
 }) do

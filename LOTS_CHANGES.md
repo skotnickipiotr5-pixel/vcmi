@@ -358,3 +358,5 @@ Used by the LotS Seashell Pile of the Abyss.
 - Farriery tier 5 Daleks weakened (approved): Dalek 12/12, 55 HP, 12-16, spd 6, 12 shots, growth 3, 600 gold; Ground Dalek 13/14, 60 HP, 13-18, spd 7, 16 shots, growth 3, 750 gold.
 - (26.12) Skill tag "lotsRemoved" (LotS skill-tweaks: Ballistics, merged into Artillery): never learned again, not even on level-up by classes that list a chance for it, and not offered for upgrade to heroes that still have it.
 - (26.12) Troop reserve window: the reserve and army rows are drawn on the town screen's garrison panel (TOWNSCRN cut: leather slots, gold rope between the rows).
+- (26.12) LOTS_CRITICAL_STRIKE (class Critical Strike, Legacy ACM): val% chance per attack, shot and retaliation (separate roll, flag BattleAttack::LOTS_CRITICAL) to deal +20% damage (damage script factor getLotsCriticalFactor). Replaces DOUBLE_DAMAGE_CHANCE in the class mod.
+- (26.12) LOTS_EXTRA_CAST_PER_BATTLE (class Extra Cast): val hero casts per battle beyond the per-round limit; each such cast gives the hero a ONE_BATTLE LOTS_EXTRA_CAST_USED +1.

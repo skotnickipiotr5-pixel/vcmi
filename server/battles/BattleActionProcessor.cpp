@@ -35,6 +35,7 @@
 #include "../../lib/callback/GameRandomizer.h"
 #include "../../lib/entities/building/TownFortifications.h"
 #include "../../lib/networkPacks/PacksForClientBattle.h"
+#include "../../lib/networkPacks/PacksForClient.h"
 #include "../../lib/networkPacks/SetStackEffect.h"
 #include "../../lib/spells/AbilityCaster.h"
 #include "../../lib/spells/ISpellMechanics.h"
@@ -314,6 +315,16 @@ public:
 	void castHeroSpell(BattleSide side, const CSpell * spell, const battle::Target & target) override
 	{
 		const CGHeroInstance * hero = battle.battleGetFightingHero(side);
+		// LotS: class Extra Cast - a cast beyond the per-round limit uses one of the extra casts of this battle
+		if(hero && hero->hasBonusOfType(BonusType::LOTS_EXTRA_CAST_PER_BATTLE)
+			&& battle.battleCastSpells(side) >= hero->valOfBonuses(BonusType::HERO_SPELL_CASTS_PER_COMBAT_TURN)
+				+ hero->valOfBonuses(BonusType::LOTS_EXTRA_POTION) + hero->valOfBonuses(BonusType::LOTS_EXTRA_OFFENSIVE_CAST))
+		{
+			GiveBonus used(GiveBonus::ETarget::OBJECT);
+			used.id = hero->id;
+			used.bonus = Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_EXTRA_CAST_USED, BonusSource::OTHER, 1, BonusSourceID());
+			processor.gameHandler->sendAndApply(used);
+		}
 		spells::BattleCast parameters(&battle, hero, spells::Mode::HERO, spell);
 		parameters.cast(processor.gameHandler->spellcastEnvironment(), target);
 		processor.gameHandler->useChargeBasedSpell(hero->id, spell->getId());
@@ -754,6 +765,10 @@ void BattleActionProcessor::rollAttackFlags(const CBattleInfoCallback & battle, 
 	if (gameHandler->randomizer->rollCombatAbility(ownerArmy, attacker->valOfBonuses(BonusType::DOUBLE_DAMAGE_CHANCE)))
 		bat.flags |= BattleAttack::DEATH_BLOW;
 
+	// LotS: class Critical Strike - a separate roll, +20% damage
+	if (gameHandler->randomizer->rollCombatAbility(ownerArmy, attacker->valOfBonuses(BonusType::LOTS_CRITICAL_STRIKE)))
+		bat.flags |= BattleAttack::LOTS_CRITICAL;
+
 	const auto * ownerHero = battle.battleGetFightingHero(attacker->unitSide());
 	if(ownerHero)
 	{
@@ -1110,6 +1125,7 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 	BattleAttackInfo bai(attackerState.get(), def, distance, bat.shot());
 	bai.deathBlow = bat.deathBlow();
 	bai.doubleDamage = bat.ballistaDoubleDmg();
+	bai.lotsCritical = bat.lotsCritical();
 	// SoD: lucky strike only affects creature that was directly attacked; HotA: affects every target of a multi-target attack
 	bai.luckyStrike  = bat.lucky() && (!secondary || gameHandler->gameInfo().getSettings().getBoolean(EGameSettings::COMBAT_LUCKY_STRIKE_AFFECTS_ALL_TARGETS));
 	bai.unluckyStrike  = bat.unlucky();

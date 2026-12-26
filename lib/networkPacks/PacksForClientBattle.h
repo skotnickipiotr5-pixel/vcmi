@@ -257,7 +257,7 @@ struct DLL_LINKAGE BattleAttack : public CPackForClient
 	std::vector<BattleStackAttacked> bsa;
 	ui32 stackAttacking = 0;
 	ui32 flags = 0; //uses Eflags (below)
-	enum EFlags { SHOT = 1, COUNTER = 2, LUCKY = 4, UNLUCKY = 8, BALLISTA_DOUBLE_DMG = 16, DEATH_BLOW = 32, SPELL_LIKE = 64, CUSTOM_ANIMATION = 256};
+	enum EFlags { SHOT = 1, COUNTER = 2, LUCKY = 4, UNLUCKY = 8, BALLISTA_DOUBLE_DMG = 16, DEATH_BLOW = 32, SPELL_LIKE = 64, LOTS_CRITICAL = 128, CUSTOM_ANIMATION = 256};
 
 	BattleHex tile;
 	SpellID spellID = SpellID::NONE; //for SPELL_LIKE
@@ -289,6 +289,10 @@ struct DLL_LINKAGE BattleAttack : public CPackForClient
 	bool spellLike() const
 	{
 		return flags & SPELL_LIKE;
+	}
+	bool lotsCritical() const // LotS class Critical Strike: +20% damage
+	{
+		return flags & LOTS_CRITICAL;
 	}
 	bool playCustomAnimation() const
 	{

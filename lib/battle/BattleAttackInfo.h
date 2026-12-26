@@ -31,6 +31,7 @@ struct DLL_LINKAGE BattleAttackInfo
 	bool unluckyStrike = false;
 	bool deathBlow     = false;
 	bool doubleDamage  = false;
+	bool lotsCritical  = false; // LotS class Critical Strike: +20% damage
 
 	BattleAttackInfo(const battle::Unit * Attacker, const battle::Unit * Defender, int chargeDistance, bool Shooting);
 	BattleAttackInfo reverse() const;
