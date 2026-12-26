@@ -2081,6 +2081,16 @@ void CGHeroInstance::fillUpgradeInfo(UpgradeInfo & info, const CStackInstance & 
 		}
 	}
 
+	// LotS class Instructor: an upgrade anywhere for unupgraded units (whose upgrades do not lead back to them, unlike sidegrades)
+	if(hasBonusOfType(BonusType::LOTS_INSTRUCTOR))
+	{
+		const CCreature * type = stack.getCreature();
+		const int cost = valOfBonuses(BonusType::LOTS_INSTRUCTOR);
+		for(const auto & up : type->upgrades)
+			if(const CCreature * upgraded = up.toCreature(); upgraded && !vstd::contains(upgraded->upgrades, type->getId()))
+				info.addUpgrade(up, type, cost);
+	}
+
 	// LotS: LOTS_FOREIGN_UPGRADE (Seal of Xenotheca) - creatures of other towns become the matching creature of the hero's town
 	if(hasBonusOfType(BonusType::LOTS_FOREIGN_UPGRADE))
 	{
