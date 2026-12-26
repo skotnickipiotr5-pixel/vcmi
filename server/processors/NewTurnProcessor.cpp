@@ -217,6 +217,21 @@ void NewTurnProcessor::handleTurnStartEvents(PlayerColor which)
 		// LOTS_WEEKLY_CREATURE (Dragon Relic): one creature drawn from the candidates on the first day of the week
 		if (gameHandler->gameInfo().getCalendar().getDayOfWeek() == 1 && gameHandler->gameInfo().getCalendar().getCurrentDay() > 1)
 		{
+			// LOTS_WEEKLY_ARMY_GROWTH (class Strength in Numbers): every stack grows by val%
+			const int growth = hero->valOfBonuses(BonusType::LOTS_WEEKLY_ARMY_GROWTH);
+			if (growth > 0)
+			{
+				std::vector<std::pair<SlotID, const CStackInstance *>> stacks;
+				for (const auto & slot : hero->Slots())
+					stacks.emplace_back(slot.first, slot.second.get());
+				for (const auto & [slotID, stack] : stacks)
+				{
+					const int extra = stack->getCount() * growth / 100;
+					if (extra > 0 && stack->getCreature())
+						gameHandler->addToSlot(StackLocation(hero->id, slotID), stack->getCreature(), extra);
+				}
+			}
+
 			std::vector<std::pair<CreatureID, int>> candidates;
 			for (const auto & bonus : *hero->getBonusesOfType(BonusType::LOTS_WEEKLY_CREATURE))
 			{

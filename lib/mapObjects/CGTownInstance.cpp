@@ -362,6 +362,7 @@ void CGTownInstance::onHeroVisit(IGameEventCallback & gameEvents, const CGHeroIn
 		{
 			auto heroColor = h->getOwner();
 			onTownCaptured(gameEvents, heroColor);
+			lotsTownPlunder(gameEvents, h);
 
 			if(cb->gameState().getPlayerStatus(heroColor) == EPlayerStatus::WINNER)
 			{
@@ -1087,6 +1088,7 @@ void CGTownInstance::battleFinished(IGameEventCallback & gameEvents, const CGHer
 	{
 		clearArmy(gameEvents);
 		onTownCaptured(gameEvents, hero->getOwner());
+		lotsTownPlunder(gameEvents, hero);
 	}
 }
 
@@ -1094,6 +1096,33 @@ void CGTownInstance::onTownCaptured(IGameEventCallback & gameEvents, const Playe
 {
 	setOwner(gameEvents, winner);
 	gameEvents.changeFogOfWar(getSightCenter(), getSightRadius(), winner, ETileVisibility::REVEALED);
+}
+
+// LotS class Lord (Legacy ACM): capturing a town gives gold and fills its built dwellings with extra recruits
+void CGTownInstance::lotsTownPlunder(IGameEventCallback & gameEvents, const CGHeroInstance * hero) const
+{
+	if(!hero)
+		return;
+	const int level = std::min(3, hero->valOfBonuses(BonusType::LOTS_TOWN_PLUNDER));
+	if(level <= 0)
+		return;
+	static const std::array<int, 3> gold = {5000, 10000, 15000};
+	static const std::array<int, 7> recruits = {15, 10, 7, 4, 3, 2, 1};
+	gameEvents.giveResource(hero->getOwner(), EGameResID::GOLD, gold[level - 1]);
+
+	SetAvailableCreatures sac;
+	sac.tid = id;
+	sac.creatures = creatures;
+	bool changed = false;
+	for(size_t i = 0; i < sac.creatures.size() && i < recruits.size(); ++i)
+	{
+		if(sac.creatures[i].second.empty())
+			continue;
+		sac.creatures[i].first += recruits[i] << (level - 1);
+		changed = true;
+	}
+	if(changed)
+		gameEvents.sendAndApply(sac);
 }
 
 void CGTownInstance::afterAddToMap(CMap * map)

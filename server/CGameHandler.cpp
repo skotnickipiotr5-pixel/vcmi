@@ -1101,13 +1101,23 @@ bool CGameHandler::moveHero(ObjectInstanceID hid, int3 dst, EMovementMode moveme
 				visitDest = DONT_VISIT_DEST;
 			}
 		}
-		else if (blockingVisit())
+		else if (const MapObjectID lotsVisitType = objectToVisit ? objectToVisit->ID : MapObjectID(Obj::NO_OBJ); blockingVisit())
+		{
+			lotsPlunderRefund(hid, lotsVisitType, cost); // LotS class Plunder (the object may be gone after the visit)
 			return true;
+		}
 
 		if(h->getBoat() && !h->getBoat()->onboardAssaultAllowed)
 			lookForGuards = IGNORE_GUARDS;
 
+		const MapObjectID lotsVisitType = objectToVisit ? objectToVisit->ID : MapObjectID(Obj::NO_OBJ);
+		const bool lotsGuarded = lookForGuards == CHECK_FOR_GUARDS && gameInfo().isInTheMap(guardPos) && guardian;
 		doMove(TryMoveHero::SUCCESS, lookForGuards, visitDest, LEAVING_TILE);
+		// LotS class Plunder: the step to a monster or to a pick-up object costs no movement
+		if(lotsGuarded)
+			lotsPlunderRefund(hid, Obj::MONSTER, cost);
+		else if(visitDest == VISIT_DEST && lotsVisitType != MapObjectID(Obj::NO_OBJ))
+			lotsPlunderRefund(hid, lotsVisitType, cost);
 		// the save before visit must not include whether ending the turn is allowed on the destination tile
 		turnTimerHandler->setEndTurnAllowed(h->getOwner(), !movingOntoWater && !movingOntoObstacle);
 		statistics->getPlayerAccumulator(asker).movementPointsUsed += tmh.movePoints;
@@ -1118,6 +1128,27 @@ bool CGameHandler::moveHero(ObjectInstanceID hid, int3 dst, EMovementMode moveme
 			lotsScoutingStep(gameInfo().getHero(hid));
 		return true;
 	}
+}
+
+// LotS class Plunder (Legacy ACM): picking up artifacts, resources, treasure chests and campfires costs no movement
+// (Grandmaster: also flagging mines, entering creature banks and attacking monsters); a step of 150 points or more gives
+// back half; Legend: +100 more on pick-ups
+void CGameHandler::lotsPlunderRefund(ObjectInstanceID hid, MapObjectID id, int cost)
+{
+	const CGHeroInstance * h = gameInfo().getHero(hid);
+	if(!h || cost <= 0)
+		return;
+	const int level = h->valOfBonuses(BonusType::LOTS_MOVEMENT_PLUNDER);
+	if(level <= 0)
+		return;
+	const bool pickup = id == Obj::ARTIFACT || id == Obj::CAMPFIRE || id == Obj::RESOURCE || id == Obj::TREASURE_CHEST;
+	const bool other = level >= 2 && (id == Obj::MINE || id == Obj::ABANDONED_MINE || id == Obj::CREATURE_BANK || id == Obj::MONSTER);
+	if(!pickup && !other)
+		return;
+	int refund = cost < 150 ? cost : cost / 2;
+	if(pickup && level >= 3)
+		refund += 100;
+	setMovePoints(hid, h->movementPointsRemaining() + refund);
 }
 
 bool CGameHandler::teleportHero(ObjectInstanceID hid, ObjectInstanceID dstid, ui8 source, PlayerColor asker)

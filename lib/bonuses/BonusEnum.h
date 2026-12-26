@@ -364,6 +364,11 @@ class JsonNode;
 	BONUS_NAME(LOTS_BALLISTA_FOLLOWUP) /* LotS artifact, hero: own Ballista shoots the target of every melee attack of an own unit */ \
 	BONUS_NAME(LOTS_CRITICAL_STRIKE) /* LotS class Critical Strike: val% chance per attack (also retaliation and shot) to deal +20% damage */ \
 	BONUS_NAME(LOTS_EXTRA_CAST_PER_BATTLE) /* LotS class Extra Cast: val extra hero casts per battle (any spell, beyond the per-round limit) */ \
+	BONUS_NAME(LOTS_MOVEMENT_PLUNDER) /* LotS class Plunder, hero: movement spent on the step to an artifact, resource, treasure chest or campfire is given back (half when 150 or more); val 2+: also mines, creature banks and monsters; val 3: +100 more on pickups */ \
+	BONUS_NAME(LOTS_TOWN_PLUNDER) /* LotS class Lord, hero: capturing a town gives 5000/10000/15000 gold (val 1/2/3) and adds creatures to its built dwellings (15/10/7/4/3/2/1, x2, x4) */ \
+	BONUS_NAME(LOTS_WEEKLY_ARMY_GROWTH) /* LotS class Strength in Numbers, hero: on the first day of every week each stack of the army grows by val% (rounded down) */ \
+	BONUS_NAME(LOTS_WARPATH) /* LotS class Warpath, hero: after every won battle +movement, 400 for the first battle of the day, 80 less for each next one, at least 150 */ \
+	BONUS_NAME(LOTS_WARPATH_USED) /* LotS: hero, one day - battles already rewarded by Warpath today */ \
 	BONUS_NAME(LOTS_EXTRA_CAST_USED) /* LotS: hero, one battle - extra casts of LOTS_EXTRA_CAST_PER_BATTLE already used */ \
 	BONUS_NAME(LOTS_EXTRA_OFFENSIVE_CAST) /* LotS artifact, hero: val extra spell casts per combat turn, offensive (damage) spells only */ \
 	BONUS_NAME(LOTS_IGNORE_RESISTANCE) /* LotS artifact, hero: subtype spell ignores magic resistance (and immunities when val 1) of enemy units */ \
