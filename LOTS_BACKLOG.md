@@ -255,3 +255,8 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - mod.json Sanktuarium: depends tears-of-ashan -> tears-of-ashan2, usunięte toa-ashan-menu (kampania może nie być w menu); podmod diplomacy -> tears-of-ashan2.toa-diplomacy-heroes.
 - legacy-of-the-silence/mods/sanctuary-compat: kopie podmodów Heroes Memorial (h6, h6 ai-assist, h7) i An's Expansion (transport, warfare, eagle-eye) z id "toa-sanctuary-town:" (oryginały wymagają tears-of-ashan.toa-sanctuary-town).
 - Do decyzji: 8. poziom Sanktuarium, polskie tłumaczenie miasta.
+
+## Do wdrożenia po buildzie z LOTS_WALL_BREAKER (be35b57+ / następny)
+- /mnt/user-data/outputs/pending-engine/classes3/ (zastępuje classes2): slots mod.json ×4, content.zip, texts ×2, spells/spells.json -> advanced-classes/content/config/lots/classes/spells.json.
+- /mnt/user-data/outputs/pending-engine/ballistics/skillTweaks.json -> skill-tweaks/content/config/lots/skillTweaks.json (Ekspert Balistyka: NO_WALL_PENALTY + LOTS_WALL_BREAKER).
+- Wioska (Zamek): grafika na ekranie miasta z obrazka użytkownika — ustalić miejsce.

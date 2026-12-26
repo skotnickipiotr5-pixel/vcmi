@@ -373,6 +373,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_ENEMY_MANA_HALVED) /* LotS class Oppression, hero: at the start of a battle the enemy hero loses half of its mana */ \
 	BONUS_NAME(LOTS_FLAT_DAMAGE_REDUCTION) /* LotS class Natural Protection / Guardian, hero: every attack on its units deals val x hero level less damage */ \
 	BONUS_NAME(LOTS_HERO_BOUNTY) /* LotS class Field Marshal, hero: after a won battle against a hero, val x that hero's level in gold */ \
+	BONUS_NAME(LOTS_WALL_BREAKER) /* LotS Expert Ballistics, hero: every hit of its catapult destroys the wall part it hits */ \
 	BONUS_NAME(LOTS_EXTRA_CAST_USED) /* LotS: hero, one battle - extra casts of LOTS_EXTRA_CAST_PER_BATTLE already used */ \
 	BONUS_NAME(LOTS_EXTRA_OFFENSIVE_CAST) /* LotS artifact, hero: val extra spell casts per combat turn, offensive (damage) spells only */ \
 	BONUS_NAME(LOTS_IGNORE_RESISTANCE) /* LotS artifact, hero: subtype spell ignores magic resistance (and immunities when val 1) of enemy units */ \

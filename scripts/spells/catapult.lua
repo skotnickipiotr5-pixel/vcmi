@@ -195,7 +195,12 @@ function Script:apply(mechanics, server, target)
 			actual = redirectShot(battle, server, desired)
 		end
 
-		server:catapultAttack(battle, attacker, actual, self:randomDamage(server))
+		local damage = self:randomDamage(server)
+		-- LotS Expert Ballistics: every hit brings down the wall part it lands on
+		if attacker ~= nil and attacker:getBonusesValue({type = "LOTS_WALL_BREAKER"}) > 0 then
+			damage = math.max(damage, battle:getWallState(actual))
+		end
+		server:catapultAttack(battle, attacker, actual, damage)
 	end
 end
 
