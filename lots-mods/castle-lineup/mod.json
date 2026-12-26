@@ -17,12 +17,12 @@
 		"heroes-memorial.h5",
 		"heroes-memorial.h6",
 		"heroes-memorial.h7",
-		"new-monsters-pack.kurek-creatures.new-content-for-castle.cherub"
+		"new-monsters-pack.kurek-creatures.new-content-for-castle.cherub",
+		"legacy-of-the-silence.town-tweaks.castle-alternatives"
 	],
 	"softDepends": [
 		"hota",
 		"hirki-plus-patch",
-		"legacy-of-the-silence.town-tweaks.castle-alternatives",
 		"legacy-of-the-silence.level8.ashan",
 		"legacy-of-the-silence.town-tweaks.castle-peasants",
 		"legacy-of-the-silence.mod-fixes",
