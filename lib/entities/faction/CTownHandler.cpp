@@ -406,6 +406,14 @@ void CTownHandler::loadBuilding(LibraryLoadContext & context, CTown * town, cons
 	else
 		ret->upgrade = BuildingID::NONE;
 
+	if(!source["lotsStartAlternativeTo"].isNull())
+	{
+		context.resolver.requestIdentifier(ret->town->getBuildingScope(), source["lotsStartAlternativeTo"], [=](si32 identifier)
+		{
+			ret->lotsStartAlternativeTo = BuildingID(identifier);
+		});
+	}
+
 	if (ret->town->buildings[ret->bid] != nullptr)
 		logMod->error("Mod %s, faction %s: detected multiple town buildings with ID %d", source.getModScope(), stringID, ret->bid.getNum());
 

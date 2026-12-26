@@ -1,0 +1,17 @@
+{
+	"name": "Artifacts: Heroes V Peasants",
+	"description": "Plow of Plenty and Twilight Earrings work on the Heroes V Peasants of Heroes Memorial (the Castle's Peasant Huts) instead of the original Peasants.",
+	"polish": {
+		"name": "Artefakty: Chłopi z Heroes V",
+		"description": "Pług Obfitości i Kolczyki Zmierzchu działają na Chłopów z Heroes V z Heroes Memorial (Chłopskie Chaty w Zamku) zamiast na zwykłych Chłopów."
+	},
+	"version": "0.1.0",
+	"author": "Port of Legacy of the Silence",
+	"modType": "Compatibility",
+	"depends": [
+		"heroes-memorial.h5"
+	],
+	"artifacts": [
+		"config/lots/artifacts/h5Peasants.json"
+	]
+}

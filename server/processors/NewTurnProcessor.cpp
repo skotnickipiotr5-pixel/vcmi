@@ -185,6 +185,10 @@ void NewTurnProcessor::handleTurnStartEvents(PlayerColor which)
 	for (const auto * t : playerState->getTowns())
 		handleTownEvents(t);
 
+	// LotS: on the first day the player chooses the starting dwelling (e.g. Guardhouse or Peasant Huts in Castle)
+	if (gameHandler->gameInfo().getCalendar().getCurrentDay() == 1)
+		gameHandler->lotsStartAlternatives(which);
+
 	// LotS: daily artifact effects - LOTS_DAILY_UPGRADE (Dragon Fury, Twilight Earrings, Harvest Dagger) and
 	// LOTS_DAILY_CREATURES (Plow of Plenty)
 	for (const auto * hero : playerState->getHeroes())

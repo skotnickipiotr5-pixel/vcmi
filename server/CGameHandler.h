@@ -185,6 +185,7 @@ public:
 	/// LotS fork: random Scouting event after a hero's step (server/LotsScouting.cpp)
 	void lotsScoutingStep(const CGHeroInstance * h);
 	void lotsPlunderRefund(ObjectInstanceID hid, MapObjectID id, int cost);
+	void lotsStartAlternatives(PlayerColor player);
 	void lotsScoutingFight(const CGHeroInstance * h, vstd::RNG & rand);
 	/// winnerHero is null if the hero lost or fled
 	void lotsScoutingFightFinished(const CGHeroInstance * winnerHero, ObjectInstanceID monsterID);

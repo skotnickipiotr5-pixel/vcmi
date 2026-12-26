@@ -1,0 +1,161 @@
+{
+	"core:castle": {
+		"town": {
+			"creatures": {
+				"modify@1": [
+					"pikeman",
+					"halberdier",
+					"tears-of-ashan2:glaivierAU",
+					"tears-of-ashan2:veteranPikeman",
+					"heroes-memorial.h5:h5HavenPeasant",
+					"heroes-memorial.h5:h5HavenMilitiaman",
+					"heroes-memorial.h5:h5HavenRenegatesLandlord"
+				]
+			},
+			"buildings": {
+				"dwellingLvl1": {
+					"requires": [
+						"allOf",
+						[
+							"fort"
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl1B"
+							]
+						]
+					]
+				},
+				"lotsDwellingLvl1B": {
+					"id": 58,
+					"name": "Peasant Huts",
+					"description": "The Peasant Huts allow you to recruit Peasants. They cannot be built in a town that has a Guardhouse.",
+					"cost": {
+						"gold": 500,
+						"ore": 10
+					},
+					"requires": [
+						"allOf",
+						[
+							"fort"
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl1"
+							]
+						]
+					],
+					"lotsStartAlternativeTo": "dwellingLvl1"
+				},
+				"lotsDwellingUpLvl1B": {
+					"id": 65,
+					"name": "Upg. Peasant Huts",
+					"description": "The upgraded Peasant Huts allow you to recruit Conscripts and Thugs.",
+					"cost": {
+						"gold": 1000,
+						"ore": 5
+					},
+					"upgrades": "lotsDwellingLvl1B"
+				},
+				"lotsDwellingUp2Lvl1B": {
+					"id": 1000,
+					"name": "Upg. Peasant Huts",
+					"description": "The upgraded Peasant Huts allow you to recruit Conscripts and Thugs.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"lotsDwellingUpLvl1B"
+						]
+					]
+				},
+				"dwellingLvl8": {
+					"requires": [
+						"allOf",
+						[
+							"castle"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl1"
+							],
+							[
+								"lotsDwellingLvl1B"
+							]
+						],
+						[
+							"dwellingLvl2"
+						],
+						[
+							"dwellingLvl3"
+						],
+						[
+							"dwellingLvl4"
+						],
+						[
+							"dwellingLvl5"
+						],
+						[
+							"dwellingLvl6"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl7"
+							],
+							[
+								"dwellingLvl7B"
+							]
+						]
+					]
+				}
+			},
+			"structures": {
+				"lotsDwellingLvl1B": {
+					"animation": "TBCSDW_0.def",
+					"x": 304,
+					"y": 92,
+					"z": -1,
+					"border": "TOCSPIK1.bmp",
+					"area": "TZCSPIK1.bmp"
+				},
+				"lotsDwellingUpLvl1B": {
+					"animation": "TBCSUP_0.def",
+					"x": 304,
+					"y": 65,
+					"z": -1,
+					"border": "TOCSPIK2.bmp",
+					"area": "TZCSPIK2.bmp"
+				},
+				"lotsDwellingUp2Lvl1B": {
+					"animation": "town-screen/cyan",
+					"x": 304,
+					"y": 65,
+					"border": "TOCSPIK2.bmp",
+					"area": "town-screen/cyan"
+				}
+			},
+			"hallSlots": {
+				"modify@3": [
+					[
+						"special2"
+					],
+					[
+						"horde1",
+						"horde1Upgr"
+					],
+					[
+						"dwellingLvl8"
+					],
+					[
+						"lotsDwellingLvl1B",
+						"lotsDwellingUpLvl1B"
+					]
+				]
+			}
+		}
+	}
+}

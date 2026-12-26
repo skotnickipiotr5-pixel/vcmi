@@ -1151,6 +1151,87 @@ void CGameHandler::lotsPlunderRefund(ObjectInstanceID hid, MapObjectID id, int c
 	setMovePoints(hid, h->movementPointsRemaining() + refund);
 }
 
+// LotS: buildings with "lotsStartAlternativeTo": on the first day every town of the player that has the other building
+// (built at the start) asks which of the two it keeps; computer players draw one
+void CGameHandler::lotsStartAlternatives(PlayerColor player)
+{
+	const PlayerState * playerState = gameInfo().getPlayerState(player);
+	if(!playerState)
+		return;
+	for(const auto * town : playerState->getTowns())
+	{
+		for(const auto & [bid, building] : town->getTown()->buildings)
+		{
+			if(!building || building->lotsStartAlternativeTo == BuildingID::NONE)
+				continue;
+			const BuildingID original = building->lotsStartAlternativeTo;
+			const BuildingID alternative = bid;
+			if(!town->hasBuilt(original) || town->hasBuilt(alternative))
+				continue;
+
+			const ObjectInstanceID townID = town->id;
+			auto swapTo = [this, townID, original, alternative]()
+			{
+				const CGTownInstance * t = gameInfo().getTown(townID);
+				if(!t || !t->hasBuilt(original) || t->hasBuilt(alternative))
+					return;
+				// the original dwelling goes together with the creatures it offers
+				if(original.isDwelling())
+				{
+					const int level = BuildingID::getLevelIndexFromDwelling(original);
+					SetAvailableCreatures sac;
+					sac.tid = townID;
+					sac.creatures = t->creatures;
+					if(level < static_cast<int>(sac.creatures.size()))
+						sac.creatures[level] = {0, {}};
+					sendAndApply(sac);
+				}
+				razeStructure(townID, original);
+				buildStructure(townID, alternative, true);
+			};
+
+			if(!playerState->isHuman())
+			{
+				if(getRandomGenerator().nextInt(0, 1) == 1)
+					swapTo();
+				continue;
+			}
+
+			auto creatureOf = [town](BuildingID b) -> std::optional<CreatureID>
+			{
+				if(!b.isDwelling())
+					return std::nullopt;
+				const int level = BuildingID::getLevelIndexFromDwelling(b);
+				const int upgrade = BuildingID::getUpgradeNoFromDwelling(b);
+				const auto & creatures = town->getTown()->creatures;
+				if(level >= static_cast<int>(creatures.size()) || upgrade >= static_cast<int>(creatures.at(level).size()))
+					return std::nullopt;
+				return creatures.at(level).at(upgrade);
+			};
+
+			BlockingDialog dialog(true, false);
+			dialog.player = player;
+			dialog.text.appendTextID("vcmi.lotsStartAlternative.question");
+			dialog.text.replaceTextID(town->getNameTextID());
+			for(BuildingID b : {original, alternative})
+			{
+				if(auto c = creatureOf(b))
+					dialog.components.emplace_back(ComponentType::CREATURE, *c);
+				else
+					dialog.components.emplace_back(ComponentType::BUILDING, BuildingTypeUniqueID(town->getFactionID(), b));
+			}
+			auto query = std::make_shared<LotsDialogActivity>(this, dialog, [swapTo](std::optional<int32_t> answer)
+			{
+				if(answer && *answer == 2)
+					swapTo();
+			});
+			activities->addActivity(query);
+			dialog.questionID = query->askQuestion();
+			sendAndApply(dialog);
+		}
+	}
+}
+
 bool CGameHandler::teleportHero(ObjectInstanceID hid, ObjectInstanceID dstid, ui8 source, PlayerColor asker)
 {
 	const CGHeroInstance *h = gameInfo().getHero(hid);

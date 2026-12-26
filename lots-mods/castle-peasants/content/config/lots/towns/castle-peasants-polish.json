@@ -1,0 +1,15 @@
+{
+	"building.legacy-of-the-silence.town-tweaks.castle-peasants.castle.lotsDwellingLvl1B.name": "Chłopskie Chaty",
+	"building.legacy-of-the-silence.town-tweaks.castle-peasants.castle.lotsDwellingLvl1B.description": "Chłopskie Chaty pozwalają rekrutować Chłopów. Nie można ich zbudować w mieście, które ma Wartownię.",
+	"building.legacy-of-the-silence.town-tweaks.castle-peasants.castle.lotsDwellingUpLvl1B.name": "Ulepszone Chłopskie Chaty",
+	"building.legacy-of-the-silence.town-tweaks.castle-peasants.castle.lotsDwellingUpLvl1B.description": "Ulepszone Chłopskie Chaty pozwalają rekrutować Poborowych i Zbirów.",
+	"building.legacy-of-the-silence.town-tweaks.castle-peasants.castle.lotsDwellingUp2Lvl1B.name": "Ulepszone Chłopskie Chaty",
+	"building.legacy-of-the-silence.town-tweaks.castle-peasants.castle.lotsDwellingUp2Lvl1B.description": "Ulepszone Chłopskie Chaty pozwalają rekrutować Poborowych i Zbirów.",
+	"building.core.castle.dwellingLvl1.description": "Wartownia pozwala rekrutować Pikinierów. Nie można jej zbudować w mieście, które ma Chłopskie Chaty.",
+	"creatures.heroes-memorial.h5.h5HavenPeasant.name.singular": "Chłop",
+	"creatures.heroes-memorial.h5.h5HavenPeasant.name.plural": "Chłopi",
+	"creatures.heroes-memorial.h5.h5HavenMilitiaman.name.singular": "Poborowy",
+	"creatures.heroes-memorial.h5.h5HavenMilitiaman.name.plural": "Poborowi",
+	"creatures.heroes-memorial.h5.h5HavenRenegatesLandlord.name.singular": "Zbir",
+	"creatures.heroes-memorial.h5.h5HavenRenegatesLandlord.name.plural": "Zbiry"
+}

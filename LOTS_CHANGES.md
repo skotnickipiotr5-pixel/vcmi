@@ -366,3 +366,7 @@ Used by the LotS Seashell Pile of the Abyss.
 - LOTS_TOWN_PLUNDER (Pan / Pan II / Wielki Pan): zdobycie miasta daje 5000/10000/15000 złota i dodaje 15/10/7/4/3/2/1 (x2, x4) jednostek do zbudowanych siedlisk.
 - LOTS_WEEKLY_ARMY_GROWTH (Siła w liczbach): pierwszego dnia tygodnia każdy oddział bohatera rośnie o val%.
 - LOTS_WARPATH (Ścieżka wojny): po każdej wygranej bitwie +ruch, 400 za pierwszą bitwę dnia, potem o 80 mniej, min. 150.
+
+## Wybór siedliska startowego (lotsStartAlternativeTo)
+- Nowe pole budynku "lotsStartAlternativeTo": "<budynek>": pierwszego dnia, gdy miasto gracza ma ten budynek (zbudowany na start), a nie ma alternatywy, gracz wybiera jedno z dwóch (okno z dwiema istotami); komputer losuje. Wybór alternatywy burzy oryginał (z jego istotami) i stawia alternatywę.
+- Użyte w Zamku: Wartownia albo Chłopskie Chaty (town-tweaks/castle-peasants).

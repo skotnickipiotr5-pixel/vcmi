@@ -1,0 +1,17 @@
+{
+	"basepath": "town-screen/castle/frames/",
+	"images": [
+		{
+			"frame": 58,
+			"file": "ThCsPik2.bmp"
+		},
+		{
+			"frame": 65,
+			"file": "ThCsPik2.bmp"
+		},
+		{
+			"frame": 1000,
+			"file": "ThCsPik2.bmp"
+		}
+	]
+}

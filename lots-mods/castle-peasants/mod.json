@@ -1,0 +1,31 @@
+{
+	"name": "Castle: Peasant Huts",
+	"description": "An alternative level-1 dwelling for Castle: the Peasant Huts (Heroes V Peasants from Heroes Memorial, upgraded into Conscripts and Thugs). It looks like the Guardhouse; only one of the two can be built. On the first day the player chooses which one the starting town has (needs the LotS fork of VCMI).",
+	"polish": {
+		"name": "Zamek: Chłopskie Chaty",
+		"description": "Alternatywne siedlisko 1. poziomu Zamku: Chłopskie Chaty (Chłopi z Heroes V z Heroes Memorial, ulepszani do Poborowych i Zbirów). Wygląda jak Wartownia; da się zbudować tylko jedno z dwóch. Pierwszego dnia gracz wybiera, które z nich stoi w mieście startowym (wymaga wersji VCMI z LotS).",
+		"translations": [
+			"config/lots/towns/castle-peasants-polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Mechanics",
+	"depends": [
+		"tears-of-ashan2",
+		"heroes-memorial.h5",
+		"legacy-of-the-silence.level8.ashan"
+	],
+	"softDepends": [
+		"hota",
+		"hirki-plus-patch",
+		"legacy-of-the-silence.town-tweaks.toa2-castle-hall-icons",
+		"legacy-of-the-silence.town-tweaks.toa2-third-upgrades-hall-icons"
+	],
+	"factions": [
+		"config/lots/towns/castle-peasants.json"
+	],
+	"creatures": [
+		"config/lots/towns/castle-peasants-creatures.json"
+	]
+}

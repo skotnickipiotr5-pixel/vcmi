@@ -47,6 +47,7 @@
 	"vcmi.lotsSkills.scouting.artifact": "Zwiad: Twój bohater znajduje artefakt.",
 	"vcmi.lotsSkills.scouting.spell": "Zwiad: Twój bohater znajduje stary zwój i uczy się zaklęcia.",
 	"vcmi.lotsSkills.scouting.primarySkill": "Zwiad: to, co bohater zobaczył po drodze, czyni go mądrzejszym.",
+	"vcmi.lotsStartAlternative.question": "%s: które siedlisko ma stać w mieście od początku? Wybierz jedno z dwóch – drugiego nie będzie można już tam zbudować.",
 	"vcmi.lotsSkills.scouting.fight": "Słysząc hałas, %s zatrzymuje armię i rusza na zwiad. Tuż przy drodze stoi grupa: %d × %s. Może strzegą jakiegoś skarbu, który dałoby się zdobyć.\n\nCzy chcesz z nimi walczyć, czy przemknąć obok?",
 	"vcmi.lotsSkills.scouting.fightReward": "Wśród pokonanych wrogów Twój bohater znajduje coś, co czyni go silniejszym.",
 	"vcmi.lotsTown.topLevelGrowthLimit": "Limit 8. poziomu: najwyżej 1 na tydzień",

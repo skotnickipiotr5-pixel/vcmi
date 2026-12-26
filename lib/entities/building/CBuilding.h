@@ -44,6 +44,7 @@ public:
 
 	BuildingID bid; //structure ID
 	BuildingID upgrade; /// indicates that building "upgrade" can be improved by this, -1 = empty
+	BuildingID lotsStartAlternativeTo = BuildingID::NONE; ///< LotS: at the start of the game a player whose town has that building built may take this one instead
 	BuildingSubID::EBuildingSubID subId; /// subtype for special buildings, -1 = the building is not special
 	bool upgradeReplacesBonuses = false;
 	bool manualHeroVisit = false;

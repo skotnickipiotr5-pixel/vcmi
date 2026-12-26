@@ -1,0 +1,25 @@
+{
+	"legacy-of-the-silence.artifacts:lotsPlowOfPlenty": {
+		"bonuses": {
+			"b0": {
+				"subtype": "heroes-memorial.h5:creature.h5HavenPeasant"
+			},
+			"b1": {
+				"limiters": [
+					{
+						"type": "CREATURE_TYPE_LIMITER",
+						"creature": "heroes-memorial.h5:h5HavenPeasant",
+						"includeUpgrades": false
+					}
+				]
+			}
+		}
+	},
+	"legacy-of-the-silence.artifacts:lotsTwilightEarrings": {
+		"bonuses": {
+			"b0": {
+				"subtype": "heroes-memorial.h5:creature.h5HavenPeasant"
+			}
+		}
+	}
+}
