@@ -377,3 +377,9 @@ Used by the LotS Seashell Pile of the Abyss.
 - LOTS_HERO_BOUNTY (Feldmarszałek): po wygranej z bohaterem val × jego poziom złota.
 - LOTS_FLAT_DAMAGE_REDUCTION (Naturalna ochrona / Strażnik): każdy atak na oddziały bohatera zadaje o val × poziom bohatera mniej (min. 1).
 - Mod: Pierwszy strzał +50 szybkości; Cień Zagłady dodaje LOTS_GROUNDED (bez latania) w 1. rundzie.
+
+## Klasy, partia 4 i artefakty
+- LOTS_OPENING_SPELL_POOL / LOTS_OPENING_SPELL_PICK: Boska interwencja (3 losowe wzmocnienia na sojuszników) i Zew śmierci (3 losowe klątwy na wrogów) na początku bitwy.
+- LOTS_ARCANE_PROPHET: 30% szansy, że jedno losowe zaklęcie ofensywne zadaje w bitwie 200-350% obrażeń (+ komunikat w dzienniku bitwy).
+- LOTS_RANDOM_TIER_SUMMON: Znak Podróżnika Między Wymiarami (213) przyzywa losową istotę 5.-7. poziomu (2 × poziom bohatera; /2 dla 5., /3 dla 6.-7.).
+- Topór Dominium: dwie dodatkowe balisty (LOTS_ART_SUMMON) zamiast trzech strzałów balisty.

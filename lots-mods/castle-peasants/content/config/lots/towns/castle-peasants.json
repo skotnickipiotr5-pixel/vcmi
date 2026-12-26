@@ -113,8 +113,8 @@
 					]
 				},
 				"horde2": {
-					"name": "Village",
-					"description": "The Village increases the weekly growth of the level 1 dwelling: +8 Pikemen or +15 Peasants.",
+					"name": "Huts",
+					"description": "The Huts increase the weekly growth of the level 1 dwelling: +8 Pikemen or +15 Peasants.",
 					"cost": {
 						"gold": 1500
 					},
@@ -155,11 +155,11 @@
 				},
 				"horde2": {
 					"animation": "town-screen/cyan",
-					"x": 0,
-					"y": 0,
-					"border": "town-screen/cyan",
-					"area": "town-screen/cyan",
-					"hidden": true
+					"x": 751,
+					"y": 258,
+					"z": -1,
+					"area": "lotsCastlePeasants/hutsArea.png",
+					"border": "lotsCastlePeasants/hutsBorder.png"
 				}
 			},
 			"hallSlots": [

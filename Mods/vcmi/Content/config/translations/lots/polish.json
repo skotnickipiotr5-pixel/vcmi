@@ -261,6 +261,7 @@
 	"core.bonus.LOTS_PURGE.description": "{Oczyszczenie}\nAtak zdejmuje z celu pozytywne zaklęcia (Spalacz: jedno losowe, Oczyszczacz: wszystkie). +50% obrażeń przeciw nieumarłym, nieożywionym i roślinom.",
 	"core.bonus.LOTS_ADAPTATION.description": "{Adaptacja bojowa}\nKażdy atak danej jednostki na ten oddział daje mu ${val}% odporności na kolejne ataki tej jednostki (najwyżej 50%).",
 	"vcmi.lotsBattle.knockback": "%s zostaje odrzucony do tyłu.",
+	"vcmi.lotsBattle.arcaneProphet": "%s przewiduje wolę bogów: %s zadaje w tej bitwie %d%% obrażeń.",
 	"vcmi.lotsBattle.moduleAssault": "%s: moduł szturmowy (+atak w tej rundzie).",
 	"vcmi.lotsBattle.moduleProtection": "%s: moduł ochronny (+obrona w tej rundzie).",
 	"vcmi.lotsBattle.moduleMobility": "%s: moduł mobilności (+szybkość w tej rundzie).",

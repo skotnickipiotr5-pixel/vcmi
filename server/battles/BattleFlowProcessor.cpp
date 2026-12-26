@@ -39,6 +39,10 @@
 #include "../../lib/spells/ObstacleCasterProxy.h"
 #include "../../lib/spells/CSpell.h"
 
+#include "../../lib/GameLibrary.h"
+#include "../../lib/CCreatureHandler.h"
+#include "../../lib/modding/IdentifierStorage.h"
+#include "../../lib/modding/ModScope.h"
 #include <vstd/RNG.h>
 
 static BonusParametersEnchanter enchanterParameters(const Bonus & bonus)
@@ -116,6 +120,43 @@ void BattleFlowProcessor::castOpeningSpells(const CBattleInfoCallback & battle)
 			parameters.setEffectDuration(b->val);
 			parameters.forceMassive = true;
 			parameters.castIfPossible(gameHandler->spellcastEnvironment(), spells::Target());
+		}
+
+		// LotS: classes Divine Intervention / Death Call - a few random spells of a pool at the start of the battle
+		auto param = [](const auto & b, size_t index, int def) -> int
+		{
+			if(!b->parameters)
+				return def;
+			try
+			{
+				const auto & v = b->parameters->toVector();
+				return index < v.size() ? v[index] : def;
+			}
+			catch(...)
+			{
+				try { return index == 0 ? b->parameters->toNumber() : def; } catch(...) { return def; }
+			}
+		};
+		std::map<int, int> picks;
+		for(const auto & b : *h->getBonusesOfType(BonusType::LOTS_OPENING_SPELL_PICK))
+			picks[param(b, 0, 0)] = std::max(picks[param(b, 0, 0)], b->val);
+		for(const auto & [group, count] : picks)
+		{
+			std::vector<std::shared_ptr<const Bonus>> pool;
+			for(const auto & b : *h->getBonusesOfType(BonusType::LOTS_OPENING_SPELL_POOL))
+				if(param(b, 1, 0) == group && b->subtype.as<SpellID>().hasValue())
+					pool.push_back(b);
+			RandomGeneratorUtil::randomShuffle(pool, gameHandler->getRandomGenerator());
+			for(int n = 0; n < count && n < static_cast<int>(pool.size()); ++n)
+			{
+				const auto & b = pool[n];
+				spells::BonusCaster caster(h, b);
+				spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, b->subtype.as<SpellID>().toSpell());
+				parameters.setSpellLevel(param(b, 0, 3));
+				parameters.setEffectDuration(b->val);
+				parameters.forceMassive = true;
+				parameters.castIfPossible(gameHandler->spellcastEnvironment(), spells::Target());
+			}
 		}
 	}
 }
@@ -418,6 +459,39 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 		}
 	}
 
+	// LotS: class Arcane Prophet - the gods favour one damage spell in this battle
+	if(isFirstRound)
+	{
+		static const std::vector<std::string> favoured = {"magicArrow", "iceBolt", "lightningBolt", "implosion", "chainLightning",
+			"frostRing", "fireball", "inferno", "meteorShower"};
+		auto & rng = gameHandler->getRandomGenerator();
+		for(auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+		{
+			const auto * hero = battle.battleGetFightingHero(side);
+			if(!hero || !hero->hasBonusOfType(BonusType::LOTS_ARCANE_PROPHET))
+				continue;
+			if(rng.nextInt(1, 100) > hero->valOfBonuses(BonusType::LOTS_ARCANE_PROPHET))
+				continue;
+			const auto id = LIBRARY->identifiers()->getIdentifier(ModScope::scopeBuiltin(), "spell", *RandomGeneratorUtil::nextItem(favoured, rng), true);
+			if(!id)
+				continue;
+			const SpellID spell(*id);
+			const int percent = rng.nextInt(100, 250); // the spell deals 200-350% damage
+			GiveBonus gb(GiveBonus::ETarget::OBJECT, hero->id,
+				Bonus(BonusDuration::ONE_BATTLE, BonusType::SPECIFIC_SPELL_DAMAGE, BonusSource::OTHER, percent, BonusSourceID(), BonusSubtypeID(spell)));
+			gameHandler->sendAndApply(gb);
+			BattleLogMessage blm;
+			blm.battleID = battle.getBattle()->getBattleID();
+			MetaString text;
+			text.appendTextID("vcmi.lotsBattle.arcaneProphet");
+			text.replaceTextID(hero->getNameTextID());
+			text.replaceName(spell);
+			text.replaceNumber(percent + 100);
+			blm.lines.push_back(text);
+			gameHandler->sendAndApply(blm);
+		}
+	}
+
 	// LotS: class Oppression - the enemy hero loses half of its mana at the start of the battle
 	if(isFirstRound)
 	{
@@ -618,6 +692,7 @@ void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle
 		if(battleStart)
 		{
 			// LOTS_ART_SUMMON - summoned stacks next to the own starting columns
+			std::vector<std::pair<CreatureID, int>> summons;
 			for(const auto & b : *hero->getBonusesOfType(BonusType::LOTS_ART_SUMMON))
 			{
 				CreatureID creature = b->subtype.as<CreatureID>();
@@ -631,6 +706,25 @@ void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle
 					count += mult * hero->getPrimSkillLevel(PrimarySkill::SPELL_POWER) / divisor;
 				else if(mode == 2)
 					count += mult * static_cast<int>(hero->level) / divisor;
+				summons.emplace_back(creature, count);
+			}
+			// LOTS_RANDOM_TIER_SUMMON (Mark of the Dimension Traveler) - a random creature of level 5-7:
+			// 2 x hero level of them, halved for level 5, a third for levels 6 and 7
+			if(hero->hasBonusOfType(BonusType::LOTS_RANDOM_TIER_SUMMON))
+			{
+				std::vector<CreatureID> pool;
+				for(const auto & c : LIBRARY->creh->getObjects())
+					if(c && !c->special && c->getLevel() >= 5 && c->getLevel() <= 7 && !c->warMachine.hasValue() && c->getGrowth() > 0)
+						pool.push_back(c->getId());
+				if(!pool.empty())
+				{
+					const CreatureID creature = *RandomGeneratorUtil::nextItem(pool, rng);
+					const int count = 2 * static_cast<int>(hero->level) / (creature.toCreature()->getLevel() == 5 ? 2 : 3);
+					summons.emplace_back(creature, std::max(1, count));
+				}
+			}
+			for(const auto & [creature, count] : summons)
+			{
 				if(count <= 0)
 					continue;
 				const bool big = creature.toCreature()->isDoubleWide();

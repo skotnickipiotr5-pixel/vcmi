@@ -5,11 +5,17 @@
 	},
 	"heroes-memorial.h5:h5HavenMilitiaman": {
 		"growth": 28,
-		"horde": 15
+		"horde": 15,
+		"upgrades": [
+			"heroes-memorial.h5:h5HavenRenegatesLandlord"
+		]
 	},
 	"heroes-memorial.h5:h5HavenRenegatesLandlord": {
 		"growth": 28,
-		"horde": 15
+		"horde": 15,
+		"upgrades": [
+			"heroes-memorial.h5:h5HavenMilitiaman"
+		]
 	},
 	"core:pikeman": {
 		"horde": 8

@@ -261,6 +261,7 @@
 	"core.bonus.LOTS_PURGE.description": "{Purification}\nIts attack removes positive spells from the target (Incinerator: one random, Purifier: all). +50% damage against undead, non-living and plants.",
 	"core.bonus.LOTS_ADAPTATION.description": "{Combat Adaptation}\nEvery attack of a given unit on it gives ${val}% resistance to that unit's next attacks (up to 50%).",
 	"vcmi.lotsBattle.knockback": "%s is knocked back.",
+	"vcmi.lotsBattle.arcaneProphet": "%s foresees the will of the gods: %s deals %d%% damage in this battle.",
 	"vcmi.lotsBattle.moduleAssault": "%s: assault module (+Attack this round).",
 	"vcmi.lotsBattle.moduleProtection": "%s: protection module (+Defense this round).",
 	"vcmi.lotsBattle.moduleMobility": "%s: mobility module (+Speed this round).",

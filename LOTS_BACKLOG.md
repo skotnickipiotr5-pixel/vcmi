@@ -260,3 +260,6 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - /mnt/user-data/outputs/pending-engine/classes3/ (zastępuje classes2): slots mod.json ×4, content.zip, texts ×2, spells/spells.json -> advanced-classes/content/config/lots/classes/spells.json.
 - /mnt/user-data/outputs/pending-engine/ballistics/skillTweaks.json -> skill-tweaks/content/config/lots/skillTweaks.json (Ekspert Balistyka: NO_WALL_PENALTY + LOTS_WALL_BREAKER).
 - Wioska (Zamek): grafika na ekranie miasta z obrazka użytkownika — ustalić miejsce.
+- /mnt/user-data/outputs/pending-engine/artifacts1/content.zip -> artifacts/content.zip (Topór Dominium: 2 balisty; nowy artefakt 213). Wymaga buildu z LOTS_RANDOM_TIER_SUMMON.
+- Klasy do zrobienia: Naturalny uzdrowiciel (pierwsza pomoc po bitwie), Koncentracja (przeniesienie wzmocnień), Komunia (przywołania wg terenu), Dewastacja, Instruktor, Marsz forsowny (szansa? — zapytać), Rajd (zionięcie), Zew śmierci: ponowne rzucenie przy ataku na osłabionego; klasy sekretne.
+- Artefakt 255 (teleport prawym klikiem w bitwie) — wymaga akcji bitewnej w kliencie i serwerze.
