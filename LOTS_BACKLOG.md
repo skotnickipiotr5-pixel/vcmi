@@ -23,6 +23,7 @@ Ideas from the user, with a first estimate: **mod** = can be done in the `legacy
 | 15 | Resource silo gives the resource needed by the town's level 7 (exceptions like Tower) | mod | Town building config (`town-tweaks`). |
 | 16 | Keep VCMI's AI | – | Nothing to change. |
 | 17 | Witch Hut teaches a new skill every month | mod | Rewardable object reset period. To check. |
+| 19 | Balance tester: automatic duels between creatures of the same level (e.g. all upgraded town creatures of a level), both sides led by BattleAI, many battles per pair, win-rate table | engine tool (headless) | User 26.12. Proposed: armies of equal gold value, no heroes. Start after the town translations. |
 
 ## Towns: user's detailed guidelines (2026-12-11)
 
