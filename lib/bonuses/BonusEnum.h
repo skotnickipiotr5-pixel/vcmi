@@ -378,6 +378,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_OPENING_SPELL_PICK) /* LotS, hero: at the start of the battle val random spells of the pool group (parameters) are cast */ \
 	BONUS_NAME(LOTS_ARCANE_PROPHET) /* LotS class Arcane Prophet, hero: val% chance at the start of a battle that one random damage spell deals 200-350% damage in it */ \
 	BONUS_NAME(LOTS_RANDOM_TIER_SUMMON) /* LotS artifact, hero: at the start of a battle summons a random creature of level 5-7, 2 x hero level of them (/2 for level 5, /3 for 6-7) */ \
+	BONUS_NAME(LOTS_FORCED_MARCH) /* LotS class Forced March, hero: val% chance after a won battle that a random primary skill grows by 1 */ \
 	BONUS_NAME(LOTS_EXTRA_CAST_USED) /* LotS: hero, one battle - extra casts of LOTS_EXTRA_CAST_PER_BATTLE already used */ \
 	BONUS_NAME(LOTS_EXTRA_OFFENSIVE_CAST) /* LotS artifact, hero: val extra spell casts per combat turn, offensive (damage) spells only */ \
 	BONUS_NAME(LOTS_IGNORE_RESISTANCE) /* LotS artifact, hero: subtype spell ignores magic resistance (and immunities when val 1) of enemy units */ \

@@ -561,6 +561,14 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 		if(necroSlot != SlotID() && !finishingBattle->isDraw())
 			gameHandler->addToSlot(StackLocation(finishingBattle->winnerId, necroSlot), resultsApplied.raisedStack.getCreature(), resultsApplied.raisedStack.getCount());
 
+		// LotS class Forced March: a small chance that the hero learns from the battle (+1 to a random primary skill)
+		if(!finishingBattle->isDraw() && winnerHero->hasBonusOfType(BonusType::LOTS_FORCED_MARCH)
+			&& gameHandler->getRandomGenerator().nextInt(1, 100) <= winnerHero->valOfBonuses(BonusType::LOTS_FORCED_MARCH))
+		{
+			static const std::array<PrimarySkill, 4> skills = {PrimarySkill::ATTACK, PrimarySkill::DEFENSE, PrimarySkill::SPELL_POWER, PrimarySkill::KNOWLEDGE};
+			gameHandler->changePrimSkill(winnerHero, skills[gameHandler->getRandomGenerator().nextInt(0, 3)], 1, ChangeValueMode::RELATIVE);
+		}
+
 		// LotS class Field Marshal: gold for a won battle against a hero, val x that hero's level
 		if(loserHero && !finishingBattle->isDraw() && winnerHero->hasBonusOfType(BonusType::LOTS_HERO_BOUNTY))
 			gameHandler->giveResource(winnerHero->getOwner(), EGameResID::GOLD,
