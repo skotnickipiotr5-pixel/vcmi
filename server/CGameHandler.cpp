@@ -1209,7 +1209,7 @@ void CGameHandler::lotsStartAlternatives(PlayerColor player)
 				return creatures.at(level).at(upgrade);
 			};
 
-			BlockingDialog dialog(true, false);
+			BlockingDialog dialog(false, true); // selectable components, answer = 1-based index
 			dialog.player = player;
 			dialog.text.appendTextID("vcmi.lotsStartAlternative.question");
 			dialog.text.replaceTextID(town->getNameTextID());
