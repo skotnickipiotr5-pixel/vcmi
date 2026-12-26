@@ -1318,3 +1318,14 @@ std::map<BuildingID, TownRewardableBuildingInstance*> CGTownInstance::convertOld
 
 	return result;
 }
+
+CreatureID CGTownInstance::lotsDisplayCreature(int level) const
+{
+	if(level < 0 || level >= static_cast<int>(creatures.size()) || creatures[level].second.empty())
+		return CreatureID::NONE;
+	const auto & available = creatures[level].second;
+	const auto & factionLevel = getTown()->creatures.at(level);
+	if(factionLevel.size() > 2 && vstd::contains(available, factionLevel[1]))
+		return factionLevel[1];
+	return available.back();
+}

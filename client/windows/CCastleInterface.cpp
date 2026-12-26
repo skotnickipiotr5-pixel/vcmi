@@ -467,7 +467,7 @@ CDwellingInfoBox::CDwellingInfoBox(int centerX, int centerY, const CGTownInstanc
 	OBJECT_CONSTRUCTION;
 	background->setPlayerColor(Town->tempOwner);
 
-	const CCreature * creature = Town->creatures.at(level).second.back().toCreature();
+	const CCreature * creature = Town->lotsDisplayCreature(level).toCreature();
 
 	title = std::make_shared<CLabel>(80, 30, FONT_SMALL, ETextAlignment::CENTER, Colors::WHITE, creature->getNamePluralTranslated());
 	animation = std::make_shared<CCreaturePic>(30, 44, creature, true, true);
@@ -1453,7 +1453,7 @@ CCreaInfo::CCreaInfo(Point position, const CGTownInstance * Town, int Level, boo
 	}
 	addUsedEvents(LCLICK | SHOW_POPUP | HOVER);
 
-	creature = town->creatures[level].second.back();
+	creature = town->lotsDisplayCreature(level);
 
 	picture = std::make_shared<CAnimImage>(AnimationPath::builtin("CPRSMALL"), creature.toEntity(LIBRARY)->getIconIndex(), 0, 8, 0);
 

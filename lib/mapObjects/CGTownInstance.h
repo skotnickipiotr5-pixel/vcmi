@@ -181,6 +181,8 @@ public:
 	int getHordeLevel(const int & HID) const; //HID - 0 or 1; returns creature level or -1 if that horde structure is not present
 	int creatureGrowth(const int & level) const;
 	GrowthInfo getGrowthInfo(int level) const;
+	/// LotS: the creature shown for a level - the regular upgrade when it is available, even if an alternative upgrade is built too
+	CreatureID lotsDisplayCreature(int level) const;
 	bool hasFort() const;
 	bool hasCapitol() const;
 	bool hasBuiltResourceMarketplace() const;
