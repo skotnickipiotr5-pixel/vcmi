@@ -26,8 +26,8 @@
 			}
 		},
 		"name": {
-			"singular": "Bolt Archer",
-			"plural": "Bolt Archers"
+			"singular": "Heavy Crossbowman",
+			"plural": "Heavy Crossbowmen"
 		}
 	},
 	"heroes-memorial.h5:h5HavenRenegatesBattleGriffin": {
@@ -64,6 +64,24 @@
 		"name": {
 			"singular": "War Griffin",
 			"plural": "War Griffins"
+		},
+		"graphics": {
+			"animation": "lotsCastle/warGriffin.json",
+			"map": "h5/Haven_Renegates_BattleGriffin/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Haven_Renegates_BattleGriffin/map/atkL.png",
+			"mapAttackFromRight": "h5/Haven_Renegates_BattleGriffin/map/atkR.png",
+			"iconLarge": "h5/Haven_Renegates_BattleGriffin/iconLarge.png",
+			"iconSmall": "h5/Haven_Renegates_BattleGriffin/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
 		}
 	},
 	"heroes-memorial.h5:h5HavenRoyalGriffin": {
@@ -100,6 +118,24 @@
 		"name": {
 			"singular": "Imperial Griffin",
 			"plural": "Imperial Griffins"
+		},
+		"graphics": {
+			"animation": "lotsCastle/imperialGriffin.json",
+			"map": "h5/Haven_Royal_Griffin/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Haven_Royal_Griffin/map/atkL.png",
+			"mapAttackFromRight": "h5/Haven_Royal_Griffin/map/atkR.png",
+			"iconLarge": "h5/Haven_Royal_Griffin/iconLarge.png",
+			"iconSmall": "h5/Haven_Royal_Griffin/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
 		}
 	},
 	"heroes-memorial.h5:h5HavenRenegatesVindicator": {
@@ -246,6 +282,12 @@
 			"core:champion"
 		],
 		"abilities": {
+			"charge": {
+				"type": "JOUSTING",
+				"val": 5,
+				"description": "{Jousting}\n+5% damage per hex charged",
+				"stacking": "h7HavenCuirassierExpJousting"
+			},
 			"lotsLuck": {
 				"type": "LUCK",
 				"val": 3,
@@ -339,8 +381,8 @@
 			}
 		},
 		"name": {
-			"singular": "Fire Cherub",
-			"plural": "Fire Cherubim"
+			"singular": "Cherub of Vengeance",
+			"plural": "Cherubim of Vengeance"
 		}
 	},
 	"core:archer": {
@@ -491,16 +533,16 @@
 	},
 	"tears-of-ashan2:priestAU": {
 		"graphics": {
-			"animation": "h5/Haven_Renegates_Zealot/battle.json",
-			"map": "h5/Haven_Renegates_Zealot/map.json",
+			"animation": "h5/Haven_Priest/battle.json",
+			"map": "h5/Haven_Priest/map.json",
 			"mapMask": [
 				"VV",
 				"VA"
 			],
-			"mapAttackFromLeft": "h5/Haven_Renegates_Zealot/map/atkL.png",
-			"mapAttackFromRight": "h5/Haven_Renegates_Zealot/map/atkR.png",
-			"iconLarge": "lotsCastle/lotsRedPriestLarge.png",
-			"iconSmall": "lotsCastle/lotsRedPriestSmall.png",
+			"mapAttackFromLeft": "h5/Haven_Priest/map/atkL.png",
+			"mapAttackFromRight": "h5/Haven_Priest/map/atkR.png",
+			"iconLarge": "h5/Haven_Priest/iconLarge.png",
+			"iconSmall": "h5/Haven_Priest/iconSmall.png",
 			"animationTime": {
 				"walk": 1,
 				"attack": 1,
@@ -520,12 +562,12 @@
 					-90
 				],
 				"offset": {
-					"upperX": 25,
-					"upperY": -85,
-					"middleX": 27,
-					"middleY": -76,
+					"upperX": 22,
+					"upperY": -76,
+					"middleX": 24,
+					"middleY": -68,
 					"lowerX": 3,
-					"lowerY": -69
+					"lowerY": -62
 				},
 				"attackClimaxFrame": 6,
 				"ray": [
@@ -603,14 +645,47 @@
 			}
 		},
 		"sound": {
-			"attack": "h5/h5_ClericAttack00.ogg",
+			"attack": "h5/h5_Priest_Attack.ogg",
 			"wince": "h5/h5_Cleric_Hit.ogg",
 			"defend": "h5/h5_Cleric_Hit.ogg",
 			"killed": "h5/h5_Priest_Death.ogg",
 			"move": "h5/h5_Cleric_Move.ogg",
-			"shoot": "h5/h5_ClericRangeattack.ogg"
+			"shoot": "h5/h5_Priest_spec.ogg"
 		},
-		"doubleWide": false
+		"doubleWide": false,
+		"name": {
+			"singular": "Chaplain",
+			"plural": "Chaplains"
+		}
+	},
+	"tears-of-ashan2:seraphAU": {
+		"graphics": {
+			"animation": "h5/Haven_Renegates_Seraph/battle.json",
+			"map": "h5/Haven_Renegates_Seraph/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Haven_Renegates_Seraph/map/atkL.png",
+			"mapAttackFromRight": "h5/Haven_Renegates_Seraph/map/atkR.png",
+			"iconLarge": "h5/Haven_Renegates_Seraph/iconLarge.png",
+			"iconSmall": "h5/Haven_Renegates_Seraph/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": null
+		},
+		"sound": {
+			"attack": "h5/h5_Archangel_attack00.ogg",
+			"wince": "h5/h5_Archangel_hit.ogg",
+			"defend": "h5/h5_Archangel_hit.ogg",
+			"killed": "h5/h5_Archangel_death.ogg",
+			"move": "h5/h5_Archangel_move.ogg"
+		},
+		"doubleWide": true
 	},
 	"tears-of-ashan2:justiciarAU": {
 		"graphics": {

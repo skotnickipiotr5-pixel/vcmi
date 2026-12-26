@@ -26,7 +26,7 @@ def name(cid, en_s, en_p, pl_s, pl_p):
 
 # level 2: Bolt Archer
 stats(H5+'h5HavenMarksman', 2, 6, 4, 2, 5, 10, 6, 9, {"gold": 150}, shots=24, upgrades=["core:marksman"])
-name(H5+'h5HavenMarksman', "Bolt Archer", "Bolt Archers", "Bełtownik", "Bełtownicy")
+name(H5+'h5HavenMarksman', "Heavy Crossbowman", "Heavy Crossbowmen", "Ciężkozbrojny kusznik", "Ciężkozbrojni kusznicy")
 # level 3: two griffins, one extra retaliation instead of unlimited ones
 for cid, a, d, dmax, en, pl in ((H5+'h5HavenRenegatesBattleGriffin', 8, 10, 6, ("War Griffin", "War Griffins"), ("Gryf wojenny", "Gryfy wojenne")),
                                 (H5+'h5HavenRoyalGriffin', 10, 8, 7, ("Imperial Griffin", "Imperial Griffins"), ("Gryf cesarski", "Gryfy cesarskie"))):
@@ -34,6 +34,8 @@ for cid, a, d, dmax, en, pl in ((H5+'h5HavenRenegatesBattleGriffin', 8, 10, 6, (
     e.setdefault('abilities', {}).update({"unlimitedRetaliations": None,
         "lotsExtraRetaliation": {"type": "ADDITIONAL_RETALIATION", "val": 1, "description": "{Extra Retaliation}\nRetaliates once more per round"}})
     name(cid, *en, *pl)
+    gr = dict(g(cid)); gr['animation'] = 'lotsCastle/' + ('warGriffin' if 'Battle' in cid else 'imperialGriffin') + '.json'
+    e['graphics'] = gr
 # level 4: Defender of Faith (H5 Vindicator), Squire
 stats(H5+'h5HavenRenegatesVindicator', 4, 12, 10, 7, 10, 38, 6, 4, {"gold": 400}, upgrades=["core:crusader"])
 name(H5+'h5HavenRenegatesVindicator', "Defender of Faith", "Defenders of Faith", "Obrońca wiary", "Obrońcy wiary")
@@ -47,7 +49,8 @@ e.setdefault('abilities', {}).update({"cast_h5AbBless": None, "casts": {"type": 
 name(H5+'h5HavenCleric', "Inquisitor", "Inquisitors", "Inkwizytor", "Inkwizytorzy")
 # level 6: Cuirassier (+3 luck), Tourney Champion (H4)
 e = stats(H7+'h7HavenCuirassier', 6, 16, 17, 18, 25, 100, 8, 2, {"gold": 1200}, upgrades=["core:champion"])
-e.setdefault('abilities', {})["lotsLuck"] = {"type": "LUCK", "val": 3, "description": "{Luck +3}\nLucky strikes come more often"}
+e.setdefault('abilities', {})["charge"] = {"type": "JOUSTING", "val": 5, "description": "{Jousting}\n+5% damage per hex charged", "stacking": "h7HavenCuirassierExpJousting"}
+e["abilities"]["lotsLuck"] = {"type": "LUCK", "val": 3, "description": "{Luck +3}\nLucky strikes come more often"}
 name(H7+'h7HavenCuirassier', "Cuirassier", "Cuirassiers", "Kirasjer", "Kirasjerzy")
 stats(H4+'h4Champion', 6, 16, 15, 20, 28, 100, 9, 2, {"gold": 1200, "wood": None, "ore": None}, upgrades=["core:champion"])
 name(H4+'h4Champion', "Tourney Champion", "Tourney Champions", "Czempion turniejowy", "Czempioni turniejowi")
@@ -61,7 +64,7 @@ stats(H5+'h5HavenRenegatesSeraph', 7, 28, 24, 40, 60, 230, 16, 1, {"gold": 5000,
       sound={"attack": "battle1/AAGLATTK1.wav", "defend": "battle1/AAGLDFND1.wav", "killed": "battle1/AAGLKILL1.wav",
              "move": "battle1/AAGLMOVE1.wav", "wince": "battle1/AAGLWNCE1.wav", "startMoving": "battle1/AAGLSTARTMOVE1.wav",
              "endMoving": "battle1/AAGLENDMOVE1.wav"})
-name(H5+'h5HavenRenegatesSeraph', "Fire Cherub", "Fire Cherubim", "Cherubin ognia", "Cherubini ognia")
+name(H5+'h5HavenRenegatesSeraph', "Cherub of Vengeance", "Cherubim of Vengeance", "Cherubin zemsty", "Cherubini zemsty")
 
 # upgrade lists of the town units (ToA2 lists + the new ones)
 cr["core:archer"] = {"upgrades": ["core:marksman", T+"crossbowmanAU", T+"bowman", H5+"h5HavenMarksman"]}
@@ -86,8 +89,9 @@ def model(cid, src, **kw):
     e.update(kw)
 model(T+"assaultGriffin", H6+"h6HavenImperialGriffin", doubleWide=True)
 model(T+"battleGriffinAU", H6+"h6HavenGriffin", doubleWide=True)
-model(T+"priestAU", H5+"h5HavenRenegatesZealot", doubleWide=False,
-      graphics={"iconLarge": "lotsCastle/lotsRedPriestLarge.png", "iconSmall": "lotsCastle/lotsRedPriestSmall.png"})
+model(T+"priestAU", H5+"h5HavenPriest", doubleWide=False)
+name(T+"priestAU", "Chaplain", "Chaplains", "Kapelan", "Kapelani")
+model(T+"seraphAU", H5+"h5HavenRenegatesSeraph", doubleWide=True)
 model(T+"justiciarAU", H5+"h5HavenRenegatesChampion", doubleWide=True)
 model(CA+"lotsHolyChampion", H5+"h5HavenPaladin", doubleWide=True)
 cr[CA+"lotsHolyChampion"].setdefault("abilities", {})["lotsImmuneBerserk"] = {"type": "SPELL_IMMUNITY", "subtype": "spell.berserk"}
@@ -128,12 +132,12 @@ for cid, (s, p) in names.items():
 json.dump(pl, open(os.path.join(cfg, "polish.json"), "w", encoding="utf-8"), indent="\t", ensure_ascii=False)
 spr = os.path.join(OUT, "content", "sprites", "lotsCastle")
 os.makedirs(spr, exist_ok=True)
-for f in ["/tmp/cher/out/lotsCherubRed.def", "/tmp/cher/out/lotsCherubRedMap.def", "/tmp/pr/lotsRedPriestLarge.png", "/tmp/pr/lotsRedPriestSmall.png"]:
+for f in ["/tmp/cher/out/lotsCherubRed.def", "/tmp/cher/out/lotsCherubRedMap.def"]:
     shutil.copy(f, spr)
 json.dump({"name": "Castle: new upgrades and models",
-           "description": "Castle gets alternative upgrades from Heroes Memorial (Bolt Archer, War and Imperial Griffins, Defender of Faith, Squire, Fervent Zealot, Inquisitor, Cuirassier, Tourney Champion, Fire Cherub) with stats matched to their level, and new models for the Assault and Battle Griffins, the Priest, the Justiciar, the Holy Champion and the Sword Master. The Zealot keeps only Holy Word.",
+           "description": "Castle gets alternative upgrades from Heroes Memorial (Heavy Crossbowman, War and Imperial Griffins, Defender of Faith, Squire, Fervent Zealot, Inquisitor, Cuirassier, Tourney Champion, Cherub of Vengeance) with stats matched to their level, and new models for the Assault and Battle Griffins, the Chaplain (ToA2 Priest), the Seraph, the Justiciar, the Holy Champion and the Sword Master. The Zealot keeps only Holy Word.",
            "polish": {"name": "Zamek: nowe ulepszenia i modele",
-                      "description": "Zamek dostaje alternatywne ulepszenia z Heroes Memorial (Bełtownik, Gryf wojenny i cesarski, Obrońca wiary, Giermek, Gorliwy zelota, Inkwizytor, Kirasjer, Czempion turniejowy, Cherubin ognia) ze statystykami dopasowanymi do poziomu oraz nowe modele Gryfa szturmowego i bojowego, Kapłana, Justycjariusza, Świętego Czempiona i Mistrza Miecza. Zelota ma tylko Święte słowo.",
+                      "description": "Zamek dostaje alternatywne ulepszenia z Heroes Memorial (Ciężkozbrojny kusznik, Gryf wojenny i cesarski, Obrońca wiary, Giermek, Gorliwy zelota, Inkwizytor, Kirasjer, Czempion turniejowy, Cherubin zemsty) ze statystykami dopasowanymi do poziomu oraz nowe modele Gryfa szturmowego i bojowego, Kapelana (Kapłana z ToA2), Serafina, Justycjariusza, Świętego Czempiona i Mistrza Miecza. Zelota ma tylko Święte słowo.",
                       "translations": ["config/lots/castle/polish.json"]},
            "version": "0.1.0", "author": "Legacy of the Silence port", "modType": "Creatures",
            "depends": ["tears-of-ashan2", "heroes-memorial.h4", "heroes-memorial.h5", "heroes-memorial.h6", "heroes-memorial.h7",

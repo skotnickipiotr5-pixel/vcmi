@@ -1,9 +1,9 @@
 {
 	"name": "Castle: new upgrades and models",
-	"description": "Castle gets alternative upgrades from Heroes Memorial (Bolt Archer, War and Imperial Griffins, Defender of Faith, Squire, Fervent Zealot, Inquisitor, Cuirassier, Tourney Champion, Fire Cherub) with stats matched to their level, and new models for the Assault and Battle Griffins, the Priest, the Justiciar, the Holy Champion and the Sword Master. The Zealot keeps only Holy Word.",
+	"description": "Castle gets alternative upgrades from Heroes Memorial (Heavy Crossbowman, War and Imperial Griffins, Defender of Faith, Squire, Fervent Zealot, Inquisitor, Cuirassier, Tourney Champion, Cherub of Vengeance) with stats matched to their level, and new models for the Assault and Battle Griffins, the Chaplain (ToA2 Priest), the Seraph, the Justiciar, the Holy Champion and the Sword Master. The Zealot keeps only Holy Word.",
 	"polish": {
 		"name": "Zamek: nowe ulepszenia i modele",
-		"description": "Zamek dostaje alternatywne ulepszenia z Heroes Memorial (Bełtownik, Gryf wojenny i cesarski, Obrońca wiary, Giermek, Gorliwy zelota, Inkwizytor, Kirasjer, Czempion turniejowy, Cherubin ognia) ze statystykami dopasowanymi do poziomu oraz nowe modele Gryfa szturmowego i bojowego, Kapłana, Justycjariusza, Świętego Czempiona i Mistrza Miecza. Zelota ma tylko Święte słowo.",
+		"description": "Zamek dostaje alternatywne ulepszenia z Heroes Memorial (Ciężkozbrojny kusznik, Gryf wojenny i cesarski, Obrońca wiary, Giermek, Gorliwy zelota, Inkwizytor, Kirasjer, Czempion turniejowy, Cherubin zemsty) ze statystykami dopasowanymi do poziomu oraz nowe modele Gryfa szturmowego i bojowego, Kapelana (Kapłana z ToA2), Serafina, Justycjariusza, Świętego Czempiona i Mistrza Miecza. Zelota ma tylko Święte słowo.",
 		"translations": [
 			"config/lots/castle/polish.json"
 		]
