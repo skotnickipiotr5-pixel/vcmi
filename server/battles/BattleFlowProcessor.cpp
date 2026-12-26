@@ -418,6 +418,18 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 		}
 	}
 
+	// LotS: class Oppression - the enemy hero loses half of its mana at the start of the battle
+	if(isFirstRound)
+	{
+		for(auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+		{
+			const auto * hero = battle.battleGetFightingHero(side);
+			const auto * enemy = battle.battleGetFightingHero(battle.otherSide(side));
+			if(hero && enemy && hero->hasBonusOfType(BonusType::LOTS_ENEMY_MANA_HALVED) && enemy->mana > 0)
+				gameHandler->setManaPoints(enemy->id, enemy->mana / 2);
+		}
+	}
+
 	// LotS: LOTS_FIRST_ROUND_HASTE (Taa Vaa's Crystal of Time) - in the first round own units get +val speed and act before the enemies
 	if(isFirstRound)
 	{

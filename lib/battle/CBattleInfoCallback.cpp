@@ -152,6 +152,13 @@ ESpellCastProblem CBattleInfoCallback::battleCanCastSpell(const spells::Caster *
 		// LotS: LOTS_NO_HERO_SPELLS (Mark of the Barbarian Lord) - no spells in combat
 		if(hero->hasBonusOfType(BonusType::LOTS_NO_HERO_SPELLS))
 			return ESpellCastProblem::MAGIC_IS_BLOCKED;
+		// LotS: classes Magic Block / Oppression of the enemy hero - no spells in the first round
+		if(battleGetRound() <= 1)
+		{
+			const auto * enemyHero = battleGetFightingHero(otherSide(side));
+			if(enemyHero && enemyHero->hasBonusOfType(BonusType::LOTS_MAGIC_BLOCK))
+				return ESpellCastProblem::MAGIC_IS_BLOCKED;
+		}
 		if(battleCastSpells(side) >= hero->valOfBonuses(BonusType::HERO_SPELL_CASTS_PER_COMBAT_TURN) + hero->valOfBonuses(BonusType::LOTS_EXTRA_POTION)
 			+ hero->valOfBonuses(BonusType::LOTS_EXTRA_OFFENSIVE_CAST)
 			// LotS: class Extra Cast - extra casts per battle beyond the per-round limit
@@ -1064,7 +1071,31 @@ DamageEstimation CBattleInfoCallback::calculateDmgRange(const BattleAttackInfo &
 	payload.defenseFactorPerPoint = LIBRARY->engineSettings()->getDouble(EGameSettings::COMBAT_DEFENSE_POINT_DAMAGE_FACTOR);
 	payload.defenseFactorCap = LIBRARY->engineSettings()->getDouble(EGameSettings::COMBAT_DEFENSE_POINT_DAMAGE_FACTOR_CAP);
 
-	return script->calculate(*this, payload);
+	DamageEstimation result = script->calculate(*this, payload);
+
+	// LotS: classes Natural Protection / Guardian - every attack on the hero's units deals val x hero level less damage
+	if(info.defender)
+	{
+		const auto * defenderHero = battleGetFightingHero(info.defender->unitSide());
+		const int64_t reduction = defenderHero ? static_cast<int64_t>(defenderHero->valOfBonuses(BonusType::LOTS_FLAT_DAMAGE_REDUCTION)) * defenderHero->level : 0;
+		if(reduction > 0)
+		{
+			const int64_t firstHealth = info.defender->getFirstHPleft();
+			const int64_t health = std::max<int64_t>(1, info.defender->getMaxHealth());
+			const int64_t count = info.defender->getCount();
+			auto killedBy = [&](int64_t damage) -> int64_t
+			{
+				if(damage < firstHealth)
+					return 0;
+				return std::min<int64_t>(1 + (damage - firstHealth) / health, count);
+			};
+			result.damage.min = std::max<int64_t>(1, result.damage.min - reduction);
+			result.damage.max = std::max<int64_t>(1, result.damage.max - reduction);
+			result.kills.min = killedBy(result.damage.min);
+			result.kills.max = killedBy(result.damage.max);
+		}
+	}
+	return result;
 }
 
 DamageEstimation CBattleInfoCallback::battleEstimateDamage(const battle::Unit * attacker, const battle::Unit * defender, const BattleHex & attackerPosition, DamageEstimation * retaliationDmg) const

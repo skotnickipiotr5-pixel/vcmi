@@ -561,6 +561,11 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 		if(necroSlot != SlotID() && !finishingBattle->isDraw())
 			gameHandler->addToSlot(StackLocation(finishingBattle->winnerId, necroSlot), resultsApplied.raisedStack.getCreature(), resultsApplied.raisedStack.getCount());
 
+		// LotS class Field Marshal: gold for a won battle against a hero, val x that hero's level
+		if(loserHero && !finishingBattle->isDraw() && winnerHero->hasBonusOfType(BonusType::LOTS_HERO_BOUNTY))
+			gameHandler->giveResource(winnerHero->getOwner(), EGameResID::GOLD,
+				winnerHero->valOfBonuses(BonusType::LOTS_HERO_BOUNTY) * static_cast<int>(loserHero->level));
+
 		// LotS class Warpath: movement after every won battle, 400 for the first one of the day, 80 less for each next, at least 150
 		if(winnerHero->hasBonusOfType(BonusType::LOTS_WARPATH) && !finishingBattle->isDraw())
 		{

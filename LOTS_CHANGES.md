@@ -370,3 +370,10 @@ Used by the LotS Seashell Pile of the Abyss.
 ## Wybór siedliska startowego (lotsStartAlternativeTo)
 - Nowe pole budynku "lotsStartAlternativeTo": "<budynek>": pierwszego dnia, gdy miasto gracza ma ten budynek (zbudowany na start), a nie ma alternatywy, gracz wybiera jedno z dwóch (okno z dwiema istotami); komputer losuje. Wybór alternatywy burzy oryginał (z jego istotami) i stawia alternatywę.
 - Użyte w Zamku: Wartownia albo Chłopskie Chaty (town-tweaks/castle-peasants).
+
+## Klasy, partia 3
+- LOTS_MAGIC_BLOCK (Blokada magii, Ucisk): wrogi bohater nie rzuca zaklęć w 1. rundzie.
+- LOTS_ENEMY_MANA_HALVED (Ucisk): na starcie bitwy wrogi bohater traci połowę many.
+- LOTS_HERO_BOUNTY (Feldmarszałek): po wygranej z bohaterem val × jego poziom złota.
+- LOTS_FLAT_DAMAGE_REDUCTION (Naturalna ochrona / Strażnik): każdy atak na oddziały bohatera zadaje o val × poziom bohatera mniej (min. 1).
+- Mod: Pierwszy strzał +50 szybkości; Cień Zagłady dodaje LOTS_GROUNDED (bez latania) w 1. rundzie.

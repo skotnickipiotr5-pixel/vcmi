@@ -369,6 +369,10 @@ class JsonNode;
 	BONUS_NAME(LOTS_WEEKLY_ARMY_GROWTH) /* LotS class Strength in Numbers, hero: on the first day of every week each stack of the army grows by val% (rounded down) */ \
 	BONUS_NAME(LOTS_WARPATH) /* LotS class Warpath, hero: after every won battle +movement, 400 for the first battle of the day, 80 less for each next one, at least 150 */ \
 	BONUS_NAME(LOTS_WARPATH_USED) /* LotS: hero, one day - battles already rewarded by Warpath today */ \
+	BONUS_NAME(LOTS_MAGIC_BLOCK) /* LotS class Magic Block / Oppression, hero: the enemy hero cannot cast spells in the first round */ \
+	BONUS_NAME(LOTS_ENEMY_MANA_HALVED) /* LotS class Oppression, hero: at the start of a battle the enemy hero loses half of its mana */ \
+	BONUS_NAME(LOTS_FLAT_DAMAGE_REDUCTION) /* LotS class Natural Protection / Guardian, hero: every attack on its units deals val x hero level less damage */ \
+	BONUS_NAME(LOTS_HERO_BOUNTY) /* LotS class Field Marshal, hero: after a won battle against a hero, val x that hero's level in gold */ \
 	BONUS_NAME(LOTS_EXTRA_CAST_USED) /* LotS: hero, one battle - extra casts of LOTS_EXTRA_CAST_PER_BATTLE already used */ \
 	BONUS_NAME(LOTS_EXTRA_OFFENSIVE_CAST) /* LotS artifact, hero: val extra spell casts per combat turn, offensive (damage) spells only */ \
 	BONUS_NAME(LOTS_IGNORE_RESISTANCE) /* LotS artifact, hero: subtype spell ignores magic resistance (and immunities when val 1) of enemy units */ \
