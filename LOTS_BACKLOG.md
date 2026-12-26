@@ -225,3 +225,9 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 29. Rampart T8 Forest Queens: damage 35-55.
 30. Ruins: the Cave building cannot be clicked on the town screen.
 31. Later: a Word document explaining exactly what every unique ability does (e.g. Death Valley T7 Unholy Aura).
+
+## 26.12.2026 - status of the 25.12 list
+- Done on lots-1.8: 2, 3/21, 4 (to test), 5 (engine 4ff65d3f4: walk up to the wall + melee animation), 6 (town-tweaks
+  bulwark-snow-witch, stats approved for now - abilities to be reworked later), 7, 8, 10, 12-18, 20 (to test), 22-30.
+- 9: the icons exist in 1.8; the Fort/hall placeholders are fixed by the engine (lotsHasFrame) - to verify in game.
+- Open: 11 (LotS ice barrier graphics: no asset found), 19 (Medusa Warrior bow: needs redrawing every frame or another model).
