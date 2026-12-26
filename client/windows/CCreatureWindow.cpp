@@ -415,7 +415,11 @@ CStackWindow::ButtonsSection::ButtonsSection(CStackWindow * owner, int yOffset)
 				}
 			};
 			// Center upgrade buttons between Dismiss and Exit, leaving unused space for touch snapping.
-			const int upgradeButtonX = 202 - (static_cast<int>(buttonsToCreate) - 1) * 28 + static_cast<int>(buttonIndex) * 56;
+			// up to 5 buttons keep the original 56px step; 6 buttons squeeze to fit between Dismiss (ends ~57) and Exit (382)
+			const int buttonCount = static_cast<int>(buttonsToCreate);
+			const int buttonStep = buttonCount <= 5 ? 56 : 53;
+			const int firstButtonX = std::max(60, 202 - (buttonCount - 1) * buttonStep / 2);
+			const int upgradeButtonX = firstButtonX + static_cast<int>(buttonIndex) * buttonStep;
 
 			auto upgradeBtn = std::make_shared<CButton>(Point(upgradeButtonX, 5), AnimationPath::builtin("stackWindow/upgradeButton"), LIBRARY->generaltexth->zelp[446], onClick);
 

@@ -104,7 +104,7 @@ class CStackWindow : public CWindowObject
 	class ButtonsSection : public CWindowSection
 	{
 		std::shared_ptr<CButton> dismiss;
-		std::array<std::shared_ptr<CButton>, 4> upgrade;// no more than 4 buttons - space limit
+		std::array<std::shared_ptr<CButton>, 6> upgrade;// no more than 6 buttons - space limit (LotS sidegrades)
 		std::shared_ptr<CButton> exit;
 	public:
 		ButtonsSection(CStackWindow * owner, int yOffset);
