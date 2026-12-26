@@ -90,6 +90,19 @@ ImagePath CRecruitmentWindow::getRecruitmentBackground(const CGDwelling * dwelli
 	}
 
 	std::string fileName = cardsCount >= 6 ? "TPRCRT6" : cardsCount == 5 ? "TPRCRT5" : "TPRCRT4";
+	// LotS: with 6 or more creatures the window gets as wide as needed for the normal 18 px gap between the pictures,
+	// as far as the screen allows (the 704 px window has no room left for 7 creatures)
+	if(cardsCount >= 6)
+	{
+		const int wanted = 50 + 102 * cardsCount + 18 * (cardsCount - 1);
+		const int limit = std::min(wanted, ENGINE->screenDimensions().x - 16);
+		int width = 704;
+		for(int w = 760; w <= 1048; w += 56)
+			if(w <= limit)
+				width = w;
+		if(width > 704)
+			fileName = "TPRCRTW" + std::to_string(width);
+	}
 	return ImagePath::builtin(fileName);
 }
 
@@ -365,9 +378,9 @@ void CRecruitmentWindow::availableCreaturesChanged()
 	else
 		availableSpace = 0;
 
-	assert(availableSpace >= 0);
 
-	const int spaceBetween = std::min(requiredSpace, availableSpace);
+	// LotS: never a negative gap (the pictures would overlap); a too narrow window is wider now, see above
+	const int spaceBetween = std::max(0, std::min(requiredSpace, availableSpace));
 	const int totalCreatureWidth = spaceBetween + creatureWidth;
 
 	//now we know total amount of cards and can move them to correct position

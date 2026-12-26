@@ -11,5 +11,8 @@
 	"creatures.heroes-memorial.h5.h5HavenMilitiaman.name.singular": "Poborowy",
 	"creatures.heroes-memorial.h5.h5HavenMilitiaman.name.plural": "Poborowi",
 	"creatures.heroes-memorial.h5.h5HavenRenegatesLandlord.name.singular": "Zbir",
-	"creatures.heroes-memorial.h5.h5HavenRenegatesLandlord.name.plural": "Zbiry"
+	"creatures.heroes-memorial.h5.h5HavenRenegatesLandlord.name.plural": "Zbiry",
+	"hero.tears-of-ashan2.01ellaine.specialty.name": "Chłopi",
+	"hero.tears-of-ashan2.01ellaine.specialty.tooltip": "Specjalny oddział: Chłopi",
+	"hero.tears-of-ashan2.01ellaine.specialty.description": "Zwiększa szybkość sprzymierzonych Chłopów, Poborowych i Zbirów o 1 oraz ich atak i obronę o 20% za każdy poziom bohatera (zaokrąglając w górę)."
 }

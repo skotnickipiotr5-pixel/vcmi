@@ -1,0 +1,75 @@
+{
+	"tears-of-ashan2:01ellaine": {
+		"specialty": {
+			"creature": "heroes-memorial.h5:h5HavenPeasant",
+			"creatureLevel": 1,
+			"stepSize": 20
+		},
+		"texts": {
+			"specialty": {
+				"name": "Peasants",
+				"tooltip": "Creature Bonus: Peasants",
+				"description": "Increases the Speed of allied Peasants, Conscripts and Thugs by 1 and their Attack and Defense skills by 20% for every level (rounded up)."
+			}
+		},
+		"images": {
+			"specialtySmall": "h5/Haven_Peasant/iconSmall.png",
+			"specialtyLarge": "h5/Haven_Peasant/iconSmall.png"
+		},
+		"army": [
+			{
+				"creature": "heroes-memorial.h5:h5HavenPeasant",
+				"min": 20,
+				"max": 40
+			},
+			{
+				"creature": "heroes-memorial.h5:h5HavenPeasant",
+				"min": 20,
+				"max": 40
+			},
+			{
+				"creature": "heroes-memorial.h5:h5HavenPeasant",
+				"min": 20,
+				"max": 40
+			}
+		]
+	},
+	"core:lordHaart": {
+		"army": [
+			{
+				"creature": "heroes-memorial.h5:h5HavenPeasant",
+				"min": 20,
+				"max": 40
+			},
+			{
+				"creature": "archer",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "griffin",
+				"min": 4,
+				"max": 5
+			}
+		]
+	},
+	"core:caitlin": {
+		"army": [
+			{
+				"creature": "heroes-memorial.h5:h5HavenPeasant",
+				"min": 20,
+				"max": 40
+			},
+			{
+				"creature": "archer",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "griffin",
+				"min": 4,
+				"max": 5
+			}
+		]
+	}
+}

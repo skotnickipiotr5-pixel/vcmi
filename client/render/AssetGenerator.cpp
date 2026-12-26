@@ -86,6 +86,9 @@ void AssetGenerator::initialize()
 	addRecruitmentBackground("TPRCRT4", Point(484, 394));
 	addRecruitmentBackground("TPRCRT5", Point(594, 394));
 	addRecruitmentBackground("TPRCRT6", Point(704, 394));
+	// LotS: wider recruitment windows, so that 6-8 creatures keep a gap between their pictures
+	for(int width = 760; width <= 1048; width += 56)
+		addRecruitmentBackground("TPRCRTW" + std::to_string(width), Point(width, 394));
 	for(int creatureCount = 1; creatureCount <= 8; ++creatureCount)
 	{
 		const int dialogWidth = 364 + 108 * std::max(0, creatureCount - 3);

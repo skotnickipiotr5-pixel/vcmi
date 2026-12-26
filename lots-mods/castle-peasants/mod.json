@@ -1,9 +1,9 @@
 {
 	"name": "Castle: Peasant Huts",
-	"description": "An alternative level-1 dwelling for Castle: the Peasant Huts (Heroes V Peasants from Heroes Memorial, upgraded into Conscripts and Thugs). It looks like the Guardhouse; only one of the two can be built. On the first day the player chooses which one the starting town has (needs the LotS fork of VCMI).",
+	"description": "An alternative level-1 dwelling for Castle: the Peasant Huts (Heroes V Peasants from Heroes Memorial, upgraded into Conscripts and Thugs). It looks like the Guardhouse; only one of the two can be built. On the first day the player chooses which one the starting town has (needs the LotS fork of VCMI). Ellaine specializes in Peasants; Ellaine, Lord Haart and Caitlin start with Peasants instead of Pikemen.",
 	"polish": {
 		"name": "Zamek: Chłopskie Chaty",
-		"description": "Alternatywne siedlisko 1. poziomu Zamku: Chłopskie Chaty (Chłopi z Heroes V z Heroes Memorial, ulepszani do Poborowych i Zbirów). Wygląda jak Wartownia; da się zbudować tylko jedno z dwóch. Pierwszego dnia gracz wybiera, które z nich stoi w mieście startowym (wymaga wersji VCMI z LotS).",
+		"description": "Alternatywne siedlisko 1. poziomu Zamku: Chłopskie Chaty (Chłopi z Heroes V z Heroes Memorial, ulepszani do Poborowych i Zbirów). Wygląda jak Wartownia; da się zbudować tylko jedno z dwóch. Pierwszego dnia gracz wybiera, które z nich stoi w mieście startowym (wymaga wersji VCMI z LotS). Ellaine specjalizuje się w Chłopach; Ellaine, Lord Haart i Caitlin zaczynają z Chłopami zamiast Pikinierów.",
 		"translations": [
 			"config/lots/towns/castle-peasants-polish.json"
 		]
@@ -20,12 +20,16 @@
 		"hota",
 		"hirki-plus-patch",
 		"legacy-of-the-silence.town-tweaks.toa2-castle-hall-icons",
-		"legacy-of-the-silence.town-tweaks.toa2-third-upgrades-hall-icons"
+		"legacy-of-the-silence.town-tweaks.toa2-third-upgrades-hall-icons",
+		"legacy-of-the-silence.mod-fixes"
 	],
 	"factions": [
 		"config/lots/towns/castle-peasants.json"
 	],
 	"creatures": [
 		"config/lots/towns/castle-peasants-creatures.json"
+	],
+	"heroes": [
+		"config/lots/towns/castle-peasants-heroes.json"
 	]
 }
