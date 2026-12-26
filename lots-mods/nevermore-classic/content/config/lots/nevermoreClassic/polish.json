@@ -224,5 +224,8 @@
 	"building.legacy-of-the-silence.town-tweaks.nevermore-classic.nevermore.dwellingLvl2B.name": "Przeklęte Bagno",
 	"building.legacy-of-the-silence.town-tweaks.nevermore-classic.nevermore.dwellingLvl2B.description": "Przeklęte Bagno służy do rekrutacji Czerwonych Kapturów.",
 	"building.legacy-of-the-silence.town-tweaks.nevermore-classic.nevermore.dwellingUpLvl2B.name": "Ulepsz. Przeklęte Bagno",
-	"building.legacy-of-the-silence.town-tweaks.nevermore-classic.nevermore.dwellingUpLvl2B.description": "Ulepszone Przeklęte Bagno służy do rekrutacji Krwawych Kapturów."
+	"building.legacy-of-the-silence.town-tweaks.nevermore-classic.nevermore.dwellingUpLvl2B.description": "Ulepszone Przeklęte Bagno służy do rekrutacji Krwawych Kapturów.",
+	"spell.legacy-of-the-silence.town-tweaks.nevermore-classic.lotsHowl.name": "Wycie",
+	"creatures.nevermore-town.n_2lvl_screamer.bonus.lotsHowl": "{Wycie}\nMoże rozrzucić pobliskie wrogie istoty.",
+	"creatures.nevermore-town.n_2lvl_screamer_up.bonus.lotsHowl": "{Wycie}\nMoże rozrzucić pobliskie wrogie istoty."
 }

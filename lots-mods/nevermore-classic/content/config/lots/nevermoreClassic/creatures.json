@@ -213,7 +213,18 @@
 			"fly": {
 				"type": "FLYING"
 			},
-			"misfortuneAura": null
+			"misfortuneAura": null,
+			"lotsHowl": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsHowl",
+				"val": 0,
+				"icon": "nevermore/icons/bonuses/lvl3Bonus",
+				"description": "{Howling}\nCan scatter nearby enemy creatures."
+			},
+			"lotsHowlCasts": {
+				"type": "CASTS",
+				"val": 1
+			}
 		},
 		"hasDoubleWeek": true,
 		"graphics": {
@@ -264,11 +275,7 @@
 		},
 		"doubleWide": false,
 		"abilities": {
-			"scream": {
-				"type": "SPELL_AFTER_ATTACK",
-				"subtype": "nevermore-town:spell.n_Scream",
-				"val": 30
-			},
+			"scream": null,
 			"relatation": {
 				"type": "NO_RETALIATION"
 			},
@@ -278,7 +285,18 @@
 			"fly": {
 				"type": "FLYING"
 			},
-			"misfortuneAura": null
+			"misfortuneAura": null,
+			"lotsHowl": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsHowl",
+				"val": 0,
+				"icon": "nevermore/icons/bonuses/lvl3Bonus",
+				"description": "{Howling}\nCan scatter nearby enemy creatures."
+			},
+			"lotsHowlCasts": {
+				"type": "CASTS",
+				"val": 99
+			}
 		},
 		"hasDoubleWeek": true,
 		"graphics": {

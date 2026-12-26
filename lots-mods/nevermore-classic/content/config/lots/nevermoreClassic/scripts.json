@@ -1,0 +1,13 @@
+{
+	"lotsHowl": {
+		"implements": "spellEffect",
+		"script": "combat/lotsHowl.lua",
+		"patches": [],
+		"schema": {
+			"properties": {
+				"type": {}
+			},
+			"additionalProperties": false
+		}
+	}
+}

@@ -13,7 +13,12 @@ SCOPE = "nevermore-town"
 KEEP_NEW_LOOK = {"n_6lvl_empat", "n_6lvl_empat_up"}
 KEEP_NEW_ABILITIES = {"n_5lvl_horror", "n_5lvl_horror_up"}  # Horrors / Terrors keep the abilities of 1.2.0 (user, 26.12)
 # Phantasms: Inner Ember instead of the fire shield (user, 26.12)
+HOWL = {"type": "SPELLCASTER", "subtype": "spell.lotsHowl", "val": 0, "icon": "nevermore/icons/bonuses/lvl3Bonus",
+        "description": "{Howling}\nCan scatter nearby enemy creatures."}
 EXTRA_ABILITIES = {
+  # Screamers / Howlers: the Howling of 1.2.0 instead of the Scream after attack (user, 26.12)
+  "n_2lvl_screamer": {"lotsHowl": HOWL, "lotsHowlCasts": {"type": "CASTS", "val": 1}},
+  "n_2lvl_screamer_up": {"scream": None, "lotsHowl": HOWL, "lotsHowlCasts": {"type": "CASTS", "val": 99}},
   # Psycho-empaths: the Paradoxical Shot of 1.2.0 (user, 26.12); it needs no distance penalty
   "n_6lvl_empat_up": {
     "paradoxicalShots": {"type": "PARADOXICAL_SHOTS", "icon": "nevermore/icons/bonuses/lvl6Bonus",
@@ -195,6 +200,20 @@ for sid, old in old_sp.items():
     if new is not None and json.dumps(new, sort_keys=True) != json.dumps(old, sort_keys=True):
         sp_patch[f"{SCOPE}:{sid}"] = replace(old, new)
 
+# Howling: the Scream of 1.2.0 with our script (the one of the town works only for its level-3 units)
+sp_patch.pop(f"{SCOPE}:n_Scream", None)
+howl = json.loads(json.dumps(new_sp["n_Scream"]))
+for lvl in howl.get("levels", {}).values():
+    for eff in lvl.get("battleEffects", {}).values():
+        if eff.get("type") == "howl":
+            eff["type"] = "lotsHowl"
+own_spells_new = {"lotsHowl": howl}
+os.makedirs(os.path.join(OUT, "content", "scripts", "combat"), exist_ok=True)
+shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "nevermore-classic-extra", "lotsHowl.lua"),
+            os.path.join(OUT, "content", "scripts", "combat", "lotsHowl.lua"))
+scripts = {"lotsHowl": {"implements": "spellEffect", "script": "combat/lotsHowl.lua", "patches": [],
+                        "schema": {"properties": {"type": {}}, "additionalProperties": False}}}
+
 # --- the town
 old_b = git_json(OLD, "content/config/nevermore/town/buildings.json")["nevermore"]["town"]["buildings"]
 new_b = git_json(NEW, "content/config/nevermore/town/buildings.json")["nevermore"]["town"]["buildings"]
@@ -259,7 +278,13 @@ pl.update({
 
 cfg = os.path.join(OUT, "content", "config", "lots", "nevermoreClassic")
 os.makedirs(cfg, exist_ok=True)
-for name, data in (("creatures", cre_patch), ("newCreatures", new_units), ("spells", sp_patch), ("town", town), ("polish", pl)):
+pl.update({
+    "spell.legacy-of-the-silence.town-tweaks.nevermore-classic.lotsHowl.name": "Wycie",
+    "creatures.nevermore-town.n_2lvl_screamer.bonus.lotsHowl": "{Wycie}\nMoże rozrzucić pobliskie wrogie istoty.",
+    "creatures.nevermore-town.n_2lvl_screamer_up.bonus.lotsHowl": "{Wycie}\nMoże rozrzucić pobliskie wrogie istoty.",
+})
+for name, data in (("creatures", cre_patch), ("newCreatures", new_units), ("spells", sp_patch), ("newSpells", own_spells_new),
+                   ("scripts", scripts), ("town", town), ("polish", pl)):
     json.dump(data, open(os.path.join(cfg, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent="\t")
 json.dump({
     "name": "Rift: classic units",
@@ -272,7 +297,8 @@ json.dump({
     "softDepends": ["hota", "hirki-plus-patch", "ultimate-balance", "creatures-hidden-potential",
                     "legacy-of-the-silence.mod-fixes", "tears-of-ashan2"],
     "creatures": ["config/lots/nevermoreClassic/newCreatures.json", "config/lots/nevermoreClassic/creatures.json"],
-    "spells": ["config/lots/nevermoreClassic/spells.json"],
+    "spells": ["config/lots/nevermoreClassic/newSpells.json", "config/lots/nevermoreClassic/spells.json"],
+    "scripts": ["config/lots/nevermoreClassic/scripts.json"],
     "factions": ["config/lots/nevermoreClassic/town.json"],
 }, open(os.path.join(OUT, "mod.json"), "w", encoding="utf-8"), ensure_ascii=False, indent="\t")
 print(len(cre_patch), "creatures,", len(new_units), "new,", len(sp_patch), "spells,", len(copied), "old files,", len(pl), "texts")

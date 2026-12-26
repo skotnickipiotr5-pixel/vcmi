@@ -1,0 +1,49 @@
+{
+	"lotsHowl": {
+		"type": "ability",
+		"name": "Howling",
+		"school": {},
+		"level": 0,
+		"power": 0,
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"targetType": "NO_TARGET",
+		"targetCondition": {},
+		"animation": {
+			"affect": [
+				{
+					"defName": "nevermore/spells/magScream.def",
+					"transparency": 0.7
+				}
+			]
+		},
+		"sounds": {},
+		"flags": {
+			"negative": true,
+			"nonMagical": true,
+			"special": true
+		},
+		"graphics": {
+			"iconEffect": "nevermore/spells/howl"
+		},
+		"levels": {
+			"base": {
+				"description": "",
+				"cost": 0,
+				"power": 0,
+				"range": "X",
+				"battleEffects": {
+					"howl": {
+						"type": "lotsHowl"
+					}
+				}
+			},
+			"none": {
+				"description": "{Howling}\n\nForcibly move the targeted enemy unit to a random accessible tile, within the limits of the unit's own movement range."
+			},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
+		}
+	}
+}

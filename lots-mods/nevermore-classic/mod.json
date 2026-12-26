@@ -27,7 +27,11 @@
 		"config/lots/nevermoreClassic/creatures.json"
 	],
 	"spells": [
+		"config/lots/nevermoreClassic/newSpells.json",
 		"config/lots/nevermoreClassic/spells.json"
+	],
+	"scripts": [
+		"config/lots/nevermoreClassic/scripts.json"
 	],
 	"factions": [
 		"config/lots/nevermoreClassic/town.json"
