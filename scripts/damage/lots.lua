@@ -157,9 +157,40 @@ function Script:getLotsDanceFactor(info)
 	return -math.min(0.9, hexes * perHex * multiplier / 100)
 end
 
+--- Fire Resistance from a secondary skill (fire school SPELL_DAMAGE_REDUCTION) also lessens attacks of fire creatures:
+--- dragons and units immune to fire (fire elementals, efreets, phoenixes...)
+local function isFireSchool(subtype)
+	if subtype == nil or subtype == "any" then return false end
+	return LIBRARY:getSpellSchoolByName(subtype) == LIBRARY:getSpellSchoolByName("fire")
+end
+
+local function isFireCreature(unit)
+	if unit:hasBonuses({type = "DRAGON_NATURE"}) then return true end
+	local immunities = unit:getBonuses({type = "SPELL_SCHOOL_IMMUNITY"})
+	for i = 1, immunities:size() do
+		if isFireSchool(immunities:getBonus(i):getSubtype()) then return true end
+	end
+	return false
+end
+
+function Script:getLotsFireResistanceFactor(info)
+	local reductions = info.defender:getBonuses({type = "SPELL_DAMAGE_REDUCTION"})
+	if reductions:size() == 0 then return 0 end
+	local value = 0
+	for i = 1, reductions:size() do
+		local bonus = reductions:getBonus(i)
+		if bonus:getSource() == ENUM.BonusSource.secondarySkill and isFireSchool(bonus:getSubtype()) then
+			value = value + bonus:getVal()
+		end
+	end
+	if value <= 0 or not isFireCreature(info.attacker) then return 0 end
+	return -math.min(0.9, value / 100)
+end
+
 Script:addDamageFactor("getLotsBerserkFactor")
 Script:addDamageFactor("getLotsBackstabFactor")
 Script:addDamageFactor("getLotsHuntersFactor")
 Script:addDamageFactor("getLotsDanceFactor")
+Script:addDamageFactor("getLotsFireResistanceFactor")
 
 return Script
