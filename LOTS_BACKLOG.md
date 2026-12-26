@@ -263,3 +263,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - /mnt/user-data/outputs/pending-engine/artifacts1/content.zip -> artifacts/content.zip (Topór Dominium: 2 balisty; nowy artefakt 213). Wymaga buildu z LOTS_RANDOM_TIER_SUMMON.
 - Klasy do zrobienia: Naturalny uzdrowiciel (pierwsza pomoc po bitwie), Koncentracja (przeniesienie wzmocnień), Komunia (przywołania wg terenu), Dewastacja, Instruktor, Marsz forsowny (szansa? — zapytać), Rajd (zionięcie), Zew śmierci: ponowne rzucenie przy ataku na osłabionego; klasy sekretne.
 - Artefakt 255 (teleport prawym klikiem w bitwie) — wymaga akcji bitewnej w kliencie i serwerze.
+
+## Tłumaczenia — na potem (user, 26.12)
+- Polskie nazwy i opisy umiejętności nowych jednostek Zamku pochodzących z Heroes Memorial (h4/h5/h6/h7), np. Obrońca wiary: Cleave, Enrage, Large Shield są po angielsku. Dodać `texts-polish` / nadpisania opisów bonusów w modzie castle-lineup (generator `lots-mods/castle-lineup-gen.py`). Bez potrzeby nowego buildu.
+- Przy okazji sprawdzić pozostałe jednostki Memorial użyte w innych miastach i Sanktuarium (brak polskiego tłumaczenia).
