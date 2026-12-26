@@ -584,14 +584,23 @@ WikiWindow::WikiWindow(WikiWindow::Style style_, std::optional<WikiEntryKey> ini
 	{
 		const int iArtifact = static_cast<int>(WikiCategory::ARTIFACT);
 		for(const auto & artifact : LIBRARY->arth->getObjects())
-			if(artifact)
-				categoryEntries[iArtifact].push_back({
+		{
+			if(!artifact)
+				continue;
+			// LotS: the War Banner's bonus options and its chosen-pair variants are internal, only the banner itself is listed
+			if(artifact->getExportedBonusList().getFirst(Selector::type()(BonusType::LOTS_WAR_BANNER_OPTION)))
+				continue;
+			const auto banner = artifact->getExportedBonusList().getFirst(Selector::type()(BonusType::LOTS_WAR_BANNER));
+			if(banner && banner->val != 0)
+				continue;
+			categoryEntries[iArtifact].push_back({
 					artifact->getJsonKey(),
 					artifact->getNameTranslated(),
 					artifact->getDescriptionTranslated(),
 					WikiIconInfo{ AnimationPath::builtin("Artifact"), static_cast<size_t>(artifact->getIconIndex()), 0 },
 					coreExpansion(artifact->getModScope(), artifact->getId().getNum(), featROE.artifactsCount, featAB.artifactsCount, featSOD.artifactsCount), ""
 				});
+		}
 		std::sort(categoryEntries[iArtifact].begin(), categoryEntries[iArtifact].end(),
 		          [](const WikiEntry & a, const WikiEntry & b){ return a.name < b.name; });
 	}

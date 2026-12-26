@@ -10,6 +10,7 @@
 
 #include "StdInc.h"
 #include "CGTownInstance.h"
+#include "../bonuses/BonusParameters.h"
 
 #include "TownBuildingInstance.h"
 
@@ -163,7 +164,32 @@ GrowthInfo CGTownInstance::getGrowthInfo(int level) const
 	TConstBonusListPtr bonuses2 = getBonusesOfType(BonusType::CREATURE_GROWTH_PERCENT);
 	for(const auto & b : *bonuses2)
 	{
-		const auto growth = b->val * (base + castleBonus) / 100;
+		// LotS: a creature subtype limits the bonus to the dwelling of that creature (or of its upgrades)
+		if(b->subtype.hasValue())
+		{
+			const CreatureID wanted = b->subtype.as<CreatureID>();
+			bool matches = false;
+			for(const auto & cre : creatures[level].second)
+				if(cre == wanted)
+					matches = true;
+			for(const auto & cre : getTown()->creatures.at(level))
+				if(cre == wanted)
+					matches = true;
+			if(!matches)
+				continue;
+		}
+		auto growth = b->val * (base + castleBonus) / 100;
+		// LotS: addInfo is the minimum number of creatures the bonus gives
+		if(b->parameters && b->val > 0 && !b->parameters->isVector())
+		{
+			try
+			{
+				growth = std::max<int>(growth, b->parameters->toNumber());
+			}
+			catch(const std::runtime_error &)
+			{
+			}
+		}
 		if (growth)
 		{
 			ret.entries.emplace_back(growth, b->Description(cb, growth));
