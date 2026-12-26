@@ -140,8 +140,12 @@ function Script:transformTarget(mechanics, aimPoint, spellTarget)
 	if sameSummoned == nil or not self.summonSameUnit then
 		local hex
 		-- LotS: atTarget - the creatures appear next to the aimed hex
+		local casterUnit = self.nearCaster and mechanics:getUnitCaster() or nil
 		if self.atTarget and #aimPoint > 0 and aimPoint[1].hex ~= nil and aimPoint[1].hex:isValid() then
 			hex = battle:getAvailableHex(creature, mechanics:getCasterSide(), aimPoint[1].hex)
+		-- LotS: nearCaster - the creatures appear on the free hex closest to the casting unit
+		elseif casterUnit ~= nil then
+			hex = battle:getAvailableHex(creature, mechanics:getCasterSide(), casterUnit:getPosition())
 		else
 			hex = battle:getAvailableHex(creature, mechanics:getCasterSide())
 		end

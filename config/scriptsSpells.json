@@ -229,7 +229,8 @@
 				"exclusive" : { "type" : "boolean" },
 				"summonByHealth" : { "type" : "boolean" },
 				"summonSameUnit" : { "type" : "boolean" },
-				"atTarget" : { "type" : "boolean" }
+				"atTarget" : { "type" : "boolean" },
+				"nearCaster" : { "type" : "boolean" }
 			},
 			"additionalProperties" : false
 		}

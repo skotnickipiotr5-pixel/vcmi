@@ -2535,7 +2535,16 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 			for(const auto * unit : helpers)
 			{
 				const CStack * helper = battle.battleGetStackByID(unit->unitId());
-				if(helper && target->alive() && !helper->hasBonusOfType(BonusType::NOT_ACTIVE))
+				if(!helper || !target->alive() || helper->hasBonusOfType(BonusType::NOT_ACTIVE))
+					continue;
+				// the sword first flies up to the target, then strikes; out of its reach it does not strike
+				BattleHex stand = battle.lotsApproachHex(helper, target);
+				if(!stand.isValid())
+					continue;
+				if(stand != helper->getPosition())
+					moveStack(battle, helper->unitId(), stand);
+				helper = battle.battleGetStackByID(unit->unitId());
+				if(helper && helper->alive() && target->alive() && helper->getPosition() == stand)
 					lotsMakeAttack(battle, helper, target, 0, target->getPosition(), false, false, false);
 			}
 		}
