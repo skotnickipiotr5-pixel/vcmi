@@ -244,3 +244,9 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - LotS artifacts: go through every ported artifact and make it work exactly as in Legacy, engine changes allowed (e.g. Axe of Dominion summons 2 extra Ballistas). Skip the Dragon Relic (already done its own way).
 - (26.12, user order) 1) classes exactly as in Legacy (spec in LOTS_CLASSES_LEGACY.md), 2) Axe of Dominion (+2 Ballistas), 3) LotS artifacts that do not work at all in VCMI (e.g. Beastmaster boots); ask the user when unsure about an artifact; skip Dragon Relic.
 - Mystic set (relics): Mark of Dimension Traveler (213, Legacy: summons an extra Commander stack; user chose: at battle start summons a random stack of level 5-7 creatures, count = 2 x hero level, /2 for level 5, /3 for levels 6-7 (approved by the user 26.12)), Mark of the Creator of Space (255: in battle right-click any hex to move the active unit there without using its action - must work as in Legacy), Mark of Time Coordinator (263, effect to read from the user's screenshot); 3 pieces: class becomes Mystic.
+
+## Do wdrożenia po buildzie 57a08d5 (run 51965086913)
+- /mnt/user-data/outputs/pending-engine/classes2/ zastępuje classes1 (zawiera też Krytyk/Dodatkowe rzucenie): slots-8/10/12/16 mod.json, content.zip, texts.json, texts-polish.json → advanced-classes.
+- Grabież/Łupiestwo/Zdobywca → LOTS_MOVEMENT_PLUNDER 1/2/3; Władca/II/Wielki → LOTS_TOWN_PLUNDER 1/2/3; Siła w liczbie → LOTS_WEEKLY_ARMY_GROWTH 3; Ścieżka wojny → LOTS_WARPATH.
+- Uwaga: w Legacy Władca działa tylko dla czystego Poszukiwacza (nie Generał/Kardynał/Feldmarszałek) — w modzie zostawione jak w oknie klas; do decyzji.
+- Nie zrobione: Battle Fortune (AC_Goblin_Support, ~21% nagroda po bitwie) — trzeba doczytać ERM.
