@@ -213,7 +213,8 @@
 						"dwellingUpLvl2B"
 					]
 				]
-			}
+			},
+			"hallBackground": "lotsNevermoreClassic/hall"
 		}
 	}
 }

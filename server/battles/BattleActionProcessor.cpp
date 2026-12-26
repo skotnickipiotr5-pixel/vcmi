@@ -2511,6 +2511,32 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 
 	lotsRunesAndMarks(battle, stack, target, targetCountBefore);
 
+	// LotS class Reaver: Blood Pact - a hit may be followed by a free expert spell of the hero on the target
+	if(const auto * reaver = battle.battleGetFightingHero(stack->unitSide()); reaver && reaver->hasBonusOfType(BonusType::LOTS_REAVER_SPELL)
+		&& target->alive() && target->unitSide() != stack->unitSide() && target->getCount() <= targetCountBefore
+		&& gameHandler->getRandomGenerator().nextInt(1, 100) <= reaver->valOfBonuses(BonusType::LOTS_REAVER_SPELL))
+	{
+		static const std::vector<SpellID> normal = {SpellID::MAGIC_ARROW, SpellID::MAGIC_ARROW, SpellID::ICE_BOLT, SpellID::LIGHTNING_BOLT, SpellID::FIREBALL,
+			SpellID::CURSE, SpellID::WEAKNESS, SpellID::DISRUPTING_RAY, SpellID::SLOW, SpellID::POISON, SpellID::DISEASE};
+		static const std::vector<SpellID> strong = {SpellID::LIGHTNING_BOLT, SpellID::IMPLOSION, SpellID::CHAIN_LIGHTNING, SpellID::INFERNO, SpellID::CURSE,
+			SpellID::DISRUPTING_RAY, SpellID::SLOW, SpellID::BERSERK, SpellID::POISON, SpellID::METEOR_SHOWER, SpellID::METEOR_SHOWER};
+		SpellID chosen = *RandomGeneratorUtil::nextItem(reaver->hasBonusOfType(BonusType::LOTS_REAVER_SPELL_UPGRADE) ? strong : normal, gameHandler->getRandomGenerator());
+		// own units are spared: a spell that hits an area falls back to Lightning Bolt when an ally stands near the target
+		if(chosen == SpellID::FIREBALL || chosen == SpellID::INFERNO || chosen == SpellID::METEOR_SHOWER || chosen == SpellID::CHAIN_LIGHTNING)
+			for(const auto * ally : battle.battleGetUnitsIf([stack](const battle::Unit * u){ return u->alive() && !u->isGhost() && u->unitSide() == stack->unitSide(); }))
+				if(BattleHex::getDistance(ally->getPosition(), target->getPosition()) <= 3)
+					chosen = SpellID::LIGHTNING_BOLT;
+		const CSpell * extra = chosen.toSpell();
+		spells::BattleCast parameters(&battle, reaver, spells::Mode::PASSIVE, extra);
+		parameters.setSpellLevel(3);
+		spells::Target dest;
+		dest.emplace_back(target);
+		auto mechanics = extra->battleMechanics(&parameters);
+		spells::detail::ProblemImpl problem;
+		if(mechanics->canBeCastAt(dest, problem))
+			parameters.cast(gameHandler->spellcastEnvironment(), dest);
+	}
+
 	// LotS class Death Call: hitting an enemy under a negative spell may let the hero cast once more (one unused extra cast at most)
 	if(const auto * hero = battle.battleGetFightingHero(stack->unitSide()); hero && hero->hasBonusOfType(BonusType::LOTS_DEATH_CALL_RECAST)
 		&& target->unitSide() != stack->unitSide()

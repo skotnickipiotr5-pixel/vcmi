@@ -123,18 +123,26 @@ void BattleFlowProcessor::castOpeningSpells(const CBattleInfoCallback & battle)
 			parameters.castIfPossible(gameHandler->spellcastEnvironment(), spells::Target());
 		}
 
-		// LotS class Concentration: buffs kept from the last battle, cast again for one round
+		// LotS class Concentration: buffs kept from the last battle, cast again for one round on the stacks that had them
 		for(const auto & b : *h->getBonusesOfType(BonusType::LOTS_CONCENTRATION_STORED))
 		{
 			const SpellID kept = b->subtype.as<SpellID>();
-			if(!kept.hasValue())
+			if(!kept.hasValue() || !b->parameters || !b->parameters->isVector())
 				continue;
-			spells::BonusCaster caster(h, b);
-			spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, kept.toSpell());
-			parameters.setSpellLevel(std::clamp(b->val - 1, 0, 3));
-			parameters.setEffectDuration(1);
-			parameters.forceMassive = true;
-			parameters.castIfPossible(gameHandler->spellcastEnvironment(), spells::Target());
+			const auto & slots = b->parameters->toVector();
+			for(const auto * unit : battle.battleGetUnitsIf([i, &slots](const battle::Unit * u)
+				{
+					return u->alive() && u->unitSide() == i && u->unitSlot().validSlot() && vstd::contains(slots, u->unitSlot().getNum());
+				}))
+			{
+				spells::BonusCaster caster(h, b);
+				spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, kept.toSpell());
+				parameters.setSpellLevel(std::clamp(b->val - 1, 0, 3));
+				parameters.setEffectDuration(1);
+				spells::Target target;
+				target.emplace_back(unit);
+				parameters.castIfPossible(gameHandler->spellcastEnvironment(), target);
+			}
 		}
 
 		// LotS: classes Divine Intervention / Death Call - a few random spells of a pool at the start of the battle

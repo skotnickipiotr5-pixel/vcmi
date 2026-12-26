@@ -212,6 +212,7 @@ level2 = [f"{SCOPE}:n_2lvl_screamer", f"{SCOPE}:n_2lvl_screamer_up", "lotsRedcap
 hall = [[list(box) for box in row] for row in new_f["hallSlots"]]
 hall[2].append(["dwellingLvl2B", "dwellingUpLvl2B"])  # the row of the special buildings (3 of them)
 town = {f"{SCOPE}:nevermore": {"town": {
+    "hallBackground": f"{ASSET_DIR}/hall",  # the hall of 1.2.0 with four boxes in every row (rows 2 and 3 have four now)
     "creatures": {"modify@2": level2},
     "buildings": buildings,
     "structures": structures,

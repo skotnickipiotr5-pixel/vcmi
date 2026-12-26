@@ -38,6 +38,7 @@
 #include "../../lib/CCreatureHandler.h"
 #include "../../lib/mapObjects/CGHeroInstance.h"
 #include "../../lib/networkPacks/StackLocation.h"
+#include "../../lib/bonuses/BonusParameters.h"
 #include "../../lib/callback/GameRandomizer.h"
 #include "../../lib/entities/artifact/EArtifactClass.h"
 
@@ -365,8 +366,28 @@ void BattleResultProcessor::endBattleConfirm(const CBattleInfoCallback & battle)
 	CasualtiesAfterBattle cab1(battle, BattleSide::ATTACKER);
 	CasualtiesAfterBattle cab2(battle, BattleSide::DEFENDER);
 
+	// LotS class Reaver: Blood Pact - experience for the health of own units lost in a battle won as the attacker
+	int64_t lotsLossExperience = 0;
+	const CGHeroInstance * lotsLossHero = finishingBattle->winnerSide == BattleSide::ATTACKER ? battle.battleGetFightingHero(BattleSide::ATTACKER) : nullptr;
+	if(lotsLossHero && lotsLossHero->hasBonusOfType(BonusType::LOTS_LOSS_EXPERIENCE))
+		for(const auto & [location, count] : cab1.newStackCounts)
+			if(const CCreature * creature = cab1.army->getCreature(location.slot))
+				lotsLossExperience += static_cast<int64_t>(std::max(0, cab1.army->getStackCount(location.slot) - count)) * creature->getMaxHealth()
+					* lotsLossHero->valOfBonuses(BonusType::LOTS_LOSS_EXPERIENCE);
+
 	cab1.updateArmy(gameHandler);
 	cab2.updateArmy(gameHandler); //take casualties after battle is deleted
+
+	if(lotsLossExperience > 0)
+	{
+		gameHandler->giveExperienceWithoutLevelUp(lotsLossHero, lotsLossExperience);
+		InfoWindow iw;
+		iw.player = lotsLossHero->getOwner();
+		iw.text.appendTextID("vcmi.lotsBloodPact.experience");
+		iw.text.replaceNumber(lotsLossExperience);
+		iw.components.emplace_back(ComponentType::EXPERIENCE, static_cast<int32_t>(std::min<int64_t>(lotsLossExperience, INT32_MAX)));
+		gameHandler->sendAndApply(iw);
+	}
 
 	// LotS: LOTS_BATTLE_MOVEMENT (Empyrean Boots) - every won battle may add up to val land movement for good
 	if(!finishingBattle->isDraw())
@@ -467,23 +488,34 @@ void BattleResultProcessor::endBattleConfirm(const CBattleInfoCallback & battle)
 		}
 	}
 
-	// LotS class Concentration: up to val buffs on the winner's troops are kept for the next battle
-	std::vector<std::pair<SpellID, int>> lotsConcentrationKept;
+	// LotS class Concentration: up to val buffs on the winner's troops are kept for the next battle, for the same stacks
+	struct LotsKeptBuff
+	{
+		SpellID spell;
+		int level;
+		std::vector<int32_t> slots;
+	};
+	std::vector<LotsKeptBuff> lotsConcentrationKept;
 	const CGHeroInstance * lotsConcentrationHero = finishingBattle->isDraw() ? nullptr : battle.battleGetFightingHero(finishingBattle->winnerSide);
 	if(lotsConcentrationHero && lotsConcentrationHero->hasBonusOfType(BonusType::LOTS_CONCENTRATION))
 	{
-		std::vector<std::pair<SpellID, int>> buffs;
+		std::vector<LotsKeptBuff> buffs;
 		const PlayerColor owner = battle.sideToPlayer(finishingBattle->winnerSide);
-		for(const CStack * stack : battle.battleGetStacksIf([owner](const CStack * st){ return st->alive() && st->unitOwner() == owner && !st->isTurret(); }))
+		for(const CStack * stack : battle.battleGetStacksIf([owner](const CStack * st){ return st->alive() && st->unitOwner() == owner && !st->isTurret() && st->unitSlot().validSlot(); }))
 			for(const auto & active : stack->activeSpells())
 			{
 				const SpellID sid = active.getSpellID();
 				const CSpell * spell = sid.hasValue() ? sid.toSpell() : nullptr;
 				if(!spell || !spell->isPositive() || spell->isSpecial() || spell->isCreatureAbility())
 					continue;
-				int level = active.getMastery() == MasteryLevel::ANY ? lotsConcentrationHero->getSpellSchoolLevel(spell) : static_cast<int>(active.getMastery());
-				if(!vstd::contains_if(buffs, [sid](const auto & e){ return e.first == sid; }))
-					buffs.emplace_back(sid, std::clamp(level, 0, 3));
+				const int level = active.getMastery() == MasteryLevel::ANY ? lotsConcentrationHero->getSpellSchoolLevel(spell) : static_cast<int>(active.getMastery());
+				auto it = std::find_if(buffs.begin(), buffs.end(), [sid](const LotsKeptBuff & b){ return b.spell == sid; });
+				if(it == buffs.end())
+				{
+					buffs.push_back({sid, std::clamp(level, 0, 3), {}});
+					it = std::prev(buffs.end());
+				}
+				it->slots.push_back(stack->unitSlot().getNum());
 			}
 		RandomGeneratorUtil::randomShuffle(buffs, gameHandler->getRandomGenerator());
 		const int keep = lotsConcentrationHero->valOfBonuses(BonusType::LOTS_CONCENTRATION);
@@ -503,11 +535,13 @@ void BattleResultProcessor::endBattleConfirm(const CBattleInfoCallback & battle)
 	gameHandler->sendAndApply(raccepted);
 
 	// given after the "until next battle" bonuses were removed - they last until the end of the next battle
-	for(const auto & [spell, level] : lotsConcentrationKept)
+	for(const auto & kept : lotsConcentrationKept)
 	{
-		GiveBonus kept(GiveBonus::ETarget::OBJECT, lotsConcentrationHero->id,
-			Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_CONCENTRATION_STORED, BonusSource::OTHER, level + 1, BonusSourceID(), BonusSubtypeID(spell)));
-		gameHandler->sendAndApply(kept);
+		Bonus stored(BonusDuration::ONE_BATTLE, BonusType::LOTS_CONCENTRATION_STORED, BonusSource::OTHER, kept.level + 1, BonusSourceID(), BonusSubtypeID(kept.spell));
+		stored.parameters = std::make_shared<BonusParameters>(kept.slots);
+		stored.stacking = "ALWAYS";
+		GiveBonus give(GiveBonus::ETarget::OBJECT, lotsConcentrationHero->id, stored);
+		gameHandler->sendAndApply(give);
 	}
 
 	battleFinalize(battleID, *typedBattleActivity.result);
