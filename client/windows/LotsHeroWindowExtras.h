@@ -93,8 +93,9 @@ public:
 };
 
 /// LotS: the hero's troop reserve (units that travel with the hero but do not fight)
-class LotsReserveWindow : public CWindowObject
+class LotsReserveWindow : public CWindowObject, public IGarrisonHolder
 {
+	const CGHeroInstance * hero;
 	std::shared_ptr<FilledTexturePlayerColored> background;
 	std::vector<std::shared_ptr<CIntObject>> widgets;
 	std::shared_ptr<CGarrisonInt> garrison;
@@ -102,4 +103,6 @@ class LotsReserveWindow : public CWindowObject
 	std::shared_ptr<CButton> ok;
 public:
 	LotsReserveWindow(const CGHeroInstance * hero);
+	void updateGarrisons() override;
+	bool holdsGarrison(const CArmedInstance * army) override;
 };

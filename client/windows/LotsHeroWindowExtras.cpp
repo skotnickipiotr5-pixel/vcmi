@@ -413,7 +413,7 @@ LotsClassWindow::LotsClassWindow(const CGHeroInstance * h)
 }
 
 LotsReserveWindow::LotsReserveWindow(const CGHeroInstance * h)
-	: CWindowObject(BORDERED)
+	: CWindowObject(BORDERED), hero(h)
 {
 	OBJECT_CONSTRUCTION;
 	// the two rows are drawn on a cut of the town screen's garrison panel (leather slots with the gold rope between them),
@@ -439,4 +439,14 @@ LotsReserveWindow::LotsReserveWindow(const CGHeroInstance * h)
 	garrison->addSplitBtn(split, "core.heroscrn.20");
 	ok = std::make_shared<CButton>(Point(pos.w - 90, pos.h - 50), AnimationPath::builtin("IOKAY.DEF"), CButton::tooltip(), [this](){ close(); }, EShortcut::GLOBAL_ACCEPT);
 	center();
+}
+
+void LotsReserveWindow::updateGarrisons()
+{
+	garrison->recreateSlots();
+}
+
+bool LotsReserveWindow::holdsGarrison(const CArmedInstance * army)
+{
+	return army == hero;
 }
