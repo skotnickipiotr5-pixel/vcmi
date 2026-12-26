@@ -142,7 +142,7 @@ void BattleFlowProcessor::castOpeningSpells(const CBattleInfoCallback & battle)
 			picks[param(b, 0, 0)] = std::max(picks[param(b, 0, 0)], b->val);
 		for(const auto & [group, count] : picks)
 		{
-			std::vector<std::shared_ptr<const Bonus>> pool;
+			std::vector<std::shared_ptr<Bonus>> pool;
 			for(const auto & b : *h->getBonusesOfType(BonusType::LOTS_OPENING_SPELL_POOL))
 				if(param(b, 1, 0) == group && b->subtype.as<SpellID>().hasValue())
 					pool.push_back(b);
