@@ -1,0 +1,31 @@
+{
+	"name": "Tears of Ashan 2 fixes",
+	"description": "Bulwark's Sieidi and Altar of Runes use the Runelore of Tears of Ashan 2 (its file named the runes with the wrong mod scope, so the buildings did not work). Tidecallers cast Summon Fangarms again (HotA for 1.8 no longer has that spell).",
+	"polish": {
+		"name": "Poprawki Tears of Ashan 2",
+		"translations": [
+			"config/lots/toa2fixes/polish.json"
+		],
+		"description": "Sieidi i Ołtarz Run w Bulwarku używają Run z Tears of Ashan 2 (jego plik wskazywał runy z błędnym zakresem moda, więc budynki nie działały). Tidecallerzy (Cove) znów przyzywają Fangarmy (HotA dla 1.8 nie ma już tego zaklęcia)."
+	},
+	"version": "0.1.0",
+	"author": "Port of Legacy of the Silence",
+	"modType": "Compatibility",
+	"depends": [
+		"tears-of-ashan2",
+		"hota.bulwark",
+		"hota.cove",
+		"legacy-of-the-silence.level8",
+		"new-old-spells-plus",
+		"hota.neutralCreatures"
+	],
+	"factions": [
+		"config/lots/toa2fixes/bulwark.json"
+	],
+	"creatures": [
+		"config/lots/toa2fixes/creatures.json"
+	],
+	"spells": [
+		"config/lots/toa2fixes/spells.json"
+	]
+}

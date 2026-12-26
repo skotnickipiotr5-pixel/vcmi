@@ -9,6 +9,10 @@
 	"author": "Port of Legacy of the Silence",
 	"modType": "Compatibility",
 	"depends": [
-		"toa-sanctuary-town"
+		"toa-sanctuary-town",
+		"hota.highlandsterrain"
+	],
+	"factions": [
+		"config/sanctuaryFixes.json"
 	]
 }

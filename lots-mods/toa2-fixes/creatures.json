@@ -1,0 +1,747 @@
+{
+	"core:efreetSultan": {
+		"abilities": {
+			"demonic": {
+				"type": "DEMONIC"
+			},
+			"fireReduction": {
+				"type": "SPELL_DAMAGE_REDUCTION",
+				"subtype": "fire",
+				"val": 25,
+				"hidden": true
+			},
+			"holyWordVulnerablity": {
+				"type": "MORE_DAMAGE_FROM_SPELL",
+				"subtype": "holyWord",
+				"val": 25,
+				"hidden": true
+			}
+		}
+	},
+	"tears-of-ashan2:wingedMagog": {
+		"abilities": {
+			"demonic": {
+				"type": "DEMONIC"
+			},
+			"fireReduction": {
+				"type": "SPELL_DAMAGE_REDUCTION",
+				"subtype": "fire",
+				"val": 25,
+				"hidden": true
+			},
+			"holyWordVulnerablity": {
+				"type": "MORE_DAMAGE_FROM_SPELL",
+				"subtype": "holyWord",
+				"val": 25,
+				"hidden": true
+			}
+		},
+		"upgrades": [
+			"core:magog",
+			"tears-of-ashan2:amalekAU"
+		]
+	},
+	"tears-of-ashan2:reaperDevil": {
+		"abilities": {
+			"demonic": {
+				"type": "DEMONIC"
+			},
+			"fireReduction": {
+				"type": "SPELL_DAMAGE_REDUCTION",
+				"subtype": "fire",
+				"val": 25,
+				"hidden": true
+			},
+			"holyWordVulnerablity": {
+				"type": "MORE_DAMAGE_FROM_SPELL",
+				"subtype": "holyWord",
+				"val": 25,
+				"hidden": true
+			}
+		},
+		"upgrades": [
+			"core:archDevil",
+			"tears-of-ashan2:archDemonAU"
+		]
+	},
+	"legacy-of-the-silence.level8:lots8LordOfHell": {
+		"abilities": {
+			"demonic": {
+				"type": "DEMONIC"
+			},
+			"fireReduction": {
+				"type": "SPELL_DAMAGE_REDUCTION",
+				"subtype": "fire",
+				"val": 25,
+				"hidden": true
+			},
+			"holyWordVulnerablity": {
+				"type": "MORE_DAMAGE_FROM_SPELL",
+				"subtype": "holyWord",
+				"val": 25,
+				"hidden": true
+			}
+		}
+	},
+	"tears-of-ashan2:glaivierAU": {
+		"upgrades": [
+			"core:halberdier",
+			"tears-of-ashan2:veteranPikeman"
+		]
+	},
+	"tears-of-ashan2:veteranPikeman": {
+		"upgrades": [
+			"core:halberdier",
+			"tears-of-ashan2:glaivierAU"
+		]
+	},
+	"tears-of-ashan2:bowman": {
+		"upgrades": [
+			"core:marksman",
+			"tears-of-ashan2:crossbowmanAU"
+		],
+		"abilities": {
+			"lotsScatterShot": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsScatterShot",
+				"val": 0,
+				"description": "{Scattered Shot}\nInstead of a normal shot, can fire a volley at an area (as Fireball): every unit there, allies too, takes half of the shot's damage (distance and Defense count). Uses one shot; no unit is immune."
+			},
+			"lotsScatterShotCasts": {
+				"type": "CASTS",
+				"val": 99
+			},
+			"lotsScatterShotAmmo": {
+				"type": "LOTS_CAST_USES_SHOT",
+				"subtype": "spell.lotsScatterShot",
+				"hidden": true
+			}
+		}
+	},
+	"tears-of-ashan2:crossbowmanAU": {
+		"upgrades": [
+			"core:marksman",
+			"tears-of-ashan2:bowman"
+		]
+	},
+	"tears-of-ashan2:assaultGriffin": {
+		"upgrades": [
+			"core:royalGriffin",
+			"tears-of-ashan2:battleGriffinAU"
+		],
+		"abilities": {
+			"noRetaliation": null,
+			"lotsAvenger": {
+				"type": "LOTS_AVENGER",
+				"val": 20
+			},
+			"lotsBurst": {
+				"type": "LOTS_SPEED_WHEN_SHOT",
+				"val": 2
+			}
+		}
+	},
+	"tears-of-ashan2:battleGriffinAU": {
+		"upgrades": [
+			"core:royalGriffin",
+			"tears-of-ashan2:assaultGriffin"
+		]
+	},
+	"tears-of-ashan2:guardsmanAU": {
+		"upgrades": [
+			"core:crusader",
+			"tears-of-ashan2:vindicator"
+		]
+	},
+	"tears-of-ashan2:vindicator": {
+		"upgrades": [
+			"core:crusader",
+			"tears-of-ashan2:guardsmanAU"
+		]
+	},
+	"tears-of-ashan2:priestAU": {
+		"upgrades": [
+			"core:zealot",
+			"tears-of-ashan2:warpriest"
+		]
+	},
+	"tears-of-ashan2:warpriest": {
+		"upgrades": [
+			"core:zealot",
+			"tears-of-ashan2:priestAU"
+		]
+	},
+	"tears-of-ashan2:dwarfBattleragerAU": {
+		"upgrades": [
+			"core:battleDwarf",
+			"tears-of-ashan2:dwarfEnforcer"
+		]
+	},
+	"tears-of-ashan2:dwarfEnforcer": {
+		"upgrades": [
+			"core:battleDwarf",
+			"tears-of-ashan2:dwarfBattleragerAU"
+		]
+	},
+	"tears-of-ashan2:pristineUnicornAU": {
+		"upgrades": [
+			"core:warUnicorn",
+			"tears-of-ashan2:sunUnicorn"
+		]
+	},
+	"tears-of-ashan2:sunUnicorn": {
+		"upgrades": [
+			"core:warUnicorn",
+			"tears-of-ashan2:pristineUnicornAU"
+		]
+	},
+	"core:greenDragon": {
+		"upgrades": [
+			"core:goldDragon",
+			"tears-of-ashan2:diamondDragonAU",
+			"tears-of-ashan2:silverDragon"
+		]
+	},
+	"core:goldDragon": {
+		"upgrades": [
+			"tears-of-ashan2:diamondDragonAU",
+			"tears-of-ashan2:silverDragon"
+		]
+	},
+	"tears-of-ashan2:diamondDragonAU": {
+		"upgrades": [
+			"core:goldDragon",
+			"tears-of-ashan2:silverDragon"
+		]
+	},
+	"tears-of-ashan2:silverDragon": {
+		"upgrades": [
+			"core:goldDragon",
+			"tears-of-ashan2:diamondDragonAU"
+		]
+	},
+	"core:gremlin": {
+		"upgrades": [
+			"core:masterGremlin",
+			"tears-of-ashan2:assistantGremlin",
+			"tears-of-ashan2:gremlinMechanicAU"
+		]
+	},
+	"core:masterGremlin": {
+		"upgrades": [
+			"tears-of-ashan2:assistantGremlin",
+			"tears-of-ashan2:gremlinMechanicAU"
+		]
+	},
+	"tears-of-ashan2:assistantGremlin": {
+		"upgrades": [
+			"core:masterGremlin",
+			"tears-of-ashan2:gremlinMechanicAU"
+		]
+	},
+	"tears-of-ashan2:gremlinMechanicAU": {
+		"upgrades": [
+			"core:masterGremlin",
+			"tears-of-ashan2:assistantGremlin"
+		]
+	},
+	"core:stoneGargoyle": {
+		"upgrades": [
+			"core:obsidianGargoyle",
+			"tears-of-ashan2:elementalGargoyleAU",
+			"tears-of-ashan2:marbleGargoyle"
+		]
+	},
+	"core:obsidianGargoyle": {
+		"upgrades": [
+			"tears-of-ashan2:marbleGargoyle",
+			"tears-of-ashan2:elementalGargoyleAU"
+		]
+	},
+	"tears-of-ashan2:elementalGargoyleAU": {
+		"upgrades": [
+			"core:obsidianGargoyle",
+			"tears-of-ashan2:marbleGargoyle"
+		]
+	},
+	"tears-of-ashan2:marbleGargoyle": {
+		"upgrades": [
+			"core:obsidianGargoyle",
+			"tears-of-ashan2:elementalGargoyleAU"
+		]
+	},
+	"core:ironGolem": {
+		"upgrades": [
+			"core:stoneGolem",
+			"tears-of-ashan2:magneticGolemAU"
+		]
+	},
+	"core:stoneGolem": {
+		"upgrades": [
+			"tears-of-ashan2:magneticGolemAU"
+		]
+	},
+	"core:mage": {
+		"upgrades": [
+			"core:archMage",
+			"tears-of-ashan2:battleMageAU",
+			"tears-of-ashan2:masterMage"
+		]
+	},
+	"core:archMage": {
+		"upgrades": [
+			"tears-of-ashan2:masterMage",
+			"tears-of-ashan2:battleMageAU"
+		]
+	},
+	"tears-of-ashan2:battleMageAU": {
+		"upgrades": [
+			"core:archMage",
+			"tears-of-ashan2:masterMage"
+		]
+	},
+	"tears-of-ashan2:masterMage": {
+		"upgrades": [
+			"core:archMage",
+			"tears-of-ashan2:battleMageAU"
+		]
+	},
+	"core:genie": {
+		"upgrades": [
+			"core:masterGenie",
+			"tears-of-ashan2:genieVizierAU"
+		]
+	},
+	"core:masterGenie": {
+		"upgrades": [
+			"tears-of-ashan2:genieVizierAU"
+		]
+	},
+	"core:naga": {
+		"upgrades": [
+			"core:nagaQueen",
+			"tears-of-ashan2:nagaGuardian",
+			"tears-of-ashan2:nagaRaniAU"
+		]
+	},
+	"core:nagaQueen": {
+		"upgrades": [
+			"tears-of-ashan2:nagaGuardian",
+			"tears-of-ashan2:nagaRaniAU"
+		]
+	},
+	"tears-of-ashan2:nagaGuardian": {
+		"upgrades": [
+			"core:nagaQueen",
+			"tears-of-ashan2:nagaRaniAU"
+		]
+	},
+	"tears-of-ashan2:nagaRaniAU": {
+		"upgrades": [
+			"core:nagaQueen",
+			"tears-of-ashan2:nagaGuardian"
+		]
+	},
+	"core:giant": {
+		"upgrades": [
+			"core:titan",
+			"tears-of-ashan2:colossusAU"
+		]
+	},
+	"core:titan": {
+		"upgrades": [
+			"tears-of-ashan2:colossusAU"
+		]
+	},
+	"tears-of-ashan2:mdtDrakeGolem": {
+		"upgrades": [
+			"tears-of-ashan2:mdtDragonGolem",
+			"tears-of-ashan2:rfgcDragolemUp"
+		]
+	},
+	"tears-of-ashan2:mdtDragonGolem": {
+		"upgrades": [
+			"tears-of-ashan2:rfgcDragolemUp"
+		]
+	},
+	"tears-of-ashan2:rfgcDragolemUp": {
+		"upgrades": [
+			"tears-of-ashan2:mdtDragonGolem"
+		]
+	},
+	"core:gog": {
+		"upgrades": [
+			"core:magog",
+			"tears-of-ashan2:amalekAU",
+			"tears-of-ashan2:wingedMagog"
+		]
+	},
+	"core:magog": {
+		"upgrades": [
+			"tears-of-ashan2:amalekAU",
+			"tears-of-ashan2:wingedMagog"
+		]
+	},
+	"tears-of-ashan2:amalekAU": {
+		"upgrades": [
+			"core:magog",
+			"tears-of-ashan2:wingedMagog"
+		]
+	},
+	"core:hellHound": {
+		"upgrades": [
+			"core:cerberus",
+			"tears-of-ashan2:fireHoundAU",
+			"tears-of-ashan2:fireHound"
+		]
+	},
+	"core:cerberus": {
+		"upgrades": [
+			"tears-of-ashan2:fireHoundAU",
+			"tears-of-ashan2:fireHound"
+		]
+	},
+	"tears-of-ashan2:fireHound": {
+		"upgrades": [
+			"core:cerberus",
+			"tears-of-ashan2:fireHoundAU"
+		],
+		"abilities": {
+			"demonic": {
+				"type": "DEMONIC"
+			},
+			"fireReduction": {
+				"type": "SPELL_DAMAGE_REDUCTION",
+				"subtype": "fire",
+				"val": 25,
+				"hidden": true
+			},
+			"holyWordVulnerablity": {
+				"type": "MORE_DAMAGE_FROM_SPELL",
+				"subtype": "holyWord",
+				"val": 25,
+				"hidden": true
+			},
+			"noRetaliation": null,
+			"twoHexAttackBreath": null,
+			"lotsHunt": {
+				"type": "LOTS_HUNT_MOVED",
+				"val": 50
+			}
+		}
+	},
+	"tears-of-ashan2:fireHoundAU": {
+		"upgrades": [
+			"core:cerberus",
+			"tears-of-ashan2:fireHound"
+		]
+	},
+	"tears-of-ashan2:archDemonAU": {
+		"upgrades": [
+			"core:archDevil",
+			"tears-of-ashan2:reaperDevil"
+		]
+	},
+	"tears-of-ashan2:bansheeAU": {
+		"upgrades": [
+			"core:wraith",
+			"tears-of-ashan2:specter"
+		]
+	},
+	"tears-of-ashan2:specter": {
+		"upgrades": [
+			"core:wraith",
+			"tears-of-ashan2:bansheeAU"
+		]
+	},
+	"tears-of-ashan2:darkKnight": {
+		"upgrades": [
+			"core:dreadKnight",
+			"tears-of-ashan2:dreadtaurAU"
+		]
+	},
+	"tears-of-ashan2:dreadtaurAU": {
+		"upgrades": [
+			"core:dreadKnight",
+			"tears-of-ashan2:darkKnight"
+		]
+	},
+	"tears-of-ashan2:dragonLich": {
+		"upgrades": [
+			"core:ghostDragon",
+			"tears-of-ashan2:spectralDragonAU"
+		]
+	},
+	"tears-of-ashan2:spectralDragonAU": {
+		"upgrades": [
+			"core:ghostDragon",
+			"tears-of-ashan2:dragonLich"
+		]
+	},
+	"tears-of-ashan2:chthonianAU": {
+		"upgrades": [
+			"core:infernalTroglodyte",
+			"tears-of-ashan2:toxicTroglodyte"
+		]
+	},
+	"tears-of-ashan2:toxicTroglodyte": {
+		"upgrades": [
+			"core:infernalTroglodyte",
+			"tears-of-ashan2:chthonianAU"
+		]
+	},
+	"tears-of-ashan2:bloodEyedCyclopsAU": {
+		"upgrades": [
+			"core:cyclopKing",
+			"tears-of-ashan2:kurekBloodeyedCyclops",
+			"tears-of-ashan2:kurekcyclopswarrior"
+		]
+	},
+	"tears-of-ashan2:mdtCouatl": {
+		"upgrades": [
+			"tears-of-ashan2:mdtQuetzalcouatl"
+		]
+	},
+	"tears-of-ashan2:gnollHunter": {
+		"upgrades": [
+			"core:gnollMarauder",
+			"tears-of-ashan2:gnollShamanAU"
+		]
+	},
+	"tears-of-ashan2:gnollShamanAU": {
+		"upgrades": [
+			"core:gnollMarauder",
+			"tears-of-ashan2:gnollHunter"
+		]
+	},
+	"tears-of-ashan2:lizardAssassinAU": {
+		"upgrades": [
+			"core:lizardWarrior",
+			"tears-of-ashan2:lizardmanSoldier"
+		]
+	},
+	"tears-of-ashan2:lizardmanSoldier": {
+		"upgrades": [
+			"core:lizardWarrior",
+			"tears-of-ashan2:lizardAssassinAU"
+		]
+	},
+	"tears-of-ashan2:damselFlyAU": {
+		"upgrades": [
+			"core:fireDragonFly",
+			"tears-of-ashan2:queenDragonFly"
+		]
+	},
+	"tears-of-ashan2:mdtTrollHag": {
+		"upgrades": [
+			"tears-of-ashan2:mdtTrollWitch",
+			"core:troll"
+		],
+		"abilities": {
+			"lotsRegrowth": {
+				"type": "LOTS_REGEN_RESURRECT"
+			}
+		}
+	},
+	"core:troll": {
+		"upgrades": [
+			"tears-of-ashan2:mdtTrollWitch"
+		],
+		"abilities": {
+			"lotsRegrowth": {
+				"type": "LOTS_REGEN_RESURRECT"
+			}
+		}
+	},
+	"tears-of-ashan2:mdtTrollWitch": {
+		"upgrades": [
+			"core:troll"
+		],
+		"abilities": {
+			"lotsRegrowth": {
+				"type": "LOTS_REGEN_RESURRECT"
+			}
+		}
+	},
+	"tears-of-ashan2:blackGorgon": {
+		"upgrades": [
+			"core:mightyGorgon",
+			"tears-of-ashan2:corrosiveGorgonAU"
+		],
+		"abilities": {
+			"jousting": null,
+			"lotsImpetus": {
+				"type": "LOTS_HORNED_IMPETUS",
+				"val": 20
+			}
+		}
+	},
+	"tears-of-ashan2:corrosiveGorgonAU": {
+		"upgrades": [
+			"core:mightyGorgon",
+			"tears-of-ashan2:blackGorgon"
+		]
+	},
+	"tears-of-ashan2:flyingHydra": {
+		"upgrades": [
+			"core:chaosHydra",
+			"tears-of-ashan2:ruinousHydraAU"
+		]
+	},
+	"tears-of-ashan2:ruinousHydraAU": {
+		"upgrades": [
+			"core:chaosHydra",
+			"tears-of-ashan2:flyingHydra"
+		]
+	},
+	"hota.cove:crewmate": {
+		"abilities": {
+			"generateGold": null
+		}
+	},
+	"hota.cove:seaman": {
+		"abilities": {
+			"generateGold": {
+				"type": "GENERATE_RESOURCE",
+				"subtype": "gold",
+				"val": 5,
+				"propagator": "HERO",
+				"updater": {
+					"type": "TIMES_ARMY_SIZE",
+					"stepSize": 1,
+					"filteredCreature": "hota.cove:seaman"
+				},
+				"stacking": "seaman",
+				"icon": "zvs/Lib1.res/gold2.png",
+				"description": "{Generates Gold}\nSeamen produce 5 Gold per unit per day while in a hero's army."
+			},
+			"lotsShipSpeed": {
+				"type": "LOTS_SHIP_SPEED",
+				"val": 100
+			}
+		}
+	},
+	"tears-of-ashan2:elfWardancerAU": {
+		"abilities": {
+			"additionalAttack": null,
+			"threeHeaded": {
+				"type": "THREE_HEADED_ATTACK"
+			},
+			"lotsDance": {
+				"type": "LOTS_DANCE",
+				"val": 5
+			}
+		}
+	},
+	"tears-of-ashan2:swashbucklerAU": {
+		"abilities": {
+			"generateGold": null,
+			"lotsPlunder": {
+				"type": "LOTS_PLUNDER",
+				"val": 10
+			},
+			"lotsShipSpeed": {
+				"type": "LOTS_SHIP_SPEED",
+				"val": 100
+			}
+		}
+	},
+	"tears-of-ashan2:succubusSeducerAU": {
+		"abilities": {
+			"castsHypnotize": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.hypnotize",
+				"val": 3
+			},
+			"hypnotizePower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 60,
+				"hidden": true
+			},
+			"puppetPower": {
+				"type": "CREATURE_ENCHANT_POWER",
+				"val": 1
+			},
+			"puppetMinCount": {
+				"type": "LOTS_SPELL_MIN_COUNT",
+				"subtype": "new-old-spells-plus:spell.puppetMaster",
+				"val": 10
+			},
+			"castsPuppetMaster": {
+				"type": "SPELLCASTER",
+				"subtype": "new-old-spells-plus:puppetMaster",
+				"val": 1,
+				"description": "{Spellcaster}\nCan cast Expert Puppet Master for 1 turn (needs 10 in the stack)."
+			}
+		}
+	},
+	"tears-of-ashan2:orcBerserkerAU": {
+		"abilities": {
+			"lotsGiantSlayer": {
+				"type": "LOTS_GIANT_SLAYER",
+				"val": 100
+			},
+			"lotsFury": {
+				"type": "LOTS_RAGE_WHEN_ATTACKED",
+				"val": 2
+			}
+		}
+	},
+	"tears-of-ashan2:queenDragonFly": {
+		"attack": 8,
+		"defense": 8
+	},
+	"hota.cove:corsair": {
+		"upgrades": [
+			"hota.cove:seadog"
+		]
+	},
+	"hota.cove:seadog": {
+		"upgrades": [
+			"hota.cove:corsair"
+		]
+	},
+	"tears-of-ashan2:dendroidShamanAU": {
+		"abilities": {
+			"lotsPlant": {
+				"type": "LOTS_PLANT"
+			},
+			"lotsPlantFire": {
+				"type": "SPELL_DAMAGE_REDUCTION",
+				"subtype": "spellSchool.fire",
+				"val": -50,
+				"hidden": true
+			},
+			"lotsPlantWater": {
+				"type": "SPELL_DAMAGE_REDUCTION",
+				"subtype": "spellSchool.water",
+				"val": 50,
+				"hidden": true
+			}
+		}
+	},
+	"core:zombieLord": {
+		"abilities": {
+			"castDisease": null,
+			"lotsWeakAura": {
+				"type": "LOTS_WEAKNESS_AURA",
+				"val": 2
+			}
+		}
+	},
+	"tears-of-ashan2:tidecallerAU": {
+		"abilities": {
+			"castHornSpell": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.hornSpell",
+				"val": 2,
+				"description": "{Spellcaster}\nCan cast Raise Fangarms (50% Power)."
+			},
+			"hornSpellPower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 50,
+				"subtype": null
+			}
+		}
+	}
+}
