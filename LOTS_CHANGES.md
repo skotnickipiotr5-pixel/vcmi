@@ -383,3 +383,11 @@ Used by the LotS Seashell Pile of the Abyss.
 - LOTS_ARCANE_PROPHET: 30% szansy, że jedno losowe zaklęcie ofensywne zadaje w bitwie 200-350% obrażeń (+ komunikat w dzienniku bitwy).
 - LOTS_RANDOM_TIER_SUMMON: Znak Podróżnika Między Wymiarami (213) przyzywa losową istotę 5.-7. poziomu (2 × poziom bohatera; /2 dla 5., /3 dla 6.-7.).
 - Topór Dominium: dwie dodatkowe balisty (LOTS_ART_SUMMON) zamiast trzech strzałów balisty.
+
+## 26.12 — klasy, partia 5
+- LOTS_NATURAL_HEALER (Druid, Władca Bestii): po wygranej (1..25 + 3×poziom)×val HP wskrzeszonych w jednym ocalałym oddziale (CasualtiesAfterBattle::updateArmy).
+- LOTS_CONCENTRATION (Druid): do val wzmocnień własnych oddziałów na koniec wygranej bitwy → LOTS_CONCENTRATION_STORED (ONE_BATTLE, nadany po BattleResultAccepted), rzucane masowo na 1 rundę w castOpeningSpells następnej bitwy.
+- LOTS_COMMUNION (Władca Bestii): val oddziałów losowych stworzeń terenu (tabela z KO_Beast, tylko id ≤ 144), 2×poziom ×4/×3/×1.5/×1/÷2/÷3.
+- LOTS_RAID (Watażka): zionięcie (WIDE/TWO_HEX/PRISM) trafia tylko wrogów; w modzie dodatkowo TWO_HEX_ATTACK_BREATH dla armii.
+- LOTS_BATTLE_FORTUNE (Mag bitewny, Grabieżca, Heretyk): 21% po wygranej jako atakujący, nagrody jak AC_Goblin_Support.
+- Pliki moda: /mnt/user-data/outputs/pending-engine/classes4 (zastępuje classes3).

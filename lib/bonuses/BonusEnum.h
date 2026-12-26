@@ -379,6 +379,12 @@ class JsonNode;
 	BONUS_NAME(LOTS_ARCANE_PROPHET) /* LotS class Arcane Prophet, hero: val% chance at the start of a battle that one random damage spell deals 200-350% damage in it */ \
 	BONUS_NAME(LOTS_RANDOM_TIER_SUMMON) /* LotS artifact, hero: at the start of a battle summons a random creature of level 5-7, 2 x hero level of them (/2 for level 5, /3 for 6-7) */ \
 	BONUS_NAME(LOTS_FORCED_MARCH) /* LotS class Forced March, hero: val% chance after a won battle that a random primary skill grows by 1 */ \
+	BONUS_NAME(LOTS_NATURAL_HEALER) /* LotS class Natural Healer, hero: after a won battle restores (1..25 + 3 x level) x val HP of units into one damaged stack */ \
+	BONUS_NAME(LOTS_CONCENTRATION) /* LotS class Concentration, hero: up to val buffs on own troops at the end of a battle are cast again at the start of the next one (1 round) */ \
+	BONUS_NAME(LOTS_CONCENTRATION_STORED) /* LotS: hero, one battle - subtype spell kept by Concentration, val = level */ \
+	BONUS_NAME(LOTS_COMMUNION) /* LotS class Communion, hero: val stacks of random creatures native to the battlefield terrain are summoned at the start of a battle */ \
+	BONUS_NAME(LOTS_RAID) /* LotS class Raid, hero: breath attacks of own units do not hurt allied units */ \
+	BONUS_NAME(LOTS_BATTLE_FORTUNE) /* LotS class Battle Fortune, hero: val% chance of a random reward after a battle won as the attacker */ \
 	BONUS_NAME(LOTS_EXTRA_CAST_USED) /* LotS: hero, one battle - extra casts of LOTS_EXTRA_CAST_PER_BATTLE already used */ \
 	BONUS_NAME(LOTS_EXTRA_OFFENSIVE_CAST) /* LotS artifact, hero: val extra spell casts per combat turn, offensive (damage) spells only */ \
 	BONUS_NAME(LOTS_IGNORE_RESISTANCE) /* LotS artifact, hero: subtype spell ignores magic resistance (and immunities when val 1) of enemy units */ \

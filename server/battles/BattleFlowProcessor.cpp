@@ -122,6 +122,20 @@ void BattleFlowProcessor::castOpeningSpells(const CBattleInfoCallback & battle)
 			parameters.castIfPossible(gameHandler->spellcastEnvironment(), spells::Target());
 		}
 
+		// LotS class Concentration: buffs kept from the last battle, cast again for one round
+		for(const auto & b : *h->getBonusesOfType(BonusType::LOTS_CONCENTRATION_STORED))
+		{
+			const SpellID kept = b->subtype.as<SpellID>();
+			if(!kept.hasValue())
+				continue;
+			spells::BonusCaster caster(h, b);
+			spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, kept.toSpell());
+			parameters.setSpellLevel(std::clamp(b->val - 1, 0, 3));
+			parameters.setEffectDuration(1);
+			parameters.forceMassive = true;
+			parameters.castIfPossible(gameHandler->spellcastEnvironment(), spells::Target());
+		}
+
 		// LotS: classes Divine Intervention / Death Call - a few random spells of a pool at the start of the battle
 		auto param = [](const auto & b, size_t index, int def) -> int
 		{
@@ -720,6 +734,43 @@ void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle
 				{
 					const CreatureID creature = *RandomGeneratorUtil::nextItem(pool, rng);
 					const int count = 2 * static_cast<int>(hero->level) / (creature.toCreature()->getLevel() == 5 ? 2 : 3);
+					summons.emplace_back(creature, std::max(1, count));
+				}
+			}
+			// LotS class Communion (Beast Lord): val stacks of random creatures living on the battlefield's terrain,
+			// 2 x hero level of them: x4 for level 1, x3 for 2, x1.5 for 3, x1 for 4, /2 for 5, /3 for 6 and 7
+			if(hero->hasBonusOfType(BonusType::LOTS_COMMUNION))
+			{
+				static const std::map<TerrainId, std::vector<int>> natives = {
+					{TerrainId::DIRT, {137, 140, 144, 136, 138}},
+					{TerrainId::SAND, {142, 143, 116, 144}},
+					{TerrainId::GRASS, {5, 23, 25, 119}},
+					{TerrainId::SNOW, {117, 123, 136, 37}},
+					{TerrainId::SWAMP, {105, 107, 109, 144, 101}},
+					{TerrainId::ROUGH, {93, 85, 138, 140}},
+					{TerrainId::SUBTERRANEAN, {71, 73, 125, 75}},
+					{TerrainId::LAVA, {37, 129, 53}},
+					{TerrainId::WATER, {115, 123, 136, 138, 37}},
+				};
+				const TerrainId terrain = battle.battleTerrainType();
+				const auto & list = natives.count(terrain) ? natives.at(terrain) : natives.at(TerrainId::DIRT);
+				const int stacks = hero->valOfBonuses(BonusType::LOTS_COMMUNION);
+				for(int n = 0; n < stacks; ++n)
+				{
+					const CreatureID creature(*RandomGeneratorUtil::nextItem(list, rng));
+					if(!creature.toCreature())
+						continue;
+					const int base = 2 * static_cast<int>(hero->level);
+					int count = base;
+					switch(creature.toCreature()->getLevel())
+					{
+						case 1: count = base * 4; break;
+						case 2: count = base * 3; break;
+						case 3: count = base * 3 / 2; break;
+						case 4: count = base; break;
+						case 5: count = base / 2; break;
+						default: count = base / 3; break;
+					}
 					summons.emplace_back(creature, std::max(1, count));
 				}
 			}

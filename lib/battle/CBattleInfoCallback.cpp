@@ -1811,14 +1811,18 @@ AttackableTiles CBattleInfoCallback::getPotentiallyAttackableHexes(
 	if(attacker->hasBonusOfType(BonusType::THREE_HEADED_ATTACK))
 		at.hostileCreaturePositions.insert(processTargets({2,6}));
 
+	// LotS class Raid: breath of the hero's units hurts only enemies
+	const auto * raidHero = battleGetFightingHero(attacker->unitSide());
+	auto & breathPositions = (raidHero && raidHero->hasBonusOfType(BonusType::LOTS_RAID)) ? at.hostileCreaturePositions : at.friendlyCreaturePositions;
+
 	if(attacker->hasBonusOfType(BonusType::WIDE_BREATH))
-		at.friendlyCreaturePositions.insert(processTargets({ 11, 111, 2, 12, 6, 16 }));
+		breathPositions.insert(processTargets({ 11, 111, 2, 12, 6, 16 }));
 
 	if(attacker->hasBonusOfType(BonusType::TWO_HEX_ATTACK_BREATH))
-		at.friendlyCreaturePositions.insert(processTargets({ 11 }));
+		breathPositions.insert(processTargets({ 11 }));
 
 	if (attacker->hasBonusOfType(BonusType::PRISM_HEX_ATTACK_BREATH))
-		at.friendlyCreaturePositions.insert(processTargets({ 11, 12, 16 }));
+		breathPositions.insert(processTargets({ 11, 12, 16 }));
 
 	return at;
 }

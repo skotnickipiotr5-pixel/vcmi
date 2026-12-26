@@ -33,6 +33,8 @@ struct CasualtiesAfterBattle
 	std::vector<ArtifactLocation> removedWarMachines;
 	TSummoned summoned;
 	ObjectInstanceID heroWithDeadCommander; //TODO: unify stack locations
+	int lotsNaturalHealer = 0; // LotS class Natural Healer: HP multiplier, 0 = none
+	int lotsHealerLevel = 0;
 
 	CasualtiesAfterBattle(const CBattleInfoCallback & battle, BattleSide sideInBattle);
 	void updateArmy(CGameHandler * gh);
@@ -67,6 +69,7 @@ class BattleResultProcessor : boost::noncopyable
 	std::map<BattleID, std::unique_ptr<BattleResult>> battleResults;
 	std::map<BattleID, std::unique_ptr<FinishingBattleHelper>> finishingBattles;
 
+	void lotsBattleFortune(const CGHeroInstance * hero);
 public:
 	explicit BattleResultProcessor(CGameHandler * gameHandler);
 

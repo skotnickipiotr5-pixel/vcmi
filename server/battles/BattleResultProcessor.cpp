@@ -38,6 +38,8 @@
 #include "../../lib/CCreatureHandler.h"
 #include "../../lib/mapObjects/CGHeroInstance.h"
 #include "../../lib/networkPacks/StackLocation.h"
+#include "../../lib/callback/GameRandomizer.h"
+#include "../../lib/entities/artifact/EArtifactClass.h"
 
 #include <vcmi/spells/Spell.h>
 
@@ -58,6 +60,12 @@ CasualtiesAfterBattle::CasualtiesAfterBattle(const CBattleInfoCallback & battle,
 	const auto lotsWinner = battle.battleIsFinished();
 	const bool lotsResurrectAll = lotsHero && lotsHero->hasBonusOfType(BonusType::LOTS_RESURRECT_AFTER_BATTLE)
 		&& lotsWinner.has_value() && lotsWinner.value() == sideInBattle;
+
+	if(lotsHero && lotsWinner.has_value() && lotsWinner.value() == sideInBattle && lotsHero->hasBonusOfType(BonusType::LOTS_NATURAL_HEALER))
+	{
+		lotsNaturalHealer = lotsHero->valOfBonuses(BonusType::LOTS_NATURAL_HEALER);
+		lotsHealerLevel = static_cast<int>(lotsHero->level);
+	}
 
 	auto allStacks = battle.battleGetStacksIf([color](const CStack * stack){
 
@@ -182,6 +190,32 @@ void CasualtiesAfterBattle::updateArmy(CGameHandler *gh)
 {
 	if (gh->gameInfo().getObjInstance(army->id) == nullptr)
 		throw std::runtime_error("Object " + army->getObjectNameTextID() + " is not on the map!");
+
+	// LotS class Natural Healer: (1..25 + 3 x hero level) x val HP bring back fallen units of one stack that survived the battle
+	if(lotsNaturalHealer > 0)
+	{
+		std::vector<size_t> candidates;
+		for(size_t i = 0; i < newStackCounts.size(); ++i)
+			if(newStackCounts[i].second > 0 && army->getStackCount(newStackCounts[i].first.slot) > newStackCounts[i].second)
+				candidates.push_back(i);
+		if(!candidates.empty())
+		{
+			auto & entry = newStackCounts[*RandomGeneratorUtil::nextItem(candidates, gh->getRandomGenerator())];
+			const CCreature * creature = army->getCreature(entry.first.slot);
+			const int lost = army->getStackCount(entry.first.slot) - entry.second;
+			const int64_t hp = static_cast<int64_t>(gh->getRandomGenerator().nextInt(1, 25) + 3 * lotsHealerLevel) * lotsNaturalHealer;
+			const int restored = creature ? static_cast<int>(std::min<int64_t>(lost, hp / std::max<int64_t>(1, creature->getMaxHealth()))) : 0;
+			if(restored > 0)
+			{
+				entry.second += restored;
+				InfoWindow iw;
+				iw.player = army->getOwner();
+				iw.text.appendTextID("vcmi.lotsNaturalHealer.restored");
+				iw.components.emplace_back(ComponentType::CREATURE, creature->getId(), restored);
+				gh->sendAndApply(iw);
+			}
+		}
+	}
 
 	for (const auto & ncount : newStackCounts)
 	{
@@ -433,6 +467,30 @@ void BattleResultProcessor::endBattleConfirm(const CBattleInfoCallback & battle)
 		}
 	}
 
+	// LotS class Concentration: up to val buffs on the winner's troops are kept for the next battle
+	std::vector<std::pair<SpellID, int>> lotsConcentrationKept;
+	const CGHeroInstance * lotsConcentrationHero = finishingBattle->isDraw() ? nullptr : battle.battleGetFightingHero(finishingBattle->winnerSide);
+	if(lotsConcentrationHero && lotsConcentrationHero->hasBonusOfType(BonusType::LOTS_CONCENTRATION))
+	{
+		std::vector<std::pair<SpellID, int>> buffs;
+		const PlayerColor owner = battle.sideToPlayer(finishingBattle->winnerSide);
+		for(const CStack * stack : battle.battleGetStacksIf([owner](const CStack * st){ return st->alive() && st->unitOwner() == owner && !st->isTurret(); }))
+			for(const auto & active : stack->activeSpells())
+			{
+				const SpellID sid = active.getSpellID();
+				const CSpell * spell = sid.hasValue() ? sid.toSpell() : nullptr;
+				if(!spell || !spell->isPositive() || spell->isSpecial() || spell->isCreatureAbility())
+					continue;
+				int level = active.getMastery() == MasteryLevel::ANY ? lotsConcentrationHero->getSpellSchoolLevel(spell) : static_cast<int>(active.getMastery());
+				if(!vstd::contains_if(buffs, [sid](const auto & e){ return e.first == sid; }))
+					buffs.emplace_back(sid, std::clamp(level, 0, 3));
+			}
+		RandomGeneratorUtil::randomShuffle(buffs, gameHandler->getRandomGenerator());
+		const int keep = lotsConcentrationHero->valOfBonuses(BonusType::LOTS_CONCENTRATION);
+		for(int i = 0; i < keep && i < static_cast<int>(buffs.size()); ++i)
+			lotsConcentrationKept.push_back(buffs[i]);
+	}
+
 	BattleResultAccepted raccepted;
 	raccepted.battleID = battle.getBattle()->getBattleID();
 	raccepted.heroResult[BattleSide::ATTACKER].heroID = attackerHero ? attackerHero->id : ObjectInstanceID::NONE;
@@ -443,6 +501,14 @@ void BattleResultProcessor::endBattleConfirm(const CBattleInfoCallback & battle)
 	raccepted.heroResult[BattleSide::DEFENDER].exp = battleResult->exp[BattleSide::DEFENDER];
 	raccepted.winnerSide = finishingBattle->winnerSide;
 	gameHandler->sendAndApply(raccepted);
+
+	// given after the "until next battle" bonuses were removed - they last until the end of the next battle
+	for(const auto & [spell, level] : lotsConcentrationKept)
+	{
+		GiveBonus kept(GiveBonus::ETarget::OBJECT, lotsConcentrationHero->id,
+			Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_CONCENTRATION_STORED, BonusSource::OTHER, level + 1, BonusSourceID(), BonusSubtypeID(spell)));
+		gameHandler->sendAndApply(kept);
+	}
 
 	battleFinalize(battleID, *typedBattleActivity.result);
 
@@ -573,6 +639,12 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 		if(loserHero && !finishingBattle->isDraw() && winnerHero->hasBonusOfType(BonusType::LOTS_HERO_BOUNTY))
 			gameHandler->giveResource(winnerHero->getOwner(), EGameResID::GOLD,
 				winnerHero->valOfBonuses(BonusType::LOTS_HERO_BOUNTY) * static_cast<int>(loserHero->level));
+
+		// LotS class Battle Fortune: a chance of a random reward after a battle won as the attacker
+		if(!finishingBattle->isDraw() && finishingBattle->winnerSide == BattleSide::ATTACKER
+			&& winnerHero->hasBonusOfType(BonusType::LOTS_BATTLE_FORTUNE)
+			&& gameHandler->getRandomGenerator().nextInt(1, 100) <= winnerHero->valOfBonuses(BonusType::LOTS_BATTLE_FORTUNE))
+			lotsBattleFortune(winnerHero);
 
 		// LotS class Warpath: movement after every won battle, 400 for the first one of the day, 80 less for each next, at least 150
 		if(winnerHero->hasBonusOfType(BonusType::LOTS_WARPATH) && !finishingBattle->isDraw())
@@ -826,4 +898,111 @@ void BattleResultProcessor::setBattleResult(const CBattleInfoCallback & battle, 
 bool BattleResultProcessor::battleIsEnding(const CBattleInfoCallback & battle) const
 {
 	return battleResults.count(battle.getBattle()->getBattleID()) != 0;
+}
+
+void BattleResultProcessor::lotsBattleFortune(const CGHeroInstance * hero)
+{
+	// Legacy AC_Goblin_Support: roll 0..16 picks the reward; better rewards after day 30
+	auto & rng = gameHandler->getRandomGenerator();
+	const bool late = gameHandler->gameInfo().getCalendar().getCurrentDay() > 30;
+	const int level = static_cast<int>(hero->level);
+	const PlayerColor owner = hero->getOwner();
+	int roll = rng.nextInt(0, 16);
+
+	InfoWindow iw;
+	iw.player = owner;
+	iw.text.appendTextID("vcmi.lotsBattleFortune.found");
+
+	// creatures: one week of growth (+0..2) of a creature from the hero's army; strong ones only later in the game
+	if(roll >= 8 && roll <= 10)
+	{
+		std::vector<const CCreature *> candidates;
+		const int day = gameHandler->gameInfo().getCalendar().getCurrentDay();
+		for(const auto & [slot, stack] : hero->Slots())
+		{
+			const CCreature * c = stack->getCreature();
+			if(!c || c->warMachine.hasValue() || c->getGrowth() <= 0)
+				continue;
+			if((c->getLevel() >= 7 && day < 16) || (c->getLevel() == 6 && day < 8))
+				continue;
+			candidates.push_back(c);
+		}
+		if(candidates.empty())
+			roll = 0;
+		else
+		{
+			const CCreature * c = *RandomGeneratorUtil::nextItem(candidates, rng);
+			const int count = c->getGrowth() + rng.nextInt(0, 2);
+			const SlotID slot = hero->getSlotFor(c);
+			if(!slot.validSlot())
+				roll = 0;
+			else
+			{
+				gameHandler->addToSlot(StackLocation(hero->id, slot), c, count);
+				iw.components.emplace_back(ComponentType::CREATURE, c->getId(), count);
+			}
+		}
+	}
+	// spell: a random level 1-4 spell (needs a spell book and enough Wisdom for levels 3-4)
+	if(roll == 15)
+	{
+		std::vector<SpellID> pool;
+		if(hero->hasSpellbook())
+			for(const auto & sp : LIBRARY->spellh->getObjects())
+				if(sp && !sp->isSpecial() && !sp->isCreatureAbility() && sp->getLevel() >= 1 && sp->getLevel() <= 4
+					&& gameHandler->gameInfo().isAllowed(sp->getId()) && hero->canLearnSpell(sp) && !hero->spellbookContainsSpell(sp->getId()))
+					pool.push_back(sp->getId());
+		if(pool.empty())
+			roll = 11;
+		else
+		{
+			const SpellID spell = *RandomGeneratorUtil::nextItem(pool, rng);
+			gameHandler->changeSpells(hero, true, {spell});
+			iw.components.emplace_back(ComponentType::SPELL, spell);
+		}
+	}
+	// artifact: treasure (2/3) or minor (1/3)
+	if(roll == 14)
+	{
+		const ArtifactID art = gameHandler->randomizer->rollArtifact(rng.nextInt(0, 2) == 2 ? EArtifactClass::ART_MINOR : EArtifactClass::ART_TREASURE);
+		if(art.hasValue() && gameHandler->giveHeroNewArtifact(hero, art, ArtifactPosition::FIRST_AVAILABLE))
+			iw.components.emplace_back(ComponentType::ARTIFACT, art);
+		else
+			roll = 0;
+	}
+	if(roll <= 3)
+	{
+		const int gold = level * 300 + 200 + rng.nextInt(0, 3000) + (late ? 1000 : 0);
+		gameHandler->giveResource(owner, EGameResID::GOLD, gold);
+		iw.components.emplace_back(ComponentType::RESOURCE, GameResID(EGameResID::GOLD), gold);
+	}
+	else if(roll <= 7)
+	{
+		static const std::array<EGameResID, 6> res = {EGameResID::WOOD, EGameResID::MERCURY, EGameResID::ORE, EGameResID::SULFUR, EGameResID::CRYSTAL, EGameResID::GEMS};
+		const EGameResID which = res[rng.nextInt(0, 5)];
+		int amount = rng.nextInt(1, 5) + (late ? 2 : 0);
+		if(which == EGameResID::WOOD || which == EGameResID::ORE)
+			amount = amount * 3 / 2;
+		gameHandler->giveResource(owner, which, amount);
+		iw.components.emplace_back(ComponentType::RESOURCE, GameResID(which), amount);
+	}
+	else if(roll >= 11 && roll <= 13)
+	{
+		int exp = level * 150 + rng.nextInt(0, late ? 1000 : 500);
+		for(int threshold : {15, 20, 40, 50})
+			if(level > threshold)
+				exp *= 2;
+		gameHandler->giveExperienceWithoutLevelUp(hero, exp); // the level-up is asked after the battle, together with the battle experience
+		iw.components.emplace_back(ComponentType::EXPERIENCE, exp);
+	}
+	else if(roll == 16)
+	{
+		static const std::array<PrimarySkill, 4> skills = {PrimarySkill::ATTACK, PrimarySkill::DEFENSE, PrimarySkill::SPELL_POWER, PrimarySkill::KNOWLEDGE};
+		const PrimarySkill skill = skills[rng.nextInt(0, 3)];
+		gameHandler->changePrimSkill(hero, skill, 1, ChangeValueMode::RELATIVE);
+		iw.components.emplace_back(ComponentType::PRIM_SKILL, skill, 1);
+	}
+
+	if(!iw.components.empty())
+		gameHandler->sendAndApply(iw);
 }
