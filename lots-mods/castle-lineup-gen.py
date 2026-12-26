@@ -78,6 +78,22 @@ cr["core:cavalier"] = {"upgrades": ["core:champion", T+"justiciarAU", CA+"lotsHo
 cr["core:champion"] = {"upgrades": [T+"justiciarAU", CA+"lotsHolyChampion", H7+"h7HavenCuirassier", H4+"h4Champion"]}
 cr["core:angel"] = {"upgrades": ["core:archangel", T+"seraphAU", H5+"h5HavenRenegatesSeraph"]}
 
+# every upgraded version of a line can be turned into any other one of the same line in the town
+lines = {
+    "core:pikeman": ["core:halberdier", T+"glaivierAU", T+"veteranPikeman"],
+    "core:archer": ["core:marksman", T+"crossbowmanAU", T+"bowman", H5+"h5HavenMarksman"],
+    "core:griffin": ["core:royalGriffin", T+"battleGriffinAU", T+"assaultGriffin", H5+"h5HavenRenegatesBattleGriffin", H5+"h5HavenRoyalGriffin"],
+    "core:swordsman": ["core:crusader", T+"guardsmanAU", T+"vindicator", CA+"lotsDragonslayer", H5+"h5HavenRenegatesVindicator", H5+"h5HavenSwordsman"],
+    "core:monk": ["core:zealot", T+"priestAU", T+"warpriest", H5+"h5HavenRenegatesZealot", H5+"h5HavenCleric"],
+    "core:cavalier": ["core:champion", T+"justiciarAU", CA+"lotsHolyChampion", H7+"h7HavenCuirassier", H4+"h4Champion"],
+    "core:angel": ["core:archangel", T+"seraphAU", H5+"h5HavenRenegatesSeraph"],
+    T+"landsknechtAU": [T+"swordMasterAU", T+"doppelsoldnerAU"],
+}
+for base, ups in lines.items():
+    cr.setdefault(base, {})["upgrades"] = list(ups)
+    for u in ups:
+        cr.setdefault(u, {})["upgrades"] = [x for x in ups if x != u]
+
 # new models of ToA2 units
 def model(cid, src, **kw):
     e = cr.setdefault(cid, {})
