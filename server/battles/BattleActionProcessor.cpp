@@ -4001,6 +4001,23 @@ bool BattleActionProcessor::lotsBeforeUnitSpell(const CBattleInfoCallback & batt
 			return false;
 	}
 
+	// LotS: LOTS_CAST_ADJACENT - the unit walks up to the targeted part of the walls before striking it
+	if(stack->hasBonusOfType(BonusType::LOTS_CAST_ADJACENT, BonusSubtypeID(spellID)) && !target.empty() && target[0].hexValue.isValid())
+	{
+		BattleHexArray wallHex;
+		wallHex.insert(target[0].hexValue);
+		BattleHex stand = battle.lotsApproachHexes(stack, wallHex);
+		if(!stand.isValid())
+		{
+			gameHandler->complain("The unit cannot reach the walls!");
+			return false;
+		}
+		if(stand != stack->getPosition())
+			moveStack(battle, stack->unitId(), stand);
+		if(!stack->alive() || stack->getPosition() != stand)
+			return false;
+	}
+
 	// LotS: LOTS_CAST_USES_SHOT - the volley uses one shot
 	if(stack->hasBonusOfType(BonusType::LOTS_CAST_USES_SHOT, BonusSubtypeID(spellID)))
 	{

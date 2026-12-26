@@ -300,7 +300,14 @@ ECreatureAnimType MeleeAttackAnimation::selectGroup(bool multiAttack)
 	int mutPos = BattleHex::mutualPosition(attackingStackPosBeforeReturn, dest);
 	if(mutPos == -1 && attackingStack->doubleWide())
 	{
-		mutPos = BattleHex::mutualPosition(attackingStackPosBeforeReturn + revShiftattacker, defendingStack->getPosition());
+		// LotS: no defending stack when a unit strikes the walls in melee
+		mutPos = BattleHex::mutualPosition(attackingStackPosBeforeReturn + revShiftattacker, defendingStack ? defendingStack->getPosition() : dest);
+	}
+	if(!defendingStack)
+	{
+		if(mutPos < 0 || mutPos > 5)
+			return getForwardGroup(multiAttack);
+		return mutPosToGroup[mutPos];
 	}
 	if (mutPos == -1 && defendingStack->doubleWide())
 	{

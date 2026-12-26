@@ -850,10 +850,17 @@ BattleHex CBattleInfoCallback::lotsApproachHex(const battle::Unit * unit, const 
 {
 	if(!unit || !target)
 		return BattleHex();
-	auto adjacentAt = [unit, target](const BattleHex & pos)
+	return lotsApproachHexes(unit, target->getHexes());
+}
+
+BattleHex CBattleInfoCallback::lotsApproachHexes(const battle::Unit * unit, const BattleHexArray & targetHexes) const
+{
+	if(!unit || targetHexes.empty())
+		return BattleHex();
+	auto adjacentAt = [unit, &targetHexes](const BattleHex & pos)
 	{
 		for(const auto & mine : battle::Unit::getHexes(pos, unit->doubleWide(), unit->unitSide()))
-			for(const auto & theirs : target->getHexes())
+			for(const auto & theirs : targetHexes)
 				if(BattleHex::getDistance(mine, theirs) == 1)
 					return true;
 		return false;

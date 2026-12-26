@@ -428,7 +428,25 @@ void BattleSiegeController::stackIsCatapulting(const CatapultAttack & ca)
 		wallPieceImages[wallId] = ENGINE->renderHandler().loadImage(getWallPieceImageName(EWallVisual::EWallVisual(wallId), wallState), EImageBlitMode::COLORKEY);
 	};
 
-	if (ca.attacker != -1)
+	const CStack * lotsStriker = ca.attacker != -1 ? owner.getBattle()->battleGetStackByID(ca.attacker) : nullptr;
+	if (lotsStriker && lotsStriker->hasBonusOfType(BonusType::LOTS_CAST_ADJACENT))
+	{
+		// LotS: a unit striking the walls in melee (Ice Demons) - its own attack animation, then the hit on the wall
+		owner.stacksController->addNewAnim(new MeleeAttackAnimation(owner, lotsStriker, ca.destinationTile, nullptr, false));
+		owner.waitForAnimations();
+
+		std::vector<Point> positions;
+		positions.push_back(owner.stacksController->getStackPositionAtHex(ca.destinationTile, nullptr) + Point(99, 120));
+		ENGINE->sound().playSound( AudioPath::builtin("WALLHIT") );
+		auto attackedPart = ca.attackedPart;
+		auto effect = new EffectAnimation(owner, AnimationPath::builtin("SGEXPL.DEF"), positions);
+		effect->onMidpoint = [updateWallPiece, attackedPart](){ updateWallPiece(attackedPart); };
+		owner.stacksController->addNewAnim(effect);
+		owner.waitForAnimations();
+		if (ca.killedTowerShooter != -1)
+			owner.stackRemoved(static_cast<uint32_t>(ca.killedTowerShooter));
+	}
+	else if (ca.attacker != -1)
 	{
 		const CStack *stack = owner.getBattle()->battleGetStackByID(ca.attacker);
 		auto catapult = new CatapultAnimation(owner, stack, ca.destinationTile, nullptr, ca.damageDealt);

@@ -368,11 +368,12 @@ bool BattleSpellMechanics::canBeCastAt(const Target & target, Problem & problem)
 		const auto * casterUnit = dynamic_cast<const battle::Unit *>(caster);
 		if(casterUnit && casterUnit->hasBonusOfType(BonusType::LOTS_CAST_ADJACENT, BonusSubtypeID(getSpellId())))
 		{
-			bool next = false;
-			for(const auto & hex : casterUnit->getHexes())
-				next = next || BattleHex::mutualPosition(hex, spellTarget.front().hexValue) != BattleHex::NONE;
-			// the hex must be an attackable part of the walls
-			if(!next || !battle()->isWallPartAttackable(battle()->battleHexToWallPart(spellTarget.front().hexValue)))
+			// the hex must be an attackable part of the walls, and the unit must be able to walk up to it this turn
+			if(!battle()->isWallPartAttackable(battle()->battleHexToWallPart(spellTarget.front().hexValue)))
+				return false;
+			BattleHexArray wallHex;
+			wallHex.insert(spellTarget.front().hexValue);
+			if(!battle()->lotsApproachHexes(casterUnit, wallHex).isValid())
 				return false;
 		}
 	}
