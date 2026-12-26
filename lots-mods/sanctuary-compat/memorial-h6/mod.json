@@ -1,0 +1,21 @@
+{
+	"name": "LotS: Heroes VI Memorial: Sanctuary at the Memorial Shrine",
+	"description": "Takes effect when the Sanctuary town of Tears of Ashan is enabled: the Heroes VI Memorial Shrine also accepts the Sanctuary faction and can be guarded by Sanctuary creatures. (LotS copy for the standalone Sanctuary town on Tears of Ashan 2.)",
+	"version": "0.1.0",
+	"author": "yche2990",
+	"modType": "Compatibility",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"depends": [
+		"toa-sanctuary-town",
+		"heroes-memorial.h6"
+	],
+	"objects": [
+		"config/compat/sanctum.json"
+	],
+	"polish": {
+		"name": "Pomnik Heroes VI: Sanktuarium",
+		"description": "Kapliczka Pamięci Heroes VI przyjmuje frakcję Sanktuarium i może być strzeżona przez jej istoty."
+	}
+}

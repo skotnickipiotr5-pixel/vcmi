@@ -250,3 +250,8 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - Grabież/Łupiestwo/Zdobywca → LOTS_MOVEMENT_PLUNDER 1/2/3; Władca/II/Wielki → LOTS_TOWN_PLUNDER 1/2/3; Siła w liczbie → LOTS_WEEKLY_ARMY_GROWTH 3; Ścieżka wojny → LOTS_WARPATH.
 - Uwaga: w Legacy Władca działa tylko dla czystego Poszukiwacza (nie Generał/Kardynał/Feldmarszałek) — w modzie zostawione jak w oknie klas; do decyzji.
 - Nie zrobione: Battle Fortune (AC_Goblin_Support, ~21% nagroda po bitwie) — trzeba doczytać ERM.
+
+## Sanktuarium (toa-sanctuary-town, samodzielny mod na ToA2) — 26.12
+- mod.json Sanktuarium: depends tears-of-ashan -> tears-of-ashan2, usunięte toa-ashan-menu (kampania może nie być w menu); podmod diplomacy -> tears-of-ashan2.toa-diplomacy-heroes.
+- legacy-of-the-silence/mods/sanctuary-compat: kopie podmodów Heroes Memorial (h6, h6 ai-assist, h7) i An's Expansion (transport, warfare, eagle-eye) z id "toa-sanctuary-town:" (oryginały wymagają tears-of-ashan.toa-sanctuary-town).
+- Do decyzji: 8. poziom Sanktuarium, polskie tłumaczenie miasta.

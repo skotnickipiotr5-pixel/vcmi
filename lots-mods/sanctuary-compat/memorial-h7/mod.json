@@ -1,0 +1,24 @@
+{
+	"name": "LotS: Heroes VII Memorial: Sanctuary",
+	"description": "Takes effect when the Sanctuary town of Tears of Ashan is enabled: the Heroes VII Sanctuary creatures belong to that faction, the exchanges swap them with the town's creatures, and Samurai and Monks receive Sanctuary warfare units at the Memorial Blacksmith. (LotS copy for the standalone Sanctuary town on Tears of Ashan 2.)",
+	"version": "0.1.0",
+	"author": "yche2990",
+	"modType": "Compatibility",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"depends": [
+		"toa-sanctuary-town",
+		"heroes-memorial.h7"
+	],
+	"creatures": [
+		"config/compat/creatures.json"
+	],
+	"objects": [
+		"config/compat/objects.json"
+	],
+	"polish": {
+		"name": "Pomnik Heroes VII: Sanktuarium",
+		"description": "Istoty Sanktuarium z Heroes VII należą do frakcji Sanktuarium, wymiany zamieniają je na istoty miasta, a Samuraje i Mnisi dostają machiny wojenne Sanktuarium w Kuźni Pamięci."
+	}
+}

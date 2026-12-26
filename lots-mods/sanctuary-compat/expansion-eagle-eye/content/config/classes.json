@@ -1,0 +1,12 @@
+{
+	"toa-sanctuary-town:monkClass" : {
+		"secondarySkills" : {
+			"eagleEye" : 0
+		}
+	},
+	"toa-sanctuary-town:samuraiClass" : {
+		"secondarySkills" : {
+			"eagleEye" : 0
+		}
+	}
+}

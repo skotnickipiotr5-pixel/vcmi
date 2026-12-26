@@ -1,0 +1,22 @@
+{
+	"name": "LotS: Heroes VI Memorial: AI Assist for Sanctuary",
+	"description": "Takes effect when the Sanctuary town of Tears of Ashan is enabled: computer players also visit the Heroes VI Memorial Shrine with a Sanctuary army. (LotS copy for the standalone Sanctuary town on Tears of Ashan 2.)",
+	"version": "0.1.0",
+	"author": "yche2990",
+	"modType": "Compatibility",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"depends": [
+		"toa-sanctuary-town",
+		"heroes-memorial.h6.ai-assist",
+		"legacy-of-the-silence.sanctuary-compat.memorial-h6"
+	],
+	"objects": [
+		"config/ai/objects-visit.json"
+	],
+	"polish": {
+		"name": "Pomnik Heroes VI: SI z armią Sanktuarium",
+		"description": "Komputer z armią Sanktuarium też odwiedza Kapliczkę Pamięci Heroes VI."
+	}
+}

@@ -1,0 +1,57 @@
+// The Heroes VII Sanctuary creatures join the Sanctuary faction
+{
+	"heroes-memorial.h7:h7SanctuarySharkWarrior": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7SanctuaryWanizame": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7SanctuaryKappaShoya": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7SanctuaryNagaFisher": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7SanctuaryNagaBather": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7SanctuarySawaonna": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7SanctuaryMizuonna": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7SanctuaryOceanGuard": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7SanctuaryDepthGuard": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7SanctuarySpiritMonkey": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7SanctuaryMonkeyKing": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7SanctuaryRonin": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7SanctuaryDaimyo": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7SanctuaryUnagi": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7SanctuaryDenkiUnagi": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7NeutralBushi": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7NeutralSeaGod": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	},
+	"heroes-memorial.h7:h7NeutralKappa": {
+		"faction": "toa-sanctuary-town:sanctuary"
+	}
+}

@@ -1,0 +1,1044 @@
+// Exchanges with the creatures of the Sanctuary town; Sanctuary classes at the Memorial Blacksmith
+{
+	"heroes-memorial.h7:h7MemorialSwapHigh": {
+		"types": {
+			"h7MemorialSwapHigh": {
+				"rewards": {
+					"appendItems": [
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:sharkGuardAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:sharkGuardAU": "heroes-memorial.h7:h7SanctuarySharkWarrior"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuarySharkWarrior",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuarySharkWarrior": "toa-sanctuary-town:sharkGuardAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:wanizameAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:wanizameAU": "heroes-memorial.h7:h7SanctuaryWanizame"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryWanizame",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryWanizame": "toa-sanctuary-town:wanizameAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:kappaAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:kappaAU": "heroes-memorial.h7:h7NeutralKappa"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7NeutralKappa",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7NeutralKappa": "toa-sanctuary-town:kappaAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:kappaShoyaAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:kappaShoyaAU": "heroes-memorial.h7:h7SanctuaryKappaShoya"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryKappaShoya",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryKappaShoya": "toa-sanctuary-town:kappaShoyaAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:coralPriestessAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:coralPriestessAU": "heroes-memorial.h7:h7SanctuaryNagaFisher"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryNagaFisher",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryNagaFisher": "toa-sanctuary-town:coralPriestessAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:pearlPriestessAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:pearlPriestessAU": "heroes-memorial.h7:h7SanctuaryNagaBather"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryNagaBather",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryNagaBather": "toa-sanctuary-town:pearlPriestessAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:springSpiritAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:springSpiritAU": "heroes-memorial.h7:h7SanctuarySawaonna"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuarySawaonna",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuarySawaonna": "toa-sanctuary-town:springSpiritAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:mizuKamiAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:mizuKamiAU": "heroes-memorial.h7:h7SanctuaryMizuonna"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryMizuonna",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryMizuonna": "toa-sanctuary-town:mizuKamiAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:snowMaidenAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:snowMaidenAU": "heroes-memorial.h7:h7SanctuaryOceanGuard"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryOceanGuard",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryOceanGuard": "toa-sanctuary-town:snowMaidenAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:snowMaidenAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:snowMaidenAU": "heroes-memorial.h7:h7SanctuarySpiritMonkey"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuarySpiritMonkey",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuarySpiritMonkey": "toa-sanctuary-town:snowMaidenAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:yukiOnnaAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:yukiOnnaAU": "heroes-memorial.h7:h7SanctuaryDepthGuard"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:yukiOnnaAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:yukiOnnaAU": "heroes-memorial.h7:h7SanctuaryMonkeyKing"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryDepthGuard",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryDepthGuard": "toa-sanctuary-town:yukiOnnaAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryMonkeyKing",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryMonkeyKing": "toa-sanctuary-town:yukiOnnaAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:kenshiAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:kenshiAU": "heroes-memorial.h7:h7SanctuaryRonin"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryRonin",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryRonin": "toa-sanctuary-town:kenshiAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:kenseiAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:kenseiAU": "heroes-memorial.h7:h7SanctuaryDaimyo"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryDaimyo",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryDaimyo": "toa-sanctuary-town:kenseiAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:kirinAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:kirinAU": "heroes-memorial.h7:h7SanctuaryUnagi"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryUnagi",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryUnagi": "toa-sanctuary-town:kirinAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:sacredKirinAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:sacredKirinAU": "heroes-memorial.h7:h7SanctuaryDenkiUnagi"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:enragedKirinAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:enragedKirinAU": "heroes-memorial.h7:h7SanctuaryDenkiUnagi"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryDenkiUnagi",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryDenkiUnagi": "toa-sanctuary-town:sacredKirinAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryDenkiUnagi",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryDenkiUnagi": "toa-sanctuary-town:enragedKirinAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapHigh.swap"
+						}
+					]
+				}
+			}
+		}
+	},
+	"heroes-memorial.h7:h7MemorialSwapMid": {
+		"types": {
+			"h7MemorialSwapMid": {
+				"rewards": {
+					"appendItems": [
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:sharkGuardAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:sharkGuardAU": "heroes-memorial.h7:h7SanctuarySharkWarrior"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuarySharkWarrior",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuarySharkWarrior": "toa-sanctuary-town:sharkGuardAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:wanizameAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:wanizameAU": "heroes-memorial.h7:h7SanctuaryWanizame"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryWanizame",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryWanizame": "toa-sanctuary-town:wanizameAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:kappaAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:kappaAU": "heroes-memorial.h7:h7NeutralKappa"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7NeutralKappa",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7NeutralKappa": "toa-sanctuary-town:kappaAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:kappaShoyaAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:kappaShoyaAU": "heroes-memorial.h7:h7SanctuaryKappaShoya"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryKappaShoya",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryKappaShoya": "toa-sanctuary-town:kappaShoyaAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:coralPriestessAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:coralPriestessAU": "heroes-memorial.h7:h7SanctuaryNagaFisher"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryNagaFisher",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryNagaFisher": "toa-sanctuary-town:coralPriestessAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:pearlPriestessAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:pearlPriestessAU": "heroes-memorial.h7:h7SanctuaryNagaBather"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryNagaBather",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryNagaBather": "toa-sanctuary-town:pearlPriestessAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:springSpiritAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:springSpiritAU": "heroes-memorial.h7:h7SanctuarySawaonna"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuarySawaonna",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuarySawaonna": "toa-sanctuary-town:springSpiritAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:mizuKamiAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:mizuKamiAU": "heroes-memorial.h7:h7SanctuaryMizuonna"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryMizuonna",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryMizuonna": "toa-sanctuary-town:mizuKamiAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:snowMaidenAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:snowMaidenAU": "heroes-memorial.h7:h7SanctuaryOceanGuard"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryOceanGuard",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryOceanGuard": "toa-sanctuary-town:snowMaidenAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:snowMaidenAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:snowMaidenAU": "heroes-memorial.h7:h7SanctuarySpiritMonkey"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuarySpiritMonkey",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuarySpiritMonkey": "toa-sanctuary-town:snowMaidenAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:yukiOnnaAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:yukiOnnaAU": "heroes-memorial.h7:h7SanctuaryDepthGuard"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:yukiOnnaAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:yukiOnnaAU": "heroes-memorial.h7:h7SanctuaryMonkeyKing"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryDepthGuard",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryDepthGuard": "toa-sanctuary-town:yukiOnnaAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryMonkeyKing",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryMonkeyKing": "toa-sanctuary-town:yukiOnnaAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapMid.swap"
+						}
+					]
+				}
+			}
+		}
+	},
+	"heroes-memorial.h7:h7MemorialSwapLow": {
+		"types": {
+			"h7MemorialSwapLow": {
+				"rewards": {
+					"appendItems": [
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:sharkGuardAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:sharkGuardAU": "heroes-memorial.h7:h7SanctuarySharkWarrior"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapLow.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuarySharkWarrior",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuarySharkWarrior": "toa-sanctuary-town:sharkGuardAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapLow.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:wanizameAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:wanizameAU": "heroes-memorial.h7:h7SanctuaryWanizame"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapLow.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryWanizame",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryWanizame": "toa-sanctuary-town:wanizameAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapLow.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:kappaAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:kappaAU": "heroes-memorial.h7:h7NeutralKappa"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapLow.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7NeutralKappa",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7NeutralKappa": "toa-sanctuary-town:kappaAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapLow.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:kappaShoyaAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:kappaShoyaAU": "heroes-memorial.h7:h7SanctuaryKappaShoya"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapLow.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryKappaShoya",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryKappaShoya": "toa-sanctuary-town:kappaShoyaAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapLow.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:coralPriestessAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:coralPriestessAU": "heroes-memorial.h7:h7SanctuaryNagaFisher"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapLow.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryNagaFisher",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryNagaFisher": "toa-sanctuary-town:coralPriestessAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapLow.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "toa-sanctuary-town:pearlPriestessAU",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"toa-sanctuary-town:pearlPriestessAU": "heroes-memorial.h7:h7SanctuaryNagaBather"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapLow.swap"
+						},
+						{
+							"limiter": {
+								"creatures": [
+									{
+										"type": "heroes-memorial.h7:h7SanctuaryNagaBather",
+										"amount": 1
+									}
+								]
+							},
+							"changeCreatures": {
+								"heroes-memorial.h7:h7SanctuaryNagaBather": "toa-sanctuary-town:pearlPriestessAU"
+							},
+							"message": "@heroes-memorial.h7.memorial.swapLow.swap"
+						}
+					]
+				}
+			}
+		}
+	},
+	"heroes-memorial.h7:h7WarfareSmithy": {
+		"types": {
+			"h7WarfareSmithy": {
+				"rewards": {
+					"modify@11": {
+						"limiter": {
+							"noneOf": {
+								"modify@1": {
+									"heroClasses": {
+										"appendItems": [
+											"toa-sanctuary-town:samuraiClass",
+											"toa-sanctuary-town:monkClass"
+										]
+									}
+								}
+							}
+						}
+					},
+					"modify@21": {
+						"limiter": {
+							"heroLevel": 0,
+							"heroClasses": [
+								"toa-sanctuary-town:samuraiClass",
+								"toa-sanctuary-town:monkClass"
+							]
+						}
+					}
+				}
+			}
+		}
+	}
+}

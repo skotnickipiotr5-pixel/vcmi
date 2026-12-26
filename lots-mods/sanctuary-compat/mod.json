@@ -1,0 +1,14 @@
+{
+	"name": "LotS: Sanctuary compatibility",
+	"description": "Copies of the Heroes Memorial and An's Expansion compatibility sub-mods for the Sanctuary town (Tears of Ashan) as a standalone mod on Tears of Ashan 2. Each part turns on with its mods.",
+	"polish": {
+		"name": "LotS: zgodność Sanktuarium",
+		"description": "Kopie podmodów zgodności Heroes Memorial i An's Expansion dla miasta Sanktuarium (samodzielny mod na Tears of Ashan 2). Każda część włącza się razem ze swoimi modami."
+	},
+	"version": "0.1.0",
+	"author": "Port of Legacy of the Silence",
+	"modType": "Compatibility",
+	"depends": [
+		"toa-sanctuary-town"
+	]
+}
