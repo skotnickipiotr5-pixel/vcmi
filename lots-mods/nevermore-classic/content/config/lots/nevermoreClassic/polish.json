@@ -215,6 +215,7 @@
 	"spell.nevermore-town.n_Curse.description.base": "{Klątwa Meczennic}\n\n rzuca obszarowe zaklęcie Klątwa.",
 	"spell.nevermore-town.n_Curse.description.advanced": "{Klątwa Meczennic}\n\n rzuca obszarowe zaklęcie Klątwa.",
 	"spell.nevermore-town.n_Curse.description.expert": "{Klątwa Meczennic}\n\n rzuca obszarowe zaklęcie Klątwa.",
+	"creatures.nevermore-town.n_6lvl_empat_up.bonus.paradoxicalShots": "{Paradoksalny strzał}\nZadaje +10% obrażeń za każde pole ponad pierwsze 4 pola do celu przy strzale (do +50%).",
 	"creatures.nevermore-town.n_4lvl_fantazm_up.bonus.lotsInnerEmber": "{Wewnętrzny żar}\nKażda wroga jednostka, która zakończy turę obok oddziału, otrzymuje 10 obrażeń za każdego Fantazmata.",
 	"creatures.legacy-of-the-silence.town-tweaks.nevermore-classic.lotsRedcap.name.singular": "Czerwony Kaptur",
 	"creatures.legacy-of-the-silence.town-tweaks.nevermore-classic.lotsRedcap.name.plural": "Czerwone Kaptury",

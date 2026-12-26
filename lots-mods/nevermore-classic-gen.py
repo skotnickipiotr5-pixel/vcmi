@@ -13,7 +13,13 @@ SCOPE = "nevermore-town"
 KEEP_NEW_LOOK = {"n_6lvl_empat", "n_6lvl_empat_up"}
 KEEP_NEW_ABILITIES = {"n_5lvl_horror", "n_5lvl_horror_up"}  # Horrors / Terrors keep the abilities of 1.2.0 (user, 26.12)
 # Phantasms: Inner Ember instead of the fire shield (user, 26.12)
-EXTRA_ABILITIES = {"n_4lvl_fantazm_up": {"fireShield": None, "lotsInnerEmber": {
+EXTRA_ABILITIES = {
+  # Psycho-empaths: the Paradoxical Shot of 1.2.0 (user, 26.12); it needs no distance penalty
+  "n_6lvl_empat_up": {
+    "paradoxicalShots": {"type": "PARADOXICAL_SHOTS", "icon": "nevermore/icons/bonuses/lvl6Bonus",
+                         "description": "{Paradoxical Shot}\nDeals +10% damage for every square beyond the first 4 squares to the target when shooting (up to +50%)."},
+    "noDistancePenalty": {"type": "NO_DISTANCE_PENALTY"}},
+  "n_4lvl_fantazm_up": {"fireShield": None, "lotsInnerEmber": {
     "type": "LOTS_INNER_EMBER", "val": 10,
     "description": "{Inner Ember}\nEvery enemy unit that ends its turn next to the stack takes 10 damage for every Phantasm."}}}
 ASSET_DIR = "lotsNevermoreClassic"  # old files that 1.2.0 removed or changed go here, under new names
@@ -239,6 +245,7 @@ try:
 except subprocess.CalledProcessError:
     pass
 pl.update({
+    "creatures.nevermore-town.n_6lvl_empat_up.bonus.paradoxicalShots": "{Paradoksalny strzał}\nZadaje +10% obrażeń za każde pole ponad pierwsze 4 pola do celu przy strzale (do +50%).",
     "creatures.nevermore-town.n_4lvl_fantazm_up.bonus.lotsInnerEmber": "{Wewnętrzny żar}\nKażda wroga jednostka, która zakończy turę obok oddziału, otrzymuje 10 obrażeń za każdego Fantazmata.",
     "creatures.legacy-of-the-silence.town-tweaks.nevermore-classic.lotsRedcap.name.singular": "Czerwony Kaptur",
     "creatures.legacy-of-the-silence.town-tweaks.nevermore-classic.lotsRedcap.name.plural": "Czerwone Kaptury",

@@ -897,8 +897,14 @@
 				"type": "MANA_DRAIN",
 				"val": 4
 			},
-			"paradoxicalShots": null,
-			"noDistancePenalty": null,
+			"paradoxicalShots": {
+				"type": "PARADOXICAL_SHOTS",
+				"icon": "nevermore/icons/bonuses/lvl6Bonus",
+				"description": "{Paradoxical Shot}\nDeals +10% damage for every square beyond the first 4 squares to the target when shooting (up to +50%)."
+			},
+			"noDistancePenalty": {
+				"type": "NO_DISTANCE_PENALTY"
+			},
 			"noWallPenalty": null
 		},
 		"hasDoubleWeek": true
