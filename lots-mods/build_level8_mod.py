@@ -305,7 +305,7 @@ BUILDING_EN = {0: "General's Statue", 1: "Guardian of Souls", 3: "Eye of Hell", 
                5: "Earth Guardian", 8: "Aurora"}
 BUILDING_PL = {0: "Pomnik Generała", 1: "Strażnik Dusz", 3: "Oko Piekła", 4: "Więzienie Dusz",
                5: "Strażnik Ziemi", 8: "Zorza"}
-DWELLING8_COST = {"gold": 50000, "wood": 60, "ore": 60, "mercury": 30, "sulfur": 30, "crystal": 30, "gems": 30}
+DWELLING8_COST = {"gold": 30000, "wood": 40, "ore": 40, "mercury": 25, "sulfur": 25, "crystal": 25, "gems": 25}  # the user, 26.12 (was 50000 / 60 / 30)
 # hall icon animations: core name and the Tears of Ashan replacement
 HALL_ICONS = {"castle": ["HALLCSTL", "town-screen/castle/HALLCSTL", "town-screen/castle/ALTHALLCSTL"],
               "rampart": ["HALLRAMP", "town-screen/rampart/ALTHALLRMT"],
