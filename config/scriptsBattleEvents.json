@@ -143,6 +143,19 @@
 		},
 		"description" : ""
 	},
+	"acidBreath" : {
+		"implements" : "battleEvent",
+		"script" : "battleEvent/acidBreath",
+		"patches" : [ ],
+		"priority" : 400,
+		"schema" : {
+			"properties" : {
+				"chance" : { "type" : "number", "description" : "percentage chance to trigger on each attack" }
+			},
+			"additionalProperties" : false
+		},
+		"description" : "Acid breath: after attacking, deals extra damage per creature of this stack"
+	},
 	"destruction" : {
 		"implements" : "battleEvent",
 		"script" : "battleEvent/destruction",

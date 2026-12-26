@@ -53,7 +53,8 @@ std::string_view lookup(std::span<const NameMapping> table, std::string_view nam
 }
 
 /// Name of the script each retired bonus type is now implemented by.
-constexpr std::array<NameMapping, 9> retiredAbilities = {{
+constexpr std::array<NameMapping, 10> retiredAbilities = {{
+	{ "ACID_BREATH",      "acidBreath" }, // LotS: kept working for mods made before 1.8
 	{ "LIFE_DRAIN",       "lifeDrain" },
 	{ "REBIRTH",          "rebirth" },
 	{ "SOUL_STEAL",       "soulSteal" },
@@ -97,8 +98,7 @@ std::string deathStareSituation(int32_t subtype)
 }
 
 /// Retired abilities that have no conversion, and what to declare instead.
-constexpr std::array<NameMapping, 1> retiredWithoutMigration = {{
-	{ "ACID_BREATH", "a SPELL_AFTER_ATTACK bonus for the damage spell, plus SPECIFIC_SPELL_POWER for its damage" },
+constexpr std::array<NameMapping, 0> retiredWithoutMigration = {{
 }};
 
 /// ENCHANTED packed the mastery level and whether the whole side is affected into a single value.
@@ -224,6 +224,11 @@ bool BonusMigration::migrateBonus(const JsonNode & ability, JsonNode & migrated)
 	{
 		parameters["killBy"].String() = isSubtype(0, "destructionKillPercentage") ? "percentage" : "count";
 		parameters["amount"].Integer() = addInfo.Integer();
+	}
+	else if(script == "acidBreath")
+	{
+		// 1.7 kept the trigger chance in addInfo; without one the breath always triggers
+		parameters["chance"].Integer() = addInfo.isNull() ? 100 : addInfo.Integer();
 	}
 	else if(script == "rebirth")
 	{
