@@ -242,3 +242,4 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 
 ## 26.12.2026 - next (before the rest of the list)
 - LotS artifacts: go through every ported artifact and make it work exactly as in Legacy, engine changes allowed (e.g. Axe of Dominion summons 2 extra Ballistas). Skip the Dragon Relic (already done its own way).
+- (26.12, user order) 1) classes exactly as in Legacy (spec in LOTS_CLASSES_LEGACY.md), 2) Axe of Dominion (+2 Ballistas), 3) LotS artifacts that do not work at all in VCMI (e.g. Beastmaster boots); ask the user when unsure about an artifact; skip Dragon Relic.
