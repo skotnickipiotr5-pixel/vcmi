@@ -392,6 +392,9 @@ class JsonNode;
 	BONUS_NAME(LOTS_LIFE_BLESS) /* LotS class Guardian, hero: own units lose val Attack and Defense every round (not below 0) */ \
 	BONUS_NAME(LOTS_DEATH_CALL_RECAST) /* LotS class Death Call, hero: own unit attacking an enemy under a negative spell gives val% chance of one more hero cast in this battle */ \
 	BONUS_NAME(LOTS_INSTRUCTOR) /* LotS class Instructor, hero: unupgraded units of the army can be upgraded anywhere, for val% of the usual cost */ \
+	BONUS_NAME(LOTS_ILLUSION_ARMY) /* LotS secret class Mystic, hero: every melee attack of own units is joined by an illusion of the unit (one more attack) */ \
+	BONUS_NAME(LOTS_MYSTIC_PROTECTION) /* LotS secret class Mystic, hero: own units withstand the first attack; Defend renews it; breaking or renewing deals val x hero Power damage */ \
+	BONUS_NAME(LOTS_MYSTIC_PIECE) /* LotS: a piece of the Mystic set (val 1 each); three pieces make the hero a Mystic */ \
 	BONUS_NAME(LOTS_EXTRA_CAST_USED) /* LotS: hero, one battle - extra casts of LOTS_EXTRA_CAST_PER_BATTLE already used */ \
 	BONUS_NAME(LOTS_EXTRA_OFFENSIVE_CAST) /* LotS artifact, hero: val extra spell casts per combat turn, offensive (damage) spells only */ \
 	BONUS_NAME(LOTS_IGNORE_RESISTANCE) /* LotS artifact, hero: subtype spell ignores magic resistance (and immunities when val 1) of enemy units */ \

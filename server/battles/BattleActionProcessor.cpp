@@ -2486,6 +2486,16 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 
 void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, const CStack * stack, const CStack * target, int32_t targetCountBefore)
 {
+	// LotS class Mystic: a broken shield hurts the unit that broke it
+	if(!lotsMysticBreaks.empty())
+	{
+		std::vector<std::pair<const CStack *, int64_t>> hit;
+		for(const auto & [attackerId, damage] : lotsMysticBreaks)
+			if(const CStack * breaker = battle.battleGetStackByID(attackerId))
+				hit.emplace_back(breaker, damage);
+		lotsMysticBreaks.clear();
+		lotsInjure(battle, nullptr, hit);
+	}
 	if(!stack || !target)
 		return;
 	const auto battleID = battle.getBattle()->getBattleID();
@@ -3420,6 +3430,8 @@ void BattleActionProcessor::lotsAbsorbHit(const CBattleInfoCallback & battle, co
 		bsa.damageAmount = 0;
 		lotsRemoveBonuses(battle, def, Selector::type()(BonusType::LOTS_BLOCK_NEXT_ATTACK));
 		lotsLog(battle, def, "vcmi.lotsBattle.blockAttack");
+		if(const auto * mystic = battle.battleGetFightingHero(def->unitSide()); mystic && mystic->hasBonusOfType(BonusType::LOTS_MYSTIC_PROTECTION))
+			lotsMysticBreaks.emplace_back(bsa.attackerID, static_cast<int64_t>(mystic->valOfBonuses(BonusType::LOTS_MYSTIC_PROTECTION)) * std::max(1, mystic->getPrimSkillLevel(PrimarySkill::SPELL_POWER)));
 		return;
 	}
 
@@ -3831,10 +3843,22 @@ void BattleActionProcessor::lotsAfterAction(const CBattleInfoCallback & battle, 
 	}
 
 	// LotS: LOTS_DEFEND_BLOCK - after defending the next attack on the unit deals no damage
-	if(stack->hasBonusOfType(BonusType::LOTS_DEFEND_BLOCK) && !stack->hasBonusOfType(BonusType::LOTS_BLOCK_NEXT_ATTACK))
+	const auto * lotsMystic = battle.battleGetFightingHero(stack->unitSide());
+	const bool lotsMysticShield = lotsMystic && lotsMystic->hasBonusOfType(BonusType::LOTS_MYSTIC_PROTECTION);
+	if((stack->hasBonusOfType(BonusType::LOTS_DEFEND_BLOCK) || lotsMysticShield) && !stack->hasBonusOfType(BonusType::LOTS_BLOCK_NEXT_ATTACK))
 	{
 		Bonus block(BonusDuration::ONE_BATTLE, BonusType::LOTS_BLOCK_NEXT_ATTACK, BonusSource::OTHER, 1, BonusSourceID());
 		sse.toAdd.emplace_back(ba.stackNumber, std::vector<Bonus>{block});
+		// LotS class Mystic: the renewed shield hurts the enemies next to the unit
+		if(lotsMysticShield)
+		{
+			const int64_t damage = static_cast<int64_t>(lotsMystic->valOfBonuses(BonusType::LOTS_MYSTIC_PROTECTION)) * std::max(1, lotsMystic->getPrimSkillLevel(PrimarySkill::SPELL_POWER));
+			std::vector<std::pair<const CStack *, int64_t>> hit;
+			for(const auto * unit : battle.battleAdjacentUnits(stack))
+				if(const CStack * enemy = battle.battleGetStackByID(unit->unitId()); enemy && enemy->alive() && enemy->unitSide() != stack->unitSide() && !enemy->isTurret())
+					hit.emplace_back(enemy, damage);
+			lotsInjure(battle, stack, hit);
+		}
 	}
 
 	// LotS: defending gives back charges of LOTS_HIT_SHIELD
@@ -4106,6 +4130,8 @@ void BattleActionProcessor::lotsMeleeAction(const CBattleInfoCallback & battle, 
 	lotsExtraAttacks = stack->valOfBonuses(BonusType::LOTS_DEVOUR_STRIKES) + lotsDevouredStrikes; // LotS: a devoured corpse
 	if(stack->hasBonusOfType(BonusType::LOTS_DOUBLE_ATTACK_BLEEDING) && destinationStack->hasBonusOfType(BonusType::LOTS_BLEEDING))
 		lotsExtraAttacks += 1; // LotS: Dire Wolf
+	if(const auto * mystic = battle.battleGetFightingHero(stack->unitSide()); mystic && mystic->hasBonusOfType(BonusType::LOTS_ILLUSION_ARMY))
+		lotsExtraAttacks += 1; // LotS class Mystic: Illusion Army
 
 	const int64_t lotsDefenderHealthBefore = destinationStack->getAvailableHealth();
 	const int32_t defenderInitialQuantity = destinationStack->getCount();

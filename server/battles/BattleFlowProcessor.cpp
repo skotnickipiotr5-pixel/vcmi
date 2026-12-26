@@ -189,6 +189,19 @@ void BattleFlowProcessor::onTacticsEnded(const CBattleInfoCallback & battle)
 	// LotS: artifacts acting when the battle starts (summons, shields, spells)
 	lotsArtifactEffects(battle, true);
 
+	// LotS class Mystic: Mystic Protection - every own unit withstands the first attack
+	for (const CStack * stack : initialStacks)
+	{
+		const auto * mystic = battle.battleGetFightingHero(stack->unitSide());
+		if(!stack->alive() || !mystic || !mystic->hasBonusOfType(BonusType::LOTS_MYSTIC_PROTECTION) || stack->hasBonusOfType(BonusType::LOTS_BLOCK_NEXT_ATTACK))
+			continue;
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		Bonus block(BonusDuration::ONE_BATTLE, BonusType::LOTS_BLOCK_NEXT_ATTACK, BonusSource::OTHER, 1, BonusSourceID());
+		sse.toAdd.emplace_back(stack->unitId(), std::vector<Bonus>{block});
+		gameHandler->sendAndApply(sse);
+	}
+
 	// LotS: LOTS_GUARD_STANCE - extra defense from the start of combat until the unit attacks (Mountain Guard)
 	for (const CStack * stack : initialStacks)
 	{
