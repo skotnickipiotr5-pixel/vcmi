@@ -402,6 +402,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_REAVER_SPELL) /* LotS class Reaver (Blood Pact), hero: val% chance that a physical hit of own units is followed by a free expert spell on the target */ \
 	BONUS_NAME(LOTS_REAVER_SPELL_UPGRADE) /* LotS artifact Shield of the Reaver: the spells of LOTS_REAVER_SPELL are stronger ones */ \
 	BONUS_NAME(LOTS_LOSS_EXPERIENCE) /* LotS class Reaver (Blood Pact), hero: after a battle won as the attacker val experience per health point of own fallen units */ \
+	BONUS_NAME(LOTS_INNER_EMBER) /* LotS (Rift Phantasm): an enemy unit that ends its turn next to this unit takes val damage per unit of its stack */ \
 	BONUS_NAME(LOTS_EXTRA_CAST_USED) /* LotS: hero, one battle - extra casts of LOTS_EXTRA_CAST_PER_BATTLE already used */ \
 	BONUS_NAME(LOTS_EXTRA_OFFENSIVE_CAST) /* LotS artifact, hero: val extra spell casts per combat turn, offensive (damage) spells only */ \
 	BONUS_NAME(LOTS_IGNORE_RESISTANCE) /* LotS artifact, hero: subtype spell ignores magic resistance (and immunities when val 1) of enemy units */ \

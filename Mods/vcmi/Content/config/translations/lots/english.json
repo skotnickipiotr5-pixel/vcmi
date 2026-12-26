@@ -52,6 +52,7 @@
 	"vcmi.lotsBattle.deathCallRecast": "%s strikes a cursed enemy: the hero can cast one more spell in this battle (Death Call).",
 	"vcmi.lotsBattle.darkRitualMark": "Dark Ritual marks %s: it takes the damage dealt to the other enemies.",
 	"vcmi.lotsBloodPact.experience": "Blood Pact: the fallen troops give the hero %d experience.",
+	"vcmi.lotsBattle.innerEmber": "Inner Ember burns %s for %d damage.",
 	"vcmi.lotsStartAlternative.question": "%s: which dwelling should stand in the town from the start? Click the icon of the one you want and confirm; the other one can never be built there.",
 	"vcmi.lotsSkills.scouting.fight": "Hearing some noise, %s stops the army and scouts ahead. Just off the path there is a group of %d %s. They might be guarding some treasure you could loot.\n\nDo you wish to fight them or sneak past them?",
 	"vcmi.lotsSkills.scouting.fightReward": "Among the defeated enemies your hero finds something that makes them stronger.",

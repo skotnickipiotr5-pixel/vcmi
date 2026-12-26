@@ -514,12 +514,13 @@
 				"type": "SPELL_SCHOOL_IMMUNITY",
 				"subtype": "spellSchool.fire"
 			},
-			"fireShield": {
-				"type": "BATTLE_EVENT_TRIGGER",
-				"subtype": "fireShield",
-				"val": 10
-			},
-			"knockback": null
+			"fireShield": null,
+			"knockback": null,
+			"lotsInnerEmber": {
+				"type": "LOTS_INNER_EMBER",
+				"val": 10,
+				"description": "{Inner Ember}\nEvery enemy unit that ends its turn next to the stack takes 10 damage for every Phantasm."
+			}
 		},
 		"hasDoubleWeek": true,
 		"graphics": {
@@ -573,43 +574,6 @@
 			"min": 9
 		},
 		"doubleWide": true,
-		"abilities": {
-			"fearful": {
-				"type": "NONE",
-				"propagator": "BATTLE_WIDE",
-				"propagationUpdater": "BONUS_OWNER_UPDATER",
-				"propagationBonus": {
-					"type": "FEARFUL",
-					"valueType": "ADDITIVE_VALUE",
-					"description": "Has ${val}% chance to skip its turn.",
-					"val": 10
-				},
-				"description": "Induces fear in enemy units",
-				"icon": "nevermore/icons/bonuses/e_fear",
-				"limiters": [
-					"OPPOSITE_SIDE",
-					{
-						"type": "HAS_ANOTHER_BONUS_LIMITER",
-						"bonusType": "LIVING"
-					}
-				]
-			},
-			"fearless": {
-				"type": "NONE",
-				"propagator": "BATTLE_WIDE",
-				"propagationUpdater": "BONUS_OWNER_UPDATER",
-				"propagationBonus": {
-					"type": "FEARFUL",
-					"valueType": "AT_MOST",
-					"description": "PLACEHOLDER"
-				},
-				"description": "immunity to fear",
-				"icon": "nevermore/icons/bonuses/e_fearl"
-			},
-			"decayedAura1": null,
-			"decayedAura2": null,
-			"decayedAura3": null
-		},
 		"hasDoubleWeek": true,
 		"graphics": {
 			"animation": "nevermore/creatures/battle/5lvl_horror.def",
@@ -659,48 +623,6 @@
 			"min": 9
 		},
 		"doubleWide": true,
-		"abilities": {
-			"fearful": {
-				"type": "NONE",
-				"propagator": "BATTLE_WIDE",
-				"propagationUpdater": "BONUS_OWNER_UPDATER",
-				"propagationBonus": {
-					"type": "FEARFUL",
-					"valueType": "ADDITIVE_VALUE",
-					"description": "Has ${val}% chance to skip its turn.",
-					"val": 10
-				},
-				"description": "Induces fear in enemy units",
-				"icon": "nevermore/icons/bonuses/e_fear",
-				"limiters": [
-					"OPPOSITE_SIDE",
-					{
-						"type": "HAS_ANOTHER_BONUS_LIMITER",
-						"bonusType": "LIVING"
-					}
-				]
-			},
-			"fearless": {
-				"type": "NONE",
-				"propagator": "BATTLE_WIDE",
-				"propagationUpdater": "BONUS_OWNER_UPDATER",
-				"propagationBonus": {
-					"type": "FEARFUL",
-					"valueType": "AT_MOST",
-					"description": "PLACEHOLDER"
-				},
-				"description": "Immunity to fear",
-				"icon": "nevermore/icons/bonuses/e_fearl"
-			},
-			"decayedAura1": null,
-			"decayedAura2": null,
-			"decayedAura3": null,
-			"castDevour": null,
-			"battleEvent": null,
-			"castsCount": null,
-			"noMeleePenalty": null,
-			"acidSpit": null
-		},
 		"hasDoubleWeek": true,
 		"graphics": {
 			"animation": "lotsNevermoreClassic/nevermore/creatures/battle/5lvl_horror_up.def",

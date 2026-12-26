@@ -1,6 +1,7 @@
 {
 	"nevermore-town:nevermore": {
 		"town": {
+			"hallBackground": "lotsNevermoreClassic/hall",
 			"creatures": {
 				"modify@2": [
 					"nevermore-town:n_2lvl_screamer",
@@ -213,8 +214,7 @@
 						"dwellingUpLvl2B"
 					]
 				]
-			},
-			"hallBackground": "lotsNevermoreClassic/hall"
+			}
 		}
 	}
 }

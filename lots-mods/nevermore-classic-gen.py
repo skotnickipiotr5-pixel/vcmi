@@ -11,6 +11,11 @@ REPO, OUT = sys.argv[1], sys.argv[2]
 OLD, NEW = "ecfcfbc", "HEAD"
 SCOPE = "nevermore-town"
 KEEP_NEW_LOOK = {"n_6lvl_empat", "n_6lvl_empat_up"}
+KEEP_NEW_ABILITIES = {"n_5lvl_horror", "n_5lvl_horror_up"}  # Horrors / Terrors keep the abilities of 1.2.0 (user, 26.12)
+# Phantasms: Inner Ember instead of the fire shield (user, 26.12)
+EXTRA_ABILITIES = {"n_4lvl_fantazm_up": {"fireShield": None, "lotsInnerEmber": {
+    "type": "LOTS_INNER_EMBER", "val": 10,
+    "description": "{Inner Ember}\nEvery enemy unit that ends its turn next to the stack takes 10 damage for every Phantasm."}}}
 ASSET_DIR = "lotsNevermoreClassic"  # old files that 1.2.0 removed or changed go here, under new names
 
 
@@ -146,7 +151,13 @@ for cid, old in old_cre.items():
     if cid in KEEP_NEW_LOOK:
         old = {k: v for k, v in old.items() if k not in ("graphics", "sound")}
         new = {k: v for k, v in new.items() if k not in ("graphics", "sound")}
-    cre_patch[f"{SCOPE}:{cid}"] = replace(old, new)
+    if cid in KEEP_NEW_ABILITIES:
+        old = {k: v for k, v in old.items() if k != "abilities"}
+        new = {k: v for k, v in new.items() if k != "abilities"}
+    patch = replace(old, new)
+    if cid in EXTRA_ABILITIES:
+        patch.setdefault("abilities", {}).update(EXTRA_ABILITIES[cid])
+    cre_patch[f"{SCOPE}:{cid}"] = patch
 
 # Redcaps / Bloody Caps: the 1.2.0 level-2 units, now our own creatures (alternative level-2 dwelling)
 REDCAPS = {"n_2lvl_screamer": "lotsRedcap", "n_2lvl_screamer_up": "lotsRedcapUp"}
@@ -228,6 +239,7 @@ try:
 except subprocess.CalledProcessError:
     pass
 pl.update({
+    "creatures.nevermore-town.n_4lvl_fantazm_up.bonus.lotsInnerEmber": "{Wewnętrzny żar}\nKażda wroga jednostka, która zakończy turę obok oddziału, otrzymuje 10 obrażeń za każdego Fantazmata.",
     "creatures.legacy-of-the-silence.town-tweaks.nevermore-classic.lotsRedcap.name.singular": "Czerwony Kaptur",
     "creatures.legacy-of-the-silence.town-tweaks.nevermore-classic.lotsRedcap.name.plural": "Czerwone Kaptury",
     "creatures.legacy-of-the-silence.town-tweaks.nevermore-classic.lotsRedcapUp.name.singular": "Krwawy Kaptur",

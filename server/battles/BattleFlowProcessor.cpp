@@ -1330,6 +1330,37 @@ void BattleFlowProcessor::onActionMade(const CBattleInfoCallback & battle, const
 		}
 	}
 
+	// LotS: LOTS_INNER_EMBER (Rift Phantasms) - an enemy that ends its turn next to them gets burnt
+	if(valid && actedStack && actedStack->alive() && ba.isUnitAction()
+		&& ba.actionType != BattleActionID::WAIT && ba.actionType != BattleActionID::LOTS_FREE_STEP)
+	{
+		int64_t damage = 0;
+		for(const auto * unit : battle.battleAdjacentUnits(actedStack))
+			if(unit->alive() && !unit->isGhost() && unit->unitSide() != actedStack->unitSide() && unit->hasBonusOfType(BonusType::LOTS_INNER_EMBER))
+				damage += static_cast<int64_t>(unit->valOfBonuses(BonusType::LOTS_INNER_EMBER)) * unit->getCount();
+		if(damage > 0)
+		{
+			StacksInjured injured;
+			injured.battleID = battle.getBattle()->getBattleID();
+			BattleStackAttacked bsa;
+			bsa.damageAmount = damage;
+			bsa.stackAttacked = actedStack->unitId();
+			bsa.attackerID = -1;
+			CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), actedStack->acquireState());
+			injured.stacks.push_back(bsa);
+			gameHandler->sendAndApply(injured);
+
+			BattleLogMessage blm;
+			blm.battleID = battle.getBattle()->getBattleID();
+			MetaString text;
+			text.appendTextID("vcmi.lotsBattle.innerEmber");
+			actedStack->addNameReplacement(text);
+			text.replaceNumber(damage);
+			blm.lines.push_back(text);
+			gameHandler->sendAndApply(blm);
+		}
+	}
+
 	// check whether action has ended the battle
 	if(owner->checkBattleStateChanges(battle))
 		return;
