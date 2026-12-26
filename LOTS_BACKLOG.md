@@ -232,3 +232,10 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   bulwark-snow-witch, stats approved for now - abilities to be reworked later), 7, 8, 10, 12-18, 20 (to test), 22-30.
 - 9: the icons exist in 1.8; the Fort/hall placeholders are fixed by the engine (lotsHasFrame) - to verify in game.
 - Open: 11 (LotS ice barrier graphics: no asset found), 19 (Medusa Warrior bow: needs redrawing every frame or another model).
+
+## 26.12.2026 - later
+- Word document (.docx) with every unit of every town: full stats (attack, defense, damage, health, speed, growth, cost,
+  shots) and every ability described exactly - how it works, numbers, triggers, limits. Generate from the mod configs
+  (creatures json + bonuses + Lua/script effects), not from the in-game short descriptions.
+- Duel balance simulator (row 19 above).
+- Polish translation still to do: aom-shenzhou (+aom-relics, started), aom-takamagahara.
