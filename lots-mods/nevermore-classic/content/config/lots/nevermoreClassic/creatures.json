@@ -1,0 +1,1460 @@
+{
+	"nevermore-town:n_1lvl_arlequin": {
+		"name": {
+			"singular": "Jester",
+			"plural": "Jesters"
+		},
+		"upgrades": [
+			"nevermore-town:n_1lvl_arlequin_up"
+		],
+		"level": 1,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 45
+		},
+		"fightValue": 40,
+		"aiValue": 50,
+		"growth": 15,
+		"horde": 9,
+		"attack": 4,
+		"defense": 4,
+		"hitPoints": 6,
+		"shots": 5,
+		"speed": 6,
+		"damage": {
+			"min": 1,
+			"max": 2
+		},
+		"spellPoints": 0,
+		"advMapAmount": {
+			"max": 55,
+			"min": 20
+		},
+		"doubleWide": false,
+		"abilities": {
+			"shooter": {
+				"type": "SHOOTER"
+			},
+			"limit_shooter": {
+				"type": "LIMITED_SHOOTING_RANGE",
+				"val": 7
+			},
+			"Grenade": {
+				"type": "SPELL_LIKE_ATTACK",
+				"subtype": "nevermore-town:spell.n_missieBomb",
+				"hidden": null
+			}
+		},
+		"hasDoubleWeek": true,
+		"graphics": {
+			"animation": "lotsNevermoreClassic/nevermore/creatures/battle/1lvl_harlequin.def",
+			"map": "nevermore/creatures/adventure/1lvl_harlequin_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/1lvl_harlequin_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/1lvl_harlequin.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1,
+				"idle": 10.0,
+				"attack": 1
+			},
+			"missile": {
+				"attackClimaxFrame": 5,
+				"projectile": "nevermore/creatures/battle/missie/missieBomb.def",
+				"offset": {
+					"upperX": 0,
+					"upperY": 0,
+					"middleX": 0,
+					"middleY": 0,
+					"lowerX": -5,
+					"lowerY": 20
+				},
+				"frameAngles": [
+					-90,
+					-45,
+					0,
+					45,
+					90
+				]
+			}
+		},
+		"sound": {
+			"attack": "nevermore/Explosion.wav",
+			"defend": "nevermore/LVL1DFND.wav",
+			"killed": "nevermore/LVL1KILL.wav",
+			"move": "nevermore/LVL1MOVE.wav",
+			"shoot": "nevermore/LVL1SHOT.wav",
+			"wince": "nevermore/LVL1WNCE.wav"
+		}
+	},
+	"nevermore-town:n_1lvl_arlequin_up": {
+		"name": {
+			"singular": "Harlequin",
+			"plural": "Harlequins"
+		},
+		"level": 1,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 55
+		},
+		"fightValue": 50,
+		"aiValue": 70,
+		"growth": 15,
+		"horde": 9,
+		"attack": 5,
+		"defense": 4,
+		"hitPoints": 6,
+		"shots": 5,
+		"speed": 7,
+		"damage": {
+			"min": 2,
+			"max": 3
+		},
+		"spellPoints": 0,
+		"advMapAmount": {
+			"max": 55,
+			"min": 20
+		},
+		"doubleWide": false,
+		"abilities": {
+			"shooter": {
+				"type": "SHOOTER"
+			},
+			"limit_shooter": {
+				"type": "LIMITED_SHOOTING_RANGE",
+				"val": 7
+			},
+			"Grenade": {
+				"type": "SPELL_LIKE_ATTACK",
+				"subtype": "nevermore-town:spell.n_missieBomb",
+				"hidden": null
+			},
+			"noMeleePenalty": null
+		},
+		"hasDoubleWeek": true,
+		"graphics": {
+			"animation": "lotsNevermoreClassic/nevermore/creatures/battle/1lvl_harlequin_up.def",
+			"map": "nevermore/creatures/adventure/1lvl_harlequin_up_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/1lvl_harlequin_up_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/1lvl_harlequin_up.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1,
+				"idle": 10.0,
+				"attack": 1
+			},
+			"missile": {
+				"attackClimaxFrame": 5,
+				"projectile": "nevermore/creatures/battle/missie/missieBomb.def",
+				"offset": {
+					"upperX": 0,
+					"upperY": 0,
+					"middleX": 0,
+					"middleY": 0,
+					"lowerX": -5,
+					"lowerY": 20
+				},
+				"frameAngles": [
+					-90,
+					-45,
+					0,
+					45,
+					90
+				]
+			}
+		},
+		"sound": {
+			"attack": "nevermore/Explosion.wav",
+			"defend": "nevermore/LVL1DFND.wav",
+			"killed": "nevermore/LVL1KILL.wav",
+			"move": "nevermore/LVL1MOVE.wav",
+			"shoot": "nevermore/LVL1SHOT.wav",
+			"wince": "nevermore/LVL1WNCE.wav"
+		}
+	},
+	"nevermore-town:n_2lvl_screamer": {
+		"name": {
+			"singular": "Screamer",
+			"plural": "Screamers"
+		},
+		"upgrades": [
+			"nevermore-town:n_2lvl_screamer_up"
+		],
+		"level": 2,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 120
+		},
+		"fightValue": 145,
+		"aiValue": 160,
+		"growth": 9,
+		"attack": 5,
+		"defense": 4,
+		"hitPoints": 15,
+		"speed": 7,
+		"damage": {
+			"min": 2,
+			"max": 3
+		},
+		"advMapAmount": {
+			"max": 32,
+			"min": 18
+		},
+		"doubleWide": false,
+		"abilities": {
+			"relatation": {
+				"type": "NO_RETALIATION"
+			},
+			"threeArrack": {
+				"type": "THREE_HEADED_ATTACK"
+			},
+			"fly": {
+				"type": "FLYING"
+			},
+			"misfortuneAura": null
+		},
+		"hasDoubleWeek": true,
+		"graphics": {
+			"animation": "lotsNevermoreClassic/nevermore/creatures/battle/2lvl_screamer.def",
+			"map": "lotsNevermoreClassic/nevermore/creatures/adventure/2lvl_screamer_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/2lvl_screamer_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/2lvl_screamer.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1,
+				"idle": 10.0,
+				"attack": 1
+			}
+		},
+		"sound": {
+			"attack": "lotsNevermoreClassic/nevermore/LVL2ATTK.wav",
+			"defend": "GENIDFND.wav",
+			"killed": "nevermore/LVL2KILL.wav",
+			"move": "GENIMOVE.wav",
+			"wince": "nevermore/LVL2WNCE.wav"
+		}
+	},
+	"nevermore-town:n_2lvl_screamer_up": {
+		"name": {
+			"singular": "Howler",
+			"plural": "Howlers"
+		},
+		"level": 2,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 140
+		},
+		"fightValue": 150,
+		"aiValue": 190,
+		"growth": 9,
+		"attack": 5,
+		"defense": 5,
+		"hitPoints": 15,
+		"speed": 9,
+		"damage": {
+			"min": 2,
+			"max": 4
+		},
+		"advMapAmount": {
+			"max": 32,
+			"min": 18
+		},
+		"doubleWide": false,
+		"abilities": {
+			"scream": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "nevermore-town:spell.n_Scream",
+				"val": 30
+			},
+			"relatation": {
+				"type": "NO_RETALIATION"
+			},
+			"threeArrack": {
+				"type": "THREE_HEADED_ATTACK"
+			},
+			"fly": {
+				"type": "FLYING"
+			},
+			"misfortuneAura": null
+		},
+		"hasDoubleWeek": true,
+		"graphics": {
+			"animation": "lotsNevermoreClassic/nevermore/creatures/battle/2lvl_screamer_up.def",
+			"map": "lotsNevermoreClassic/nevermore/creatures/adventure/2lvl_screamer_up_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/2lvl_screamer_up_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/2lvl_screamer_up.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1,
+				"idle": 10.0,
+				"attack": 1
+			}
+		},
+		"sound": {
+			"attack": "lotsNevermoreClassic/nevermore/LVL2ATTK.wav",
+			"defend": "GENIDFND.wav",
+			"killed": "nevermore/LVL2KILL.wav",
+			"move": "GENIMOVE.wav",
+			"wince": "nevermore/LVL2WNCE.wav"
+		}
+	},
+	"nevermore-town:n_3lvl_arm": {
+		"name": {
+			"singular": "Predatory hand",
+			"plural": "Predatory hands"
+		},
+		"upgrades": [
+			"nevermore-town:n_3lvl_arm_up"
+		],
+		"level": 3,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 190
+		},
+		"fightValue": 255,
+		"aiValue": 310,
+		"growth": 6,
+		"attack": 8,
+		"defense": 6,
+		"hitPoints": 21,
+		"speed": 7,
+		"damage": {
+			"min": 3,
+			"max": 6
+		},
+		"spellPoints": 0,
+		"advMapAmount": {
+			"max": 18,
+			"min": 12
+		},
+		"doubleWide": true,
+		"abilities": {
+			"slowness": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "spell.slow",
+				"val": 100
+			},
+			"fly": null,
+			"scream": null,
+			"howlCasts": null
+		},
+		"hasDoubleWeek": true,
+		"graphics": {
+			"animation": "lotsNevermoreClassic/nevermore/creatures/battle/3lvl_arm.def",
+			"map": "lotsNevermoreClassic/nevermore/creatures/adventure/3lvl_arm_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/3lvl_arm_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/3lvl_arm.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1,
+				"idle": 10.0,
+				"attack": 1
+			}
+		},
+		"sound": {
+			"attack": "nevermore/LVL3ATTK.wav",
+			"defend": "nevermore/LVL3DFND.wav",
+			"killed": "nevermore/LVL3KILL.wav",
+			"move": "lotsNevermoreClassic/nevermore/LVL3MOVE.wav",
+			"wince": "nevermore/LVL3WNCE.wav"
+		}
+	},
+	"nevermore-town:n_3lvl_arm_up": {
+		"name": {
+			"singular": "Devil's Hand",
+			"plural": "Devil's hands"
+		},
+		"level": 3,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 210
+		},
+		"fightValue": 285,
+		"aiValue": 360,
+		"growth": 6,
+		"attack": 9,
+		"defense": 8,
+		"hitPoints": 22,
+		"speed": 7,
+		"damage": {
+			"min": 4,
+			"max": 7
+		},
+		"spellPoints": 0,
+		"advMapAmount": {
+			"max": 18,
+			"min": 12
+		},
+		"doubleWide": true,
+		"abilities": {
+			"slowness": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "spell.slow",
+				"val": 100
+			},
+			"scream": null,
+			"howlCasts": null,
+			"relatation": null,
+			"fly": null
+		},
+		"hasDoubleWeek": true,
+		"graphics": {
+			"animation": "lotsNevermoreClassic/nevermore/creatures/battle/3lvl_arm_up.def",
+			"map": "lotsNevermoreClassic/nevermore/creatures/adventure/3lvl_arm_up_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/3lvl_arm_up_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/3lvl_arm_up.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1,
+				"idle": 10.0,
+				"attack": 1
+			}
+		},
+		"sound": {
+			"attack": "nevermore/LVL3ATTK.wav",
+			"defend": "nevermore/LVL3DFND.wav",
+			"killed": "nevermore/LVL3KILL.wav",
+			"move": "lotsNevermoreClassic/nevermore/LVL3MOVE.wav",
+			"wince": "nevermore/LVL3WNCE.wav"
+		}
+	},
+	"nevermore-town:n_4lvl_fantazm": {
+		"name": {
+			"singular": "Fire Phantom",
+			"plural": "Fire Phantoms"
+		},
+		"upgrades": [
+			"nevermore-town:n_4lvl_fantazm_up"
+		],
+		"level": 4,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 250
+		},
+		"fightValue": 440,
+		"aiValue": 440,
+		"growth": 4,
+		"attack": 10,
+		"defense": 11,
+		"hitPoints": 35,
+		"speed": 6,
+		"damage": {
+			"min": 6,
+			"max": 8
+		},
+		"spellPoints": 50,
+		"advMapAmount": {
+			"max": 16,
+			"min": 12
+		},
+		"doubleWide": true,
+		"abilities": {
+			"immuneToFire": {
+				"type": "SPELL_SCHOOL_IMMUNITY",
+				"subtype": "spellSchool.fire"
+			}
+		},
+		"hasDoubleWeek": true,
+		"graphics": {
+			"animation": "lotsNevermoreClassic/nevermore/creatures/battle/4lvl_fantazm.def",
+			"map": "lotsNevermoreClassic/nevermore/creatures/adventure/4lvl_fantazm_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/4lvl_fantazm_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/4lvl_fantazm.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1,
+				"idle": 10.0,
+				"attack": 1
+			}
+		},
+		"sound": {
+			"attack": "nevermore/LVL4ATTK.wav",
+			"defend": "nevermore/LVL4DFND.wav",
+			"killed": "nevermore/LVL4KILL.wav",
+			"move": "nevermore/LVL4MOVE.wav",
+			"wince": "nevermore/LVL4WNCE.wav"
+		}
+	},
+	"nevermore-town:n_4lvl_fantazm_up": {
+		"name": {
+			"singular": "Phantasm",
+			"plural": "Phantasms"
+		},
+		"level": 4,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 340
+		},
+		"fightValue": 485,
+		"aiValue": 485,
+		"growth": 4,
+		"attack": 12,
+		"defense": 12,
+		"hitPoints": 40,
+		"speed": 6,
+		"damage": {
+			"min": 7,
+			"max": 9
+		},
+		"spellPoints": 50,
+		"advMapAmount": {
+			"max": 16,
+			"min": 12
+		},
+		"doubleWide": true,
+		"abilities": {
+			"immuneToFire": {
+				"type": "SPELL_SCHOOL_IMMUNITY",
+				"subtype": "spellSchool.fire"
+			},
+			"fireShield": {
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "fireShield",
+				"val": 10
+			},
+			"knockback": null
+		},
+		"hasDoubleWeek": true,
+		"graphics": {
+			"animation": "lotsNevermoreClassic/nevermore/creatures/battle/4lvl_fantazm_up.def",
+			"map": "lotsNevermoreClassic/nevermore/creatures/adventure/4lvl_fantazm_up_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/4lvl_fantazm_up_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/4lvl_fantazm_up.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1,
+				"idle": 10.0,
+				"attack": 1
+			}
+		},
+		"sound": {
+			"attack": "nevermore/LVL4ATTK.wav",
+			"defend": "nevermore/LVL4DFND.wav",
+			"killed": "nevermore/LVL4KILL.wav",
+			"move": "nevermore/LVL4MOVE.wav",
+			"wince": "nevermore/LVL4WNCE.wav"
+		}
+	},
+	"nevermore-town:n_5lvl_horror": {
+		"name": {
+			"singular": "Horror",
+			"plural": "Horrors"
+		},
+		"upgrades": [
+			"nevermore-town:n_5lvl_horror_up"
+		],
+		"level": 5,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 380
+		},
+		"fightValue": 700,
+		"aiValue": 530,
+		"growth": 3,
+		"attack": 11,
+		"defense": 13,
+		"hitPoints": 50,
+		"speed": 3,
+		"damage": {
+			"min": 10,
+			"max": 15
+		},
+		"spellPoints": 0,
+		"advMapAmount": {
+			"max": 13,
+			"min": 9
+		},
+		"doubleWide": true,
+		"abilities": {
+			"fearful": {
+				"type": "NONE",
+				"propagator": "BATTLE_WIDE",
+				"propagationUpdater": "BONUS_OWNER_UPDATER",
+				"propagationBonus": {
+					"type": "FEARFUL",
+					"valueType": "ADDITIVE_VALUE",
+					"description": "Has ${val}% chance to skip its turn.",
+					"val": 10
+				},
+				"description": "Induces fear in enemy units",
+				"icon": "nevermore/icons/bonuses/e_fear",
+				"limiters": [
+					"OPPOSITE_SIDE",
+					{
+						"type": "HAS_ANOTHER_BONUS_LIMITER",
+						"bonusType": "LIVING"
+					}
+				]
+			},
+			"fearless": {
+				"type": "NONE",
+				"propagator": "BATTLE_WIDE",
+				"propagationUpdater": "BONUS_OWNER_UPDATER",
+				"propagationBonus": {
+					"type": "FEARFUL",
+					"valueType": "AT_MOST",
+					"description": "PLACEHOLDER"
+				},
+				"description": "immunity to fear",
+				"icon": "nevermore/icons/bonuses/e_fearl"
+			},
+			"decayedAura1": null,
+			"decayedAura2": null,
+			"decayedAura3": null
+		},
+		"hasDoubleWeek": true,
+		"graphics": {
+			"animation": "nevermore/creatures/battle/5lvl_horror.def",
+			"map": "nevermore/creatures/adventure/5lvl_horror_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/5lvl_horror_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/5lvl_horror.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1.4,
+				"idle": 10.0,
+				"attack": 1
+			}
+		},
+		"sound": {
+			"attack": "nevermore/LVL5ATTK.wav",
+			"defend": "nevermore/LVL5DFND.wav",
+			"killed": "nevermore/LVL5KILL.wav",
+			"move": "nevermore/LVL5MOVE.wav",
+			"wince": "nevermore/LVL5WNCE.wav"
+		}
+	},
+	"nevermore-town:n_5lvl_horror_up": {
+		"name": {
+			"singular": "Terror",
+			"plural": "Terrors"
+		},
+		"level": 5,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 440
+		},
+		"fightValue": 775,
+		"aiValue": 815,
+		"growth": 3,
+		"attack": 12,
+		"defense": 13,
+		"hitPoints": 55,
+		"speed": 4,
+		"damage": {
+			"min": 11,
+			"max": 16
+		},
+		"spellPoints": 0,
+		"advMapAmount": {
+			"max": 13,
+			"min": 9
+		},
+		"doubleWide": true,
+		"abilities": {
+			"fearful": {
+				"type": "NONE",
+				"propagator": "BATTLE_WIDE",
+				"propagationUpdater": "BONUS_OWNER_UPDATER",
+				"propagationBonus": {
+					"type": "FEARFUL",
+					"valueType": "ADDITIVE_VALUE",
+					"description": "Has ${val}% chance to skip its turn.",
+					"val": 10
+				},
+				"description": "Induces fear in enemy units",
+				"icon": "nevermore/icons/bonuses/e_fear",
+				"limiters": [
+					"OPPOSITE_SIDE",
+					{
+						"type": "HAS_ANOTHER_BONUS_LIMITER",
+						"bonusType": "LIVING"
+					}
+				]
+			},
+			"fearless": {
+				"type": "NONE",
+				"propagator": "BATTLE_WIDE",
+				"propagationUpdater": "BONUS_OWNER_UPDATER",
+				"propagationBonus": {
+					"type": "FEARFUL",
+					"valueType": "AT_MOST",
+					"description": "PLACEHOLDER"
+				},
+				"description": "Immunity to fear",
+				"icon": "nevermore/icons/bonuses/e_fearl"
+			},
+			"decayedAura1": null,
+			"decayedAura2": null,
+			"decayedAura3": null,
+			"castDevour": null,
+			"battleEvent": null,
+			"castsCount": null,
+			"noMeleePenalty": null,
+			"acidSpit": null
+		},
+		"hasDoubleWeek": true,
+		"graphics": {
+			"animation": "lotsNevermoreClassic/nevermore/creatures/battle/5lvl_horror_up.def",
+			"map": "nevermore/creatures/adventure/5lvl_horror_up_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/5lvl_horror_up_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/5lvl_horror_up.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1.4,
+				"idle": 10.0,
+				"attack": 1
+			},
+			"missile": null
+		},
+		"sound": {
+			"attack": "nevermore/LVL5ATTK.wav",
+			"defend": "nevermore/LVL5DFND.wav",
+			"killed": "nevermore/LVL5KILL.wav",
+			"move": "nevermore/LVL5MOVE.wav",
+			"wince": "nevermore/LVL5WNCE.wav",
+			"shoot": null
+		},
+		"shots": null
+	},
+	"nevermore-town:n_5lvla_martyr": {
+		"name": {
+			"singular": "Martyr",
+			"plural": "Martyrs"
+		},
+		"upgrades": [
+			"nevermore-town:n_5lvla_martyr_up"
+		],
+		"level": 5,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 370
+		},
+		"fightValue": 750,
+		"aiValue": 540,
+		"growth": 3,
+		"attack": 9,
+		"defense": 10,
+		"hitPoints": 70,
+		"speed": 12,
+		"damage": {
+			"min": 8,
+			"max": 12
+		},
+		"advMapAmount": {
+			"max": 13,
+			"min": 9
+		},
+		"doubleWide": false,
+		"abilities": {
+			"teleports": {
+				"type": "FLYING",
+				"subtype": "movementTeleporting"
+			},
+			"scream": {
+				"type": "ADJACENT_SPELLCASTER",
+				"subtype": "nevermore-town:spell.n_Curse"
+			},
+			"spellPoints": {
+				"type": "CASTS",
+				"val": 3
+			},
+			"curseImmun": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "nevermore-town:spell.n_Curse"
+			},
+			"nonLiving": null,
+			"noRetaliate": null,
+			"attackAll": null
+		},
+		"hasDoubleWeek": true,
+		"graphics": {
+			"animation": "lotsNevermoreClassic/nevermore/creatures/battle/5lvla_martyr.def",
+			"map": "lotsNevermoreClassic/nevermore/creatures/adventure/5lvla_martyr_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/5lvla_martyr_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/5lvla_martyr.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1,
+				"idle": 10.0,
+				"attack": 1
+			}
+		},
+		"sound": {
+			"attack": "nevermore/LVL5AATTK.wav",
+			"defend": "nevermore/LVL3DFND.wav",
+			"killed": "nevermore/LVL5AKILL.wav",
+			"wince": "nevermore/LVL5AWNCE.wav",
+			"shoot": "nevermore/LVL5AMAGIC.wav",
+			"startMoving": "nevermore/LVL5AEXT.wav",
+			"endMoving": "nevermore/LVL5AFIN.wav",
+			"move": null
+		}
+	},
+	"nevermore-town:n_5lvla_martyr_up": {
+		"name": {
+			"singular": "Damned Martyr",
+			"plural": "Damned Martyrs"
+		},
+		"level": 5,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 430
+		},
+		"fightValue": 700,
+		"aiValue": 820,
+		"growth": 3,
+		"attack": 10,
+		"defense": 10,
+		"hitPoints": 75,
+		"speed": 15,
+		"damage": {
+			"min": 9,
+			"max": 11
+		},
+		"advMapAmount": {
+			"max": 13,
+			"min": 9
+		},
+		"doubleWide": false,
+		"abilities": {
+			"teleports": {
+				"type": "FLYING",
+				"subtype": "movementTeleporting"
+			},
+			"scream": {
+				"type": "ADJACENT_SPELLCASTER",
+				"subtype": "nevermore-town:spell.n_Curse"
+			},
+			"spellPoints": {
+				"type": "CASTS",
+				"val": 6
+			},
+			"curseImmun": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "nevermore-town:spell.n_Curse"
+			},
+			"regenerate": {
+				"type": "HP_REGENERATION",
+				"val": 40
+			},
+			"nonLiving": null,
+			"noRetaliate": null,
+			"attackAll": null,
+			"spellDamageIncreaseAura": null
+		},
+		"hasDoubleWeek": true,
+		"graphics": {
+			"animation": "lotsNevermoreClassic/nevermore/creatures/battle/5lvla_martyr_up.def",
+			"map": "lotsNevermoreClassic/nevermore/creatures/adventure/5lvla_martyr_up_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/5lvla_martyr_up_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/5lvla_martyr_up.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1,
+				"idle": 10.0,
+				"attack": 1
+			}
+		},
+		"sound": {
+			"attack": "nevermore/LVL5AATTK.wav",
+			"defend": "nevermore/LVL3DFND.wav",
+			"killed": "nevermore/LVL5AKILL.wav",
+			"wince": "nevermore/LVL5AWNCE.wav",
+			"shoot": "nevermore/LVL5AMAGIC.wav",
+			"startMoving": "nevermore/LVL5AEXT.wav",
+			"endMoving": "nevermore/LVL5AFIN.wav",
+			"move": null
+		}
+	},
+	"nevermore-town:n_6lvl_empat": {
+		"name": {
+			"singular": "Empath",
+			"plural": "Empaths"
+		},
+		"upgrades": [
+			"nevermore-town:n_6lvl_empat_up"
+		],
+		"level": 6,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 800
+		},
+		"fightValue": 1050,
+		"aiValue": 1250,
+		"growth": 2,
+		"attack": 14,
+		"defense": 11,
+		"shots": 15,
+		"hitPoints": 65,
+		"speed": 5,
+		"damage": {
+			"min": 16,
+			"max": 21
+		},
+		"horde": 1,
+		"spellPoints": 0,
+		"advMapAmount": {
+			"max": 12,
+			"min": 5
+		},
+		"doubleWide": false,
+		"abilities": {
+			"MindImmunity": {
+				"type": "MIND_IMMUNITY"
+			},
+			"Shoot": {
+				"type": "SHOOTER"
+			},
+			"Emp": {
+				"type": "SPELL_LIKE_ATTACK",
+				"subtype": "nevermore-town:spell.n_PsychicBlow",
+				"hidden": null
+			},
+			"noDistancePenalty": null,
+			"noWallPenalty": null,
+			"drainsMana": null
+		},
+		"hasDoubleWeek": true
+	},
+	"nevermore-town:n_6lvl_empat_up": {
+		"name": {
+			"singular": "Psycho-empath",
+			"plural": "Psycho-empaths"
+		},
+		"level": 6,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 900
+		},
+		"fightValue": 1050,
+		"aiValue": 1500,
+		"growth": 2,
+		"attack": 15,
+		"defense": 11,
+		"shots": 15,
+		"hitPoints": 65,
+		"speed": 6,
+		"damage": {
+			"min": 17,
+			"max": 22
+		},
+		"horde": 1,
+		"spellPoints": 0,
+		"advMapAmount": {
+			"max": 12,
+			"min": 5
+		},
+		"doubleWide": false,
+		"abilities": {
+			"MindImmunity": {
+				"type": "MIND_IMMUNITY"
+			},
+			"Shoot": {
+				"type": "SHOOTER"
+			},
+			"Emp": {
+				"type": "SPELL_LIKE_ATTACK",
+				"subtype": "nevermore-town:spell.n_PsychicBlowUp",
+				"icon": null,
+				"description": null
+			},
+			"drainsMana": {
+				"type": "MANA_DRAIN",
+				"val": 4
+			},
+			"paradoxicalShots": null,
+			"noDistancePenalty": null,
+			"noWallPenalty": null
+		},
+		"hasDoubleWeek": true
+	},
+	"nevermore-town:n_7lvl_protei": {
+		"name": {
+			"singular": "Proteus",
+			"plural": "Proteas"
+		},
+		"upgrades": [
+			"nevermore-town:n_7lvl_protei_up"
+		],
+		"level": 7,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"gold": 2600,
+			"crystal": 1
+		},
+		"fightValue": 3700,
+		"aiValue": 4900,
+		"growth": 1,
+		"attack": 20,
+		"defense": 20,
+		"hitPoints": 190,
+		"speed": 11,
+		"damage": {
+			"min": 40,
+			"max": 50
+		},
+		"spellPoints": 0,
+		"advMapAmount": {
+			"max": 11,
+			"min": 4
+		},
+		"doubleWide": false,
+		"abilities": {
+			"teleports": {
+				"type": "FLYING",
+				"subtype": "movementTeleporting"
+			},
+			"twoHex": {
+				"type": "TWO_HEX_ATTACK_BREATH",
+				"icon": null,
+				"description": null
+			},
+			"castsCount": {
+				"type": "GARGOYLE"
+			},
+			"longWeapon": null,
+			"expertSlayer": null,
+			"MindImmunity": null
+		},
+		"hasDoubleWeek": false,
+		"graphics": {
+			"animation": "nevermore/creatures/battle/7lvl_protei.def",
+			"map": "nevermore/creatures/adventure/7lvl_protei_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/7lvl_protei_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/7lvl_protei.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1,
+				"idle": 10.0,
+				"attack": 1
+			}
+		},
+		"sound": {
+			"attack": "BIND.wav",
+			"defend": "nevermore/LVL7DFND.wav",
+			"killed": "nevermore/LVL7KILL.wav",
+			"wince": "nevermore/LVL7WNCE.wav",
+			"startMoving": "nevermore/LVL7EXT.wav",
+			"endMoving": "nevermore/LVL7EXT.wav"
+		}
+	},
+	"nevermore-town:n_7lvl_protei_up": {
+		"name": {
+			"singular": "Dark Proteus",
+			"plural": "Dark proteas"
+		},
+		"level": 7,
+		"special": false,
+		"faction": "nevermore",
+		"cost": {
+			"crystal": 2,
+			"gold": 4500
+		},
+		"fightValue": 6300,
+		"aiValue": 8700,
+		"growth": 1,
+		"attack": 25,
+		"defense": 26,
+		"hitPoints": 240,
+		"speed": 15,
+		"damage": {
+			"min": 40,
+			"max": 50
+		},
+		"spellPoints": 0,
+		"advMapAmount": {
+			"max": 11,
+			"min": 4
+		},
+		"doubleWide": false,
+		"abilities": {
+			"deathStare": {
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "deathStare",
+				"val": 15,
+				"addInfo": {
+					"situation": "melee",
+					"spell": "nevermore-town:n_deathSight"
+				},
+				"description": null,
+				"icon": null
+			},
+			"drainsLife": {
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "lifeDrain",
+				"val": 50
+			},
+			"teleports": {
+				"type": "FLYING",
+				"subtype": "movementTeleporting"
+			},
+			"twoHex": {
+				"type": "TWO_HEX_ATTACK_BREATH",
+				"icon": null,
+				"description": null
+			},
+			"castsCount": {
+				"type": "GARGOYLE"
+			},
+			"MindImmunity": null,
+			"longWeapon": null,
+			"expertSlayer": null
+		},
+		"hasDoubleWeek": false,
+		"graphics": {
+			"animation": "nevermore/creatures/battle/7lvl_protei_up.def",
+			"map": "nevermore/creatures/adventure/7lvl_protei_up_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/7lvl_protei_up_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/7lvl_protei_up.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1,
+				"idle": 10.0,
+				"attack": 1
+			}
+		},
+		"sound": {
+			"attack": "BIND.wav",
+			"defend": "nevermore/LVL7DFND.wav",
+			"killed": "nevermore/LVL7KILL.wav",
+			"wince": "nevermore/LVL7WNCE.wav",
+			"startMoving": "nevermore/LVL7EXT.wav",
+			"endMoving": "nevermore/LVL7EXT.wav"
+		}
+	},
+	"nevermore-town:n_cmd_entity": {
+		"name": {
+			"singular": "Entity",
+			"plural": "Entities"
+		},
+		"level": 0,
+		"special": true,
+		"faction": "nevermore",
+		"cost": {
+			"wood": 0,
+			"mercury": 0,
+			"ore": 0,
+			"sulfur": 0,
+			"crystal": 0,
+			"gems": 0,
+			"gold": 140
+		},
+		"fightValue": 130,
+		"aiValue": 156,
+		"growth": 9,
+		"attack": 5,
+		"defense": 5,
+		"hitPoints": 40,
+		"speed": 4,
+		"damage": {
+			"min": 6,
+			"max": 12
+		},
+		"spellPoints": 0,
+		"advMapAmount": {
+			"max": 18,
+			"min": 12
+		},
+		"doubleWide": false,
+		"abilities": {
+			"castsMagicArrow": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.magicArrow",
+				"addInfo": 22,
+				"val": 1
+			},
+			"castsFireBoll": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.fireball",
+				"addInfo": 22,
+				"val": 1
+			},
+			"castsRay": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.disruptingRay",
+				"addInfo": 22,
+				"val": 1
+			},
+			"spellpower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 100
+			},
+			"casts": {
+				"type": "CASTS",
+				"val": 3
+			},
+			"regenerate": {
+				"type": "HP_REGENERATION",
+				"val": 60
+			}
+		},
+		"hasDoubleWeek": true,
+		"graphics": {
+			"animation": "nevermore/creatures/battle/cmd_entity.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/cmd_entity_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/cmd_entity.bmp",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1,
+				"idle": 10.0,
+				"attack": 1
+			}
+		},
+		"sound": {
+			"attack": "nevermore/CMDATTK.wav",
+			"defend": "ESULDFND.wav",
+			"killed": "nevermore/CMDKILL.wav",
+			"move": "nevermore/CMDMOVE.wav",
+			"shoot": "nevermore/CMDMAGE.wav",
+			"wince": "nevermore/CMDWNCE.wav",
+			"startMoving": "nevermore/CMDEXT.wav",
+			"endMoving": "nevermore/CMDEXT.wav"
+		}
+	},
+	"nevermore-town:n_4lvln_slime": {
+		"name": {
+			"plural": "Slugs of the Beyond",
+			"singular": "Slug of the Beyond"
+		},
+		"advMapAmount": {
+			"max": 8,
+			"min": 3
+		},
+		"faction": "nevermore",
+		"aiValue": 400,
+		"attack": 11,
+		"cost": {
+			"gold": 260
+		},
+		"damage": {
+			"max": 7,
+			"min": 5
+		},
+		"defense": 12,
+		"fightValue": 400,
+		"graphics": {
+			"animation": "nevermore/creatures/battle/4lvln_slime.def",
+			"animationTime": {
+				"attack": 1,
+				"idle": 10,
+				"walk": 1
+			},
+			"map": "nevermore/creatures/adventure/4lvln_slime_map.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/4lvln_slime_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/4lvln_slime.bmp",
+			"timeBetweenFidgets": 1
+		},
+		"growth": 5,
+		"hitPoints": 45,
+		"level": 4,
+		"doubleWide": true,
+		"sound": {
+			"attack": "nevermore/SLIMEATTK.wav",
+			"defend": "nevermore/SLIMEDFND.wav",
+			"killed": "nevermore/SLIMEKILL.wav",
+			"move": "lotsNevermoreClassic/nevermore/SLIMEMOVE.wav",
+			"wince": "nevermore/SLIMEWNCE.wav"
+		},
+		"speed": 4,
+		"abilities": {
+			"fearless": {
+				"type": "DEFENSIVE_STANCE",
+				"val": 3
+			},
+			"MindImmunity": null,
+			"castCurse": null
+		}
+	},
+	"nevermore-town:nn_cadaver": {
+		"name": {
+			"plural": "Cadavers",
+			"singular": "Cadaver"
+		},
+		"faction": "nevermore",
+		"level": 6,
+		"aiValue": 1630,
+		"special": true,
+		"attack": 18,
+		"cost": {
+			"gold": 3500
+		},
+		"damage": {
+			"max": 6,
+			"min": 3
+		},
+		"defense": 10,
+		"fightValue": 1345,
+		"graphics": {
+			"animation": "nevermore/creatures/battle/gun_Cadaver.def",
+			"iconSmall": "lotsNevermoreClassic/nevermore/creatures/icon/gun_Cadaver_s.bmp",
+			"iconLarge": "lotsNevermoreClassic/nevermore/creatures/portrait/gun_Cadaver.bmp",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 2.0,
+				"idle": 10.0,
+				"attack": 3.0
+			},
+			"missile": {
+				"projectile": "nevermore/creatures/battle/missie/missieCadaver.def",
+				"attackClimaxFrame": 4,
+				"offset": {
+					"lowerX": 62,
+					"lowerY": -93,
+					"middleX": 62,
+					"middleY": -93,
+					"upperX": 62,
+					"upperY": -93
+				},
+				"frameAngles": [
+					90,
+					72,
+					45,
+					27,
+					0,
+					-27,
+					-45,
+					-72,
+					-90,
+					0,
+					0,
+					0
+				]
+			}
+		},
+		"doubleWide": true,
+		"growth": 0,
+		"hitPoints": 250,
+		"shots": 20,
+		"sound": {
+			"killed": "nevermore/GUNKILL.wav",
+			"shoot": "nevermore/GUNMAGE.wav",
+			"wince": "nevermore/GUNWNCE.wav"
+		},
+		"speed": 0,
+		"abilities": {
+			"warMachine": {
+				"type": "SIEGE_WEAPON"
+			},
+			"shooter": {
+				"type": "SHOOTER"
+			},
+			"canShootWalls": {
+				"type": "CATAPULT"
+			},
+			"noRetaliation": {
+				"type": "NO_RETALIATION",
+				"val": 0
+			},
+			"siegeMachine": null,
+			"cpuControlled": null,
+			"heroAttackDamage": null,
+			"Emp": null
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.attack"
+				},
+				"values": [
+					1,
+					1,
+					2,
+					3,
+					4,
+					5,
+					5,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.defence"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					3,
+					4,
+					5,
+					6,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					1,
+					2,
+					2,
+					3,
+					4,
+					4,
+					5,
+					6,
+					7,
+					7
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					0,
+					1,
+					2,
+					3,
+					3,
+					4,
+					5,
+					6,
+					6,
+					7
+				]
+			},
+			{
+				"bonus": {
+					"type": "STACK_HEALTH",
+					"valueType": "PERCENT_TO_BASE"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			}
+		]
+	}
+}

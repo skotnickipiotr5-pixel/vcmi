@@ -386,6 +386,10 @@ class JsonNode;
 	BONUS_NAME(LOTS_RAID) /* LotS class Raid, hero: breath attacks of own units do not hurt allied units */ \
 	BONUS_NAME(LOTS_BATTLE_FORTUNE) /* LotS class Battle Fortune, hero: val% chance of a random reward after a battle won as the attacker */ \
 	BONUS_NAME(LOTS_DEVASTATION) /* LotS class Devastation (Legend Mage), hero: after each spell of the hero a free random damage spell at expert level hits a random enemy */ \
+	BONUS_NAME(LOTS_PERFECT_BLITZ) /* LotS class Avenger, hero: in the first round the enemy units cannot act and own units get +val speed and fly */ \
+	BONUS_NAME(LOTS_ALERT) /* LotS class Avenger, hero: own units cannot act in round val (exhaustion) */ \
+	BONUS_NAME(LOTS_IMMORTAL) /* LotS class Guardian, hero: every round own damaged stacks are healed and resurrected by an expert Resurrection, without mana */ \
+	BONUS_NAME(LOTS_LIFE_BLESS) /* LotS class Guardian, hero: own units lose val Attack and Defense every round (not below 0) */ \
 	BONUS_NAME(LOTS_EXTRA_CAST_USED) /* LotS: hero, one battle - extra casts of LOTS_EXTRA_CAST_PER_BATTLE already used */ \
 	BONUS_NAME(LOTS_EXTRA_OFFENSIVE_CAST) /* LotS artifact, hero: val extra spell casts per combat turn, offensive (damage) spells only */ \
 	BONUS_NAME(LOTS_IGNORE_RESISTANCE) /* LotS artifact, hero: subtype spell ignores magic resistance (and immunities when val 1) of enemy units */ \

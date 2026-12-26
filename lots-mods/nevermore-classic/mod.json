@@ -1,0 +1,35 @@
+{
+	"name": "Rift: classic units",
+	"description": "The Rift (Nevermore) units as in version 1.1.1; the Redcaps become an alternative level-2 dwelling.",
+	"polish": {
+		"name": "Rift: dawne jednostki",
+		"description": "Jednostki miasta Rift (Nevermore) jak w wersji 1.1.1: Krzykacze na 2. poziomie, Dłonie na 3.; Czerwone Kaptury jako alternatywne siedlisko 2. poziomu. Wygląd 6. poziomu z nowej wersji.",
+		"translations": [
+			"config/lots/nevermoreClassic/polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Creatures",
+	"depends": [
+		"nevermore-town"
+	],
+	"softDepends": [
+		"hota",
+		"hirki-plus-patch",
+		"ultimate-balance",
+		"creatures-hidden-potential",
+		"legacy-of-the-silence.mod-fixes",
+		"tears-of-ashan2"
+	],
+	"creatures": [
+		"config/lots/nevermoreClassic/newCreatures.json",
+		"config/lots/nevermoreClassic/creatures.json"
+	],
+	"spells": [
+		"config/lots/nevermoreClassic/spells.json"
+	],
+	"factions": [
+		"config/lots/nevermoreClassic/town.json"
+	]
+}

@@ -392,3 +392,5 @@ Used by the LotS Seashell Pile of the Abyss.
 - LOTS_BATTLE_FORTUNE (Mag bitewny, Grabieżca, Heretyk): 21% po wygranej jako atakujący, nagrody jak AC_Goblin_Support.
 - Pliki moda: /mnt/user-data/outputs/pending-engine/classes4 (zastępuje classes3).
 - LOTS_DEVASTATION (Legendarny Mag): po każdym zaklęciu bohatera (bez Uleczenia/Wskrzeszenia/Ożywienia/Poświęcenia) darmowe losowe zaklęcie obrażeń (ekspert) w losowego wroga; obszarowe tylko gdy sojusznicy dalej niż 2–3 pola (Legacy: własne oddziały odporne).
+- Klasy ukryte (classes5): Pogromca (W GM + M GM, A < M): Pakt równowagi 3%, Ścieżka wojny, Fortuna bitewna; Mściciel (W GM + A GM, M < M): LOTS_PERFECT_BLITZ (1. runda: wrogowie NOT_ACTIVE, własne +20 szybkości i latanie), LOTS_ALERT 3 (własne NOT_ACTIVE w 3. rundzie); Strażnik (M GM + A GM, W < M): LOTS_IMMORTAL (co rundę ekspercke Wskrzeszenie na zranione oddziały), LOTS_LIFE_BLESS (−1 atak/obrona co rundę). Łupieżca, Watażka i Władca Bestii wyłączone dla tych kombinacji (noneOf w limiterach wszystkich zdolności).
+- Brak: znacznik celu Mrocznego rytuału, „żywe istoty” Strażnika, Mistyk.

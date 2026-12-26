@@ -1,0 +1,219 @@
+{
+	"nevermore-town:nevermore": {
+		"town": {
+			"creatures": {
+				"modify@2": [
+					"nevermore-town:n_2lvl_screamer",
+					"nevermore-town:n_2lvl_screamer_up",
+					"lotsRedcap",
+					"lotsRedcapUp"
+				]
+			},
+			"buildings": {
+				"dwellingLvl2": {
+					"cost": {
+						"gold": 1000,
+						"wood": 5,
+						"ore": 5
+					},
+					"description": "The Cave Scream allow you to recruit Screamers.",
+					"name": "Cave Scream",
+					"requires": [
+						"allOf",
+						[
+							"dwellingLvl1"
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl2B"
+							]
+						]
+					]
+				},
+				"dwellingUpLvl2": {
+					"cost": {
+						"gold": 1000,
+						"wood": 10
+					},
+					"description": "The Cave Scream allow you to recruit Howlers.",
+					"name": "Upg. Cave Scream",
+					"requires": [
+						"blacksmith"
+					],
+					"upgrades": "dwellingLvl2"
+				},
+				"dwellingLvl3": {
+					"cost": {
+						"gold": 1000,
+						"ore": 10
+					},
+					"description": "The Flesh Tearers' lair allows you to recruit Predatory hands.",
+					"name": "Flesh Tearers' lair",
+					"requires": [
+						"allOf",
+						[
+							"dwellingLvl1"
+						],
+						[
+							"blacksmith"
+						]
+					]
+				},
+				"dwellingUpLvl3": {
+					"cost": {
+						"gold": 1000,
+						"sulfur": 5
+					},
+					"description": "The Flesh Tearers' lair allows you to recruit Devil's hands.",
+					"name": "Upg. Flesh Tearers' lair",
+					"upgrades": "dwellingLvl3"
+				},
+				"dwellingLvl5B": {
+					"cost": {
+						"gems": 4,
+						"gold": 2500,
+						"ore": 5
+					},
+					"description": "The Cage of Suffering allows you to recruit Martyrs.",
+					"name": "Cage of Suffering",
+					"id": 48,
+					"requires": [
+						"allOf",
+						[
+							"dwellingLvl4"
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl5"
+							]
+						]
+					]
+				},
+				"dwellingUpLvl5B": {
+					"cost": {
+						"gold": 2000,
+						"ore": 5,
+						"gems": 5
+					},
+					"description": "The Cage of Suffering allows you to recruit Damned martyrs.",
+					"name": "Upg. Cage of Suffering",
+					"upgrades": "dwellingLvl5B",
+					"id": 55,
+					"requires": [
+						"dwellingLvl5B"
+					]
+				},
+				"dwellingLvl2B": {
+					"id": 45,
+					"name": "Cursed Swamp",
+					"description": "The Cursed Swamp allows you to recruit Redcaps.",
+					"cost": {
+						"gold": 1000,
+						"wood": 5,
+						"ore": 5
+					},
+					"requires": [
+						"allOf",
+						[
+							"dwellingLvl1"
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl2"
+							]
+						]
+					]
+				},
+				"dwellingUpLvl2B": {
+					"id": 52,
+					"name": "Upg. Cursed Swamp",
+					"description": "The Upg. Cursed Swamp allows you to recruit Bloody Caps.",
+					"cost": {
+						"gold": 1000,
+						"wood": 10
+					},
+					"upgrades": "dwellingLvl2B",
+					"requires": [
+						"allOf",
+						[
+							"dwellingLvl2B"
+						],
+						[
+							"blacksmith"
+						]
+					]
+				}
+			},
+			"structures": {
+				"dwellingLvl2": {
+					"animation": "nevermore/buildings/lvl3",
+					"area": "nevermore/town/area/lvl3_a",
+					"border": "nevermore/town/border/lvl3_b",
+					"x": 504,
+					"y": 183,
+					"z": 2
+				},
+				"dwellingUpLvl2": {
+					"animation": "nevermore/buildings/lvl3up",
+					"area": "nevermore/town/area/lvl3up_a",
+					"border": "nevermore/town/border/lvl3up_b",
+					"x": 504,
+					"y": 183,
+					"z": 2
+				},
+				"dwellingLvl2B": {
+					"animation": "nevermore/buildings/lvl2",
+					"area": "nevermore/town/area/lvl2_a",
+					"border": "nevermore/town/border/lvl2_b",
+					"x": 106,
+					"y": 258,
+					"z": 2
+				},
+				"dwellingUpLvl2B": {
+					"animation": "nevermore/buildings/lvl2up",
+					"area": "nevermore/town/area/lvl2up_a",
+					"border": "nevermore/town/border/lvl2up_b",
+					"x": 106,
+					"y": 258,
+					"z": 2
+				},
+				"dwellingLvl3": {
+					"animation": "lotsNevermoreClassic/nevermore/buildings/lvl3",
+					"area": "lotsNevermoreClassic/nevermore/town/area/lvl3_a",
+					"border": "lotsNevermoreClassic/nevermore/town/border/lvl3_b",
+					"x": 195,
+					"y": 245,
+					"z": 1
+				},
+				"dwellingUpLvl3": {
+					"animation": "lotsNevermoreClassic/nevermore/buildings/lvl3up",
+					"area": "lotsNevermoreClassic/nevermore/town/area/lvl3up_a",
+					"border": "lotsNevermoreClassic/nevermore/town/border/lvl3up_b",
+					"x": 195,
+					"y": 245,
+					"z": 1
+				}
+			},
+			"hallSlots": {
+				"modify@3": [
+					[
+						"special2"
+					],
+					[
+						"special3"
+					],
+					[
+						"horde6"
+					],
+					[
+						"dwellingLvl2B",
+						"dwellingUpLvl2B"
+					]
+				]
+			}
+		}
+	}
+}

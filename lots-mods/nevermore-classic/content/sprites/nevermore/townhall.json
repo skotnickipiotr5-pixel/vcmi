@@ -1,0 +1,29 @@
+{
+	"basepath": "lotsNevermoreClassic/hall/",
+	"images": [
+		{
+			"frame": 31,
+			"file": "b31"
+		},
+		{
+			"frame": 38,
+			"file": "b38"
+		},
+		{
+			"frame": 32,
+			"file": "b32"
+		},
+		{
+			"frame": 39,
+			"file": "b39"
+		},
+		{
+			"frame": 45,
+			"file": "b45"
+		},
+		{
+			"frame": 52,
+			"file": "b52"
+		}
+	]
+}

@@ -1,0 +1,389 @@
+{
+	"nevermore-town:n_PsychicBlow": {
+		"type": "ability",
+		"name": "Psychic Blow",
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": false
+		},
+		"level": 5,
+		"power": 10,
+		"defaultGainChance": 0,
+		"gainChance": {
+			"castle": 0,
+			"rampart": 0,
+			"conflux": 0
+		},
+		"targetType": "CREATURE",
+		"animation": {
+			"affect": [
+				"nevermore/spells/magicEmp.def"
+			]
+		},
+		"sounds": {
+			"cast": "nevermore/MEMP.wav"
+		},
+		"flags": {
+			"damage": true,
+			"negative": true
+		},
+		"graphics": {},
+		"levels": {
+			"base": {
+				"range": "0",
+				"battleEffects": {
+					"directDamage": {
+						"type": "core:damage"
+					}
+				},
+				"targetModifier": {
+					"smart": true
+				}
+			},
+			"none": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			},
+			"basic": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			},
+			"advanced": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			},
+			"expert": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			}
+		}
+	},
+	"nevermore-town:n_PsychicBlowUp": {
+		"type": "ability",
+		"name": "Psychic Blow",
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": false
+		},
+		"level": 5,
+		"power": 10,
+		"defaultGainChance": 0,
+		"gainChance": {
+			"castle": 0,
+			"rampart": 0,
+			"conflux": 0
+		},
+		"targetType": "CREATURE",
+		"animation": {
+			"affect": [
+				"nevermore/spells/magicEmpUp.def"
+			],
+			"hit": null
+		},
+		"sounds": {
+			"cast": "nevermore/MEMP.wav"
+		},
+		"flags": {
+			"damage": true,
+			"negative": true
+		},
+		"graphics": {},
+		"levels": {
+			"base": {
+				"range": "0",
+				"battleEffects": {
+					"directDamage": {
+						"type": "core:damage"
+					}
+				},
+				"targetModifier": {
+					"smart": true
+				}
+			},
+			"none": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			},
+			"basic": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			},
+			"advanced": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			},
+			"expert": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			}
+		}
+	},
+	"nevermore-town:n_Scream": {
+		"type": "ability",
+		"name": "Scream",
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": false
+		},
+		"level": 5,
+		"power": 10,
+		"defaultGainChance": 0,
+		"gainChance": {
+			"castle": 0,
+			"rampart": 0,
+			"conflux": 0
+		},
+		"targetType": "CREATURE",
+		"animation": {
+			"affect": [
+				"nevermore/spells/magScream.def"
+			]
+		},
+		"sounds": {
+			"cast": "nevermore/MSCREAM.wav"
+		},
+		"flags": {
+			"damage": true,
+			"negative": true,
+			"nonMagical": null,
+			"special": null
+		},
+		"graphics": {
+			"iconEffect": null
+		},
+		"levels": {
+			"base": {
+				"range": "0",
+				"battleEffects": {
+					"directDamage": {
+						"type": "core:damage"
+					},
+					"howl": null
+				},
+				"targetModifier": {
+					"smart": true
+				},
+				"description": null,
+				"cost": null,
+				"power": null
+			},
+			"none": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			},
+			"basic": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			},
+			"advanced": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			},
+			"expert": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			}
+		},
+		"targetCondition": null
+	},
+	"nevermore-town:n_deathSight": {
+		"type": "ability",
+		"name": "Sight Proteas",
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": false
+		},
+		"level": 5,
+		"power": 10,
+		"defaultGainChance": 0,
+		"gainChance": {
+			"castle": 0,
+			"rampart": 0,
+			"conflux": 0
+		},
+		"targetType": "CREATURE",
+		"animation": {
+			"affect": [
+				"nevermore/spells/deathSight.def"
+			]
+		},
+		"sounds": {
+			"cast": "nevermore/Explosion.wav"
+		},
+		"flags": {
+			"damage": true,
+			"negative": true,
+			"nonMagical": null
+		},
+		"graphics": {},
+		"levels": {
+			"base": {
+				"range": "0",
+				"battleEffects": {
+					"destruction": {
+						"type": "core:damage",
+						"killByCount": true
+					}
+				}
+			},
+			"none": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			},
+			"basic": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			},
+			"advanced": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			},
+			"expert": {
+				"description": "explosion",
+				"cost": 0,
+				"power": 10
+			}
+		},
+		"targetCondition": null
+	},
+	"nevermore-town:n_Curse": {
+		"type": "ability",
+		"name": "Curse of the Martyr",
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": false
+		},
+		"level": 1,
+		"power": 5,
+		"defaultGainChance": 0,
+		"gainChance": {
+			"castle": 0,
+			"rampart": 0,
+			"conflux": 0
+		},
+		"flags": {
+			"damage": true,
+			"negative": true,
+			"special": null
+		},
+		"targetCondition": {
+			"allOf": {},
+			"anyOf": {},
+			"noneOf": {}
+		},
+		"graphics": {
+			"iconEffect": "nevermore/spells/curseEffect",
+			"iconImmune": "nevermore/spells/curseImmune"
+		},
+		"animation": {
+			"affect": [
+				"C04SPW"
+			]
+		},
+		"sounds": {
+			"cast": "CURSE"
+		},
+		"targetType": "CREATURE",
+		"levels": {
+			"base": {
+				"range": "0,1",
+				"description": "{Curse of the Martyr}\n\nUses a curse spell on the area.",
+				"targetModifier": {
+					"smart": false
+				},
+				"cost": 5,
+				"power": 5,
+				"battleEffects": {
+					"timed": {
+						"type": "core:timed",
+						"bonus": {
+							"alwaysMinimumDamage": {
+								"val": 0,
+								"type": "ALWAYS_MINIMUM_DAMAGE",
+								"valueType": "AT_LEAST",
+								"duration": "N_TURNS"
+							}
+						}
+					}
+				}
+			},
+			"none": {
+				"description": "{Curse of the Martyr}\n\nUses a curse spell on the area.",
+				"battleEffects": {
+					"timed": {
+						"type": "core:timed",
+						"bonus": {
+							"alwaysMinimumDamage": {
+								"val": 1
+							}
+						}
+					}
+				}
+			},
+			"basic": {
+				"description": "{Curse of the Martyr}\n\nUses a curse spell on the area.",
+				"battleEffects": {
+					"timed": {
+						"type": "core:timed",
+						"bonus": {
+							"alwaysMinimumDamage": {
+								"val": 1
+							}
+						}
+					}
+				}
+			},
+			"advanced": {
+				"description": "{Curse of the Martyr}\n\nUses a curse spell on the area.",
+				"battleEffects": {
+					"timed": {
+						"type": "core:timed",
+						"bonus": {
+							"alwaysMinimumDamage": {
+								"val": 1
+							}
+						}
+					}
+				}
+			},
+			"expert": {
+				"description": "{Curse of the Martyr}\n\nUses a curse spell on the area.",
+				"battleEffects": {
+					"timed": {
+						"type": "core:timed",
+						"bonus": {
+							"alwaysMinimumDamage": {
+								"val": 1
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

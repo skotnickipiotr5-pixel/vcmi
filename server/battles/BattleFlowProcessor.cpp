@@ -36,6 +36,7 @@
 #include "../../lib/spells/AbilityCaster.h"
 #include "../../lib/spells/BonusCaster.h"
 #include "../../lib/spells/ISpellMechanics.h"
+#include "../../lib/spells/Problem.h"
 #include "../../lib/spells/ObstacleCasterProxy.h"
 #include "../../lib/spells/CSpell.h"
 
@@ -515,6 +516,78 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 			const auto * enemy = battle.battleGetFightingHero(battle.otherSide(side));
 			if(hero && enemy && hero->hasBonusOfType(BonusType::LOTS_ENEMY_MANA_HALVED) && enemy->mana > 0)
 				gameHandler->setManaPoints(enemy->id, enemy->mana / 2);
+		}
+	}
+
+	// LotS secret classes Avenger (Perfect Blitz, Alert) and Guardian (Immortal, Bless of Life)
+	{
+		const int round = battle.battleGetRound();
+		for(auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+		{
+			const auto * hero = battle.battleGetFightingHero(side);
+			if(!hero)
+				continue;
+			auto units = [&battle](BattleSide s){ return battle.battleGetUnitsIf([s](const battle::Unit * u){ return u->alive() && !u->isGhost() && u->unitSide() == s && !u->isTurret(); }); };
+			auto timed = [](BonusType type, int val, const std::string & stacking)
+			{
+				Bonus b(BonusDuration::N_TURNS, type, BonusSource::OTHER, val, BonusSourceID());
+				b.turnsRemain = 1;
+				b.stacking = stacking;
+				return b;
+			};
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			if(isFirstRound && hero->hasBonusOfType(BonusType::LOTS_PERFECT_BLITZ))
+			{
+				for(const auto * unit : units(battle.otherSide(side)))
+					sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{timed(BonusType::NOT_ACTIVE, 0, "lotsPerfectBlitz")});
+				for(const auto * unit : units(side))
+					sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{
+						timed(BonusType::STACKS_SPEED, hero->valOfBonuses(BonusType::LOTS_PERFECT_BLITZ), "lotsPerfectBlitz"),
+						timed(BonusType::FLYING, 0, "lotsPerfectBlitzFly")});
+			}
+			if(hero->hasBonusOfType(BonusType::LOTS_ALERT) && round == hero->valOfBonuses(BonusType::LOTS_ALERT))
+				for(const auto * unit : units(side))
+					sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{timed(BonusType::NOT_ACTIVE, 0, "lotsAlert")});
+			if(hero->hasBonusOfType(BonusType::LOTS_LIFE_BLESS) && !isFirstRound)
+			{
+				const int loss = hero->valOfBonuses(BonusType::LOTS_LIFE_BLESS);
+				for(const auto * unit : units(side))
+				{
+					std::vector<Bonus> lower;
+					for(auto skill : {PrimarySkill::ATTACK, PrimarySkill::DEFENSE})
+					{
+						const int current = skill == PrimarySkill::ATTACK ? unit->getAttack(false) : unit->getDefense(false);
+						if(current <= 0)
+							continue;
+						Bonus b(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, -std::min(loss, current), BonusSourceID(), BonusSubtypeID(skill));
+						b.stacking = "ALWAYS";
+						lower.push_back(b);
+					}
+					if(!lower.empty())
+						sse.toAdd.emplace_back(unit->unitId(), lower);
+				}
+			}
+			if(!sse.toAdd.empty())
+				gameHandler->sendAndApply(sse);
+
+			if(hero->hasBonusOfType(BonusType::LOTS_IMMORTAL))
+			{
+				const CSpell * resurrection = SpellID(SpellID::RESURRECTION).toSpell();
+				for(const auto * unit : battle.battleGetUnitsIf([side](const battle::Unit * u){ return u->unitSide() == side && !u->isGhost() && !u->isTurret() && u->unitSlot().validSlot(); }))
+				{
+					if(unit->alive() && unit->getFirstHPleft() >= unit->getMaxHealth() && unit->getCount() >= unit->unitBaseAmount())
+						continue;
+					spells::BattleCast parameters(&battle, hero, spells::Mode::PASSIVE, resurrection);
+					parameters.setSpellLevel(3);
+					spells::Target target;
+					target.emplace_back(unit);
+					auto mechanics = resurrection->battleMechanics(&parameters);
+					spells::detail::ProblemImpl problem;
+					if(mechanics->canBeCastAt(target, problem))
+						parameters.cast(gameHandler->spellcastEnvironment(), target);
+				}
+			}
 		}
 	}
 
