@@ -146,7 +146,12 @@ static ModFiles assembleModFiles(const ISimpleResourceLoader & modFilesystem, co
 	});
 
 	for (auto & section : sections)
+	{
+		// LotS: a missing or empty file must not wipe data merged from earlier files (merge with null clears dest)
+		if (section.isNull())
+			continue;
 		JsonUtils::merge(result.data, section);
+	}
 
 	result.checksum = static_cast<uint32_t>(checksum);
 	return result;
