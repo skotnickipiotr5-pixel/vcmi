@@ -2492,6 +2492,27 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 
 	lotsRunesAndMarks(battle, stack, target, targetCountBefore);
 
+	// LotS class Death Call: hitting an enemy under a negative spell may let the hero cast once more (one unused extra cast at most)
+	if(const auto * hero = battle.battleGetFightingHero(stack->unitSide()); hero && hero->hasBonusOfType(BonusType::LOTS_DEATH_CALL_RECAST)
+		&& target->unitSide() != stack->unitSide()
+		&& hero->valOfBonuses(BonusType::LOTS_EXTRA_CAST_PER_BATTLE) <= hero->valOfBonuses(BonusType::LOTS_EXTRA_CAST_USED)
+		&& battle.battleCastSpells(stack->unitSide()) > 0)
+	{
+		bool cursed = false;
+		for(const auto & active : target->activeSpells())
+			if(const CSpell * sp = active.getSpellID().toSpell(); sp && sp->isNegative())
+				cursed = true;
+		if(cursed && gameHandler->getRandomGenerator().nextInt(1, 100) <= hero->valOfBonuses(BonusType::LOTS_DEATH_CALL_RECAST))
+		{
+			GiveBonus extra(GiveBonus::ETarget::OBJECT);
+			extra.id = hero->id;
+			extra.bonus = Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_EXTRA_CAST_PER_BATTLE, BonusSource::OTHER, 1, BonusSourceID());
+			extra.bonus.stacking = "ALWAYS";
+			gameHandler->sendAndApply(extra);
+			lotsLog(battle, stack, "vcmi.lotsBattle.deathCallRecast");
+		}
+	}
+
 	// LotS: LOTS_GUARD_STANCE - the defense of the stance is gone once the unit attacks
 	if(stack->alive())
 		lotsRemoveBonuses(battle, stack, Selector::source(BonusSource::OTHER, BonusSourceID(BonusCustomSource::lotsGuard)));

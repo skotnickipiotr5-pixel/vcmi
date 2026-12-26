@@ -49,6 +49,7 @@
 	"vcmi.lotsSkills.scouting.primarySkill": "Zwiad: to, co bohater zobaczył po drodze, czyni go mądrzejszym.",
 	"vcmi.lotsNaturalHealer.restored": "Naturalny uzdrowiciel: część poległych żołnierzy wróciła do armii.",
 	"vcmi.lotsBattleFortune.found": "Fortuna bitewna: po bitwie twoi żołnierze znaleźli coś cennego.",
+	"vcmi.lotsBattle.deathCallRecast": "%s uderza przeklętego wroga: bohater może rzucić jeszcze jedno zaklęcie w tej bitwie (Zew śmierci).",
 	"vcmi.lotsStartAlternative.question": "%s: które siedlisko ma stać w mieście od początku? Kliknij ikonę wybranego siedliska i zatwierdź – drugiego nie będzie można już tam zbudować.",
 	"vcmi.lotsSkills.scouting.fight": "Słysząc hałas, %s zatrzymuje armię i rusza na zwiad. Tuż przy drodze stoi grupa: %d × %s. Może strzegą jakiegoś skarbu, który dałoby się zdobyć.\n\nCzy chcesz z nimi walczyć, czy przemknąć obok?",
 	"vcmi.lotsSkills.scouting.fightReward": "Wśród pokonanych wrogów Twój bohater znajduje coś, co czyni go silniejszym.",

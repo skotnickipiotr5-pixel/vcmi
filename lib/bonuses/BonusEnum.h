@@ -390,6 +390,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_ALERT) /* LotS class Avenger, hero: own units cannot act in round val (exhaustion) */ \
 	BONUS_NAME(LOTS_IMMORTAL) /* LotS class Guardian, hero: every round own damaged stacks are healed and resurrected by an expert Resurrection, without mana */ \
 	BONUS_NAME(LOTS_LIFE_BLESS) /* LotS class Guardian, hero: own units lose val Attack and Defense every round (not below 0) */ \
+	BONUS_NAME(LOTS_DEATH_CALL_RECAST) /* LotS class Death Call, hero: own unit attacking an enemy under a negative spell gives val% chance of one more hero cast in this battle */ \
 	BONUS_NAME(LOTS_EXTRA_CAST_USED) /* LotS: hero, one battle - extra casts of LOTS_EXTRA_CAST_PER_BATTLE already used */ \
 	BONUS_NAME(LOTS_EXTRA_OFFENSIVE_CAST) /* LotS artifact, hero: val extra spell casts per combat turn, offensive (damage) spells only */ \
 	BONUS_NAME(LOTS_IGNORE_RESISTANCE) /* LotS artifact, hero: subtype spell ignores magic resistance (and immunities when val 1) of enemy units */ \
