@@ -457,3 +457,54 @@ void AdjacentSpellAction::apply(IBattleActionEnvironment & env, const CBattleInf
 	if(movement.distance == 0)
 		env.triggerObstaclesUnder(unit);
 }
+
+bool LotsFreeStepAction::isUnitAction() const
+{
+	return true;
+}
+
+std::optional<battle::UnitTurnStatus> LotsFreeStepAction::getStartTurnStatus(const BattleAction & action) const
+{
+	return std::nullopt;
+}
+
+bool LotsFreeStepAction::validate(const IGameInfoCallback & game, const CBattleInfoCallback & battle, const BattleAction & action, spells::Problem & problem) const
+{
+	const battle::Unit * unit = battle.battleGetUnitByID(action.stackNumber);
+	if(!checkUnitCanAct(battle, unit, problem))
+		return false;
+	if(!unit->hasBonusOfType(BonusType::LOTS_FREE_STEP) || unit->hasBonusOfType(BonusType::LOTS_FREE_STEP_USED))
+	{
+		problem.add(MetaString::createFromRawString("This stack can't make a free step now: " + unit->getDescription()));
+		return false;
+	}
+	const battle::Target target = action.getTarget(&battle);
+	if(target.size() != 2)
+	{
+		problem.add(MetaString::createFromRawString("Free step needs the unit and the destination"));
+		return false;
+	}
+	const CSpell * teleport = SpellID(SpellID::TELEPORT).toSpell();
+	spells::BattleCast cast(&battle, unit, spells::Mode::PASSIVE, teleport);
+	cast.setSpellLevel(3);
+	auto mechanics = teleport->battleMechanics(&cast);
+	battle::Target aim;
+	aim.emplace_back(unit);
+	aim.push_back(target.back());
+	if(!mechanics->canBeCastAt(aim, problem))
+		return false;
+	return true;
+}
+
+void LotsFreeStepAction::apply(IBattleActionEnvironment & env, const CBattleInfoCallback & battle, const BattleAction & action) const
+{
+	const battle::Unit & unit = getActor(battle, action);
+	const battle::Target target = action.getTarget(&battle);
+	battle::Target aim;
+	aim.emplace_back(&unit);
+	aim.push_back(target.back());
+	env.castSpell(unit, SpellID(SpellID::TELEPORT).toSpell(), spells::Mode::PASSIVE, 3, aim);
+	Bonus used(BonusDuration::N_TURNS, BonusType::LOTS_FREE_STEP_USED, BonusSource::OTHER, 1, BonusSourceID());
+	used.turnsRemain = 1;
+	env.updateUnitBonuses(unit, {used});
+}

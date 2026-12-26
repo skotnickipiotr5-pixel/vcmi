@@ -97,3 +97,15 @@ public:
 	bool validate(const IGameInfoCallback & game, const CBattleInfoCallback & battle, const BattleAction & action, spells::Problem & problem) const override;
 	void apply(IBattleActionEnvironment & env, const CBattleInfoCallback & battle, const BattleAction & action) const override;
 };
+
+/// LOTS_FREE_STEP: the unit teleports to the hex (expert Teleport) and keeps its turn, once a round
+class LotsFreeStepAction : public BattleActionType
+{
+public:
+	using BattleActionType::BattleActionType;
+
+	bool isUnitAction() const override;
+	std::optional<battle::UnitTurnStatus> getStartTurnStatus(const BattleAction & action) const override;
+	bool validate(const IGameInfoCallback & game, const CBattleInfoCallback & battle, const BattleAction & action, spells::Problem & problem) const override;
+	void apply(IBattleActionEnvironment & env, const CBattleInfoCallback & battle, const BattleAction & action) const override;
+};

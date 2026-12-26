@@ -31,6 +31,7 @@ static const SurrenderAction surrenderAction(BattleActionID::SURRENDER);
 static const HeroSpellAction heroSpellAction(BattleActionID::HERO_SPELL);
 static const UnitSpellAction unitSpellAction(BattleActionID::UNIT_SPELL);
 static const AdjacentSpellAction adjacentSpellAction(BattleActionID::ADJACENT_SPELL);
+static const LotsFreeStepAction lotsFreeStepAction(BattleActionID::LOTS_FREE_STEP);
 
 struct BuiltInActionType
 {
@@ -39,7 +40,7 @@ struct BuiltInActionType
 };
 
 /// Built-in types written in C++. The others are loaded from config/battleActions.json
-static const std::array<BuiltInActionType, 8> builtInTypes = {{
+static const std::array<BuiltInActionType, 9> builtInTypes = {{
 	{&skipTurnAction, "skipTurn"},
 	{&badMoraleAction, "badMorale"},
 	{&endTacticsPhaseAction, "endTacticsPhase"},
@@ -48,10 +49,11 @@ static const std::array<BuiltInActionType, 8> builtInTypes = {{
 	{&heroSpellAction, "heroSpell"},
 	{&unitSpellAction, "unitSpell"},
 	{&adjacentSpellAction, "adjacentSpell"},
+	{&lotsFreeStepAction, "lotsFreeStep"},
 }};
 
 /// Ids below this one are reserved for built-in types
-static constexpr size_t builtInIdCount = BattleActionID::RANDOM_SPELL + 1;
+static constexpr size_t builtInIdCount = BattleActionID::LOTS_FREE_STEP + 1;
 
 static std::optional<battle::UnitTurnStatus> parseTurnStatus(const std::string & name)
 {

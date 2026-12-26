@@ -1334,6 +1334,13 @@ void BattleFlowProcessor::onActionMade(const CBattleInfoCallback & battle, const
 	if(battle.battleGetTacticDist() != 0)
 		return;
 
+	// LotS: the free step of the Mark of the Creator of Space keeps the turn of the unit
+	if(valid && ba.actionType == BattleActionID::LOTS_FREE_STEP && actedStack && actedStack->alive())
+	{
+		setActiveStack(battle, actedStack, BattleUnitTurnReason::UNIT_SPELLCAST);
+		return;
+	}
+
 	// creature will not skip the turn after casting a spell if spell uses canCastWithoutSkip
 	if(valid && ba.actionType == BattleActionID::UNIT_SPELL)
 	{

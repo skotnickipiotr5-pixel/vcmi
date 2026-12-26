@@ -1041,6 +1041,7 @@ public:
 		MELEE_ATTACK_AND_RETURN = 15, ///< MELEE_ATTACK of a RETURN_AFTER_STRIKE unit, which moves back after the strike
 		LONG_WEAPON_ATTACK = 16,
 		RANDOM_SPELL = 17, ///< spell of a RANDOM_SPELLCASTER unit, rolled by the server
+		LOTS_FREE_STEP = 18, ///< LotS: the unit teleports to the hex and keeps its turn (Mark of the Creator of Space)
 	};
 };
 

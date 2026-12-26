@@ -397,6 +397,8 @@ class JsonNode;
 	BONUS_NAME(LOTS_MYSTIC_PIECE) /* LotS: a piece of the Mystic set (val 1 each); three pieces make the hero a Mystic */ \
 	BONUS_NAME(LOTS_DARK_RITUAL) /* LotS secret class Slayer, hero: the Pact of Balance bonuses get +val% per skill; the strongest enemy stack is marked and takes the damage dealt to other enemies */ \
 	BONUS_NAME(LOTS_RITUAL_MARK) /* LotS, internal: unit marked by Dark Ritual */ \
+	BONUS_NAME(LOTS_FREE_STEP) /* LotS artifact Mark of the Creator of Space: once a round the unit can move to any hex without using its turn (right click) */ \
+	BONUS_NAME(LOTS_FREE_STEP_USED) /* LotS, internal: the unit made its free step this round */ \
 	BONUS_NAME(LOTS_EXTRA_CAST_USED) /* LotS: hero, one battle - extra casts of LOTS_EXTRA_CAST_PER_BATTLE already used */ \
 	BONUS_NAME(LOTS_EXTRA_OFFENSIVE_CAST) /* LotS artifact, hero: val extra spell casts per combat turn, offensive (damage) spells only */ \
 	BONUS_NAME(LOTS_IGNORE_RESISTANCE) /* LotS artifact, hero: subtype spell ignores magic resistance (and immunities when val 1) of enemy units */ \
