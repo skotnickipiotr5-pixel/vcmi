@@ -18,6 +18,7 @@
 #include "../widgets/Images.h"
 #include "../widgets/Slider.h"
 #include "../widgets/TextControls.h"
+#include "../widgets/MiscWidgets.h"
 
 #include "../../lib/CSkillHandler.h"
 #include "../../lib/GameLibrary.h"
@@ -30,6 +31,8 @@
 #include "../../lib/pathfinder/TurnInfo.h"
 #include "../../lib/spells/CSpellHandler.h"
 #include "../../lib/texts/CGeneralTextHandler.h"
+#include "../../lib/texts/Languages.h"
+#include "../../lib/json/JsonNode.h"
 
 namespace
 {
@@ -261,4 +264,149 @@ void LotsClassTableWindow::showColumn(int column, int firstRow)
 		rows[column].push_back(std::make_shared<CLabel>(x + 38, y + 22, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::WHITE, e.points, 175));
 	}
 	redraw();
+}
+
+namespace
+{
+	const JsonNode & classWindowData()
+	{
+		static const JsonNode empty;
+		static std::optional<JsonNode> data;
+		if(!data)
+		{
+			JsonPath path = JsonPath::builtin("config/lots/classWindow");
+			data = CResourceHandler::get()->existsResource(path) ? JsonNode(path) : JsonNode();
+		}
+		return *data;
+	}
+
+	/// "en"/"pl" text of a data node: {"en": "...", "pl": "..."} or a plain string
+	std::string localText(const JsonNode & node)
+	{
+		if(node.isString())
+			return node.String();
+		const std::string lang = Languages::getPreferredLanguage();
+		if(node[lang].isString() && !node[lang].String().empty())
+			return node[lang].String();
+		return node["english"].isString() ? node["english"].String() : node["en"].String();
+	}
+
+	/// Key of the hero's current class ("cardinal", ...) from the class flags of the class mod, or empty
+	std::string currentClassKey(const CGHeroInstance * hero)
+	{
+		for(const auto & [key, entry] : classWindowData()["classes"].Struct())
+		{
+			for(const auto & spell : LIBRARY->spellh->getObjects())
+			{
+				if(!spell || !boost::algorithm::ends_with(spell->getJsonKey(), ":lotsClassFlag_" + key))
+					continue;
+				if(hero->valOfBonuses(Selector::typeSubtype(BonusType::SPECIFIC_SPELL_POWER, BonusSubtypeID(spell->getId()))) > 0)
+					return key;
+			}
+		}
+		return {};
+	}
+
+	bool imageExists(const std::string & name)
+	{
+		ImagePath image = ImagePath::builtin(name);
+		return CResourceHandler::get()->existsResource(image.addPrefix("DATA/"))
+			|| CResourceHandler::get()->existsResource(image.addPrefix("SPRITES/"));
+	}
+}
+
+std::string LotsClassWindow::currentClassName(const CGHeroInstance * hero)
+{
+	std::string key = currentClassKey(hero);
+	if(key.empty())
+		return {};
+	return localText(classWindowData()["classes"][key]["name"]);
+}
+
+LotsClassWindow::LotsClassWindow(const CGHeroInstance * h)
+	: CWindowObject(BORDERED)
+{
+	OBJECT_CONSTRUCTION;
+	pos.w = 640;
+	pos.h = 560;
+	background = makeBackground(Rect(0, 0, pos.w, pos.h));
+
+	const JsonNode & data = classWindowData();
+	const std::string key = currentClassKey(h);
+	const JsonNode & cls = data["classes"][key];
+	const bool female = h->gender == EHeroGender::FEMALE;
+
+	// left: portrait, name, level, primary skills
+	widgets.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PortraitsLarge"), h->getIconIndex(), 0, 20, 20));
+	widgets.push_back(std::make_shared<CLabel>(185, 32, FONT_BIG, ETextAlignment::CENTER, Colors::YELLOW, GAME->translator().translate(h->getNameTextID())));
+	MetaString titleText;
+	titleText.appendTextID("core.genrltxt.342");
+	titleText.replaceNumber(h->level);
+	titleText.replaceTextID(h->getClassNameTextID());
+	widgets.push_back(std::make_shared<CLabel>(185, 60, FONT_MEDIUM, ETextAlignment::CENTER, Colors::WHITE, titleText.toString(&GAME->translator())));
+
+	const std::array<int, 4> skillFrames = {0, 1, 2, 5};
+	for(int v = 0; v < GameConstants::PRIMARY_SKILLS; ++v)
+	{
+		int x = 25 + 70 * v;
+		widgets.push_back(std::make_shared<CLabel>(x + 22, 96, FONT_SMALL, ETextAlignment::CENTER, Colors::YELLOW, LIBRARY->generaltexth->translate("core.priskill." + std::to_string(v))));
+		widgets.push_back(std::make_shared<CAnimImage>(AnimationPath::builtin("PSKIL42"), skillFrames[v], 0, x, 106));
+		widgets.push_back(std::make_shared<CLabel>(x + 22, 160, FONT_SMALL, ETextAlignment::CENTER, Colors::WHITE, std::to_string(h->getPrimSkillLevel(PrimarySkill(v)))));
+	}
+
+	// class abilities, 2 x 2
+	widgets.push_back(std::make_shared<CLabel>(155, 186, FONT_MEDIUM, ETextAlignment::CENTER, Colors::YELLOW, localText(data["texts"]["abilities"])));
+	if(!key.empty())
+	{
+		int i = 0;
+		for(const auto & ability : cls["abilities"].Vector())
+		{
+			if(i >= 4)
+				break;
+			int x = 40 + 130 * (i % 2);
+			int y = 202 + 160 * (i / 2);
+			std::string icon = ability["icon"].String();
+			if(imageExists(icon))
+				widgets.push_back(std::make_shared<CPicture>(ImagePath::builtin(icon), x, y));
+			std::string name = localText(ability["name"]);
+			widgets.push_back(std::make_shared<CLabel>(x + 50, y + 89, FONT_TINY, ETextAlignment::CENTER, Colors::WHITE, name, 96));
+			std::string text = "{" + name + "}\n\n" + localText(ability["text"]);
+			widgets.push_back(std::make_shared<LRClickableAreaWText>(Rect(x, y, 100, 100), name, text));
+			++i;
+		}
+	}
+	else
+		widgets.push_back(std::make_shared<CTextBox>(localText(data["texts"]["noClass"]), Rect(30, 210, 250, 120), 0, FONT_SMALL, ETextAlignment::CENTER, Colors::WHITE));
+
+	// right: class name, picture, pool levels
+	std::string className = key.empty() ? localText(data["texts"]["noClassTitle"]) : localText(cls["name"]);
+	widgets.push_back(std::make_shared<CLabel>(475, 26, FONT_BIG, ETextAlignment::CENTER, Colors::YELLOW, className));
+	std::string picture = key.empty() ? data["noClassPicture"].String() : cls["picture"].String() + (female ? "w" : "m");
+	if(!picture.empty() && imageExists(picture))
+		widgets.push_back(std::make_shared<CPicture>(ImagePath::builtin(picture), 333, 44));
+	widgets.push_back(std::make_shared<LRClickableAreaWText>(Rect(333, 44, 285, 404), className, LotsHeroWindow::classDescription(h)));
+
+	auto points = LotsHeroWindow::classPoints(h);
+	if(!points.empty())
+	{
+		JsonPath thresholdsPath = JsonPath::builtin("config/lots/classThresholds");
+		JsonNode th = CResourceHandler::get()->existsResource(thresholdsPath) ? JsonNode(thresholdsPath) : JsonNode();
+		const std::array<std::string, 5> levelKeys = {"adept", "expert", "master", "grandmaster", "legend"};
+		const std::array<ColorRGBA, 3> poolColors = {ColorRGBA(240, 80, 70), ColorRGBA(110, 160, 255), ColorRGBA(110, 220, 90)};
+		for(int i = 0; i < 3; ++i)
+		{
+			std::string level;
+			for(size_t l = 0; l < levelKeys.size(); ++l)
+				if(th[levelKeys[l]].isNumber() && points[i] >= th[levelKeys[l]].Integer())
+					level = localText(data["texts"]["levels"][levelKeys[l]]);
+			std::string pool = localText(data["texts"]["pools"][i]);
+			int y = 462 + 20 * i;
+			if(!level.empty())
+				widgets.push_back(std::make_shared<CLabel>(345, y, FONT_SMALL, ETextAlignment::TOPLEFT, Colors::WHITE, level));
+			widgets.push_back(std::make_shared<CLabel>(level.empty() ? 345 : 455, y, FONT_SMALL, ETextAlignment::TOPLEFT, poolColors[i], pool + " " + std::to_string(points[i])));
+		}
+	}
+
+	ok = std::make_shared<CButton>(Point(pos.w - 90, pos.h - 50), AnimationPath::builtin("IOKAY.DEF"), CButton::tooltip(), [this](){ close(); }, EShortcut::GLOBAL_ACCEPT);
+	center();
 }

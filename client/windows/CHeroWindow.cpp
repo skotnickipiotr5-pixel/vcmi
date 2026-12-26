@@ -212,6 +212,9 @@ void CHeroWindow::createLotsLayout()
 
 	name = std::make_shared<CLabel>(165, 40, EFonts::FONT_BIG, ETextAlignment::CENTER, Colors::YELLOW);
 	title = std::make_shared<CLabel>(165, 65, EFonts::FONT_MEDIUM, ETextAlignment::CENTER, Colors::WHITE);
+	// LotS: the hero's advanced class under the title; clicking it opens the class screen
+	lotsClassLabel = std::make_shared<CLabel>(165, 84, EFonts::FONT_MEDIUM, ETextAlignment::CENTER, Colors::YELLOW);
+	lotsClassArea = std::make_shared<LRClickableArea>(Rect(70, 75, 190, 20), [this](){ showClassInfo(); });
 
 	// specialty, right of the name
 	specImage = std::make_shared<CAnimImage>(AnimationPath::builtin("UN44"), 0, 0, 250, 31);
@@ -285,7 +288,7 @@ void CHeroWindow::showClassInfo()
 		GAME->interface()->showInfoDialog(LIBRARY->generaltexth->translate("vcmi.lotsHeroWindow.noClassMod"));
 		return;
 	}
-	GAME->interface()->showInfoDialog(LotsHeroWindow::classDescription(curHero));
+	ENGINE->windows().createAndPushWindow<LotsClassWindow>(curHero);
 }
 
 void CHeroWindow::keyPressed(EShortcut key)
@@ -316,6 +319,8 @@ void CHeroWindow::updateArtifacts()
 	titleText.replaceNumber(curHero->level);
 	titleText.replaceTextID(curHero->getClassNameTextID());
 	title->setText(titleText.toString(&GAME->translator()));
+	if(lotsClassLabel)
+		lotsClassLabel->setText(LotsClassWindow::currentClassName(curHero));
 
 	specArea->text = curHero->getHeroType()->getSpecialtyDescriptionTranslated();
 	specImage->setFrame(curHero->getHeroType()->imageIndex);

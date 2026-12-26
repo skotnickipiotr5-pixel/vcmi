@@ -20,6 +20,10 @@ class CTextBox;
 class CButton;
 class FilledTexturePlayerColored;
 class CSlider;
+class CAnimImage;
+class CPicture;
+class LRClickableAreaWText;
+class LRClickableArea;
 
 /// Helpers for the Legacy of the Silence hero screen.
 /// The LotS layout is used only when a mod supplies the image "lotsHeroWindow/background".
@@ -72,4 +76,17 @@ class LotsClassTableWindow : public CWindowObject
 	void showColumn(int column, int firstRow);
 public:
 	LotsClassTableWindow(const CGHeroInstance * hero, bool popup);
+};
+
+/// LotS class screen (Legacy "Advanced Skills"): class picture, class abilities with descriptions, pool levels.
+/// Data: config/lots/classWindow.json (advanced-classes mod) and config/lots/classThresholds.json (slots sub-mod).
+class LotsClassWindow : public CWindowObject
+{
+	std::shared_ptr<FilledTexturePlayerColored> background;
+	std::vector<std::shared_ptr<CIntObject>> widgets;
+	std::shared_ptr<CButton> ok;
+public:
+	LotsClassWindow(const CGHeroInstance * hero);
+	/// Translated name of the hero's current class, empty when the hero has none (or the data is missing)
+	static std::string currentClassName(const CGHeroInstance * hero);
 };

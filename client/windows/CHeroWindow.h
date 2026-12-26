@@ -100,6 +100,8 @@ class CHeroWindow : public CStatusbarWindow, public IGarrisonHolder, public CWin
 	std::shared_ptr<CLabel> moraleValue;
 	std::shared_ptr<CLabel> luckValue;
 	std::vector<std::shared_ptr<CIntObject>> lotsIcons;
+	std::shared_ptr<CLabel> lotsClassLabel;
+	std::shared_ptr<LRClickableArea> lotsClassArea;
 	std::shared_ptr<LRClickableArea> bonusTableArea;
 	std::shared_ptr<LRClickableArea> classArea;
 	void createLotsLayout();
