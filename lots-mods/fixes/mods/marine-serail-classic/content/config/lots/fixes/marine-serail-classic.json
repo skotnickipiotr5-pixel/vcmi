@@ -1,0 +1,188 @@
+{
+	"core:creatureBank": {
+		"types": {
+			"marineSerail": {
+				"rewards": [
+					{
+						"message": 34,
+						"appearChance": {
+							"min": 0,
+							"max": 30
+						},
+						"guards": [
+							{
+								"amount": 7,
+								"type": "efreet"
+							},
+							{
+								"amount": 5,
+								"type": "efreetSultan"
+							},
+							{
+								"amount": 9,
+								"type": "haven-town.classic:havC10"
+							},
+							{
+								"amount": 12,
+								"type": "haven-town.classic:havC09"
+							},
+							{
+								"amount": 12,
+								"type": "haven-town.classic:havC09"
+							},
+							{
+								"amount": 12,
+								"type": "genie"
+							},
+							{
+								"amount": 9,
+								"type": "masterGenie"
+							}
+						],
+						"resources": {
+							"gold": 7000
+						}
+					},
+					{
+						"message": 34,
+						"appearChance": {
+							"min": 30,
+							"max": 60
+						},
+						"guards": [
+							{
+								"amount": 20,
+								"type": "efreet"
+							},
+							{
+								"amount": 10,
+								"type": "efreetSultan"
+							},
+							{
+								"amount": 15,
+								"type": "haven-town.classic:havC10"
+							},
+							{
+								"amount": 20,
+								"type": "haven-town.classic:havC09"
+							},
+							{
+								"amount": 20,
+								"type": "haven-town.classic:havC09"
+							},
+							{
+								"amount": 20,
+								"type": "genie"
+							},
+							{
+								"amount": 15,
+								"type": "masterGenie"
+							}
+						],
+						"resources": {
+							"gold": 6500
+						},
+						"creatures": [
+							{
+								"amount": 1,
+								"type": "havC13"
+							}
+						]
+					},
+					{
+						"message": 34,
+						"appearChance": {
+							"min": 60,
+							"max": 90
+						},
+						"guards": [
+							{
+								"amount": 20,
+								"type": "efreet"
+							},
+							{
+								"amount": 15,
+								"type": "efreetSultan"
+							},
+							{
+								"amount": 25,
+								"type": "haven-town.classic:havC10"
+							},
+							{
+								"amount": 30,
+								"type": "haven-town.classic:havC09"
+							},
+							{
+								"amount": 30,
+								"type": "haven-town.classic:havC09"
+							},
+							{
+								"amount": 30,
+								"type": "genie"
+							},
+							{
+								"amount": 25,
+								"type": "masterGenie"
+							}
+						],
+						"resources": {
+							"gold": 8000
+						},
+						"creatures": [
+							{
+								"amount": 2,
+								"type": "havC13"
+							}
+						]
+					},
+					{
+						"message": 34,
+						"appearChance": {
+							"min": 90,
+							"max": 100
+						},
+						"guards": [
+							{
+								"amount": 30,
+								"type": "efreet"
+							},
+							{
+								"amount": 20,
+								"type": "efreetSultan"
+							},
+							{
+								"amount": 35,
+								"type": "haven-town.classic:havC10"
+							},
+							{
+								"amount": 40,
+								"type": "haven-town.classic:havC09"
+							},
+							{
+								"amount": 40,
+								"type": "haven-town.classic:havC09"
+							},
+							{
+								"amount": 40,
+								"type": "genie"
+							},
+							{
+								"amount": 35,
+								"type": "masterGenie"
+							}
+						],
+						"resources": {
+							"gold": 10000
+						},
+						"creatures": [
+							{
+								"amount": 3,
+								"type": "havC13"
+							}
+						]
+					}
+				]
+			}
+		}
+	}
+}

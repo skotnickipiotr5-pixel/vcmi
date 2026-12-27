@@ -1,0 +1,11 @@
+{
+	"name": "Fixes",
+	"description": "Small compatibility fixes for other mods.",
+	"polish": {
+		"name": "Poprawki",
+		"description": "Drobne poprawki zgodności innych modów."
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Compatibility"
+}

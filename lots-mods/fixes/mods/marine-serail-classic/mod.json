@@ -1,0 +1,18 @@
+{
+	"name": "Marine Serail: Marids (classic Haven)",
+	"description": "Fixes the Marine Serail bank guards (Marids) for the LotS Haven collection.",
+	"polish": {
+		"name": "Morski Seraj: Maridy (Przystań classic)",
+		"description": "Naprawia strażników banku Morski Seraj (Maridy) dla kolekcji Przystani LotS."
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Compatibility",
+	"depends": [
+		"new-monsters-pack.kurek-creatures.new-content-for-haven.marine-serail",
+		"haven-town.classic"
+	],
+	"objects": [
+		"config/lots/fixes/marine-serail-classic.json"
+	]
+}
