@@ -221,7 +221,8 @@ def main():
         'version': '0.1.0', 'author': 'Legacy of the Silence port', 'modType': 'Creatures',
         'depends': ['aom-norse', 'aom-aztec', 'aom-egyptian', 'aom-greek', 'aom-shenzhou', 'aom-takamagahara', 'aom-atlantean',
                     'summit-town', 'h75-xel', 'h75-citadel', 'toa-sanctuary-town', 'grod-town', 'heroes-memorial.h7',
-                    'hota.factory', 'vcmi-lost-factory', 'new-monsters-pack.extra-creature-pack', 'legacy-of-the-silence.level8'],
+                    'hota.factory', 'vcmi-lost-factory', 'new-monsters-pack.extra-creature-pack', 'legacy-of-the-silence.level8',
+                    'legacy-of-the-silence.town-tweaks.factory-black-hunter'],
         'creatures': [f'config/lots/{SUB}/creatures.json'], 'factions': [f'config/lots/{SUB}/towns.json'],
     }, open(os.path.join(OUT, 'mod.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
     print(len(creatures), 'creatures,', len(towns), 'towns')
@@ -265,6 +266,8 @@ def write_factory(creatures, towns, pl):
     b6, bu6 = town['buildings']['dwellingLvl6'], town['buildings']['dwellingUpLvl6']
     s6, su6 = town['structures']['dwellingLvl6'], town['structures']['dwellingUpLvl6']
     T, F = 'vcmi-lost-factory:technomage', 'vcmi-lost-factory:ferrokinetic'
+    # the Black Hunter (town-tweaks.factory-black-hunter) stays the 2nd upgrade of the Gunslinger (dwellingUp2Lvl6)
+    BH = 'legacy-of-the-silence.town-tweaks.factory-black-hunter:lotsBlackHunter'
     # level 4 (the user, 27.12): the Manufactory (Automatons) again, the Glider Hangar of the Lost Factory as its exclusive
     # alternative; the Gliders cost as much as the Automatons
     b4, bu4 = town['buildings']['dwellingLvl4'], town['buildings']['dwellingUpLvl4']
@@ -278,7 +281,7 @@ def write_factory(creatures, towns, pl):
     pl['creatures.vcmi-lost-factory.sapperGlider.name.plural'] = 'Szybowce saperskie'
     towns['hota.factory:factory'] = {'town': {
         'creatures': {'modify@4': ['hota.factory:automaton', 'hota.factory:sentinelAutomaton', G, S],
-                      'modify@6': ['hota.factory:gunslinger', 'hota.factory:bountyHunter', T, F], 'modify@8': [SCOPE + ':lotsDevourer']},
+                      'modify@6': ['hota.factory:gunslinger', 'hota.factory:bountyHunter', BH, T, F], 'modify@8': [SCOPE + ':lotsDevourer']},
         'buildings': {
             'dwellingLvl4': dict(b4, requires=['allOf', b4['requires'], ['noneOf', ['lotsDwellingLvl4G', 'lotsDwellingUpLvl4G']]]),
             'dwellingUpLvl4': dict(bu4),
@@ -289,10 +292,10 @@ def write_factory(creatures, towns, pl):
             'dwellingLvl6': dict(b6, requires=['allOf', b6['requires'], ['noneOf', ['lotsDwellingLvl6T', 'lotsDwellingUpLvl6T']]]),
             'dwellingUpLvl6': dict(bu6),
             # creature 2 and 3 of level 6
-            'lotsDwellingLvl6T': {'id': 49, 'name': 'Induction Works', 'description': 'The Induction Works allows you to recruit Technomages.',
+            'lotsDwellingLvl6T': {'id': 56, 'name': 'Induction Works', 'description': 'The Induction Works allows you to recruit Technomages.',
                                   'cost': {'gold': 3500, 'wood': 5, 'ore': 5, 'mercury': 5, 'sulfur': 5},
-                                  'requires': ['allOf', ['dwellingLvl4'], ['mageGuild1'], ['noneOf', ['dwellingLvl6', 'dwellingUpLvl6']]]},
-            'lotsDwellingUpLvl6T': {'id': 56, 'name': 'Upg. Induction Works', 'description': 'The Upg. Induction Works allows you to recruit Ferrokinetics.',
+                                  'requires': ['allOf', ['dwellingLvl4'], ['mageGuild1'], ['noneOf', ['dwellingLvl6', 'dwellingUpLvl6', 'dwellingUp2Lvl6']]]},
+            'lotsDwellingUpLvl6T': {'id': 63, 'name': 'Upg. Induction Works', 'description': 'The Upg. Induction Works allows you to recruit Ferrokinetics.',
                                     'cost': {'gold': 2500, 'ore': 10, 'mercury': 10}, 'upgrades': 'lotsDwellingLvl6T',
                                     'requires': ['allOf', ['lotsDwellingLvl6T'], ['mageGuild2']]},
             'dwellingLvl8': {'name': 'Devourer Works', 'description': 'Allows you to recruit Devourers.'},

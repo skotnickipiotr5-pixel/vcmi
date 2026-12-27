@@ -1006,6 +1006,7 @@
 				"modify@6": [
 					"hota.factory:gunslinger",
 					"hota.factory:bountyHunter",
+					"legacy-of-the-silence.town-tweaks.factory-black-hunter:lotsBlackHunter",
 					"vcmi-lost-factory:technomage",
 					"vcmi-lost-factory:ferrokinetic"
 				],
@@ -1134,7 +1135,7 @@
 					"upgrades": "dwellingLvl6"
 				},
 				"lotsDwellingLvl6T": {
-					"id": 49,
+					"id": 56,
 					"name": "Induction Works",
 					"description": "The Induction Works allows you to recruit Technomages.",
 					"cost": {
@@ -1156,13 +1157,14 @@
 							"noneOf",
 							[
 								"dwellingLvl6",
-								"dwellingUpLvl6"
+								"dwellingUpLvl6",
+								"dwellingUp2Lvl6"
 							]
 						]
 					]
 				},
 				"lotsDwellingUpLvl6T": {
-					"id": 56,
+					"id": 63,
 					"name": "Upg. Induction Works",
 					"description": "The Upg. Induction Works allows you to recruit Ferrokinetics.",
 					"cost": {

@@ -423,6 +423,33 @@ void CGHeroInstance::updateAppearance()
 		appearance = app;
 }
 
+// LotS: the per-hero bonuses are parsed once per settings content instead of once per hero; with the
+// several hundred bonuses of the advanced classes, parsing them for every hero of the pool took a minute
+static std::vector<std::shared_ptr<const Bonus>> lotsParsedHeroBonuses(const JsonNode & baseBonuses)
+{
+	static std::mutex cacheMutex;
+	static const JsonNode * cachedNode = nullptr;
+	static std::string cachedKey;
+	static std::vector<std::shared_ptr<const Bonus>> cached;
+
+	std::lock_guard lock(cacheMutex);
+	// the settings node of a game stays in place, so its text is compared only when another node comes
+	if(&baseBonuses != cachedNode || baseBonuses.Struct().size() != cached.size())
+	{
+		std::string key = baseBonuses.toCompactString();
+		if(key != cachedKey || cachedNode == nullptr || baseBonuses.Struct().size() != cached.size())
+		{
+			cached.clear();
+			InstantIdentifierResolver resolver(*LIBRARY->identifiers());
+			for(const auto & b : baseBonuses.Struct())
+				cached.push_back(JsonUtils::parseBonus(b.second, resolver));
+			cachedKey = std::move(key);
+		}
+		cachedNode = &baseBonuses;
+	}
+	return cached;
+}
+
 void CGHeroInstance::initHero(IGameRandomizer & gameRandomizer, bool isFake)
 {
 	assert(validTypes(true));
@@ -521,10 +548,9 @@ void CGHeroInstance::initHero(IGameRandomizer & gameRandomizer, bool isFake)
 	// e.g. MANA_PER_KNOWLEDGE_PERCENTAGE for correct preview and initial state after recruit	for(const auto & ob : LIBRARY->modh->heroBaseBonuses)
 	// or MOVEMENT to compute initial movement before recruiting is finished
 	const JsonNode & baseBonuses = cb->getSettings().getValue(EGameSettings::BONUSES_PER_HERO);
-	InstantIdentifierResolver resolver(*LIBRARY->identifiers());
-	for(const auto & b : baseBonuses.Struct())
+	for(const auto & parsed : lotsParsedHeroBonuses(baseBonuses))
 	{
-		auto bonus = JsonUtils::parseBonus(b.second, resolver);
+		auto bonus = std::make_shared<Bonus>(*parsed);
 		bonus->source = BonusSource::HERO_BASE_SKILL;
 		bonus->sid = BonusSourceID(id);
 		bonus->duration = BonusDuration::PERMANENT;

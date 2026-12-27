@@ -28,7 +28,8 @@
 		"hota.factory",
 		"vcmi-lost-factory",
 		"new-monsters-pack.extra-creature-pack",
-		"legacy-of-the-silence.level8"
+		"legacy-of-the-silence.level8",
+		"legacy-of-the-silence.town-tweaks.factory-black-hunter"
 	],
 	"creatures": [
 		"config/lots/newtowns-level8/creatures.json"
