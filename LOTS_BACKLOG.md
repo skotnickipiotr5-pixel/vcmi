@@ -277,3 +277,6 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
   castle-peasants content/config/lots/towns/castle-peasants.json and content/data/lotsCastlePeasants/castleHallBg.png
   (Castle hall: Guardhouse/Peasant Huts and Portal of Glory/level-7 alternative share one slot each). Superseded: the engine now arranges every town hall itself (one slot per level); the castle-peasants
   files are optional. Check in game: hall of every town, alternative dwellings on the town screen.
+- (27.12) DEPLOY when the PC is back: /mnt/user-data/outputs/pending-deploy/newtowns-level8 -> Mods\legacy-of-the-silence\mods\town-tweaks\mods\newtowns-level8,
+  enable "town-tweaks.newtowns-level8" in modSettings (stage it fresh). Generator lots-mods/newtowns8/gen.py (needs /tmp/nt data: re-stage the mods' configs).
+  Proposed to the user, not done: stronger abilities for the Bronze Colossus (Atlantis 8th level).

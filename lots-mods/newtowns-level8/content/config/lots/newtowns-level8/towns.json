@@ -1,0 +1,1136 @@
+{
+	"aom-norse:aomNorse": {
+		"town": {
+			"creatures": {
+				"modify@8": [
+					"aom-norse:aomNorTitanYmir"
+				]
+			},
+			"hallSlots": [
+				[
+					[
+						"villageHall",
+						"townHall",
+						"cityHall",
+						"capitol"
+					],
+					[
+						"fort",
+						"citadel",
+						"castle"
+					],
+					[
+						"tavern",
+						"horde2Upgr"
+					],
+					[
+						"blacksmith",
+						"horde2Upgr2"
+					]
+				],
+				[
+					[
+						"marketplace",
+						"resourceSilo"
+					],
+					[
+						"mageGuild1",
+						"mageGuild2",
+						"mageGuild3",
+						"mageGuild4",
+						"mageGuild5"
+					],
+					[
+						"shipyard"
+					],
+					[
+						"special1"
+					]
+				],
+				[
+					[
+						"special2"
+					],
+					[
+						"extraCapitol",
+						"special3",
+						"special4",
+						"extraTownHall",
+						"extraCityHall"
+					],
+					[
+						"horde1",
+						"horde1Upgr"
+					],
+					[
+						"horde2"
+					]
+				],
+				[
+					[
+						"dwellingLvl1",
+						"dwellingUpLvl1",
+						"dwellingUp2Lvl1"
+					],
+					[
+						"dwellingLvl2",
+						"dwellingUpLvl2",
+						"dwellingUp2Lvl2"
+					],
+					[
+						"dwellingLvl3",
+						"dwellingUpLvl3",
+						"dwellingUp2Lvl3"
+					],
+					[
+						"dwellingLvl4",
+						"dwellingUpLvl4",
+						"dwellingUp2Lvl4"
+					]
+				],
+				[
+					[
+						"dwellingLvl5",
+						"dwellingUpLvl5",
+						"dwellingUp2Lvl5"
+					],
+					[
+						"dwellingLvl6",
+						"dwellingUpLvl6",
+						"dwellingUp2Lvl6"
+					],
+					[
+						"dwellingLvl7",
+						"dwellingUpLvl7",
+						"dwellingUp2Lvl7"
+					],
+					[
+						"dwellingLvl8"
+					]
+				]
+			],
+			"buildings": {
+				"dwellingLvl8": {
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"requires": null,
+					"lotsRequiresAllDwellings": true,
+					"description": "The Ginnungagap Gate allows you to recruit Ymir Frost Giants."
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			},
+			"structures": {
+				"dwellingLvl8": {
+					"animation": "aom/nor/town/dwellingUpLvl8.json",
+					"area": "aom/nor/town/area/dwellingUpLvl8.png",
+					"border": "aom/nor/town/border/dwellingUpLvl8.png",
+					"x": 21,
+					"y": 37,
+					"z": 122
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			}
+		}
+	},
+	"aom-aztec:aomAztec": {
+		"town": {
+			"creatures": {
+				"modify@8": [
+					"aom-aztec:aomAztTitanEarth"
+				]
+			},
+			"hallSlots": [
+				[
+					[
+						"villageHall",
+						"townHall",
+						"cityHall",
+						"capitol"
+					],
+					[
+						"fort",
+						"citadel",
+						"castle"
+					],
+					[
+						"tavern"
+					],
+					[
+						"blacksmith"
+					]
+				],
+				[
+					[
+						"marketplace",
+						"resourceSilo"
+					],
+					[
+						"mageGuild1",
+						"mageGuild2",
+						"mageGuild3",
+						"mageGuild4",
+						"mageGuild5"
+					],
+					[
+						"shipyard"
+					],
+					[
+						"special1"
+					]
+				],
+				[
+					[
+						"special2",
+						"special4"
+					],
+					[
+						"special3"
+					],
+					[
+						"extraCapitol",
+						"horde2",
+						"horde2Upgr",
+						"extraTownHall",
+						"extraCityHall"
+					],
+					[
+						"horde1",
+						"horde1Upgr"
+					]
+				],
+				[
+					[
+						"dwellingLvl1",
+						"dwellingUpLvl1",
+						"dwellingUp2Lvl1"
+					],
+					[
+						"dwellingLvl2",
+						"dwellingUpLvl2",
+						"dwellingUp2Lvl2"
+					],
+					[
+						"dwellingLvl3",
+						"dwellingUpLvl3",
+						"dwellingUp2Lvl3"
+					],
+					[
+						"dwellingLvl4",
+						"dwellingUpLvl4",
+						"dwellingUp2Lvl4"
+					]
+				],
+				[
+					[
+						"dwellingLvl5",
+						"dwellingUpLvl5",
+						"dwellingUp2Lvl5"
+					],
+					[
+						"dwellingLvl6",
+						"dwellingUpLvl6",
+						"dwellingUp2Lvl6"
+					],
+					[
+						"dwellingLvl7",
+						"dwellingUpLvl7",
+						"dwellingUp2Lvl7"
+					],
+					[
+						"dwellingLvl8"
+					]
+				]
+			],
+			"buildings": {
+				"dwellingLvl8": {
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"requires": null,
+					"lotsRequiresAllDwellings": true,
+					"description": "The Cipactli Gate allows you to recruit Earth Cipactli."
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			},
+			"structures": {
+				"dwellingLvl8": {
+					"animation": "aom/azt/town/dwellingUpLvl8.json",
+					"area": "aom/azt/town/area/dwellingUpLvl8.png",
+					"border": "aom/azt/town/border/dwellingUpLvl8.png",
+					"x": 6,
+					"y": 213,
+					"z": 279
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			}
+		}
+	},
+	"aom-egyptian:aomEgyptian": {
+		"town": {
+			"creatures": {
+				"modify@8": [
+					"aom-egyptian:aomEgyRaHorusNoon"
+				]
+			},
+			"hallSlots": [
+				[
+					[
+						"villageHall",
+						"townHall",
+						"cityHall",
+						"capitol"
+					],
+					[
+						"fort",
+						"citadel",
+						"castle"
+					],
+					[
+						"tavern"
+					],
+					[
+						"blacksmith"
+					]
+				],
+				[
+					[
+						"marketplace",
+						"resourceSilo",
+						"special4"
+					],
+					[
+						"mageGuild1",
+						"mageGuild2",
+						"mageGuild3",
+						"mageGuild4",
+						"mageGuild5"
+					],
+					[
+						"shipyard",
+						"horde1Upgr"
+					],
+					[
+						"horde1"
+					]
+				],
+				[
+					[
+						"special1"
+					],
+					[
+						"special2"
+					],
+					[
+						"special3"
+					],
+					[
+						"extraCapitol",
+						"horde2",
+						"horde2Upgr",
+						"extraTownHall",
+						"extraCityHall"
+					]
+				],
+				[
+					[
+						"dwellingLvl1",
+						"dwellingUpLvl1",
+						"dwellingUp2Lvl1"
+					],
+					[
+						"dwellingLvl2",
+						"dwellingUpLvl2",
+						"dwellingUp2Lvl2"
+					],
+					[
+						"dwellingLvl3",
+						"dwellingUpLvl3",
+						"dwellingUp2Lvl3"
+					],
+					[
+						"dwellingLvl4",
+						"dwellingUpLvl4",
+						"dwellingUp2Lvl4"
+					]
+				],
+				[
+					[
+						"dwellingLvl5",
+						"dwellingUpLvl5",
+						"dwellingUp2Lvl5"
+					],
+					[
+						"dwellingLvl6",
+						"dwellingUpLvl6",
+						"dwellingUp2Lvl6"
+					],
+					[
+						"dwellingLvl7",
+						"dwellingUpLvl7",
+						"dwellingUp2Lvl7"
+					],
+					[
+						"dwellingLvl8"
+					]
+				]
+			],
+			"buildings": {
+				"dwellingLvl8": {
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"requires": null,
+					"lotsRequiresAllDwellings": true,
+					"description": "The Solar Altar allows you to recruit Noon Ra-Horus."
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			},
+			"structures": {
+				"dwellingLvl8": {
+					"animation": "aom/egy/town/dwellingUpLvl8.json",
+					"area": "aom/egy/town/area/dwellingUpLvl8.png",
+					"border": "aom/egy/town/border/dwellingUpLvl8.png",
+					"x": 473,
+					"y": 265,
+					"z": 367
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			}
+		}
+	},
+	"aom-greek:aomGreek": {
+		"town": {
+			"creatures": {
+				"modify@8": [
+					"aom-greek:aomGreCerberusFire"
+				]
+			},
+			"hallSlots": [
+				[
+					[
+						"villageHall",
+						"townHall",
+						"cityHall",
+						"capitol"
+					],
+					[
+						"fort",
+						"citadel",
+						"castle"
+					],
+					[
+						"tavern"
+					],
+					[
+						"blacksmith"
+					]
+				],
+				[
+					[
+						"marketplace",
+						"resourceSilo"
+					],
+					[
+						"mageGuild1",
+						"mageGuild2",
+						"mageGuild3",
+						"mageGuild4",
+						"mageGuild5"
+					],
+					[
+						"shipyard"
+					],
+					[
+						"special1"
+					]
+				],
+				[
+					[
+						"special2"
+					],
+					[
+						"special3"
+					],
+					[
+						"extraCapitol",
+						"horde2",
+						"horde2Upgr",
+						"extraTownHall",
+						"extraCityHall"
+					],
+					[
+						"horde1",
+						"horde1Upgr"
+					]
+				],
+				[
+					[
+						"dwellingLvl1",
+						"dwellingUpLvl1",
+						"dwellingUp2Lvl1"
+					],
+					[
+						"dwellingLvl2",
+						"dwellingUpLvl2",
+						"dwellingUp2Lvl2"
+					],
+					[
+						"dwellingLvl3",
+						"dwellingUpLvl3",
+						"dwellingUp2Lvl3"
+					],
+					[
+						"dwellingLvl4",
+						"dwellingUpLvl4",
+						"dwellingUp2Lvl4"
+					]
+				],
+				[
+					[
+						"dwellingLvl5",
+						"dwellingUpLvl5",
+						"dwellingUp2Lvl5"
+					],
+					[
+						"dwellingLvl6",
+						"dwellingUpLvl6",
+						"dwellingUp2Lvl6"
+					],
+					[
+						"dwellingLvl7",
+						"dwellingUpLvl7",
+						"dwellingUp2Lvl7"
+					],
+					[
+						"dwellingLvl8"
+					]
+				]
+			],
+			"buildings": {
+				"dwellingLvl8": {
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"requires": null,
+					"lotsRequiresAllDwellings": true,
+					"description": "The Gate of Hades allows you to recruit Hellfire Cerberi."
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			},
+			"structures": {
+				"dwellingLvl8": {
+					"animation": "aom/gre/town/dwellingUpLvl8.json",
+					"area": "aom/gre/town/area/dwellingUpLvl8.png",
+					"border": "aom/gre/town/border/dwellingUpLvl8.png",
+					"x": 667,
+					"y": 222,
+					"z": 374
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			}
+		}
+	},
+	"aom-shenzhou:aomChinese": {
+		"town": {
+			"creatures": {
+				"modify@8": [
+					"aom-shenzhou:aomChiYinglongThunder"
+				]
+			},
+			"hallSlots": [
+				[
+					[
+						"villageHall",
+						"townHall",
+						"cityHall",
+						"capitol"
+					],
+					[
+						"fort",
+						"citadel",
+						"castle"
+					],
+					[
+						"tavern"
+					],
+					[
+						"blacksmith"
+					]
+				],
+				[
+					[
+						"marketplace",
+						"resourceSilo"
+					],
+					[
+						"mageGuild1",
+						"mageGuild2",
+						"mageGuild3",
+						"mageGuild4",
+						"mageGuild5"
+					],
+					[
+						"shipyard"
+					],
+					[
+						"horde1"
+					]
+				],
+				[
+					[
+						"special1"
+					],
+					[
+						"special2"
+					],
+					[
+						"special3",
+						"special4"
+					],
+					[
+						"extraCapitol",
+						"horde2",
+						"horde2Upgr",
+						"extraTownHall",
+						"extraCityHall",
+						"horde1Upgr"
+					]
+				],
+				[
+					[
+						"dwellingLvl1",
+						"dwellingUpLvl1",
+						"dwellingUp2Lvl1"
+					],
+					[
+						"dwellingLvl2",
+						"dwellingUpLvl2",
+						"dwellingUp2Lvl2"
+					],
+					[
+						"dwellingLvl3",
+						"dwellingUpLvl3",
+						"dwellingUp2Lvl3"
+					],
+					[
+						"dwellingLvl4",
+						"dwellingUpLvl4",
+						"dwellingUp2Lvl4"
+					]
+				],
+				[
+					[
+						"dwellingLvl5",
+						"dwellingUpLvl5",
+						"dwellingUp2Lvl5"
+					],
+					[
+						"dwellingLvl6",
+						"dwellingUpLvl6",
+						"dwellingUp2Lvl6"
+					],
+					[
+						"dwellingLvl7",
+						"dwellingUpLvl7",
+						"dwellingUp2Lvl7"
+					],
+					[
+						"dwellingLvl8"
+					]
+				]
+			],
+			"buildings": {
+				"dwellingLvl8": {
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"requires": null,
+					"lotsRequiresAllDwellings": true,
+					"description": "The Yinglong Pool allows you to recruit Thunder Yinglong."
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			},
+			"structures": {
+				"dwellingLvl8": {
+					"animation": "aom/chi/town/dwellingUpLvl8.json",
+					"area": "aom/chi/town/area/dwellingUpLvl8.png",
+					"border": "aom/chi/town/border/dwellingUpLvl8.png",
+					"x": 4,
+					"y": 78,
+					"z": 151
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			}
+		}
+	},
+	"aom-takamagahara:aomJapanese": {
+		"town": {
+			"creatures": {
+				"modify@8": [
+					"aom-takamagahara:aomJapOrochiKoshi"
+				]
+			},
+			"hallSlots": [
+				[
+					[
+						"villageHall",
+						"townHall",
+						"cityHall",
+						"capitol"
+					],
+					[
+						"fort",
+						"citadel",
+						"castle"
+					],
+					[
+						"tavern"
+					],
+					[
+						"blacksmith"
+					]
+				],
+				[
+					[
+						"marketplace",
+						"resourceSilo"
+					],
+					[
+						"mageGuild1",
+						"mageGuild2",
+						"mageGuild3",
+						"mageGuild4",
+						"mageGuild5"
+					],
+					[
+						"shipyard"
+					],
+					[
+						"horde1"
+					]
+				],
+				[
+					[
+						"special1"
+					],
+					[
+						"special2"
+					],
+					[
+						"special3",
+						"special4"
+					],
+					[
+						"extraCapitol",
+						"horde2",
+						"horde2Upgr",
+						"extraTownHall",
+						"extraCityHall"
+					]
+				],
+				[
+					[
+						"dwellingLvl1",
+						"dwellingUpLvl1",
+						"dwellingUp2Lvl1"
+					],
+					[
+						"dwellingLvl2",
+						"dwellingUpLvl2",
+						"dwellingUp2Lvl2"
+					],
+					[
+						"dwellingLvl3",
+						"dwellingUpLvl3",
+						"dwellingUp2Lvl3"
+					],
+					[
+						"dwellingLvl4",
+						"dwellingUpLvl4",
+						"dwellingUp2Lvl4"
+					]
+				],
+				[
+					[
+						"dwellingLvl5",
+						"dwellingUpLvl5",
+						"dwellingUp2Lvl5"
+					],
+					[
+						"dwellingLvl6",
+						"dwellingUpLvl6",
+						"dwellingUp2Lvl6"
+					],
+					[
+						"dwellingLvl7",
+						"dwellingUpLvl7",
+						"dwellingUp2Lvl7"
+					],
+					[
+						"dwellingLvl8"
+					]
+				]
+			],
+			"buildings": {
+				"dwellingLvl8": {
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"requires": null,
+					"lotsRequiresAllDwellings": true,
+					"description": "The Yashiori Cellar allows you to recruit Koshi Orochi."
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			},
+			"structures": {
+				"dwellingLvl8": {
+					"animation": "aom/jap/town/dwellingUpLvl8.json",
+					"area": "aom/jap/town/area/dwellingUpLvl8.png",
+					"border": "aom/jap/town/border/dwellingUpLvl8.png",
+					"x": 150,
+					"y": 201,
+					"z": 256
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			}
+		}
+	},
+	"aom-atlantean:aomAtlantean": {
+		"town": {
+			"creatures": {
+				"append": [
+					"aom-greek:aomGreColossus"
+				]
+			},
+			"buildings": {
+				"dwellingLvl8": {
+					"name": "Bronze Foundry",
+					"description": "Allows you to recruit Bronze Colossi.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"lotsRequiresAllDwellings": true
+				}
+			}
+		}
+	},
+	"summit-town:summit": {
+		"town": {
+			"creatures": {
+				"append": [
+					"aom-shenzhou:aomChiXingtian"
+				]
+			},
+			"buildings": {
+				"dwellingLvl8": {
+					"name": "Headless Shrine",
+					"description": "Allows you to recruit Xingtian.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"lotsRequiresAllDwellings": true
+				}
+			}
+		}
+	},
+	"h75-xel:h75Xel": {
+		"town": {
+			"creatures": {
+				"append": [
+					"h75-xel:h75XelColossus"
+				]
+			},
+			"buildings": {
+				"dwellingLvl8": {
+					"name": "Colossus Assembly",
+					"description": "Allows you to recruit Xel Colossi.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"lotsRequiresAllDwellings": true
+				}
+			}
+		}
+	},
+	"toa-sanctuary-town:sanctuary": {
+		"town": {
+			"creatures": {
+				"append": [
+					"heroes-memorial.h7:h7NeutralBushi"
+				]
+			},
+			"buildings": {
+				"dwellingLvl8": {
+					"name": "Bushi Shrine",
+					"description": "Allows you to recruit Bushi Jinja.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"lotsRequiresAllDwellings": true
+				}
+			}
+		}
+	},
+	"grod:grod": {
+		"town": {
+			"creatures": {
+				"append": [
+					"heroes-memorial.h7:h7NeutralKraken"
+				]
+			},
+			"buildings": {
+				"dwellingLvl8": {
+					"name": "Kraken Mire",
+					"description": "Allows you to recruit Krakens.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"lotsRequiresAllDwellings": true
+				}
+			}
+		}
+	},
+	"h75-citadel:h75Citadel": {
+		"town": {
+			"creatures": {
+				"append": [
+					"new-monsters-pack.extra-creature-pack:expTRex"
+				]
+			},
+			"buildings": {
+				"dwellingLvl8": {
+					"name": "Tyrant Lair",
+					"description": "Allows you to recruit T-Rexes.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"lotsRequiresAllDwellings": true
+				}
+			}
+		}
+	},
+	"hota.factory:factory": {
+		"town": {
+			"creatures": {
+				"modify@6": [
+					"hota.factory:gunslinger",
+					"hota.factory:bountyHunter",
+					"vcmi-lost-factory:technomage",
+					"vcmi-lost-factory:ferrokinetic"
+				],
+				"modify@8": [
+					"legacy-of-the-silence.town-tweaks.newtowns-level8:lotsDevourer"
+				]
+			},
+			"buildings": {
+				"dwellingLvl6": {
+					"description": "The Watchtower allows you to recruit Gunslingers.",
+					"name": "Watchtower",
+					"cost": {
+						"gold": 4000,
+						"ore": 5,
+						"wood": 5,
+						"sulfur": 5,
+						"mercury": 5
+					},
+					"requires": [
+						"allOf",
+						[
+							"dwellingLvl4"
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl6T",
+								"lotsDwellingUpLvl6T"
+							]
+						]
+					]
+				},
+				"dwellingUpLvl6": {
+					"description": "The Upg. Watchtower allows you to recruit Bounty Hunters.",
+					"name": "Upg. Watchtower",
+					"cost": {
+						"gold": 3000,
+						"sulfur": 5,
+						"mercury": 5,
+						"wood": 10
+					},
+					"requires": [
+						"marketplace"
+					],
+					"upgrades": "dwellingLvl6"
+				},
+				"lotsDwellingLvl6T": {
+					"id": 49,
+					"name": "Induction Works",
+					"description": "The Induction Works allows you to recruit Technomages.",
+					"cost": {
+						"gold": 3500,
+						"wood": 5,
+						"ore": 5,
+						"mercury": 5,
+						"sulfur": 5
+					},
+					"requires": [
+						"allOf",
+						[
+							"dwellingLvl4"
+						],
+						[
+							"mageGuild1"
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl6",
+								"dwellingUpLvl6"
+							]
+						]
+					]
+				},
+				"lotsDwellingUpLvl6T": {
+					"id": 56,
+					"name": "Upg. Induction Works",
+					"description": "The Upg. Induction Works allows you to recruit Ferrokinetics.",
+					"cost": {
+						"gold": 2500,
+						"ore": 10,
+						"mercury": 10
+					},
+					"upgrades": "lotsDwellingLvl6T",
+					"requires": [
+						"allOf",
+						[
+							"lotsDwellingLvl6T"
+						],
+						[
+							"mageGuild2"
+						]
+					]
+				},
+				"dwellingLvl8": {
+					"name": "Devourer Works",
+					"description": "Allows you to recruit Devourers."
+				}
+			},
+			"structures": {
+				"dwellingLvl6": {
+					"animation": "hota/factory/town/buildings/TBFadw_5",
+					"area": "hota/factory/town-screen/buildings-area/TZFadw_5",
+					"border": "hota/factory/town-screen/buildings-border/TOFadw_5",
+					"campaignBonus": "hota/factory/town/icons/campaignBonuses/BOFCwtc1",
+					"x": 714,
+					"y": 55
+				},
+				"dwellingUpLvl6": {
+					"animation": "hota/factory/town/buildings/TBFaup_5",
+					"area": "hota/factory/town-screen/buildings-area/TZFaup_5",
+					"border": "hota/factory/town-screen/buildings-border/TOFaup_5",
+					"campaignBonus": "hota/factory/town/icons/campaignBonuses/BOFCwtc2",
+					"x": 714,
+					"y": 5
+				},
+				"lotsDwellingLvl6T": {
+					"animation": "technomage/works/Coilworks",
+					"area": "technomage/works/Coilworks-area",
+					"border": "technomage/works/Coilworks-edge",
+					"x": 714,
+					"y": 55
+				},
+				"lotsDwellingUpLvl6T": {
+					"animation": "technomage/works/Coilworks-Up",
+					"area": "technomage/works/Coilworks-Up-area",
+					"border": "technomage/works/Coilworks-Up-edge",
+					"x": 714,
+					"y": 5
+				}
+			}
+		}
+	}
+}

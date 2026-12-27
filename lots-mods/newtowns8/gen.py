@@ -1,0 +1,249 @@
+"""8th level for the new towns (the user, 27.12; stats approved, prices of levels 6-7 differentiated).
+
+AoM towns: the levels 6-7 lines move up to their slot levels, the last line keeps its first upgrade alone as the
+8th level with the abilities of the second upgrade too. Atlantis, Summit, Xel, Sanctuary, Grod get an 8th level,
+Citadel the T-Rex of the Factory; the Factory gets the Devourer of the Lost Factory as its 8th level, the
+Dreadnoughts and Juggernauts back on level 7 and the Technomages as an alternative level-6 dwelling."""
+import copy, json, os, sys, zipfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, '/tmp/nt')
+from lj import load, loads  # noqa: E402
+import stats  # noqa: E402
+
+U = '/mnt/user-data/uploads/vcmi-lots/Mods/'
+OUT = sys.argv[1]
+SUB = 'newtowns-level8'
+SCOPE = 'legacy-of-the-silence.town-tweaks.' + SUB
+RARE = ["mercury", "sulfur", "crystal", "gems"]
+DWELLING8_COST = {"gold": 30000, "wood": 40, "ore": 40, "mercury": 25, "sulfur": 25, "crystal": 25, "gems": 25}
+
+FACTION_FILE = {'aom-norse': 'Content/config/faction.json', 'aom-aztec': 'Content/config/faction.json',
+                'aom-egyptian': 'Content/config/faction.json', 'aom-greek': 'Content/config/faction.json',
+                'aom-shenzhou': 'Content/config/faction.json', 'aom-takamagahara': 'Content/config/faction.json'}
+TOWN_KEY = {'aom-norse': 'aomNorse', 'aom-aztec': 'aomAztec', 'aom-egyptian': 'aomEgyptian', 'aom-greek': 'aomGreek',
+            'aom-shenzhou': 'aomChinese', 'aom-takamagahara': 'aomJapanese'}
+# rare resource of the 8th-level creature: one the town's Resource Silo does not give
+RES8 = {'aom-norse': 'gems', 'aom-aztec': 'sulfur', 'aom-egyptian': 'sulfur', 'aom-greek': 'mercury',
+        'aom-shenzhou': 'crystal', 'aom-takamagahara': 'mercury'}
+
+# towns without an 8th level: town, creature, source stats, rare resource, (dwelling EN, PL), creature names PL
+APPEND = {
+    'aom-atlantean:aomAtlantean': ('aom-greek:aomGreColossus', 'aomGreColossus', 'mercury',
+                                   ('Bronze Foundry', 'Odlewnia z Brązu'), None),
+    'summit-town:summit': ('aom-shenzhou:aomChiXingtian', 'aomChiXingtian', 'gems',
+                           ('Headless Shrine', 'Chram Bezgłowego'), None),
+    'h75-xel:h75Xel': ('h75-xel:h75XelColossus', 'h75XelColossus', 'sulfur',
+                       ('Colossus Assembly', 'Montownia Kolosa'), None),
+    'toa-sanctuary-town:sanctuary': ('heroes-memorial.h7:h7NeutralBushi', 'h7NeutralBushi', 'gems',
+                                     ('Bushi Shrine', 'Chram Bushi'), None),
+    'grod:grod': ('heroes-memorial.h7:h7NeutralKraken', 'h7NeutralKraken', 'gems',
+                  ('Kraken Mire', 'Bagno Krakena'), ('Kraken', 'Krakeny')),
+}
+EXTRA_MEM = {'h7NeutralBushi': 'heroes-memorial.h7:h7NeutralBushi', 'h7NeutralKraken': 'heroes-memorial.h7:h7NeutralKraken'}
+
+
+def src_stats(key):
+    if key in EXTRA_MEM:
+        return stats.MEM[EXTRA_MEM[key]]
+    return stats.EXTRA[key]
+
+
+def power(c):
+    return c['hitPoints'] * stats.mid(c) * (1 + 0.04 * (c['attack'] - 20)) * (1 + 0.04 * (c['defense'] - 20))
+
+
+def differentiate_prices(new):
+    """level 6-7 prices around the approved ones, by the strength the line had before the move (the user, 27.12);
+    base and upgrades of a line get the same factor, so the base stays the cheaper one"""
+    for level in (6, 7):
+        lines = [(mod, ids.split()) for mod, ls in stats.AOM.items() for lv, ids in ls.items() if lv == level]
+        pw = {mod: sum(power(stats.ALLC[mod][i]) for i in ids[1:]) / 2 for mod, ids in lines}
+        avg = sum(pw.values()) / len(pw)
+        for mod, ids in lines:
+            factor = (pw[mod] / avg) ** 0.7
+            for n, i in enumerate(ids):
+                price = stats.TARGET[level]['base' if n == 0 else 'upg'][4]
+                new[i]['cost'] = {'gold': int(round(price * factor / 50) * 50)}
+
+
+def level8_cost(res):
+    return {"wood": 0, "ore": 0, **{r: 4 if r == res else 0 for r in RARE}, "gold": 12000}
+
+
+def merged_abilities(first, second):
+    abil = {}
+    have = [(b.get('type'), b.get('subtype')) for b in first.get('abilities', {}).values() if isinstance(b, dict)]
+    for k, v in second.get('abilities', {}).items():
+        # the same bonus once only (Frost Breath of both titans, the myth markers)
+        if isinstance(v, dict) and (v.get('type'), v.get('subtype')) in have and v.get('type') != 'BATTLE_EVENT_TRIGGER':
+            continue
+        if k in first.get('abilities', {}):
+            if first['abilities'][k] == v:
+                continue
+            k = k + '_2'
+        abil[k] = copy.deepcopy(v)
+    return abil
+
+
+def main():
+    creatures, towns, pl, en = {}, {}, {}, {}
+    new = {}
+    for mod, lines in stats.AOM.items():
+        c = stats.ALLC[mod]
+        for level, ids in lines.items():
+            ids = ids.split()
+            if level < 8:
+                for i, n in zip(ids, stats.promote([c[x] for x in ids], level)):
+                    new[i] = n
+    differentiate_prices(new)
+    for mod, lines in stats.AOM.items():
+        c = stats.ALLC[mod]
+        for level, ids in lines.items():
+            ids = ids.split()
+            if level < 8:
+                for i in ids:
+                    creatures[f'{mod}:{i}'] = new[i]
+                continue
+            first, second = c[ids[1]], c[ids[2]]
+            e = stats.eighth(first)
+            e['cost'] = level8_cost(RES8[mod])
+            e['upgrades'] = []
+            e['abilities'] = merged_abilities(first, second)
+            creatures[f'{mod}:{ids[1]}'] = e
+        # town: the 8th slot keeps the first upgrade, which the base dwelling recruits; the upgraded dwellings go
+        f = load(U + mod + '/' + FACTION_FILE[mod])[TOWN_KEY[mod]]['town']
+        ids8 = lines[8].split()
+        hall = [[[b for b in box if b not in ('dwellingUpLvl8', 'dwellingUp2Lvl8')] for box in row] for row in f['hallSlots']]
+        b8 = f['buildings']['dwellingLvl8']
+        towns[f'{mod}:{TOWN_KEY[mod]}'] = {'town': {
+            'creatures': {'modify@8': [f'{mod}:{ids8[1]}']},
+            'hallSlots': hall,
+            'buildings': {
+                'dwellingLvl8': {'cost': DWELLING8_COST, 'requires': None, 'lotsRequiresAllDwellings': True,
+                                 'description': f"The {b8['name']} allows you to recruit {first_name(c, ids8[1])}."},
+                'dwellingUpLvl8': None, 'dwellingUp2Lvl8': None},
+            # the dwelling looks like its upgraded version, which the creature belongs to
+            'structures': {'dwellingLvl8': f['structures']['dwellingUpLvl8'], 'dwellingUpLvl8': None, 'dwellingUp2Lvl8': None},
+        }}
+        pl[f"building.{mod}.{TOWN_KEY[mod]}.dwellingLvl8.description"] = f"Pozwala rekrutować: {first_name(c, ids8[1], True)}."
+
+    for town, (cid, key, res, (bn_en, bn_pl), names_pl) in APPEND.items():
+        src = src_stats(key)
+        e = stats.eighth(src)
+        e.update({'cost': level8_cost(res), 'upgrades': [], 'faction': town.split(':')[1]})
+        if key == 'aomChiXingtian':
+            e['advMapAmount'] = {'min': 1, 'max': 2}
+        creatures[cid] = e
+        faction = town.split(':')[1]
+        name_en = src['name']['plural'] if isinstance(src.get('name'), dict) else key
+        towns[town] = {'town': {
+            'creatures': {'append': [cid]},
+            'buildings': {'dwellingLvl8': {'name': bn_en, 'description': f"Allows you to recruit {name_en}.",
+                                           'cost': DWELLING8_COST, 'lotsRequiresAllDwellings': True}}}}
+        pl[f"building.{SCOPE}.{faction}.dwellingLvl8.name"] = bn_pl
+        if names_pl:
+            sc, cn = cid.split(':')
+            pl[f"creatures.{sc}.{cn}.name.singular"], pl[f"creatures.{sc}.{cn}.name.plural"] = names_pl
+            pl[f"building.{SCOPE}.{faction}.dwellingLvl8.description"] = f"Pozwala rekrutować: {names_pl[1]}."
+
+    # Citadel: the T-Rex of the Factory (8th-level stats of the level8 mod, Factory silo crystal: sulfur)
+    trex = 'new-monsters-pack.extra-creature-pack:expTRex'
+    creatures[trex] = {'faction': 'h75Citadel'}
+    towns['h75-citadel:h75Citadel'] = {'town': {
+        'creatures': {'append': [trex]},
+        'buildings': {'dwellingLvl8': {'name': 'Tyrant Lair', 'description': 'Allows you to recruit T-Rexes.',
+                                       'cost': DWELLING8_COST, 'lotsRequiresAllDwellings': True}}}}
+    pl[f"building.{SCOPE}.h75Citadel.dwellingLvl8.name"] = 'Legowisko Tyrana'
+    pl[f"building.{SCOPE}.h75Citadel.dwellingLvl8.description"] = 'Pozwala rekrutować: T-Reksy.'
+
+    write_factory(creatures, towns, pl)
+
+    cfg = os.path.join(OUT, 'content', 'config', 'lots', SUB)
+    os.makedirs(cfg, exist_ok=True)
+    json.dump(creatures, open(os.path.join(cfg, 'creatures.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
+    json.dump(towns, open(os.path.join(cfg, 'towns.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
+    json.dump(pl, open(os.path.join(cfg, 'polish.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
+    json.dump({
+        'name': 'New towns: 8th level',
+        'description': 'Age of Mythology towns: the levels 6-7 lines moved up to their levels, the 8th level is the first upgrade of the last line alone, with the abilities of the second upgrade too. 8th levels for Atlantis (Bronze Colossus), Summit (Xingtian), Xel (Xel Colossus), Sanctuary (Bushi Jinja), Grod (Kraken) and Citadel (T-Rex from the Factory). Factory: the Devourer of the Lost Factory as the 8th level, Dreadnoughts and Juggernauts back on level 7, Technomages as an alternative level-6 dwelling to the Watchtower.',
+        'polish': {'name': 'Nowe miasta: 8. poziom',
+                   'description': 'Miasta Age of Mythology: linie 6.-7. poziomu przeniesione na swoje poziomy, 8. poziom to samo pierwsze ulepszenie ostatniej linii ze zdolnościami także drugiego. 8. poziomy dla Atlantydy (Kolos z Brązu), Szczytu (Xingtian), Xel (Kolos Xel), Sanctuary (Bushi Jinja), Grodu (Kraken) i Cytadeli (T-Reks z Fabryki). Fabryka: Pożeracz z Lost Factory jako 8. poziom, Pancerniki i Juggernauty z powrotem na 7. poziomie, Technomagowie jako alternatywne siedlisko 6. poziomu obok Wieży Strażniczej.',
+                   'translations': [f'config/lots/{SUB}/polish.json']},
+        'version': '0.1.0', 'author': 'Legacy of the Silence port', 'modType': 'Creatures',
+        'depends': ['aom-norse', 'aom-aztec', 'aom-egyptian', 'aom-greek', 'aom-shenzhou', 'aom-takamagahara', 'aom-atlantean',
+                    'summit-town', 'h75-xel', 'h75-citadel', 'toa-sanctuary-town', 'grod', 'heroes-memorial.h7',
+                    'hota.factory', 'vcmi-lost-factory', 'new-monsters-pack.extra-creature-pack', 'legacy-of-the-silence.level8'],
+        'creatures': [f'config/lots/{SUB}/creatures.json'], 'factions': [f'config/lots/{SUB}/towns.json'],
+    }, open(os.path.join(OUT, 'mod.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
+    print(len(creatures), 'creatures,', len(towns), 'towns')
+
+
+def first_name(c, cid, polish=False):
+    n = c[cid].get('name', {})
+    return n.get('plural', cid) if isinstance(n, dict) else cid
+
+
+def write_factory(creatures, towns, pl):
+    hz = zipfile.ZipFile(U + 'hota/mods/factory/content.zip')
+    hota = json.load(open('/tmp/nt/hotafactory.json'))
+    lost = json.load(open(U + 'vcmi-lost-factory/Content/config/devourer/creatures.json'))
+    town = loads(hz.read('config/hota/factory/town/town.json').decode())['factory']['town']
+    # Dreadnoughts and Juggernauts as in HotA again (the Lost Factory turned them into Devourers and Copperjaws)
+    for key in ('hotaDreadnought', 'hotaJuggernaut'):
+        orig, patch = hota[key], lost['hota.factory:' + key]
+        back = {k: copy.deepcopy(orig[k]) for k in ('name', 'attack', 'defense', 'hitPoints', 'damage', 'speed', 'cost',
+                                                   'growth', 'aiValue', 'fightValue', 'graphics', 'sound') if k in orig}
+        back['abilities'] = {k: None for k in patch.get('abilities', {}) if k not in orig.get('abilities', {})}
+        back['abilities'].update(copy.deepcopy(orig.get('abilities', {})))
+        for k in patch.get('graphics', {}):
+            back['graphics'].setdefault(k, None)
+        for k in patch.get('sound', {}):
+            back['sound'].setdefault(k, None)
+        creatures['hota.factory:' + key] = back
+    # the Devourer as a creature of its own, on the 8th level
+    dev = copy.deepcopy(lost['hota.factory:hotaDreadnought'])
+    dev['abilities'] = {k: v for k, v in dev['abilities'].items() if v is not None}
+    dev['abilities']['devouring']['val'] = 30
+    dev.update(stats.eighth(dev))
+    dev.update({'faction': 'factory', 'cost': level8_cost('mercury'), 'upgrades': [], 'doubleWide': True,
+                'advMapAmount': {'min': 1, 'max': 2}})
+    dev['name'] = {'singular': 'Devourer', 'plural': 'Devourers'}
+    dev['graphics']['mapMask'] = ['VVV', 'VAV']
+    creatures['lotsDevourer'] = dev
+    pl[f"creatures.{SCOPE}.lotsDevourer.name.singular"] = 'Pożeracz'
+    pl[f"creatures.{SCOPE}.lotsDevourer.name.plural"] = 'Pożeracze'
+    # level 6: the Watchtower again, the Induction Works (Technomages) as its exclusive alternative
+    b6, bu6 = town['buildings']['dwellingLvl6'], town['buildings']['dwellingUpLvl6']
+    s6, su6 = town['structures']['dwellingLvl6'], town['structures']['dwellingUpLvl6']
+    T, F = 'vcmi-lost-factory:technomage', 'vcmi-lost-factory:ferrokinetic'
+    towns['hota.factory:factory'] = {'town': {
+        'creatures': {'modify@6': ['hota.factory:gunslinger', 'hota.factory:bountyHunter', T, F], 'modify@8': [SCOPE + ':lotsDevourer']},
+        'buildings': {
+            'dwellingLvl6': dict(b6, requires=['allOf', b6['requires'], ['noneOf', ['lotsDwellingLvl6T', 'lotsDwellingUpLvl6T']]]),
+            'dwellingUpLvl6': dict(bu6),
+            # creature 2 and 3 of level 6
+            'lotsDwellingLvl6T': {'id': 49, 'name': 'Induction Works', 'description': 'The Induction Works allows you to recruit Technomages.',
+                                  'cost': {'gold': 3500, 'wood': 5, 'ore': 5, 'mercury': 5, 'sulfur': 5},
+                                  'requires': ['allOf', ['dwellingLvl4'], ['mageGuild1'], ['noneOf', ['dwellingLvl6', 'dwellingUpLvl6']]]},
+            'lotsDwellingUpLvl6T': {'id': 56, 'name': 'Upg. Induction Works', 'description': 'The Upg. Induction Works allows you to recruit Ferrokinetics.',
+                                    'cost': {'gold': 2500, 'ore': 10, 'mercury': 10}, 'upgrades': 'lotsDwellingLvl6T',
+                                    'requires': ['allOf', ['lotsDwellingLvl6T'], ['mageGuild2']]},
+            'dwellingLvl8': {'name': 'Devourer Works', 'description': 'Allows you to recruit Devourers.'},
+        },
+        'structures': {
+            'dwellingLvl6': s6, 'dwellingUpLvl6': su6,
+            'lotsDwellingLvl6T': {'animation': 'technomage/works/Coilworks', 'area': 'technomage/works/Coilworks-area',
+                                  'border': 'technomage/works/Coilworks-edge', 'x': s6['x'], 'y': s6['y']},
+            'lotsDwellingUpLvl6T': {'animation': 'technomage/works/Coilworks-Up', 'area': 'technomage/works/Coilworks-Up-area',
+                                    'border': 'technomage/works/Coilworks-Up-edge', 'x': su6['x'], 'y': su6['y']},
+        },
+    }}
+    for b, (n, d) in {'lotsDwellingLvl6T': ('Huta Indukcyjna', 'Pozwala rekrutować: Technomagowie.'),
+                      'lotsDwellingUpLvl6T': ('Ul. Huta Indukcyjna', 'Pozwala rekrutować: Ferrokinetycy.')}.items():
+        pl[f"building.{SCOPE}.factory.{b}.name"] = n
+        pl[f"building.{SCOPE}.factory.{b}.description"] = d
+    pl["building.hota.factory.factory.dwellingLvl8.name"] = 'Wytwórnia Pożeraczy'
+    pl["building.hota.factory.factory.dwellingLvl8.description"] = 'Pozwala rekrutować: Pożeracze.'
+
+
+main()

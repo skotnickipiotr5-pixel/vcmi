@@ -1,0 +1,39 @@
+{
+	"name": "New towns: 8th level",
+	"description": "Age of Mythology towns: the levels 6-7 lines moved up to their levels, the 8th level is the first upgrade of the last line alone, with the abilities of the second upgrade too. 8th levels for Atlantis (Bronze Colossus), Summit (Xingtian), Xel (Xel Colossus), Sanctuary (Bushi Jinja), Grod (Kraken) and Citadel (T-Rex from the Factory). Factory: the Devourer of the Lost Factory as the 8th level, Dreadnoughts and Juggernauts back on level 7, Technomages as an alternative level-6 dwelling to the Watchtower.",
+	"polish": {
+		"name": "Nowe miasta: 8. poziom",
+		"description": "Miasta Age of Mythology: linie 6.-7. poziomu przeniesione na swoje poziomy, 8. poziom to samo pierwsze ulepszenie ostatniej linii ze zdolnościami także drugiego. 8. poziomy dla Atlantydy (Kolos z Brązu), Szczytu (Xingtian), Xel (Kolos Xel), Sanctuary (Bushi Jinja), Grodu (Kraken) i Cytadeli (T-Reks z Fabryki). Fabryka: Pożeracz z Lost Factory jako 8. poziom, Pancerniki i Juggernauty z powrotem na 7. poziomie, Technomagowie jako alternatywne siedlisko 6. poziomu obok Wieży Strażniczej.",
+		"translations": [
+			"config/lots/newtowns-level8/polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Creatures",
+	"depends": [
+		"aom-norse",
+		"aom-aztec",
+		"aom-egyptian",
+		"aom-greek",
+		"aom-shenzhou",
+		"aom-takamagahara",
+		"aom-atlantean",
+		"summit-town",
+		"h75-xel",
+		"h75-citadel",
+		"toa-sanctuary-town",
+		"grod",
+		"heroes-memorial.h7",
+		"hota.factory",
+		"vcmi-lost-factory",
+		"new-monsters-pack.extra-creature-pack",
+		"legacy-of-the-silence.level8"
+	],
+	"creatures": [
+		"config/lots/newtowns-level8/creatures.json"
+	],
+	"factions": [
+		"config/lots/newtowns-level8/towns.json"
+	]
+}

@@ -1,0 +1,1028 @@
+{
+	"aom-norse:aomNorFafnir": {
+		"level": 7,
+		"attack": 26,
+		"defense": 26,
+		"damage": {
+			"min": 32,
+			"max": 44
+		},
+		"hitPoints": 195,
+		"growth": 1,
+		"cost": {
+			"gold": 4450
+		}
+	},
+	"aom-norse:aomNorFafnirVenom": {
+		"level": 7,
+		"attack": 28,
+		"defense": 27,
+		"damage": {
+			"min": 48,
+			"max": 58
+		},
+		"hitPoints": 325,
+		"growth": 1,
+		"cost": {
+			"gold": 6700
+		}
+	},
+	"aom-norse:aomNorFafnirFlame": {
+		"level": 7,
+		"attack": 28,
+		"defense": 27,
+		"damage": {
+			"min": 44,
+			"max": 54
+		},
+		"hitPoints": 285,
+		"growth": 1,
+		"cost": {
+			"gold": 6700
+		}
+	},
+	"aom-norse:aomNorTitanYmir": {
+		"level": 8,
+		"attack": 34,
+		"defense": 28,
+		"damage": {
+			"min": 53,
+			"max": 67
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 0,
+			"sulfur": 0,
+			"crystal": 0,
+			"gems": 4,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"abilities": {
+			"b2_combat_event_trigger_2": {
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "aomNorBurn",
+				"val": 4,
+				"addInfo": {
+					"schools": [
+						"fire",
+						"water"
+					]
+				},
+				"icon": "aom/nor/abicons/burn.png"
+			}
+		}
+	},
+	"aom-aztec:aomAztButterfly": {
+		"level": 6,
+		"attack": 16,
+		"defense": 14,
+		"damage": {
+			"min": 21,
+			"max": 28
+		},
+		"hitPoints": 145,
+		"growth": 2,
+		"cost": {
+			"gold": 1200
+		}
+	},
+	"aom-aztec:aomAztButterflyBlade": {
+		"level": 6,
+		"attack": 18,
+		"defense": 16,
+		"damage": {
+			"min": 21,
+			"max": 30
+		},
+		"hitPoints": 155,
+		"growth": 2,
+		"cost": {
+			"gold": 1400
+		}
+	},
+	"aom-aztec:aomAztButterflyStar": {
+		"level": 6,
+		"attack": 19,
+		"defense": 18,
+		"damage": {
+			"min": 21,
+			"max": 28
+		},
+		"hitPoints": 145,
+		"growth": 2,
+		"cost": {
+			"gold": 1400
+		}
+	},
+	"aom-aztec:aomAztSoulGuide": {
+		"level": 7,
+		"attack": 26,
+		"defense": 24,
+		"damage": {
+			"min": 40,
+			"max": 56
+		},
+		"hitPoints": 285,
+		"growth": 1,
+		"cost": {
+			"gold": 3050
+		}
+	},
+	"aom-aztec:aomAztSoulFire": {
+		"level": 7,
+		"attack": 28,
+		"defense": 26,
+		"damage": {
+			"min": 46,
+			"max": 62
+		},
+		"hitPoints": 290,
+		"growth": 1,
+		"cost": {
+			"gold": 4650
+		}
+	},
+	"aom-aztec:aomAztSoulChain": {
+		"level": 7,
+		"attack": 28,
+		"defense": 28,
+		"damage": {
+			"min": 40,
+			"max": 56
+		},
+		"hitPoints": 320,
+		"growth": 1,
+		"cost": {
+			"gold": 4650
+		}
+	},
+	"aom-aztec:aomAztTitanEarth": {
+		"level": 8,
+		"attack": 30,
+		"defense": 30,
+		"damage": {
+			"min": 51,
+			"max": 69
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 0,
+			"sulfur": 4,
+			"crystal": 0,
+			"gems": 0,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"abilities": {
+			"b1_combat_event_trigger_2": {
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "aomAztExtra",
+				"val": 20,
+				"description": "{Blazing Sun}\nAttacks add 20% fire damage",
+				"icon": "aom/azt/abicons/sun.png",
+				"addInfo": {
+					"school": "fire",
+					"log": 1
+				}
+			}
+		}
+	},
+	"aom-egyptian:aomEgyScarab": {
+		"level": 6,
+		"attack": 16,
+		"defense": 16,
+		"damage": {
+			"min": 17,
+			"max": 23
+		},
+		"hitPoints": 135,
+		"growth": 2,
+		"cost": {
+			"gold": 1600
+		}
+	},
+	"aom-egyptian:aomEgyScarabGold": {
+		"level": 6,
+		"attack": 18,
+		"defense": 18,
+		"damage": {
+			"min": 19,
+			"max": 25
+		},
+		"hitPoints": 165,
+		"growth": 2,
+		"cost": {
+			"gold": 1950
+		}
+	},
+	"aom-egyptian:aomEgyScarabCrusher": {
+		"level": 6,
+		"attack": 19,
+		"defense": 16,
+		"damage": {
+			"min": 23,
+			"max": 33
+		},
+		"hitPoints": 135,
+		"growth": 2,
+		"cost": {
+			"gold": 1950
+		}
+	},
+	"aom-egyptian:aomEgyAvenger": {
+		"level": 7,
+		"attack": 24,
+		"defense": 24,
+		"damage": {
+			"min": 38,
+			"max": 50
+		},
+		"hitPoints": 210,
+		"growth": 1,
+		"cost": {
+			"gold": 2450
+		}
+	},
+	"aom-egyptian:aomEgyAvengerBlade": {
+		"level": 7,
+		"attack": 28,
+		"defense": 26,
+		"damage": {
+			"min": 43,
+			"max": 60
+		},
+		"hitPoints": 310,
+		"growth": 1,
+		"cost": {
+			"gold": 3750
+		}
+	},
+	"aom-egyptian:aomEgyAvengerFalcon": {
+		"level": 7,
+		"attack": 28,
+		"defense": 28,
+		"damage": {
+			"min": 43,
+			"max": 58
+		},
+		"hitPoints": 300,
+		"growth": 1,
+		"cost": {
+			"gold": 3750
+		}
+	},
+	"aom-egyptian:aomEgyRaHorusNoon": {
+		"level": 8,
+		"attack": 34,
+		"defense": 27,
+		"damage": {
+			"min": 51,
+			"max": 69
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 0,
+			"sulfur": 4,
+			"crystal": 0,
+			"gems": 0,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"abilities": {
+			"b1_spell_school_immunity": {
+				"type": "SPELL_SCHOOL_IMMUNITY",
+				"val": 0,
+				"subtype": "fire"
+			},
+			"b2_unlimited_retaliations": {
+				"type": "UNLIMITED_RETALIATIONS",
+				"val": 0
+			}
+		}
+	},
+	"aom-greek:aomGreSiren": {
+		"level": 6,
+		"attack": 16,
+		"defense": 16,
+		"damage": {
+			"min": 18,
+			"max": 24
+		},
+		"hitPoints": 125,
+		"growth": 2,
+		"cost": {
+			"gold": 1300
+		}
+	},
+	"aom-greek:aomGreSirenSong": {
+		"level": 6,
+		"attack": 16,
+		"defense": 16,
+		"damage": {
+			"min": 20,
+			"max": 27
+		},
+		"hitPoints": 160,
+		"growth": 2,
+		"cost": {
+			"gold": 1550
+		}
+	},
+	"aom-greek:aomGreSirenFang": {
+		"level": 6,
+		"attack": 20,
+		"defense": 16,
+		"damage": {
+			"min": 23,
+			"max": 31
+		},
+		"hitPoints": 140,
+		"growth": 2,
+		"cost": {
+			"gold": 1550
+		}
+	},
+	"aom-greek:aomGreScylla": {
+		"level": 7,
+		"attack": 24,
+		"defense": 21,
+		"damage": {
+			"min": 34,
+			"max": 45
+		},
+		"hitPoints": 180,
+		"growth": 1,
+		"cost": {
+			"gold": 3350
+		}
+	},
+	"aom-greek:aomGreScyllaSix": {
+		"level": 7,
+		"attack": 29,
+		"defense": 25,
+		"damage": {
+			"min": 45,
+			"max": 62
+		},
+		"hitPoints": 290,
+		"growth": 1,
+		"cost": {
+			"gold": 5100
+		}
+	},
+	"aom-greek:aomGreScyllaReef": {
+		"level": 7,
+		"attack": 27,
+		"defense": 29,
+		"damage": {
+			"min": 40,
+			"max": 57
+		},
+		"hitPoints": 320,
+		"growth": 1,
+		"cost": {
+			"gold": 5100
+		}
+	},
+	"aom-greek:aomGreCerberusFire": {
+		"level": 8,
+		"attack": 34,
+		"defense": 26,
+		"damage": {
+			"min": 51,
+			"max": 69
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 4,
+			"sulfur": 0,
+			"crystal": 0,
+			"gems": 0,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"abilities": {
+			"b2_unlimited_retaliations": {
+				"type": "UNLIMITED_RETALIATIONS",
+				"val": 0
+			}
+		}
+	},
+	"aom-shenzhou:aomChiQilin": {
+		"level": 6,
+		"attack": 16,
+		"defense": 15,
+		"damage": {
+			"min": 16,
+			"max": 23
+		},
+		"hitPoints": 120,
+		"growth": 2,
+		"cost": {
+			"gold": 1350
+		}
+	},
+	"aom-shenzhou:aomChiQilinAuspice": {
+		"level": 6,
+		"attack": 18,
+		"defense": 18,
+		"damage": {
+			"min": 21,
+			"max": 29
+		},
+		"hitPoints": 170,
+		"growth": 2,
+		"cost": {
+			"gold": 1600
+		}
+	},
+	"aom-shenzhou:aomChiQilinFlame": {
+		"level": 6,
+		"attack": 20,
+		"defense": 15,
+		"damage": {
+			"min": 21,
+			"max": 29
+		},
+		"hitPoints": 130,
+		"growth": 2,
+		"cost": {
+			"gold": 1600
+		}
+	},
+	"aom-shenzhou:aomChiYazi": {
+		"level": 7,
+		"attack": 24,
+		"defense": 24,
+		"damage": {
+			"min": 41,
+			"max": 53
+		},
+		"hitPoints": 230,
+		"growth": 1,
+		"cost": {
+			"gold": 2550
+		}
+	},
+	"aom-shenzhou:aomChiYaziGlare": {
+		"level": 7,
+		"attack": 28,
+		"defense": 26,
+		"damage": {
+			"min": 41,
+			"max": 55
+		},
+		"hitPoints": 265,
+		"growth": 1,
+		"cost": {
+			"gold": 3900
+		}
+	},
+	"aom-shenzhou:aomChiYaziBlade": {
+		"level": 7,
+		"attack": 28,
+		"defense": 28,
+		"damage": {
+			"min": 46,
+			"max": 62
+		},
+		"hitPoints": 345,
+		"growth": 1,
+		"cost": {
+			"gold": 3900
+		}
+	},
+	"aom-shenzhou:aomChiYinglongThunder": {
+		"level": 8,
+		"attack": 35,
+		"defense": 26,
+		"damage": {
+			"min": 50,
+			"max": 70
+		},
+		"hitPoints": 650,
+		"speed": 15,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 0,
+			"sulfur": 0,
+			"crystal": 4,
+			"gems": 0,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"abilities": {
+			"b1_spell_school_immunity_2": {
+				"type": "SPELL_SCHOOL_IMMUNITY",
+				"val": 0,
+				"subtype": "water"
+			},
+			"b2_battle_event_trigger": {
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "aomChiRain",
+				"val": 60,
+				"description": "{Sweet Rain}\nRound start: living allies\nheal 60 per dragon, no fire",
+				"icon": "aom/chi/abicons/rain.png"
+			}
+		}
+	},
+	"aom-takamagahara:aomJapShinigami": {
+		"level": 6,
+		"attack": 15,
+		"defense": 15,
+		"damage": {
+			"min": 16,
+			"max": 22
+		},
+		"hitPoints": 110,
+		"growth": 2,
+		"cost": {
+			"gold": 1050
+		}
+	},
+	"aom-takamagahara:aomJapShinigamiRevenant": {
+		"level": 6,
+		"attack": 18,
+		"defense": 17,
+		"damage": {
+			"min": 22,
+			"max": 28
+		},
+		"hitPoints": 155,
+		"growth": 2,
+		"cost": {
+			"gold": 1250
+		}
+	},
+	"aom-takamagahara:aomJapShinigamiVengeful": {
+		"level": 6,
+		"attack": 19,
+		"defense": 16,
+		"damage": {
+			"min": 22,
+			"max": 28
+		},
+		"hitPoints": 145,
+		"growth": 2,
+		"cost": {
+			"gold": 1250
+		}
+	},
+	"aom-takamagahara:aomJapAsura": {
+		"level": 7,
+		"attack": 23,
+		"defense": 24,
+		"damage": {
+			"min": 33,
+			"max": 43
+		},
+		"hitPoints": 225,
+		"growth": 1,
+		"cost": {
+			"gold": 3700
+		}
+	},
+	"aom-takamagahara:aomJapAsuraThree": {
+		"level": 7,
+		"attack": 27,
+		"defense": 28,
+		"damage": {
+			"min": 43,
+			"max": 54
+		},
+		"hitPoints": 320,
+		"growth": 1,
+		"cost": {
+			"gold": 5650
+		}
+	},
+	"aom-takamagahara:aomJapAsuraBlaze": {
+		"level": 7,
+		"attack": 29,
+		"defense": 26,
+		"damage": {
+			"min": 49,
+			"max": 58
+		},
+		"hitPoints": 290,
+		"growth": 1,
+		"cost": {
+			"gold": 5650
+		}
+	},
+	"aom-takamagahara:aomJapOrochiKoshi": {
+		"level": 8,
+		"attack": 32,
+		"defense": 30,
+		"damage": {
+			"min": 51,
+			"max": 69
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 4,
+			"sulfur": 0,
+			"crystal": 0,
+			"gems": 0,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"abilities": {
+			"b1_spell_school_immunity": {
+				"type": "SPELL_SCHOOL_IMMUNITY",
+				"val": 0,
+				"subtype": "spellSchool.air"
+			},
+			"b3_battle_event_trigger": {
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "aomJapStorm",
+				"val": 30,
+				"description": "{Murakumo}\nMelee hits deal 30% of the blow as storm damage to enemies around the target",
+				"icon": "aom/jap/abicons/storm.png"
+			}
+		}
+	},
+	"aom-greek:aomGreColossus": {
+		"level": 8,
+		"attack": 31,
+		"defense": 30,
+		"damage": {
+			"min": 51,
+			"max": 69
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 4,
+			"sulfur": 0,
+			"crystal": 0,
+			"gems": 0,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"faction": "aomAtlantean"
+	},
+	"aom-shenzhou:aomChiXingtian": {
+		"level": 8,
+		"attack": 34,
+		"defense": 28,
+		"damage": {
+			"min": 51,
+			"max": 69
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 0,
+			"sulfur": 0,
+			"crystal": 0,
+			"gems": 4,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"faction": "summit",
+		"advMapAmount": {
+			"min": 1,
+			"max": 2
+		}
+	},
+	"h75-xel:h75XelColossus": {
+		"level": 8,
+		"attack": 24,
+		"defense": 36,
+		"damage": {
+			"min": 48,
+			"max": 72
+		},
+		"hitPoints": 650,
+		"speed": 12,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 0,
+			"sulfur": 4,
+			"crystal": 0,
+			"gems": 0,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"faction": "h75Xel"
+	},
+	"heroes-memorial.h7:h7NeutralBushi": {
+		"level": 8,
+		"attack": 34,
+		"defense": 27,
+		"damage": {
+			"min": 54,
+			"max": 66
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 0,
+			"sulfur": 0,
+			"crystal": 0,
+			"gems": 4,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"faction": "sanctuary"
+	},
+	"heroes-memorial.h7:h7NeutralKraken": {
+		"level": 8,
+		"attack": 31,
+		"defense": 30,
+		"damage": {
+			"min": 52,
+			"max": 68
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 0,
+			"sulfur": 0,
+			"crystal": 0,
+			"gems": 4,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"faction": "grod"
+	},
+	"new-monsters-pack.extra-creature-pack:expTRex": {
+		"faction": "h75Citadel"
+	},
+	"hota.factory:hotaDreadnought": {
+		"name": {
+			"plural": "Dreadnoughts",
+			"singular": "Dreadnought"
+		},
+		"attack": 18,
+		"defense": 20,
+		"hitPoints": 200,
+		"damage": {
+			"max": 50,
+			"min": 40
+		},
+		"speed": 6,
+		"cost": {
+			"gold": 2200,
+			"crystal": 1
+		},
+		"growth": 1,
+		"aiValue": 3879,
+		"fightValue": 3150,
+		"graphics": {
+			"animation": "hota/factory/creatures/battle/CDREAD.def",
+			"map": "hota/factory/creatures/adventureMap/AvWdred.def",
+			"mapMask": [
+				"VVV",
+				"VAV"
+			],
+			"iconSmall": "hota/factory/creatures/iconsSmall/CPrS015F.png",
+			"iconLarge": "hota/factory/creatures/iconsLarge/CPrL015F.png",
+			"timeBetweenFidgets": 1,
+			"mapAttackFromRight": "hota/factory/creatures/AVWattak/AvWat368",
+			"mapAttackFromLeft": "hota/factory/creatures/AVWattak/AvWat369",
+			"animationTime": {
+				"walk": 1.85,
+				"attack": 1.75,
+				"idle": 10
+			}
+		},
+		"sound": {
+			"attack": "hota/factory/creatures/dreadnought/DREDATTK.wav",
+			"defend": "hota/factory/creatures/dreadnought/DREDDFND.wav",
+			"killed": "hota/factory/creatures/dreadnought/DREDKILL.wav",
+			"move": "hota/factory/creatures/dreadnought/DREDMOVE.wav",
+			"shoot": "hota/factory/creatures/dreadnought/DREDSHOT.wav",
+			"wince": "hota/factory/creatures/dreadnought/DREDWNCE.wav",
+			"startMoving": null,
+			"endMoving": null,
+			"cast": null
+		},
+		"abilities": {
+			"devouring": null,
+			"mineImmunity": null,
+			"mechanical": {
+				"type": "MECHANICAL"
+			},
+			"heatStroke": {
+				"type": "SPELLCASTER",
+				"subtype": "heatStroke",
+				"description": "{Heat Stroke}\nCan cast Heat Stroke to damage all units within a semi-circular area.",
+				"icon": "hota/factory/creatures/iconsBonuses/hotshoot.png"
+			},
+			"casts": {
+				"type": "CASTS",
+				"val": 99
+			},
+			"noSpellcastByDefault": {
+				"type": "NO_SPELLCAST_BY_DEFAULT"
+			},
+			"KING_3": {
+				"type": "KING",
+				"val": 3
+			}
+		}
+	},
+	"hota.factory:hotaJuggernaut": {
+		"name": {
+			"plural": "Juggernauts",
+			"singular": "Juggernaut"
+		},
+		"attack": 23,
+		"defense": 23,
+		"hitPoints": 300,
+		"damage": {
+			"max": 50,
+			"min": 40
+		},
+		"speed": 7,
+		"cost": {
+			"gold": 3500,
+			"crystal": 2
+		},
+		"growth": 1,
+		"aiValue": 6433,
+		"fightValue": 4150,
+		"graphics": {
+			"animation": "hota/factory/creatures/battle/CJUGGER.def",
+			"map": "hota/factory/creatures/adventureMap/AvWjugg.def",
+			"mapMask": [
+				"VVV",
+				"VAV"
+			],
+			"iconSmall": "hota/factory/creatures/iconsSmall/CPrS016F.png",
+			"iconLarge": "hota/factory/creatures/iconsLarge/CPrL016F.png",
+			"timeBetweenFidgets": 1,
+			"mapAttackFromRight": "hota/factory/creatures/AVWattak/AvWat370",
+			"mapAttackFromLeft": "hota/factory/creatures/AVWattak/AvWat371",
+			"animationTime": {
+				"walk": 1.85,
+				"attack": 1.75,
+				"idle": 10
+			}
+		},
+		"sound": {
+			"attack": "hota/factory/creatures/dreadnought/DREDATTK.wav",
+			"defend": "hota/factory/creatures/dreadnought/DREDDFND.wav",
+			"killed": "hota/factory/creatures/dreadnought/DREDKILL.wav",
+			"move": "hota/factory/creatures/dreadnought/DREDMOVE.wav",
+			"shoot": "hota/factory/creatures/dreadnought/DREDSHOT.wav",
+			"wince": "hota/factory/creatures/dreadnought/DREDWNCE.wav",
+			"startMoving": null,
+			"endMoving": null,
+			"cast": null
+		},
+		"abilities": {
+			"devouring": null,
+			"mineImmunity": null,
+			"mechanical": {
+				"type": "MECHANICAL"
+			},
+			"heatStroke": {
+				"type": "SPELLCASTER",
+				"subtype": "heatStroke",
+				"description": "{Heat Stroke}\nCan cast Heat Stroke to damage all units within a semi-circular area.",
+				"icon": "hota/factory/creatures/iconsBonuses/hotshoot.png"
+			},
+			"casts": {
+				"type": "CASTS",
+				"val": 99
+			},
+			"noSpellcastByDefault": {
+				"type": "NO_SPELLCAST_BY_DEFAULT"
+			},
+			"KING_3": {
+				"type": "KING",
+				"val": 3
+			}
+		}
+	},
+	"lotsDevourer": {
+		"name": {
+			"singular": "Devourer",
+			"plural": "Devourers"
+		},
+		"attack": 30,
+		"defense": 30,
+		"hitPoints": 650,
+		"damage": {
+			"min": 51,
+			"max": 69
+		},
+		"speed": 10,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 4,
+			"sulfur": 0,
+			"crystal": 0,
+			"gems": 0,
+			"gold": 12000
+		},
+		"growth": 1,
+		"level": 8,
+		"doubleWide": true,
+		"aiValue": 3810,
+		"fightValue": 2900,
+		"abilities": {
+			"mechanical": {
+				"type": "MECHANICAL",
+				"description": "@devourer.status.mechanical",
+				"icon": "devourer/Mechanical.png"
+			},
+			"devouring": {
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "vcmi-lost-factory:devouring",
+				"val": 30,
+				"icon": "devourer/MawBase.png",
+				"description": "@devourer.status.devourer"
+			},
+			"KING_3": {
+				"type": "KING",
+				"val": 3,
+				"icon": "devourer/King3.png",
+				"description": "@devourer.status.expert"
+			},
+			"mineImmunity": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "core:landMineTrigger",
+				"addInfo": 1,
+				"icon": "devourer/MineGuard.png",
+				"description": "@devourer.status.mines"
+			}
+		},
+		"graphics": {
+			"animation": "devourer/DEVOUR.def",
+			"map": "devourer/ADEVOUR.def",
+			"timeBetweenFidgets": 1,
+			"mapAttackFromRight": "devourer/ADEVOURR",
+			"mapAttackFromLeft": "devourer/ADEVOURL",
+			"animationTime": {
+				"walk": 1.55,
+				"attack": 1.45,
+				"idle": 13
+			},
+			"iconSmall": "devourer/devourer-small.png",
+			"iconLarge": "devourer/devourer-large.png",
+			"mapMask": [
+				"VVV",
+				"VAV"
+			]
+		},
+		"sound": {
+			"startMoving": "devourer/devourer/startMoving.wav",
+			"move": "devourer/devourer/move.wav",
+			"endMoving": "devourer/devourer/endMoving.wav",
+			"attack": "devourer/devourer/attack.wav",
+			"defend": "devourer/devourer/defend.wav",
+			"wince": "devourer/devourer/wince.wav",
+			"killed": "devourer/devourer/killed.wav",
+			"cast": "devourer/devourer/cast.wav",
+			"shoot": "devourer/devourer/cast.wav"
+		},
+		"faction": "factory",
+		"upgrades": [],
+		"advMapAmount": {
+			"min": 1,
+			"max": 2
+		}
+	}
+}
