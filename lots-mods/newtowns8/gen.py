@@ -346,8 +346,9 @@ def new_towns_sea_wasp(creatures, towns, pl, spells):
     e = stats.eighth(q)
     keep = {k: q['abilities'][k] for k in ('venom', 'mindimmunity', 'flying', 'stings', 'poisonImmunity')}
     keep['lotsSwarmCall'] = {'type': 'LOTS_ATTACK_SPELL_RANDOM_ENEMY', 'subtype': f'spell.{WASPS}:waspswarmability', 'val': 1}
-    # the swarm's damage: 15 x spell power, 0.7 spell power per queen (about 10 damage per queen and attack)
-    keep['lotsSwarmPower'] = {'type': 'CREATURE_SPELL_POWER', 'val': 70, 'hidden': True}
+    # the user, 27.12: the swarm deals 50 damage per queen (SPECIFIC_SPELL_POWER: count x val replaces the formula)
+    keep['lotsSwarmPower'] = {'type': 'SPECIFIC_SPELL_POWER', 'subtype': f'spell.{WASPS}:waspswarmability', 'val': 50,
+                              'hidden': True}
     e.update({'name': {'singular': 'Wasp Queen', 'plural': 'Wasp Queens'}, 'faction': 'hive-armada',
               'cost': level8_cost('sulfur'), 'upgrades': [], 'doubleWide': q['doubleWide'],
               'graphics': q['graphics'], 'sound': q['sound'], 'abilities': keep,

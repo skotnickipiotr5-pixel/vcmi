@@ -958,8 +958,9 @@
 				"val": 1
 			},
 			"lotsSwarmPower": {
-				"type": "CREATURE_SPELL_POWER",
-				"val": 70,
+				"type": "SPECIFIC_SPELL_POWER",
+				"subtype": "spell.new-monsters-pack.kurek-creatures.new-content-for-neutral.wasps:waspswarmability",
+				"val": 50,
 				"hidden": true
 			}
 		},
