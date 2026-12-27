@@ -285,8 +285,10 @@ class CHallInterface : public CStatusbarWindow
 		std::shared_ptr<CAnimImage> lotsPortrait;
 		std::shared_ptr<CAnimImage> mark;
 		std::shared_ptr<CLabel> name;
+		/// LotS: alternative dwellings of a shared slot, none of them built yet; a click asks which one
+		std::vector<const CBuilding *> alternatives;
 	public:
-		CBuildingBox(int x, int y, const CGTownInstance * Town, const CBuilding * Building);
+		CBuildingBox(int x, int y, const CGTownInstance * Town, const CBuilding * Building, std::vector<const CBuilding *> Alternatives = {});
 		void hover(bool on) override;
 		void clickPressed(const Point & cursorPosition) override;
 		void showPopupWindow(const Point & cursorPosition) override;

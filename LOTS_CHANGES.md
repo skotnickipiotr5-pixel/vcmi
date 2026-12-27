@@ -409,3 +409,6 @@ Used by the LotS Seashell Pile of the Abyss.
   (BattleAI on both sides, no fighting heroes), restarting the battle in place for every next duel; report in logs/LotS_duels.txt/.csv.
 - Config: battlesPerPair, budget, maxRounds (draw), resourceValue, output, terrain, groups[{name, units, opponents}],
   unit spec: creatures[], level, tier (base/upgraded/all), factions[], exclude[].
+- Town hall: "lotsHallAlternatives" (faction town config, list of buildings) - each listed building starts an alternative chain
+  inside its hall slot. Until one chain has a built building the slot shows the first chain and a click opens a list to pick
+  the dwelling; afterwards the slot shows the built chain only. Lets exclusive alternative dwellings share one slot.

@@ -1973,9 +1973,10 @@ void CCastleInterface::creaturesChangedEventHandler()
 	}
 }
 
-CHallInterface::CBuildingBox::CBuildingBox(int x, int y, const CGTownInstance * Town, const CBuilding * Building):
+CHallInterface::CBuildingBox::CBuildingBox(int x, int y, const CGTownInstance * Town, const CBuilding * Building, std::vector<const CBuilding *> Alternatives):
 	town(Town),
-	building(Building)
+	building(Building),
+	alternatives(std::move(Alternatives))
 {
 	OBJECT_CONSTRUCTION;
 	addUsedEvents(LCLICK | SHOW_POPUP | HOVER);
@@ -2029,6 +2030,27 @@ void CHallInterface::CBuildingBox::hover(bool on)
 
 void CHallInterface::CBuildingBox::clickPressed(const Point & cursorPosition)
 {
+	if(alternatives.size() > 1)
+	{
+		std::vector<std::string> names;
+		std::vector<std::shared_ptr<IImage>> images;
+		for(const auto * alternative : alternatives)
+		{
+			names.push_back(alternative->getNameTranslated());
+			auto image = ENGINE->renderHandler().loadImage(town->getTown()->clientInfo.buildingsIcons, lotsBuildingIconFrame(town, alternative->bid), 0, EImageBlitMode::OPAQUE);
+			image->scaleTo(Point(35, 23), EScalingAlgorithm::BILINEAR);
+			images.push_back(image);
+		}
+		const auto * townInstance = town;
+		auto options = alternatives;
+		ENGINE->windows().createAndPushWindow<CObjectListWindow>(names, nullptr, LIBRARY->generaltexth->translate("vcmi.lotsHall.alternatives"),
+			LIBRARY->generaltexth->translate("vcmi.lotsHall.alternatives.help"), [townInstance, options](int index)
+			{
+				const auto * chosen = options.at(index);
+				ENGINE->windows().createAndPushWindow<CBuildWindow>(townInstance, chosen, GAME->interface()->cb->canBuildStructure(townInstance, chosen->bid), 0);
+			}, 0, images);
+		return;
+	}
 	ENGINE->windows().createAndPushWindow<CBuildWindow>(town,building,state,0);
 }
 
@@ -2068,8 +2090,37 @@ CHallInterface::CHallInterface(const CGTownInstance * Town):
 	{
 		for(size_t col=0; col<boxList[row].size(); col++) //for each box
 		{
+			// LotS: a slot may hold alternative chains (see lotsHallAlternatives). Once one of them has a built
+			// building, the slot shows that chain alone; before that it shows the first one and asks on click.
+			std::vector<std::vector<BuildingID>> chains(1);
+			for(const auto & buildingID : boxList[row][col])
+			{
+				if(info.lotsHallAlternatives.count(buildingID) && !chains.back().empty())
+					chains.emplace_back();
+				chains.back().push_back(buildingID);
+			}
+			std::vector<BuildingID> slot = chains.front();
+			std::vector<const CBuilding *> alternatives;
+			if(chains.size() > 1)
+			{
+				const auto builtChain = std::find_if(chains.begin(), chains.end(), [this](const std::vector<BuildingID> & chain)
+				{
+					return std::any_of(chain.begin(), chain.end(), [this](const BuildingID & id){ return id.hasValue() && town->hasBuilt(id); });
+				});
+				if(builtChain != chains.end())
+					slot = *builtChain;
+				else
+					for(const auto & chain : chains)
+						for(const auto & id : chain)
+							if(id.hasValue() && town->getTown()->buildings.at(id)->mode == CBuilding::BUILD_NORMAL)
+							{
+								alternatives.push_back(town->getTown()->buildings.at(id).get());
+								break;
+							}
+			}
+
 			const CBuilding * building = nullptr;
-			for(auto & buildingID : boxList[row][col])//we are looking for the first not built structure
+			for(auto & buildingID : slot)//we are looking for the first not built structure
 			{
 				if (!buildingID.hasValue())
 				{
@@ -2095,7 +2146,7 @@ CHallInterface::CHallInterface(const CGTownInstance * Town):
 			int posY = 35 + 104*(int)row;
 
 			if(building)
-				boxes[row].push_back(std::make_shared<CBuildingBox>(posX, posY, town, building));
+				boxes[row].push_back(std::make_shared<CBuildingBox>(posX, posY, town, building, alternatives));
 		}
 	}
 }

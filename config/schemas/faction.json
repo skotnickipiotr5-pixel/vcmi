@@ -119,6 +119,11 @@
 						"items" : { "type" : "string" }
 					}
 				},
+				"lotsHallAlternatives" : {
+					"type" : "array",
+					"description" : "LotS: buildings that start an alternative chain in their hall slot; the slot asks which one to build until one of them is built",
+					"items" : { "type" : "string" }
+				},
 				"lotsHallRowFrames" : {
 					"type" : "object",
 					"description" : "LotS: hall rows drawn with the frames of another row of the background (target row: source row, 0-based)",

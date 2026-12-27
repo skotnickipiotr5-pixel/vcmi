@@ -660,6 +660,11 @@ void CTownHandler::loadClientData(LibraryLoadContext & context, CTown &town, con
 	loadStringOrVector(info.guildWindow, source["guildWindow"], ImagePath::fromJson);
 
 	loadTownHall(context, town,   source["hallSlots"]);
+	for(const auto & entry : source["lotsHallAlternatives"].Vector())
+		context.resolver.requestIdentifier("building." + town.faction->getJsonKey(), entry, [&info](si32 identifier)
+		{
+			info.lotsHallAlternatives.insert(BuildingID(identifier));
+		});
 	if(source["lotsHallRowFrames"].isStruct())
 		for(const auto & [row, from] : source["lotsHallRowFrames"].Struct())
 			info.lotsHallRowCopies[std::stoi(row)] = static_cast<int>(from.Integer());

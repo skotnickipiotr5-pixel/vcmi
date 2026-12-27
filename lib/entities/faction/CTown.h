@@ -107,6 +107,8 @@ public:
 		int lotsHallRowSource = -1;
 		/// LotS: more rows drawn with the frames of another row ("lotsHallRowFrames": {"target row": source row}, 0-based)
 		std::map<int, int> lotsHallRowCopies;
+		/// LotS: buildings that start an alternative chain inside their hall slot ("lotsHallAlternatives")
+		std::set<BuildingID> lotsHallAlternatives;
 
 		/// list of town screen structures.
 		/// NOTE: index in vector is meaningless. Vector used instead of list for a bit faster access
