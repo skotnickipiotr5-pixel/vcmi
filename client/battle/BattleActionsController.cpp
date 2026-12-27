@@ -439,35 +439,6 @@ void BattleActionsController::onHexRightClicked(const BattleHex & clickedHex, co
 
 	auto selectedStack = owner.getBattle()->battleGetStackByPos(clickedHex, true);
 
-	// LotS: Mark of the Creator of Space - a right click on a free hex moves the active unit there without using its turn
-	if(selectedStack == nullptr && clickedHex.isAvailable())
-	{
-		const CStack * active = owner.stacksController->getActiveStack();
-		if(active)
-			logGlobal->debug("LotS free step: right click on hex %d, active %s, has step %d, used %d", clickedHex.toInt(), active->getDescription(),
-				active->hasBonusOfType(BonusType::LOTS_FREE_STEP), active->hasBonusOfType(BonusType::LOTS_FREE_STEP_USED));
-		if(active && owner.curInt->cb->getPlayerID() == active->unitOwner() && active->hasBonusOfType(BonusType::LOTS_FREE_STEP)
-			&& !active->hasBonusOfType(BonusType::LOTS_FREE_STEP_USED))
-		{
-			BattleAction step;
-			step.actionType = BattleActionID::LOTS_FREE_STEP;
-			step.side = active->unitSide();
-			step.stackNumber = active->unitId();
-			step.aimToUnit(active);
-			step.aimToHex(clickedHex);
-			const auto * type = BattleActionType::find(step);
-			spells::detail::ProblemImpl problem;
-			if(type && type->validate(*owner.curInt->cb, *owner.getBattle(), step, problem))
-			{
-				owner.sendCommand(step, active);
-				return;
-			}
-			std::vector<std::string> reasons;
-			problem.getAll(reasons);
-			logGlobal->warn("LotS free step refused: %s", reasons.empty() ? std::string("no reason") : boost::algorithm::join(reasons, "; "));
-		}
-	}
-
 	if (selectedStack != nullptr)
 	{
 		if(showStackInfo)

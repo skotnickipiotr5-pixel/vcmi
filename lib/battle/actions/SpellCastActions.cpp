@@ -463,6 +463,52 @@ bool LotsFreeStepAction::isUnitAction() const
 	return true;
 }
 
+/// Expert Teleport of the unit itself
+static std::unique_ptr<spells::Mechanics> lotsFreeStepMechanics(const CBattleInfoCallback & battle, const battle::Unit * unit)
+{
+	const CSpell * teleport = SpellID(SpellID::TELEPORT).toSpell();
+	spells::BattleCast cast(&battle, unit, spells::Mode::PASSIVE, teleport);
+	cast.setSpellLevel(3);
+	return teleport->battleMechanics(&cast);
+}
+
+void LotsFreeStepAction::collectOptions(const CBattleInfoCallback & battle, const battle::Unit & actor, std::vector<ActionOption> & out) const
+{
+	if(battle.battleTacticDist() || !actor.hasBonusOfType(BonusType::LOTS_FREE_STEP) || actor.hasBonusOfType(BonusType::LOTS_FREE_STEP_USED))
+		return;
+	out.push_back({this, UnitActionButton{7, SpellID(SpellID::TELEPORT), {}, {}}, SpellID(SpellID::TELEPORT)});
+}
+
+int LotsFreeStepAction::getPriority(const CBattleInfoCallback & battle, const ActionOption & option, const battle::Unit & actor, const battle::Unit * target) const
+{
+	// only when picked on the panel
+	return 100;
+}
+
+std::optional<battle::Target> LotsFreeStepAction::buildTarget(const CBattleInfoCallback & battle, const ActionOption & option, const ActionContext & context) const
+{
+	if(!context.actor || !context.hoveredHex.isValid() || !context.partialTarget.empty())
+		return std::nullopt;
+	battle::Target target;
+	target.emplace_back(context.actor);
+	target.emplace_back(context.hoveredHex);
+	if(!lotsFreeStepMechanics(battle, context.actor)->canBeCastAt(target))
+		return std::nullopt;
+	return target;
+}
+
+ActionPreview LotsFreeStepAction::preview(const IGameInfoCallback & game, const CBattleInfoCallback & battle, const ActionOption & option, const ActionContext & context) const
+{
+	if(!context.actor || !context.hoveredHex.isValid())
+		return {"combatBlocked", {}, {}, {}};
+	battle::Target partial;
+	partial.emplace_back(context.actor);
+	const auto step = lotsFreeStepMechanics(battle, context.actor)->describeTargetStep(partial, context.hoveredHex);
+	if(!buildTarget(battle, option, context))
+		return {"combatBlocked", step.blockedText, {}, {}};
+	return {step.cursor, step.text, {}, {}};
+}
+
 std::optional<battle::UnitTurnStatus> LotsFreeStepAction::getStartTurnStatus(const BattleAction & action) const
 {
 	return std::nullopt;
@@ -484,10 +530,7 @@ bool LotsFreeStepAction::validate(const IGameInfoCallback & game, const CBattleI
 		problem.add(MetaString::createFromRawString("Free step needs the unit and the destination"));
 		return false;
 	}
-	const CSpell * teleport = SpellID(SpellID::TELEPORT).toSpell();
-	spells::BattleCast cast(&battle, unit, spells::Mode::PASSIVE, teleport);
-	cast.setSpellLevel(3);
-	auto mechanics = teleport->battleMechanics(&cast);
+	auto mechanics = lotsFreeStepMechanics(battle, unit);
 	battle::Target aim;
 	aim.emplace_back(unit);
 	aim.push_back(target.back());

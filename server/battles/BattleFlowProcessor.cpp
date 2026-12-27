@@ -903,8 +903,21 @@ void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle
 					{TerrainId::LAVA, {37, 129, 53}},
 					{TerrainId::WATER, {115, 123, 136, 138, 37}},
 				};
+				// Boots of the Beast Lord: creatures of level 7 instead
+				static const std::map<TerrainId, std::vector<int>> natives7 = {
+					{TerrainId::DIRT, {68, 69}},
+					{TerrainId::SAND, {130, 131, 96, 97}},
+					{TerrainId::GRASS, {12, 13, 26, 27, 130, 131}},
+					{TerrainId::SNOW, {40, 41}},
+					{TerrainId::SWAMP, {110, 111}},
+					{TerrainId::ROUGH, {96, 97}},
+					{TerrainId::SUBTERRANEAN, {82, 83}},
+					{TerrainId::LAVA, {54, 55}},
+					{TerrainId::WATER, {110, 111, 69}},
+				};
 				const TerrainId terrain = battle.battleTerrainType();
-				const auto & list = natives.count(terrain) ? natives.at(terrain) : natives.at(TerrainId::DIRT);
+				const auto & table = hero->hasBonusOfType(BonusType::LOTS_COMMUNION_UPGRADE) ? natives7 : natives;
+				const auto & list = table.count(terrain) ? table.at(terrain) : table.at(TerrainId::DIRT);
 				const int stacks = hero->valOfBonuses(BonusType::LOTS_COMMUNION);
 				for(int n = 0; n < stacks; ++n)
 				{
