@@ -1,0 +1,11 @@
+{
+	"name": "Grass pond obstacle fix",
+	"description": "The animated grass pond obstacle (ObGrS01) of the installed H3sprite.lod has its transparent colour on palette index 2, so VCMI drew it on a cyan rectangle. Same animation with the transparency on index 0.",
+	"polish": {
+		"name": "Poprawka przeszkody - staw na trawie",
+		"description": "Animowany staw (ObGrS01) z zainstalowanego H3sprite.lod miał kolor przezroczysty w złym miejscu palety, więc VCMI rysowało go na turkusowym prostokącie. Ta sama animacja z poprawioną przezroczystością."
+	},
+	"version": "0.2.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Graphical"
+}
