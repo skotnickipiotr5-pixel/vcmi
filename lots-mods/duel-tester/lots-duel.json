@@ -11,7 +11,7 @@
 	//              z budynkami zwiekszajacymi przyrost (hordy itp.), np. 3 Feniksy na 2 Archaniolow
 	//   "both"   - kazda grupa rozgrywana dwa razy, w obu trybach (osobne wyniki)
 	"mode" : "both",
-	"budget" : 30000,			// wartosc jednej armii w zlocie; liczba jednostek = budzet / koszt
+	"budget" : 100000,			// wartosc jednej armii w zlocie; liczba jednostek = budzet / koszt
 	"weeks" : 1,				// tryb przyrostu: ile tygodni przyrostu w armii (wiecej = mniej losowosci)
 	"castle" : true,			// tryb przyrostu: z Zamkiem (podwojony podstawowy przyrost)
 	"maxRounds" : 50,			// po tylu rundach bitwa konczy sie remisem
@@ -27,11 +27,15 @@
 	// Bez "opponents" kazda jednostka walczy z kazda z grupy.
 	// Z "opponents" kazda jednostka z "units" walczy tylko z kazda z "opponents".
 	"groups" : [
+		// Zawsze ten sam poziom przeciw temu samemu poziomowi, podstawowe z podstawowymi, ulepszone z ulepszonymi,
+		// kazda z kazda, w obu trybach ("mode" : "both" wyzej). Inny poziom: zmien "level" (1-8) w obu grupach.
 		{
-			"name" : "Poziom 7 - wszystkie ulepszone kontra ulepszone z miast H3",
-			"units" : { "level" : 7, "tier" : "upgraded" },
-			"opponents" : { "level" : 7, "tier" : "upgraded",
-				"factions" : [ "castle", "rampart", "tower", "inferno", "necropolis", "dungeon", "stronghold", "fortress" ] }
+			"name" : "Poziom 7 - podstawowe",
+			"units" : { "level" : 7, "tier" : "base" }
+		},
+		{
+			"name" : "Poziom 7 - ulepszone",
+			"units" : { "level" : 7, "tier" : "upgraded" }
 		}
 	]
 }
