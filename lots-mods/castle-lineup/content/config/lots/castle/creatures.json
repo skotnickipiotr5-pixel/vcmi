@@ -83,7 +83,7 @@
 			"plural": "War Griffins"
 		},
 		"graphics": {
-			"animation": "lotsCastle/warGriffin.json",
+			"animation": "h5/Haven_Renegates_BattleGriffin/battle.json",
 			"map": "h5/Haven_Renegates_BattleGriffin/map.json",
 			"mapMask": [
 				"VV",
@@ -146,7 +146,7 @@
 			"plural": "Imperial Griffins"
 		},
 		"graphics": {
-			"animation": "lotsCastle/imperialGriffin.json",
+			"animation": "h5/Haven_Royal_Griffin/battle.json",
 			"map": "h5/Haven_Royal_Griffin/map.json",
 			"mapMask": [
 				"VV",
@@ -732,7 +732,36 @@
 			"crystal": null,
 			"gems": null,
 			"gold": 240
-		}
+		},
+		"graphics": {
+			"animation": "h6/haven/Griffin_upg/Griffin_upg.json",
+			"map": "h6/units/h6HavenImperialGriffin/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h6/units/h6HavenImperialGriffin/map/atkL.png",
+			"mapAttackFromRight": "h6/units/h6HavenImperialGriffin/map/atkR.png",
+			"iconLarge": "h6/units/h6HavenImperialGriffin/iconLarge.png",
+			"iconSmall": "h6/units/h6HavenImperialGriffin/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": null
+		},
+		"sound": {
+			"attack": "h6/haven/Griffin_AttackLaunchMelee.wav",
+			"wince": "h6/haven/Griffin_Hit.wav",
+			"defend": "h6/haven/Griffin_Defend.wav",
+			"killed": "h6/haven/Griffin_Die.wav",
+			"move": "h6/haven/Griffin_Flying1.wav",
+			"startMoving": "h6/haven/Griffin_FlyUp.wav",
+			"endMoving": "h6/haven/Griffin_FlyEnd.wav"
+		},
+		"doubleWide": true
 	},
 	"tears-of-ashan2:guardsmanAU": {
 		"upgrades": [
@@ -1085,7 +1114,34 @@
 			"crystal": null,
 			"gems": 3,
 			"gold": 5000
-		}
+		},
+		"graphics": {
+			"animation": "h5/Haven_Renegates_Seraph/battle.json",
+			"map": "h5/Haven_Renegates_Seraph/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Haven_Renegates_Seraph/map/atkL.png",
+			"mapAttackFromRight": "h5/Haven_Renegates_Seraph/map/atkR.png",
+			"iconLarge": "h5/Haven_Renegates_Seraph/iconLarge.png",
+			"iconSmall": "h5/Haven_Renegates_Seraph/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": null
+		},
+		"sound": {
+			"attack": "h5/h5_Archangel_attack00.ogg",
+			"wince": "h5/h5_Archangel_hit.ogg",
+			"defend": "h5/h5_Archangel_hit.ogg",
+			"killed": "h5/h5_Archangel_death.ogg",
+			"move": "h5/h5_Archangel_move.ogg"
+		},
+		"doubleWide": true
 	},
 	"tears-of-ashan2:landsknechtAU": {
 		"upgrades": [

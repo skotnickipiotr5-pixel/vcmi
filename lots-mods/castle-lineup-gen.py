@@ -34,7 +34,7 @@ for cid, a, d, dmax, en, pl in ((H5+'h5HavenRenegatesBattleGriffin', 8, 10, 6, (
     e.setdefault('abilities', {}).update({"unlimitedRetaliations": None,
         "lotsExtraRetaliation": {"type": "ADDITIONAL_RETALIATION", "val": 1, "description": "{Extra Retaliation}\nRetaliates once more per round"}})
     name(cid, *en, *pl)
-    gr = dict(g(cid)); gr['animation'] = 'lotsCastle/' + ('warGriffin' if 'Battle' in cid else 'imperialGriffin') + '.json'
+    gr = dict(g(cid))  # (27.12) the Heroes Memorial animation as it is, not the enlarged lotsCastle copy
     e['graphics'] = gr
 # level 4: Defender of Faith (H5 Vindicator), Squire
 stats(H5+'h5HavenRenegatesVindicator', 4, 12, 10, 7, 10, 38, 6, 4, {"gold": 400}, upgrades=["core:crusader"])
@@ -114,9 +114,10 @@ def model(cid, src, **kw):
     e["graphics"] = gr
     e["sound"] = snd(src)
     e.update(kw)
-# (27.12) the Assault Griffin and the Seraph keep their ToA2 models (the user: the H6/H5 ones looked worse)
+model(T+"assaultGriffin", H6+"h6HavenImperialGriffin", doubleWide=True)
 model(T+"battleGriffinAU", H4+"h4Griffin", doubleWide=True)  # the user, 27.12: the Heroes IV Griffin model
 model(T+"priestAU", H5+"h5HavenPriest", doubleWide=False)
+model(T+"seraphAU", H5+"h5HavenRenegatesSeraph", doubleWide=True)  # (27.12) not enlarged
 name(T+"priestAU", "Chaplain", "Chaplains", "Kapelan", "Kapelani")
 model(T+"justiciarAU", H5+"h5HavenRenegatesChampion", doubleWide=True)
 model(CA+"lotsHolyChampion", H5+"h5HavenPaladin", doubleWide=True)
@@ -161,9 +162,9 @@ os.makedirs(spr, exist_ok=True)
 for f in ["/tmp/cher/out/lotsCherubRed.def", "/tmp/cher/out/lotsCherubRedMap.def"]:
     shutil.copy(f, spr)
 json.dump({"name": "Castle: new upgrades and models",
-           "description": "Castle gets alternative upgrades from Heroes Memorial (Heavy Crossbowman, War and Imperial Griffins, Defender of Faith, Squire, Fervent Zealot, Inquisitor, Cuirassier, Tourney Champion, Cherub of Vengeance) with stats matched to their level, and new models for the Battle Griffin (Heroes IV), the Chaplain (ToA2 Priest), the Justiciar, the Holy Champion and the Sword Master. The Zealot keeps only Holy Word.",
+           "description": "Castle gets alternative upgrades from Heroes Memorial (Heavy Crossbowman, War and Imperial Griffins, Defender of Faith, Squire, Fervent Zealot, Inquisitor, Cuirassier, Tourney Champion, Cherub of Vengeance) with stats matched to their level, and new models for the Assault and Battle Griffins, the Chaplain (ToA2 Priest), the Seraph, the Justiciar, the Holy Champion and the Sword Master. The Zealot keeps only Holy Word.",
            "polish": {"name": "Zamek: nowe ulepszenia i modele",
-                      "description": "Zamek dostaje alternatywne ulepszenia z Heroes Memorial (Ciężkozbrojny kusznik, Gryf wojenny i cesarski, Obrońca wiary, Giermek, Gorliwy zelota, Inkwizytor, Kirasjer, Czempion turniejowy, Cherubin zemsty) ze statystykami dopasowanymi do poziomu oraz nowe modele Gryfa bojowego (z Heroes IV), Kapelana (Kapłana z ToA2), Justycjariusza, Świętego Czempiona i Mistrza Miecza. Zelota ma tylko Święte słowo.",
+                      "description": "Zamek dostaje alternatywne ulepszenia z Heroes Memorial (Ciężkozbrojny kusznik, Gryf wojenny i cesarski, Obrońca wiary, Giermek, Gorliwy zelota, Inkwizytor, Kirasjer, Czempion turniejowy, Cherubin zemsty) ze statystykami dopasowanymi do poziomu oraz nowe modele Gryfa szturmowego i bojowego, Kapelana (Kapłana z ToA2), Serafina, Justycjariusza, Świętego Czempiona i Mistrza Miecza. Zelota ma tylko Święte słowo.",
                       "translations": ["config/lots/castle/polish.json"]},
            "version": "0.1.0", "author": "Legacy of the Silence port", "modType": "Creatures",
            "depends": ["tears-of-ashan2", "heroes-memorial.h4", "heroes-memorial.h5", "heroes-memorial.h6", "heroes-memorial.h7",
