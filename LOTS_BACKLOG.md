@@ -269,3 +269,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - Przy okazji sprawdzić pozostałe jednostki Memorial użyte w innych miastach i Sanktuarium (brak polskiego tłumaczenia).
 
 - 27.12: joining/Diplomacy as in HotA done via game settings (see LOTS_CHANGES.md).
+
+## 27.12.2026 - later
+- Check: do the Light and Dark Magic skills of the Heroes Memorial mod add new spells? (user question, to answer later)
+- Tower: Combat Mage (H5) as an extra upgrade of the Mage, H5 Djinn Vizier as an extra upgrade of the Genie - stats to approve first.

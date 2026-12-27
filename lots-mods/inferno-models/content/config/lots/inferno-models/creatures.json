@@ -1,0 +1,188 @@
+{
+	"tears-of-ashan2:verminAU": {
+		"graphics": {
+			"animation": "h5/Inferno_Familiar/battle.json",
+			"map": "h5/Inferno_Familiar/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Inferno_Familiar/map/atkL.png",
+			"mapAttackFromRight": "h5/Inferno_Familiar/map/atkR.png",
+			"iconLarge": "h5/Inferno_Familiar/iconLarge.png",
+			"iconSmall": "h5/Inferno_Familiar/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": false,
+		"sound": {
+			"attack": "h5/h5_Familiar_attack00.ogg",
+			"wince": "h5/h5_Familiar_hit.ogg",
+			"defend": "h5/h5_Familiar_hit.ogg",
+			"killed": "h5/h5_Familiar_death.ogg",
+			"move": "h5/h5_Familiar_move.ogg"
+		}
+	},
+	"tears-of-ashan2:fireHoundAU": {
+		"graphics": {
+			"animation": "h7/inferno/HellHound/battle.json",
+			"map": "h7/inferno/HellHound/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/inferno/HellHound/map/atkL.png",
+			"mapAttackFromRight": "h7/inferno/HellHound/map/atkR.png",
+			"iconLarge": "h7/inferno/icons/h7InfernoHellHound_large.png",
+			"iconSmall": "h7/inferno/icons/h7InfernoHellHound_small.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": true,
+		"sound": {
+			"attack": "h7/inferno/HellHound_attack",
+			"defend": "h7/inferno/HellHound_wince",
+			"wince": "h7/inferno/HellHound_wince",
+			"killed": "h7/inferno/HellHound_killed",
+			"move": "h7/creature_direwolf_move.ogg"
+		}
+	},
+	"tears-of-ashan2:fireHound": {
+		"graphics": {
+			"animation": "h5/Inferno_HellHound/battle.json",
+			"map": "h5/Inferno_HellHound/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Inferno_HellHound/map/atkL.png",
+			"mapAttackFromRight": "h5/Inferno_HellHound/map/atkR.png",
+			"iconLarge": "h5/Inferno_HellHound/iconLarge.png",
+			"iconSmall": "h5/Inferno_HellHound/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": false,
+		"sound": {
+			"attack": "h5/h5_HellhoundAttack.ogg",
+			"wince": "h5/h5_HellhoundHit.ogg",
+			"defend": "h5/h5_HellhoundHit.ogg",
+			"killed": "h5/h5_HellhoundDeath.ogg",
+			"move": "h5/h5_HellhoundMove.ogg"
+		}
+	},
+	"tears-of-ashan2:goreDemonAU": {
+		"graphics": {
+			"animation": "h7/inferno/Supervisor/battle.json",
+			"map": "h7/inferno/Supervisor/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/inferno/Supervisor/map/atkL.png",
+			"mapAttackFromRight": "h7/inferno/Supervisor/map/atkR.png",
+			"iconLarge": "h7/inferno/icons/h7InfernoSupervisorDemon_large.png",
+			"iconSmall": "h7/inferno/icons/h7InfernoSupervisorDemon_small.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": false,
+		"sound": {
+			"attack": "h7/inferno/Supervisor_attack",
+			"defend": "h7/inferno/Supervisor_wince",
+			"wince": "h7/inferno/Supervisor_wince",
+			"killed": "h7/inferno/Supervisor_killed",
+			"move": "h7/inferno/Supervisor_move"
+		},
+		"abilities": {
+			"h7InfClaw": {
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "heroes-memorial.h7:h7InfTrait",
+				"val": 0,
+				"addInfo": {
+					"kind": "claw",
+					"turns": 2
+				},
+				"stacking": "h7Inf_claw",
+				"icon": "h7/abilities/h7InfClaw",
+				"description": "{Cursed Claws}\nWounded living foes can't heal for 2 rounds."
+			}
+		}
+	},
+	"tears-of-ashan2:archDemonAU": {
+		"graphics": {
+			"animation": "h5/Inferno_ArchDevil/battle.json",
+			"map": "h5/Inferno_ArchDevil/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Inferno_ArchDevil/map/atkL.png",
+			"mapAttackFromRight": "h5/Inferno_ArchDevil/map/atkR.png",
+			"iconLarge": "h5/Inferno_ArchDevil/iconLarge.png",
+			"iconSmall": "h5/Inferno_ArchDevil/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": true,
+		"sound": {
+			"attack": "h5/h5_Attack00.ogg",
+			"wince": "h5/h5_Hit.ogg",
+			"defend": "h5/h5_Hit.ogg",
+			"killed": "h5/h5_Death.ogg",
+			"move": "h5/h5_DevilMove.ogg",
+			"startMoving": "h5/h5_Teleport_Start.ogg",
+			"endMoving": "h5/h5_Teleport_End.ogg"
+		}
+	},
+	"tears-of-ashan2:reaperDevil": {
+		"graphics": {
+			"animation": "h7/inferno/ArchDevil/battle.json",
+			"map": "h7/inferno/ArchDevil/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/inferno/ArchDevil/map/atkL.png",
+			"mapAttackFromRight": "h7/inferno/ArchDevil/map/atkR.png",
+			"iconLarge": "h7/inferno/icons/h7InfernoArchDevil_large.png",
+			"iconSmall": "h7/inferno/icons/h7InfernoArchDevil_small.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": true,
+		"sound": {
+			"attack": "h7/inferno/ArchDevil_attack",
+			"defend": "h7/inferno/ArchDevil_wince",
+			"wince": "h7/inferno/ArchDevil_wince",
+			"killed": "h7/inferno/ArchDevil_killed",
+			"move": "h7/inferno/ArchDevil_move",
+			"startMoving": "h7/inferno/ArchDevil_startMoving",
+			"endMoving": "h7/inferno/ArchDevil_endMoving"
+		}
+	}
+}

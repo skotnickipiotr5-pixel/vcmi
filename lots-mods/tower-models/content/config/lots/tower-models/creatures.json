@@ -1,0 +1,301 @@
+{
+	"core:obsidianGargoyle": {
+		"graphics": {
+			"animation": "h5/Academy_Obsidian_Gargoyle/battle.json",
+			"map": "h5/Academy_Obsidian_Gargoyle/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Academy_Obsidian_Gargoyle/map/atkL.png",
+			"mapAttackFromRight": "h5/Academy_Obsidian_Gargoyle/map/atkR.png",
+			"iconLarge": "h5/Academy_Obsidian_Gargoyle/iconLarge.png",
+			"iconSmall": "h5/Academy_Obsidian_Gargoyle/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": false,
+		"sound": {
+			"attack": "h5/h5_ObsidianGargoyle_attack.ogg",
+			"wince": "h5/h5_ObsidianGargoyle_hit.ogg",
+			"defend": "h5/h5_ObsidianGargoyle_hit.ogg",
+			"killed": "h5/h5_ObsidianGorguleDeath.ogg",
+			"move": "h5/h5_ObsidianGorguleMove.ogg"
+		}
+	},
+	"tears-of-ashan2:marbleGargoyle": {
+		"graphics": {
+			"animation": "h7/Gargoyle/battle.json",
+			"map": "h7/Gargoyle/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/Gargoyle/map/atkL.png",
+			"mapAttackFromRight": "h7/Gargoyle/map/atkR.png",
+			"iconLarge": "h7/Gargoyle/iconLarge.png",
+			"iconSmall": "h7/Gargoyle/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": false,
+		"sound": {
+			"attack": "h7/creature_gargoyle_attack_01.ogg",
+			"defend": "h7/creature_gargoyle_defend_01.ogg",
+			"wince": "h7/creature_gargoyle_hit_01.ogg",
+			"killed": "h7/creature_gargoyle_die_01.ogg",
+			"startMoving": "h7/creature_obsidian_gargoyle_fly_start.ogg",
+			"endMoving": "h7/creature_obsidian_gargoyle_fly_end.ogg"
+		}
+	},
+	"tears-of-ashan2:magneticGolemAU": {
+		"graphics": {
+			"animation": "h5/Academy_3rd_ObsidianGolem/battle.json",
+			"map": "h5/Academy_3rd_ObsidianGolem/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Academy_3rd_ObsidianGolem/map/atkL.png",
+			"mapAttackFromRight": "h5/Academy_3rd_ObsidianGolem/map/atkR.png",
+			"iconLarge": "h5/Academy_3rd_ObsidianGolem/iconLarge.png",
+			"iconSmall": "h5/Academy_3rd_ObsidianGolem/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": false,
+		"sound": {
+			"attack": "h5/h5_Academy_T3_attack00.ogg",
+			"wince": "h5/h5_Academy_T3_hit.ogg",
+			"defend": "h5/h5_Academy_T3_hit.ogg",
+			"move": "h5/h5_Academy_T3_move.ogg"
+		},
+		"abilities": {
+			"nonliving": null,
+			"disruptingRayImmunity": null,
+			"slowImmunity": null,
+			"curseImmunity": null,
+			"misfortuneImmunity": null,
+			"weaknessImmunity": null,
+			"petrifyImmunity": null,
+			"castsSlow": null,
+			"slowPower": null,
+			"mechanical": {
+				"type": "MECHANICAL",
+				"description": "{Mechanical}\nMechanical creature\nImmune to Mind spells"
+			},
+			"mindImmunity": {
+				"type": "MIND_IMMUNITY"
+			},
+			"h5EnchantedObsidian": {
+				"icon": "h5/abilities/enchantedObsidian",
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "heroes-memorial.h5:h5EnchantedObsidian",
+				"val": 50,
+				"description": "{Enchanted Obsidian}\nImmune to non-damage spells\nDamage spells heal 50%"
+			},
+			"h5MagicMagnetism": {
+				"icon": "h5/abilities/magicMagnetism",
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "heroes-memorial.h5:h5MagicMagnetism",
+				"val": 5,
+				"description": "{Magic Magnetism}\nAllies in area spells take\nless; half of it heals"
+			}
+		}
+	},
+	"tears-of-ashan2:genieVizierAU": {
+		"graphics": {
+			"animation": "h7/DjinnChanneler/battle.json",
+			"map": "h7/DjinnChanneler/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/DjinnChanneler/map/atkL.png",
+			"mapAttackFromRight": "h7/DjinnChanneler/map/atkR.png",
+			"iconLarge": "h7/DjinnChanneler/iconLarge.png",
+			"iconSmall": "h7/DjinnChanneler/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": false,
+		"sound": {
+			"defend": "h7/creature_djinn_defend_01.ogg",
+			"wince": "h7/creature_djinn_hit_01.ogg",
+			"killed": "h7/creature_djinn_die_01.ogg",
+			"startMoving": "h7/creature_djinn_fly_start.ogg",
+			"endMoving": "h7/creature_djinn_fly_end.ogg",
+			"attack": "h7/creature_djinn_attack_critical_01.ogg"
+		},
+		"name": {
+			"singular": "Djinn Channeler",
+			"plural": "Djinn Channelers"
+		}
+	},
+	"tears-of-ashan2:nagaGuardian": {
+		"graphics": {
+			"animation": "h4/Naga/battle.json",
+			"map": "h4/Naga/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h4/Naga/map/atkL.png",
+			"mapAttackFromRight": "h4/Naga/map/atkR.png",
+			"iconLarge": "h4/Naga/iconLarge.png",
+			"iconSmall": "h4/Naga/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": true,
+		"sound": {
+			"attack": "h4/naga_melee.ogg",
+			"wince": "h4/naga_flinch.ogg",
+			"killed": "h4/naga_die.ogg",
+			"move": "h4/naga_walk.ogg"
+		}
+	},
+	"legacy-of-the-silence.level8:lots8Colossus": {
+		"graphics": {
+			"animation": "h5/Academy_Titan/battle.json",
+			"map": "h5/Academy_Titan/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Academy_Titan/map/atkL.png",
+			"mapAttackFromRight": "h5/Academy_Titan/map/atkR.png",
+			"iconLarge": "h5/Academy_Titan/iconLarge.png",
+			"iconSmall": "h5/Academy_Titan/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": {
+				"frameAngles": [
+					90,
+					60,
+					45,
+					30,
+					0,
+					-30,
+					-45,
+					-60,
+					-90
+				],
+				"offset": {
+					"upperX": 65,
+					"upperY": -84,
+					"middleX": 84,
+					"middleY": -66,
+					"lowerX": 44,
+					"lowerY": -48
+				},
+				"attackClimaxFrame": 6,
+				"ray": [
+					{
+						"start": [
+							54,
+							100,
+							127,
+							160
+						],
+						"end": [
+							36,
+							67,
+							85,
+							60
+						]
+					},
+					{
+						"start": [
+							108,
+							201,
+							255,
+							255
+						],
+						"end": [
+							108,
+							201,
+							255,
+							120
+						]
+					},
+					{
+						"start": [
+							188,
+							255,
+							255,
+							255
+						],
+						"end": [
+							108,
+							201,
+							255,
+							200
+						]
+					},
+					{
+						"start": [
+							108,
+							201,
+							255,
+							255
+						],
+						"end": [
+							108,
+							201,
+							255,
+							120
+						]
+					},
+					{
+						"start": [
+							54,
+							100,
+							127,
+							160
+						],
+						"end": [
+							36,
+							67,
+							85,
+							60
+						]
+					}
+				]
+			}
+		},
+		"doubleWide": true,
+		"sound": {
+			"attack": "h5/h5_TitanAttack00.ogg",
+			"wince": "h5/h5_TitanHit.ogg",
+			"defend": "h5/h5_TitanHit.ogg",
+			"killed": "h5/h5_TitanDeath.ogg",
+			"move": "h5/h5_TitanMove.ogg",
+			"shoot": "h5/h5_TitanRangeAttack.ogg"
+		}
+	}
+}

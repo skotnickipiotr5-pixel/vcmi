@@ -1,0 +1,24 @@
+{
+	"name": "Tower: new models",
+	"description": "Heroes Memorial models: Obsidian Gargoyle (H5), Marble Gargoyle (H7 Gargoyle), Magnetic Golem (H5, with its Heroes V abilities), Genie Vizier renamed to Djinn Channeler (H7 model), Naga Guardian (H4 Naga), Thunderlord (H5 Titan). Other stats and abilities unchanged.",
+	"polish": {
+		"name": "Wieża: nowe modele",
+		"description": "Modele z Heroes Memorial: Obsydianowy gargulec (H5), Marmurowy gargulec (Gargulec z H7), Magnetyczny golem (H5, ze zdolnościami z Heroes V), Dżin wezyr przemianowany na Dżina przewodnika (model z H7), Naga strażniczka (Naga z H4), Władca Piorunów (Tytan z H5). Pozostałe statystyki i zdolności bez zmian.",
+		"translations": [
+			"config/lots/tower-models/polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Graphical",
+	"depends": [
+		"tears-of-ashan2",
+		"heroes-memorial.h4",
+		"heroes-memorial.h5",
+		"heroes-memorial.h7",
+		"legacy-of-the-silence.level8"
+	],
+	"creatures": [
+		"config/lots/tower-models/creatures.json"
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"name": "Inferno: new models",
+	"description": "Heroes Memorial models: Vermin (H5 Devil Spawn), Fire Hound (H7 Hell Hound), Deadly Hound (H5 Hell Hound), Gore Demon (H7 Horned Overseer, gains Cursed Claws), Arch Demon (H5 Arch Devil), Reaper Devil (H7 Arch Devil). Stats unchanged.",
+	"polish": {
+		"name": "Inferno: nowe modele",
+		"description": "Modele z Heroes Memorial: Szkodnik (Diabelski pomiot z H5), Ognisty ogar (Piekielny ogar z H7), Zabójczy ogar (Piekielny ogar z H5), Krwawy demon (Rogaty nadzorca z H7, dostaje Przeklęte pazury), Arcydemon (Arcydiabeł z H5), Diabeł żniwiarz (Arcydiabeł z H7). Statystyki bez zmian.",
+		"translations": [
+			"config/lots/inferno-models/polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Graphical",
+	"depends": [
+		"tears-of-ashan2",
+		"heroes-memorial.h5",
+		"heroes-memorial.h7"
+	],
+	"creatures": [
+		"config/lots/inferno-models/creatures.json"
+	]
+}

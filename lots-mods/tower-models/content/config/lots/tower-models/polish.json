@@ -1,0 +1,7 @@
+{
+	"creatures.tears-of-ashan2.genieVizierAU.name.singular": "Dżin przewodnik",
+	"creatures.tears-of-ashan2.genieVizierAU.name.plural": "Dżiny przewodnicy",
+	"creatures.tears-of-ashan2.magneticGolemAU.bonus.mechanical": "{Mechaniczny}\nJednostka mechaniczna\nOdporna na czary umysłu",
+	"creatures.tears-of-ashan2.magneticGolemAU.bonus.h5EnchantedObsidian": "{Zaklęty obsydian}\nOdporny na czary inne niż obrażeniowe\nCzary obrażeniowe leczą go o 50%",
+	"creatures.tears-of-ashan2.magneticGolemAU.bonus.h5MagicMagnetism": "{Magiczny magnetyzm}\nSojusznicy trafieni czarem obszarowym otrzymują mniej obrażeń; połowa z tego leczy golema"
+}
