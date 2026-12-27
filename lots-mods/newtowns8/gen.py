@@ -36,7 +36,7 @@ APPEND = {
                        ('Colossus Assembly', 'Montownia Kolosa'), None),
     'toa-sanctuary-town:sanctuary': ('heroes-memorial.h7:h7NeutralBushi', 'h7NeutralBushi', 'gems',
                                      ('Bushi Shrine', 'Chram Bushi'), None),
-    'grod:grod': ('heroes-memorial.h7:h7NeutralKraken', 'h7NeutralKraken', 'gems',
+    'grod-town:grod': ('heroes-memorial.h7:h7NeutralKraken', 'h7NeutralKraken', 'gems',
                   ('Kraken Mire', 'Bagno Krakena'), ('Kraken', 'Krakeny')),
 }
 EXTRA_MEM = {'h7NeutralBushi': 'heroes-memorial.h7:h7NeutralBushi', 'h7NeutralKraken': 'heroes-memorial.h7:h7NeutralKraken'}
@@ -220,7 +220,7 @@ def main():
                    'translations': [f'config/lots/{SUB}/polish.json']},
         'version': '0.1.0', 'author': 'Legacy of the Silence port', 'modType': 'Creatures',
         'depends': ['aom-norse', 'aom-aztec', 'aom-egyptian', 'aom-greek', 'aom-shenzhou', 'aom-takamagahara', 'aom-atlantean',
-                    'summit-town', 'h75-xel', 'h75-citadel', 'toa-sanctuary-town', 'grod', 'heroes-memorial.h7',
+                    'summit-town', 'h75-xel', 'h75-citadel', 'toa-sanctuary-town', 'grod-town', 'heroes-memorial.h7',
                     'hota.factory', 'vcmi-lost-factory', 'new-monsters-pack.extra-creature-pack', 'legacy-of-the-silence.level8'],
         'creatures': [f'config/lots/{SUB}/creatures.json'], 'factions': [f'config/lots/{SUB}/towns.json'],
     }, open(os.path.join(OUT, 'mod.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)

@@ -944,7 +944,7 @@
 			}
 		}
 	},
-	"grod:grod": {
+	"grod-town:grod": {
 		"town": {
 			"creatures": {
 				"append": [

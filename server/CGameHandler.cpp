@@ -1171,7 +1171,60 @@ void CGameHandler::lotsStartAlternatives(PlayerColor player)
 				continue;
 
 			const ObjectInstanceID townID = town->id;
-			auto swapTo = [this, townID, original, alternative]()
+			// creature of the dwelling and of its first direct upgrade, as the town lists them
+			auto lineOf = [town](BuildingID b)
+			{
+				std::vector<CreatureID> line;
+				const auto & townType = *town->getTown();
+				auto creatureAt = [&townType](BuildingID d) -> std::optional<CreatureID>
+				{
+					if(!d.isDwelling())
+						return std::nullopt;
+					const int level = BuildingID::getLevelIndexFromDwelling(d);
+					const int upgrade = BuildingID::getUpgradeNoFromDwelling(d);
+					if(level >= static_cast<int>(townType.creatures.size()) || upgrade >= static_cast<int>(townType.creatures.at(level).size()))
+						return std::nullopt;
+					return townType.creatures.at(level).at(upgrade);
+				};
+				if(auto c = creatureAt(b))
+					line.push_back(*c);
+				for(const auto & [id, other] : townType.buildings)
+					if(other && other->upgrade == b)
+						if(auto c = creatureAt(id))
+						{
+							line.push_back(*c);
+							break;
+						}
+				return line;
+			};
+			// the starting armies of the player's heroes follow the chosen dwelling: creatures of the other line
+			// become creatures of the kept one in the ratio of their weekly growths (rounded up)
+			auto convertArmies = [this, player](const std::vector<CreatureID> & from, const std::vector<CreatureID> & to)
+			{
+				const PlayerState * state = gameInfo().getPlayerState(player);
+				if(!state)
+					return;
+				for(const auto * hero : state->getHeroes())
+					for(size_t i = 0; i < from.size() && i < to.size(); ++i)
+					{
+						std::vector<SlotID> slots;
+						for(const auto & [slot, stack] : hero->Slots())
+							if(stack->getId() == from[i])
+								slots.push_back(slot);
+						for(const auto & slot : slots)
+						{
+							const auto * stack = hero->getStackPtr(slot);
+							const int toGrowth = std::max(1, to[i].toCreature()->getGrowth());
+							const int fromGrowth = std::max(1, from[i].toCreature()->getGrowth());
+							const int count = std::max<int>(1, (static_cast<int64_t>(stack->getCount()) * toGrowth + fromGrowth - 1) / fromGrowth);
+							changeStackType(StackLocation(hero->id, slot), to[i].toCreature());
+							changeStackCount(StackLocation(hero->id, slot), count, ChangeValueMode::ABSOLUTE);
+						}
+					}
+			};
+			const auto originalLine = lineOf(original);
+			const auto alternativeLine = lineOf(alternative);
+			auto swapTo = [this, townID, original, alternative, convertArmies, originalLine, alternativeLine]()
 			{
 				const CGTownInstance * t = gameInfo().getTown(townID);
 				if(!t || !t->hasBuilt(original) || t->hasBuilt(alternative))
@@ -1189,12 +1242,19 @@ void CGameHandler::lotsStartAlternatives(PlayerColor player)
 				}
 				razeStructure(townID, original);
 				buildStructure(townID, alternative, true);
+				convertArmies(originalLine, alternativeLine);
+			};
+			auto keep = [convertArmies, originalLine, alternativeLine]()
+			{
+				convertArmies(alternativeLine, originalLine);
 			};
 
 			if(!playerState->isHuman())
 			{
 				if(getRandomGenerator().nextInt(0, 1) == 1)
 					swapTo();
+				else
+					keep();
 				continue;
 			}
 
@@ -1221,10 +1281,12 @@ void CGameHandler::lotsStartAlternatives(PlayerColor player)
 				else
 					dialog.components.emplace_back(ComponentType::BUILDING, BuildingTypeUniqueID(town->getFactionID(), b));
 			}
-			auto query = std::make_shared<LotsDialogActivity>(this, dialog, [swapTo](std::optional<int32_t> answer)
+			auto query = std::make_shared<LotsDialogActivity>(this, dialog, [swapTo, keep](std::optional<int32_t> answer)
 			{
 				if(answer && *answer == 2)
 					swapTo();
+				else
+					keep();
 			});
 			activities->addActivity(query);
 			dialog.questionID = query->askQuestion();
