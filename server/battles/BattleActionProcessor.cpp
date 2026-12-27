@@ -4320,6 +4320,15 @@ void BattleActionProcessor::lotsDevastation(const CBattleInfoCallback & battle, 
 		pool.insert(pool.end(), {SpellID::FIREBALL, SpellID::METEOR_SHOWER});
 	if(nearestAlly > 3)
 		pool.insert(pool.end(), {SpellID::INFERNO, SpellID::CHAIN_LIGHTNING});
+	// Legend Mage's Robe: strong spells only; Armageddon would hit own units, Frost Ring stands in for Blizzard
+	if(hero->hasBonusOfType(BonusType::LOTS_DEVASTATION_UPGRADE))
+	{
+		pool = {SpellID::IMPLOSION};
+		if(nearestAlly > 2)
+			pool.insert(pool.end(), {SpellID::METEOR_SHOWER, SpellID::FROST_RING});
+		if(nearestAlly > 3)
+			pool.push_back(SpellID::CHAIN_LIGHTNING);
+	}
 	RandomGeneratorUtil::randomShuffle(pool, rng);
 	for(const SpellID id : pool)
 	{

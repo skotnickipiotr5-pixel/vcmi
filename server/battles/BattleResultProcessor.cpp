@@ -397,13 +397,13 @@ void BattleResultProcessor::endBattleConfirm(const CBattleInfoCallback & battle)
 		gameHandler->sendAndApply(iw);
 	}
 
-	// LotS: LOTS_BATTLE_MOVEMENT (Empyrean Boots) - every won battle may add up to val land movement for good
+	// LotS: LOTS_BATTLE_MOVEMENT (Empyrean Boots) - every won battle adds val land movement for good
 	if(!finishingBattle->isDraw())
 	{
 		const auto * moveHero = battle.battleGetFightingHero(finishingBattle->winnerSide);
 		if(moveHero && moveHero->hasBonusOfType(BonusType::LOTS_BATTLE_MOVEMENT))
 		{
-			const int gain = gameHandler->getRandomGenerator().nextInt(0, moveHero->valOfBonuses(BonusType::LOTS_BATTLE_MOVEMENT));
+			const int gain = moveHero->valOfBonuses(BonusType::LOTS_BATTLE_MOVEMENT);
 			if(gain > 0)
 			{
 				GiveBonus gb(GiveBonus::ETarget::OBJECT, moveHero->id,
@@ -691,7 +691,11 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 		// LotS class Warpath: movement after every won battle, 400 for the first one of the day, 80 less for each next, at least 150
 		if(winnerHero->hasBonusOfType(BonusType::LOTS_WARPATH) && !finishingBattle->isDraw())
 		{
-			const int gain = std::max(150, 400 - 80 * winnerHero->valOfBonuses(BonusType::LOTS_WARPATH_USED));
+			int gain = std::max(150, 400 - 80 * winnerHero->valOfBonuses(BonusType::LOTS_WARPATH_USED));
+			// Evangelist: stronger for a hero that has Warpath from its class, not only from the artifact
+			const bool fromClass = !winnerHero->getBonuses(Selector::type()(BonusType::LOTS_WARPATH).And(Selector::sourceTypeSel(BonusSource::ARTIFACT).Not()))->empty();
+			if(fromClass)
+				gain = gain * (100 + winnerHero->valOfBonuses(BonusType::LOTS_WARPATH_BOOST)) / 100;
 			gameHandler->setMovePoints(finishingBattle->winnerId, winnerHero->movementPointsRemaining() + gain);
 			GiveBonus used(GiveBonus::ETarget::OBJECT, finishingBattle->winnerId,
 				Bonus(BonusDuration::ONE_DAY, BonusType::LOTS_WARPATH_USED, BonusSource::OTHER, 1, BonusSourceID()));

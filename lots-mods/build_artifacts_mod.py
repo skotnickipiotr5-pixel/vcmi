@@ -1,4 +1,6 @@
-"""Build the 'artifacts' sub-mod of legacy-of-the-silence: Legacy of the Silence artifacts (ERA ids 171-285).
+"""NOTE (27.12): the deployed artifacts mod (lots-mods/artifacts/content.zip) was later edited directly; it is the reference.
+
+Build the 'artifacts' sub-mod of legacy-of-the-silence: Legacy of the Silence artifacts (ERA ids 171-285).
 
   python -I build_artifacts_mod.py <EmeraldArtifacts extract dir> <Polish description txt> <root out dir>
 
@@ -280,9 +282,10 @@ eff(279, allp(8) + [{"type": "SPECIFIC_SPELL_DAMAGE", "subtype": "spell.fireball
 eff(280, allp(8) + [immune("armageddon"), after_attack("armageddon", 20, 3),
                     {"type": "LOTS_IGNORE_RESISTANCE", "subtype": "spell.armageddon"}])
 eff(281, allp(5) + [{"type": "FLYING"}, {"type": "STACKS_SPEED", "val": 10},
-                    {"type": "MOVEMENT", "subtype": "heroMovementLand", "val": 1000},
-                    {"type": "LOTS_BATTLE_MOVEMENT", "val": 100}], "alt",
-    "Every won battle adds 0-100 land movement for good.", "Każda wygrana bitwa trwale dodaje 0-100 ruchu na lądzie.")
+                    {"type": "MOVEMENT", "subtype": "heroMovementLand", "val": 200},
+                    {"type": "LOTS_BATTLE_MOVEMENT", "val": 10}], "alt",
+    "+200 hero movement; every won battle adds 10 land movement for good.",
+    "Ruch bohatera +200; każda wygrana bitwa trwale dodaje 10 punktów ruchu na lądzie.")
 eff(284, allp(5) + [spell("dimensionDoor", 3)], "alt", "Expert Dimension Door instead of a daily jump anywhere.",
     "Ekspercka Brama Wymiarów zamiast codziennego skoku w dowolne miejsce.")
 

@@ -443,6 +443,9 @@ void BattleActionsController::onHexRightClicked(const BattleHex & clickedHex, co
 	if(selectedStack == nullptr && clickedHex.isAvailable())
 	{
 		const CStack * active = owner.stacksController->getActiveStack();
+		if(active)
+			logGlobal->debug("LotS free step: right click on hex %d, active %s, has step %d, used %d", clickedHex.toInt(), active->getDescription(),
+				active->hasBonusOfType(BonusType::LOTS_FREE_STEP), active->hasBonusOfType(BonusType::LOTS_FREE_STEP_USED));
 		if(active && owner.curInt->cb->getPlayerID() == active->unitOwner() && active->hasBonusOfType(BonusType::LOTS_FREE_STEP)
 			&& !active->hasBonusOfType(BonusType::LOTS_FREE_STEP_USED))
 		{
@@ -459,6 +462,9 @@ void BattleActionsController::onHexRightClicked(const BattleHex & clickedHex, co
 				owner.sendCommand(step, active);
 				return;
 			}
+			std::vector<std::string> reasons;
+			problem.getAll(reasons);
+			logGlobal->warn("LotS free step refused: %s", reasons.empty() ? std::string("no reason") : boost::algorithm::join(reasons, "; "));
 		}
 	}
 

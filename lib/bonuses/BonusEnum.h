@@ -422,7 +422,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_FIRST_ROUND_MARK) /* LotS: unit marker of LOTS_FIRST_ROUND_HASTE for the first round turn order */ \
 	BONUS_NAME(LOTS_SPELL_DURATION_PERCENT) /* LotS artifact, hero: hero-cast spells of the subtype last val% longer */ \
 	BONUS_NAME(LOTS_EXTRA_ADVENTURE_CAST) /* LotS artifact, hero: val more casts per day of the subtype adventure spell (when it has a daily limit) */ \
-	BONUS_NAME(LOTS_BATTLE_MOVEMENT) /* LotS artifact, hero: every won battle adds 0..val land movement for good */ \
+	BONUS_NAME(LOTS_BATTLE_MOVEMENT) /* LotS artifact, hero: every won battle adds val land movement for good */ \
 	BONUS_NAME(LOTS_MARTYR) /* LotS spell Martyr, unit: takes the damage of all allies; heals and revives val x hero Power every round */ \
 	BONUS_NAME(LOTS_AWAKENED) /* LotS spell Awakening, unit: if it has acted this round, it may act once more */ \
 	BONUS_NAME(LOTS_WAR_BANNER) /* LotS War Banner (stack artifact): val 0 = no bonuses chosen yet, 100 + 10a + b = options a and b */ \
@@ -474,6 +474,8 @@ class JsonNode;
 	BONUS_NAME(LOTS_MOMENTUM) /* LotS: a melee attack after moving at least 3 hexes deals val% more damage */ \
 	BONUS_NAME(LOTS_UNSTOPPABLE) /* LotS: cannot be pushed back and loses no Speed to the attacks of other units; slow, bind and paralysis immunities are separate SPELL_IMMUNITY bonuses */ \
 	BONUS_NAME(LOTS_STEADFAST) /* LotS: attacks on the unit get no extra damage from luck, death blow, critical strikes and the damage abilities of the attacker */ \
+	BONUS_NAME(LOTS_DEVASTATION_UPGRADE) /* LotS artifact Legend Mage's Robe: the spells of LOTS_DEVASTATION are only Meteor Shower, Chain Lightning, Implosion and Frost Ring (for Blizzard) */ \
+	BONUS_NAME(LOTS_WARPATH_BOOST) /* LotS artifact Evangelist: a hero with Warpath from its class gets val% more movement from it */ \
 	BONUS_NAME(LOTS_MIGHTY_BLOW) /* LotS: its melee attack also hits enemies next to the target for val% of its damage and enemies 2 hexes from it for val/2% */ \
 
 	/* end of list */

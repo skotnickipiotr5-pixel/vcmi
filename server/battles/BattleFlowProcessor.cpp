@@ -962,6 +962,9 @@ void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle
 				pack.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
 				info.save(pack.changedStacks.back().data);
 				gameHandler->sendAndApply(pack);
+				// the BATTLE_SETUP triggers of the battle start, e.g. the hero-attack damage of a summoned Ballista
+				if(const CStack * added = battle.battleGetStackByID(info.id, false))
+					owner->processBattleEventTriggers(battle, BattleEventType::BATTLE_SETUP, added, nullptr);
 			}
 
 			// LOTS_ART_SHIELD - shield worth a part of the total health of every own unit
