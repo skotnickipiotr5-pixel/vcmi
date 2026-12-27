@@ -279,5 +279,10 @@
 	"vcmi.lotsHeroWindow.useSkill": "Użyć umiejętności %s? Kosztuje to 100 punktów ruchu.",
 	"vcmi.lotsSpell.notEnoughMovement": "Za mało punktów ruchu.",
 	"vcmi.lotsHall.alternatives" : "Siedliska alternatywne",
-	"vcmi.lotsHall.alternatives.help" : "W mieście można zbudować tylko jedno z nich. Wybierz, które budować."
+	"vcmi.lotsHall.alternatives.help" : "W mieście można zbudować tylko jedno z nich. Wybierz, które budować.",
+	"core.bonus.LOTS_MOMENTUM.description": "{Rozpęd}\nJeśli przed atakiem wręcz przejdzie co najmniej 3 pola, atak zadaje ${val}% więcej obrażeń.",
+	"core.bonus.LOTS_UNSTOPPABLE.description": "{Niepowstrzymany}\nNie może zostać odepchnięty, spowolniony ani unieruchomiony.",
+	"core.bonus.LOTS_STEADFAST.description": "{Niezłomność}\nNie otrzymuje dodatkowych obrażeń od ataków krytycznych (szczęście, śmiertelny cios) ani od zdolności specjalnych atakującego.",
+	"core.bonus.LOTS_MIGHTY_BLOW.description": "{Potężny cios}\nJego atak wręcz trafia też wrogów obok celu, zadając im ${val}% obrażeń, a wrogów 2 pola od celu - połowę tego.",
+	"vcmi.lotsBattle.mightyBlow": "%s zadaje potężny cios."
 }

@@ -471,6 +471,10 @@ class JsonNode;
 	BONUS_NAME(LOTS_FATE_ARROW) /* LotS: every second shot ignores val% of the target's Defense */ \
 	BONUS_NAME(LOTS_FATE_ARROW_READY) /* LotS, internal: the next shot is the Arrow of Fate */ \
 	BONUS_NAME(LOTS_MOAT_WALKER) /* LotS: entering the castle moat does not end its movement */ \
+	BONUS_NAME(LOTS_MOMENTUM) /* LotS: a melee attack after moving at least 3 hexes deals val% more damage */ \
+	BONUS_NAME(LOTS_UNSTOPPABLE) /* LotS: cannot be pushed back and loses no Speed to the attacks of other units; slow, bind and paralysis immunities are separate SPELL_IMMUNITY bonuses */ \
+	BONUS_NAME(LOTS_STEADFAST) /* LotS: attacks on the unit get no extra damage from luck, death blow, critical strikes and the damage abilities of the attacker */ \
+	BONUS_NAME(LOTS_MIGHTY_BLOW) /* LotS: its melee attack also hits enemies next to the target for val% of its damage and enemies 2 hexes from it for val/2% */ \
 
 	/* end of list */
 

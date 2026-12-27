@@ -1665,7 +1665,7 @@ void BattleActionProcessor::lotsIceSlow(const CBattleInfoCallback & battle, cons
 	for(auto id : hit)
 	{
 		const auto * unit = battle.battleGetUnitByID(id);
-		if(!unit || !unit->alive() || unit->unitSide() != enemy)
+		if(!unit || !unit->alive() || unit->unitSide() != enemy || unit->hasBonusOfType(BonusType::LOTS_UNSTOPPABLE))
 			continue;
 		Bonus slow(BonusDuration::N_TURNS, BonusType::STACKS_SPEED, BonusSource::OTHER, -hero->valOfBonuses(BonusType::LOTS_ICE_SLOW), BonusSourceID());
 		slow.turnsRemain = std::max(1, hero->getPrimSkillLevel(PrimarySkill::SPELL_POWER));
@@ -2210,6 +2210,31 @@ void BattleActionProcessor::lotsMeleeAfterAttack(const CBattleInfoCallback & bat
 		}
 	}
 
+	// Bronze Colossus: the blow also hits every enemy near the target
+	if(stack->alive() && stack->hasBonusOfType(BonusType::LOTS_MIGHTY_BLOW))
+	{
+		const BattleHexArray targetHexes = target->getHexes();
+		const int radius = 2;
+		std::vector<std::pair<const CStack *, int64_t>> victims;
+		for(const auto * unit : battle.battleGetAllStacks())
+		{
+			if(!unit->alive() || unit->unitSide() == stack->unitSide() || unit == target || unit->isTurret())
+				continue;
+			int distance = radius + 1;
+			for(const auto & a : targetHexes)
+				for(const auto & b : unit->getHexes())
+					distance = std::min(distance, static_cast<int>(BattleHex::getDistance(a, b)));
+			// val% next to the target, half of it one hex further
+			if(distance >= 1 && distance <= radius)
+				victims.emplace_back(unit, lotsPartialDamage(battle, stack, unit, stack->valOfBonuses(BonusType::LOTS_MIGHTY_BLOW) >> (distance - 1)));
+		}
+		if(!victims.empty())
+		{
+			lotsInjure(battle, stack, victims);
+			lotsLog(battle, stack, "vcmi.lotsBattle.mightyBlow");
+		}
+	}
+
 	// Deep Worm: acid blood burns the melee attacker
 	if(stack->alive() && target->hasBonusOfType(BonusType::LOTS_ACID_BLOOD))
 	{
@@ -2438,7 +2463,8 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 	}
 
 	// LOTS_STEAL_SPEED: a melee attack takes Speed from the target for the rest of the battle
-	if(!ranged && stack->alive() && target->alive() && stack->hasBonusOfType(BonusType::LOTS_STEAL_SPEED))
+	if(!ranged && stack->alive() && target->alive() && stack->hasBonusOfType(BonusType::LOTS_STEAL_SPEED)
+		&& !target->hasBonusOfType(BonusType::LOTS_UNSTOPPABLE))
 	{
 		int amount = std::min<int>(stack->valOfBonuses(BonusType::LOTS_STEAL_SPEED), std::max(0, static_cast<int>(target->getMovementRange()) - 1));
 		if(amount > 0)
@@ -2452,6 +2478,7 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 
 	// LOTS_KNOCKBACK: a shot may push a 1-hex target one hex away from the shooter
 	if(ranged && stack->alive() && target->alive() && !target->doubleWide() && stack->hasBonusOfType(BonusType::LOTS_KNOCKBACK)
+		&& !target->hasBonusOfType(BonusType::LOTS_UNSTOPPABLE)
 		&& gameHandler->getRandomGenerator().nextInt(1, 100) <= stack->valOfBonuses(BonusType::LOTS_KNOCKBACK))
 	{
 		const BattleHex from = target->getPosition();
@@ -2810,7 +2837,7 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 	}
 
 	// Frost Rune (core:lotsRuneCycle): the target is slowed by 2 until the end of its next turn
-	if(target->alive() && stack->valOfBonuses(BonusType::LOTS_RUNE) == 1)
+	if(target->alive() && stack->valOfBonuses(BonusType::LOTS_RUNE) == 1 && !target->hasBonusOfType(BonusType::LOTS_UNSTOPPABLE))
 	{
 		SetStackEffect sse;
 		sse.battleID = battleID;

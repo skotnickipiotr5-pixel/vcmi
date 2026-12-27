@@ -60,6 +60,19 @@ local function lonePredator(battle, unit)
 	return value
 end
 
+--- LOTS_STEADFAST: the target takes no extra damage from critical strikes and the damage abilities of the attacker
+local function steadfast(info)
+	return info.defender:hasBonuses({type = "LOTS_STEADFAST"})
+end
+
+for _, method in ipairs({"getLuckFactor", "getDeathBlowFactor", "getLotsCriticalFactor", "getDoubleDamageFactor",
+	"getHateCreatureFactor", "getJoustingFactor"}) do
+	Script[method] = function(self, info)
+		if steadfast(info) then return 0 end
+		return Base[method](self, info)
+	end
+end
+
 function Script:getAttack(info)
 	return Base.getAttack(self, info) + lonePredator(info.battle, info.attacker) - weaknessAura(info.battle, info.attacker)
 end
@@ -69,6 +82,7 @@ function Script:getDefense(info)
 
 	-- share of the Defense the attacker ignores
 	local ignored = 0
+	if steadfast(info) then return math.max(0, defense) end
 	-- LOTS_HORNED_IMPETUS: after moving at least 3 hexes
 	if not info.shooting and info.chargeDistance >= 3 then
 		ignored = ignored + info.attacker:getBonusesValue({type = "LOTS_HORNED_IMPETUS"}) / 100
@@ -90,13 +104,14 @@ end
 
 --- LOTS_BERSERK_DAMAGE: more damage while berserk (Gynosphinx)
 function Script:getLotsBerserkFactor(info)
+	if steadfast(info) then return 0 end
 	if not info.attacker:hasBonuses({type = "ATTACKS_NEAREST_CREATURE"}) then return 0 end
 	return info.attacker:getBonusesValue({type = "LOTS_BERSERK_DAMAGE"}) / 100
 end
 
 --- LOTS_BACKSTAB: a melee attack in the target's back
 function Script:getLotsBackstabFactor(info)
-	if info.shooting then return 0 end
+	if info.shooting or steadfast(info) then return 0 end
 	local value = info.attacker:getBonusesValue({type = "LOTS_BACKSTAB"})
 	if value == 0 then return 0 end
 	if not info.battle:isToReverse(info.attacker, info.defender, info.attackerHex, info.defenderHex) then return 0 end
@@ -108,6 +123,7 @@ function Script:getLotsHuntersFactor(info)
 	local attacker = info.attacker
 	local defender = info.defender
 	local factor = 0
+	if steadfast(info) then return 0 end
 
 	-- LOTS_GIANT_SLAYER: against 2-hex units
 	if defender:getCreature():isDoubleWide() then
@@ -120,6 +136,10 @@ function Script:getLotsHuntersFactor(info)
 	-- LOTS_HORNED_IMPETUS: a melee attack after moving at least 3 hexes
 	if not info.shooting and info.chargeDistance >= 3 then
 		factor = factor + attacker:getBonusesValue({type = "LOTS_HORNED_IMPETUS"}) / 100
+	end
+	-- LOTS_MOMENTUM: a melee attack after moving at least 3 hexes
+	if not info.shooting and info.chargeDistance >= 3 then
+		factor = factor + attacker:getBonusesValue({type = "LOTS_MOMENTUM"}) / 100
 	end
 	-- LOTS_EMPATHY: against living units not immune to mind spells
 	local empathy = attacker:getBonusesValue({type = "LOTS_EMPATHY"})

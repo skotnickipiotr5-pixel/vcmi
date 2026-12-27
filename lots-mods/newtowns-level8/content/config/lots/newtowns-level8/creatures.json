@@ -686,7 +686,38 @@
 			"gold": 12000
 		},
 		"upgrades": [],
-		"faction": "aomAtlantean"
+		"faction": "aomAtlantean",
+		"abilities": {
+			"lotsMomentum": {
+				"type": "LOTS_MOMENTUM",
+				"val": 100
+			},
+			"lotsUnstoppable": {
+				"type": "LOTS_UNSTOPPABLE"
+			},
+			"lotsUnstoppableSlow": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "spell.slow",
+				"hidden": true
+			},
+			"lotsUnstoppableBind": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "spell.bind",
+				"hidden": true
+			},
+			"lotsUnstoppableParalyze": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "spell.paralyze",
+				"hidden": true
+			},
+			"lotsSteadfast": {
+				"type": "LOTS_STEADFAST"
+			},
+			"lotsMightyBlow": {
+				"type": "LOTS_MIGHTY_BLOW",
+				"val": 50
+			}
+		}
 	},
 	"aom-shenzhou:aomChiXingtian": {
 		"level": 8,

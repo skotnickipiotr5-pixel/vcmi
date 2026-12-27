@@ -279,5 +279,10 @@
 	"vcmi.lotsHeroWindow.useSkill": "Use %s? It costs 100 movement points.",
 	"vcmi.lotsSpell.notEnoughMovement": "Not enough movement points.",
 	"vcmi.lotsHall.alternatives" : "Alternative dwellings",
-	"vcmi.lotsHall.alternatives.help" : "Only one of these can be built in the town. Choose the one to build."
+	"vcmi.lotsHall.alternatives.help" : "Only one of these can be built in the town. Choose the one to build.",
+	"core.bonus.LOTS_MOMENTUM.description": "{Momentum}\nAfter moving at least 3 hexes before a melee attack, the attack deals ${val}% more damage.",
+	"core.bonus.LOTS_UNSTOPPABLE.description": "{Unstoppable}\nCannot be pushed back, slowed or immobilized.",
+	"core.bonus.LOTS_STEADFAST.description": "{Steadfast}\nTakes no extra damage from critical strikes (luck, death blow) or the special damage abilities of the attacker.",
+	"core.bonus.LOTS_MIGHTY_BLOW.description": "{Mighty Blow}\nIts melee attack also hits enemies next to the target for ${val}% of its damage and enemies 2 hexes away from the target for half of that.",
+	"vcmi.lotsBattle.mightyBlow": "%s strikes a mighty blow."
 }

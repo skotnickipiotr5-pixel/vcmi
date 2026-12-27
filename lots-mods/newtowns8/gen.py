@@ -171,6 +171,17 @@ def main():
         e.update({'cost': level8_cost(res), 'upgrades': [], 'faction': town.split(':')[1]})
         if key == 'aomChiXingtian':
             e['advMapAmount'] = {'min': 1, 'max': 2}
+        if key == 'aomGreColossus':
+            # the user, 27.12: Momentum, Unstoppable, Steadfast, Mighty Blow
+            e['abilities'] = {
+                'lotsMomentum': {'type': 'LOTS_MOMENTUM', 'val': 100},
+                'lotsUnstoppable': {'type': 'LOTS_UNSTOPPABLE'},
+                'lotsUnstoppableSlow': {'type': 'SPELL_IMMUNITY', 'subtype': 'spell.slow', 'hidden': True},
+                'lotsUnstoppableBind': {'type': 'SPELL_IMMUNITY', 'subtype': 'spell.bind', 'hidden': True},
+                'lotsUnstoppableParalyze': {'type': 'SPELL_IMMUNITY', 'subtype': 'spell.paralyze', 'hidden': True},
+                'lotsSteadfast': {'type': 'LOTS_STEADFAST'},
+                'lotsMightyBlow': {'type': 'LOTS_MIGHTY_BLOW', 'val': 50},
+            }
         creatures[cid] = e
         faction = town.split(':')[1]
         name_en = src['name']['plural'] if isinstance(src.get('name'), dict) else key

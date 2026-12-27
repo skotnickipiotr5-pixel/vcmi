@@ -540,7 +540,7 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 		{
 			SetStackEffect sse;
 			sse.battleID = battle.getBattle()->getBattleID();
-			for(const auto * unit : battle.battleGetUnitsIf([](const battle::Unit * u){ return u->alive() && u->unitSide() == BattleSide::ATTACKER && !u->hasBonusOfType(BonusType::SIEGE_WEAPON); }))
+			for(const auto * unit : battle.battleGetUnitsIf([](const battle::Unit * u){ return u->alive() && u->unitSide() == BattleSide::ATTACKER && !u->hasBonusOfType(BonusType::SIEGE_WEAPON) && !u->hasBonusOfType(BonusType::LOTS_UNSTOPPABLE); }))
 			{
 				Bonus stop(BonusDuration::N_TURNS, BonusType::STACKS_SPEED, BonusSource::OTHER, -100, BonusSourceID(), BonusSubtypeID(), BonusValueType::PERCENT_TO_ALL);
 				stop.turnsRemain = 1;
