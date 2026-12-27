@@ -1,0 +1,65 @@
+{
+	"name": "Game rules (Legacy of the Silence)",
+	"description": "Rules from Legacy of the Silence: morale and luck range from -5 to +5, every point giving a 5% chance (good morale = extra turn, bad morale = lost turn, good luck = double damage, bad luck = half damage). Estates gives 250/750/2000 gold per day; its extra battle loot and bigger resource piles need the LotS build of VCMI. Also hides duplicate or broken spells from guilds and spell books (creatures keep them as abilities). Joining as in HotA: wandering creatures join only for gold, and only half of the stack joins for the price of the whole stack (maps can set their own values). Diplomacy: surrendering costs 20/35/50% less.",
+	"polish": {
+		"name": "Zasady gry (Legacy of the Silence)",
+		"description": "Zasady z Legacy of the Silence: morale i szczęście od -5 do +5, każdy punkt to 5% szans (dobre morale = dodatkowy ruch, złe = utrata ruchu, dobre szczęście = podwójne obrażenia, złe = połowa obrażeń). Majątek daje 250/750/2000 złota dziennie; dodatkowe łupy po bitwach i większe stosy surowców działają tylko w wersji VCMI LotS. Ukrywa też zdublowane lub uszkodzone zaklęcia w gildiach i księgach (jednostki dalej ich używają). Dołączanie potworów jak w HotA: tylko za złoto i dołącza połowa oddziału za cenę całego (mapy mogą ustawić własne wartości). Dyplomacja: poddanie się kosztuje 20/35/50% mniej.",
+		"translations": [
+			"config/lots/rules/polish.json"
+		]
+	},
+	"version": "0.4.0",
+	"author": "Port of Legacy of the Silence (kongsuni)",
+	"modType": "Mechanics",
+	"settings": {
+		"combat": {
+			"goodMoraleChance": [
+				1,
+				2,
+				3,
+				4,
+				5
+			],
+			"badMoraleChance": [
+				1,
+				2,
+				3,
+				4,
+				5
+			],
+			"moraleDiceSize": 20,
+			"moraleBias": 5,
+			"goodLuckChance": [
+				1,
+				2,
+				3,
+				4,
+				5
+			],
+			"badLuckChance": [
+				1,
+				2,
+				3,
+				4,
+				5
+			],
+			"luckDiceSize": 20,
+			"luckBias": 5
+		},
+		"creatures": {
+			"allowJoiningForFree": false,
+			"joiningPercentage": 50
+		}
+	},
+	"skills": [
+		"config/lots/rules/skills.json"
+	],
+	"spells": [
+		"config/lots/rules/spells.json"
+	],
+	"softDepends": [
+		"the-great-expansion",
+		"highlands-town",
+		"kremlin-town2"
+	]
+}

@@ -1,0 +1,51 @@
+{
+	"core:estates": {
+		"basic": {
+			"effects": {
+				"main": {
+					"val": 250
+				}
+			}
+		},
+		"advanced": {
+			"effects": {
+				"main": {
+					"val": 750
+				}
+			}
+		},
+		"expert": {
+			"effects": {
+				"main": {
+					"val": 2000
+				}
+			}
+		}
+	},
+	"core:diplomacy": {
+		"basic": {
+			"description": "{Basic Diplomacy}\n\nIncreases the chance that wandering creatures offer to join your army. They join only for gold: you pay for the whole stack and half of it joins. Surrendering in battle costs 20% less.",
+			"effects": {
+				"surr": {
+					"val": 20
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Diplomacy}\n\nIncreases the chance that wandering creatures offer to join your army. They join only for gold: you pay for the whole stack and half of it joins. Surrendering in battle costs 35% less.",
+			"effects": {
+				"surr": {
+					"val": 35
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Diplomacy}\n\nIncreases the chance that wandering creatures offer to join your army. They join only for gold: you pay for the whole stack and half of it joins. Surrendering in battle costs 50% less.",
+			"effects": {
+				"surr": {
+					"val": 50
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,5 @@
+{
+	"skill.core.diplomacy.description.basic": "{Podstawowa Dyplomacja}\n\nZwiększa szansę, że wędrujące potwory zaproponują dołączenie do armii. Dołączają tylko za złoto: płacisz za cały oddział, a dołącza jego połowa. Poddanie się w bitwie kosztuje 20% mniej.",
+	"skill.core.diplomacy.description.advanced": "{Zaawansowana Dyplomacja}\n\nZwiększa szansę, że wędrujące potwory zaproponują dołączenie do armii. Dołączają tylko za złoto: płacisz za cały oddział, a dołącza jego połowa. Poddanie się w bitwie kosztuje 35% mniej.",
+	"skill.core.diplomacy.description.expert": "{Ekspercka Dyplomacja}\n\nZwiększa szansę, że wędrujące potwory zaproponują dołączenie do armii. Dołączają tylko za złoto: płacisz za cały oddział, a dołącza jego połowa. Poddanie się w bitwie kosztuje 50% mniej."
+}

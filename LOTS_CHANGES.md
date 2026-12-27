@@ -400,3 +400,6 @@ Used by the LotS Seashell Pile of the Abyss.
 - Znak Stwórcy Przestrzeni (255): nowa akcja BattleActionID::LOTS_FREE_STEP (18, typ LotsFreeStepAction): prawy klik na wolne pole → ekspercka Teleportacja aktywnej jednostki, tura zachowana (onActionMade), raz na rundę (LOTS_FREE_STEP_USED N_TURNS 1).
 - Marsz forsowny 20%. Koncentracja: wzmocnienia na te same oddziały (parametry z numerami slotów). Pakt krwi Łupieżcy: LOTS_REAVER_SPELL 25 (zaklęcie przy trafieniu, ulepszone z Tarczą Łupieżcy LOTS_REAVER_SPELL_UPGRADE), LOTS_LOSS_EXPERIENCE 40 × HP poległych po wygranej jako atakujący.
 - LOTS_INNER_EMBER 10 (Fantazmat Rift, zamiast tarczy ognia). Koszmary/Terrory: zdolności z 1.2.0. Do wdrożenia po buildzie: /mnt/user-data/outputs/pending-engine/nevermore/creatures.json → town-tweaks/mods/nevermore-classic/content/config/lots/nevermoreClassic/creatures.json
+
+## Diplomacy / joining as in HotA (27.12.2026)
+- No engine change: game-rules mod sets creatures.allowJoiningForFree = false and joiningPercentage = 50 (HotA defaults: join only for gold, half the stack for the price of the whole). Diplomacy surrender discount 20/35/50% (the user: 50% at expert). The skill itself still adds +1/+2/+3 to the creatures' disposition.
