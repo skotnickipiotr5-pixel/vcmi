@@ -637,5 +637,57 @@
 			"killed": "h5/h5_Inferno_T5_death.ogg",
 			"move": "h5/h5_Inferno_T5_move.ogg"
 		}
+	},
+	"tears-of-ashan2:efreetSufiAU": {
+		"graphics": {
+			"animation": "h7/inferno/EfreetSultan/battle.json",
+			"map": "h7/inferno/EfreetSultan/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/inferno/EfreetSultan/map/atkL.png",
+			"mapAttackFromRight": "h7/inferno/EfreetSultan/map/atkR.png",
+			"iconLarge": "h7/inferno/icons/h7InfernoEfreetSultan_large.png",
+			"iconSmall": "h7/inferno/icons/h7InfernoEfreetSultan_small.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": {
+				"frameAngles": [
+					90,
+					60,
+					45,
+					30,
+					0,
+					-30,
+					-45,
+					-60,
+					-90
+				],
+				"offset": {
+					"upperX": 29,
+					"upperY": -67,
+					"middleX": 38,
+					"middleY": -56,
+					"lowerX": 10,
+					"lowerY": -45
+				},
+				"attackClimaxFrame": 7,
+				"projectile": "h7/projectiles/H7FireElementalProjectile.json"
+			}
+		},
+		"doubleWide": false,
+		"sound": {
+			"attack": "h7/inferno/EfreetSultan_attack",
+			"shoot": "h7/inferno/EfreetSultan_shoot",
+			"defend": "h7/inferno/EfreetSultan_defend",
+			"wince": "h7/inferno/EfreetSultan_wince",
+			"killed": "h7/inferno/EfreetSultan_killed",
+			"move": "h7/inferno/EfreetSultan_move"
+		}
 	}
 }
