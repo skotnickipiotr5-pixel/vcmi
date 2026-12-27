@@ -23,6 +23,7 @@
 #include "../../lib/IGameSettings.h"
 #include "../../lib/constants/Enumerations.h"
 #include "../../lib/entities/artifact/CArtHandler.h"
+#include "../../lib/bonuses/BonusSelector.h"
 #include "../../lib/entities/building/CBuilding.h"
 #include "../../lib/entities/hero/CHeroHandler.h"
 #include "../../lib/entities/ResourceTypeHandler.h"
@@ -488,7 +489,27 @@ void PlayerMessageProcessor::cheatGiveArtifacts(PlayerColor player, const CGHero
 		{
 			auto artID = LIBRARY->identifiers()->getIdentifierCaseInsensitive(ModScope::scopeGame(), "artifact", word, false);
 			if(artID &&  (*LIBRARY->arth)[*artID])
+			{
 				gameHandler->giveHeroNewArtifact(hero, ArtifactID(*artID), ArtifactPosition::FIRST_AVAILABLE);
+				continue;
+			}
+			// LotS: "vcmiartifacts lots" (or any mod id, e.g. "legacy-of-the-silence.artifacts") - every artifact of that mod
+			const std::string scope = boost::algorithm::to_lower_copy(word == "lots" ? std::string("legacy-of-the-silence") : word);
+			for(int g = 3; g < LIBRARY->arth->size(); ++g)
+			{
+				const auto * art = (*LIBRARY->arth)[g];
+				const std::string artScope = boost::algorithm::to_lower_copy(art->getModScope());
+				if(artScope != scope && !boost::algorithm::starts_with(artScope, scope + "."))
+					continue;
+				// the War Banner's internal option artifacts stay out
+				if(art->getExportedBonusList().getFirst(Selector::type()(BonusType::LOTS_WAR_BANNER_OPTION)))
+					continue;
+				const auto banner = art->getExportedBonusList().getFirst(Selector::type()(BonusType::LOTS_WAR_BANNER));
+				if(banner && banner->val != 0)
+					continue;
+				if(art->canBePutAt(hero) && !art->getWarMachine().hasValue())
+					gameHandler->giveHeroNewArtifact(hero, ArtifactID(g), ArtifactPosition::FIRST_AVAILABLE);
+			}
 		}
 	}
 	else

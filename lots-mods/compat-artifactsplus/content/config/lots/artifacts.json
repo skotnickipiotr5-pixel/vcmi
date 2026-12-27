@@ -1,0 +1,57 @@
+{
+	"core:pendantOfDeath": {
+		"text": {
+			"name": "Amulet śmierci+",
+			"description": "{Amulet śmierci+}\n\nChroni oddziały przed zaklęciem 'zniszczenie nieumarłych'. Bohater: +5 do ataku i +5 do obrony."
+		}
+	},
+	"core:pendantOfDispassion": {
+		"text": {
+			"name": "Amulet trzeźwego umysłu+",
+			"description": "{Amulet trzeźwego umysłu+}\n\nChroni oddziały przed zaklęciem 'szaleństwo'. Na początku bitwy rzuca na oddziały żądzę krwi."
+		}
+	},
+	"core:pendantOfFreeWill": {
+		"text": {
+			"name": "Amulet wolnej woli+",
+			"description": "{Amulet wolnej woli+}\n\nChroni oddziały przed zahipnotyzowaniem. Na początku bitwy rzuca na oddziały tarczę."
+		}
+	},
+	"core:pendantOfHoliness": {
+		"text": {
+			"name": "Znak świętości+",
+			"description": "{Znak świętości+}\n\nChroni oddziały przed klątwami. Na początku bitwy rzuca na oddziały błogosławieństwo."
+		}
+	},
+	"core:pendantOfLife": {
+		"text": {
+			"name": "Amulet życia+",
+			"description": "{Amulet życia+}\n\nChroni oddziały przed zaklęciem 'fala śmierci'. Oddziały mają +25% punktów życia."
+		}
+	},
+	"core:pendantOfNegativity": {
+		"text": {
+			"name": "Amulet przeciwstawienia+",
+			"description": "{Amulet przeciwstawienia+}\n\nChroni oddziały przed zaklęciami 'błyskawica' i 'łańcuch piorunów'. Zaklęcia magii powietrza zadają o 50% większe obrażenia."
+		}
+	},
+	"core:pendantOfSecondSight": {
+		"text": {
+			"name": "Amulet magicznej wizji+",
+			"description": "{Amulet magicznej wizji+}\n\nChroni oddziały przed zaklęciem 'oślepienie'. Na początku bitwy rzuca na oddziały precyzję."
+		}
+	},
+	"core:pendantOfTotalRecall": {
+		"text": {
+			"name": "Amulet pamięci+",
+			"description": "{Amulet pamięci+}\n\nChroni oddziały przed zaklęciem 'zapomnienie'. Na początku bitwy rzuca na oddziały tarczę powietrza."
+		}
+	},
+	"immortal-cultivation-heroes.artifactsplus.fused:aZlb": {
+		"text": {
+			"name": "Smoczy Nefryt",
+			"description": "{Smoczy Nefryt}\n\nŁączy 8 amuletów+ w jeden artefakt. Bohater: +5 do ataku i +5 do obrony; zaklęcia magii powietrza zadają o 50% większe obrażenia. Oddziały mają +25% punktów życia i są odporne na: zniszczenie nieumarłych, szaleństwo, hipnozę, klątwę, falę śmierci, błyskawicę, łańcuch piorunów, oślepienie i zapomnienie. Na początku bitwy rzuca na oddziały: żądzę krwi, tarczę, błogosławieństwo, precyzję i tarczę powietrza.",
+			"event": "Po wielu trudach, w głębi starożytnej, tajemniczej krainy, odnalazłem legendarny skarb - Smoczy Nefryt. Otaczał go słaby smoczy oddech i niewyraźne cienie smoków. Gdy ostrożnie go dotknąłem, poczułem, jak wlewa się we mnie ciepła, potężna siła."
+		}
+	}
+}

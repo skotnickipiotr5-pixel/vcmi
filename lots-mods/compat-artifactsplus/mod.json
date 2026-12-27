@@ -1,0 +1,15 @@
+{
+	"name": "LotS: Polish texts for Enhanced pendants",
+	"description": "Polish names and descriptions of the 'Enhancement of the original treasures' pendants (immortal-cultivation-heroes); without it they show Chinese text. Turns on automatically.",
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Compatibility",
+	"language": "polish",
+	"depends": [
+		"immortal-cultivation-heroes.artifactsplus",
+		"immortal-cultivation-heroes.artifactsplus.fused"
+	],
+	"artifacts": [
+		"config/lots/artifacts.json"
+	]
+}
