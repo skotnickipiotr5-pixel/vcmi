@@ -1,0 +1,368 @@
+{
+	"toa-sanctuary-town:sharkGuardAU": {
+		"graphics": {
+			"animation": "h7/sanctuary/Shark/battle.json",
+			"map": "h7/sanctuary/Shark/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/sanctuary/Shark/map/atkL.png",
+			"mapAttackFromRight": "h7/sanctuary/Shark/map/atkR.png",
+			"iconLarge": "h7/sanctuary/icons/h7SanctuarySharkWarrior_large.png",
+			"iconSmall": "h7/sanctuary/icons/h7SanctuarySharkWarrior_small.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"sound": {
+			"attack": "h7/creature_lizardman_attack.ogg",
+			"defend": "h7/creature_lizardman_defend.ogg",
+			"wince": "h7/creature_lizardman_hit.ogg",
+			"killed": "h7/creature_lizardman_die.ogg",
+			"move": "h7/creature_lizardman_move_01.ogg"
+		}
+	},
+	"toa-sanctuary-town:wanizameAU": {
+		"graphics": {
+			"animation": "h7/sanctuary/Wanizame/battle.json",
+			"map": "h7/sanctuary/Wanizame/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/sanctuary/Wanizame/map/atkL.png",
+			"mapAttackFromRight": "h7/sanctuary/Wanizame/map/atkR.png",
+			"iconLarge": "h7/sanctuary/icons/h7SanctuaryWanizame_large.png",
+			"iconSmall": "h7/sanctuary/icons/h7SanctuaryWanizame_small.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"sound": {
+			"attack": "h7/creature_lizardman_attack.ogg",
+			"defend": "h7/creature_lizardman_defend.ogg",
+			"wince": "h7/creature_lizardman_hit.ogg",
+			"killed": "h7/creature_lizardman_die.ogg",
+			"move": "h7/creature_lizardman_move_01.ogg"
+		}
+	},
+	"toa-sanctuary-town:kappaAU": {
+		"graphics": {
+			"animation": "h7/Kappa/battle.json",
+			"map": "h7/Kappa/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/Kappa/map/atkL.png",
+			"mapAttackFromRight": "h7/Kappa/map/atkR.png",
+			"iconLarge": "h7/Kappa/iconLarge.png",
+			"iconSmall": "h7/Kappa/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"sound": {
+			"attack": "h7/kappa_attacklaunchmelee.ogg",
+			"defend": "h7/kappa_defend.ogg",
+			"wince": "h7/kappa_hit.ogg",
+			"killed": "h7/kappa_die.ogg",
+			"move": "h7/kappa_walk_earth1.ogg"
+		}
+	},
+	"toa-sanctuary-town:kappaShoyaAU": {
+		"graphics": {
+			"animation": "h7/sanctuary/KappaShoya/battle.json",
+			"map": "h7/sanctuary/KappaShoya/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/sanctuary/KappaShoya/map/atkL.png",
+			"mapAttackFromRight": "h7/sanctuary/KappaShoya/map/atkR.png",
+			"iconLarge": "h7/sanctuary/icons/h7SanctuaryKappaShoya_large.png",
+			"iconSmall": "h7/sanctuary/icons/h7SanctuaryKappaShoya_small.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"sound": {
+			"attack": "h7/kappa_attacklaunchmelee.ogg",
+			"defend": "h7/kappa_defend.ogg",
+			"wince": "h7/kappa_hit.ogg",
+			"killed": "h7/kappa_die.ogg",
+			"move": "h7/kappa_walk_earth1.ogg"
+		}
+	},
+	"toa-sanctuary-town:coralPriestessAU": {
+		"graphics": {
+			"animation": "h7/sanctuary/NagaFisher/battle.json",
+			"map": "h7/sanctuary/NagaFisher/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/sanctuary/NagaFisher/map/atkL.png",
+			"mapAttackFromRight": "h7/sanctuary/NagaFisher/map/atkR.png",
+			"iconLarge": "h7/sanctuary/icons/h7SanctuaryNagaFisher_large.png",
+			"iconSmall": "h7/sanctuary/icons/h7SanctuaryNagaFisher_small.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": {
+				"frameAngles": [
+					90,
+					60,
+					45,
+					30,
+					0,
+					-30,
+					-45,
+					-60,
+					-90
+				],
+				"offset": {
+					"upperX": 32,
+					"upperY": -93,
+					"middleX": 73,
+					"middleY": -88,
+					"lowerX": 87,
+					"lowerY": -71
+				},
+				"attackClimaxFrame": 7,
+				"projectile": "h7/projectiles/H7ArrowProjectile_s85.json"
+			}
+		},
+		"sound": {
+			"attack": "h7/medusa_attacklaunchmelee.ogg",
+			"shoot": "h7/creature_arcane_archer_attack_ranged.ogg",
+			"defend": "h7/medusa_defend.ogg",
+			"wince": "h7/medusa_hit.ogg",
+			"killed": "h7/medusa_die.ogg",
+			"move": "h7/medusa_move_ground1.ogg"
+		}
+	},
+	"toa-sanctuary-town:pearlPriestessAU": {
+		"graphics": {
+			"animation": "h7/sanctuary/NagaBather/battle.json",
+			"map": "h7/sanctuary/NagaBather/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/sanctuary/NagaBather/map/atkL.png",
+			"mapAttackFromRight": "h7/sanctuary/NagaBather/map/atkR.png",
+			"iconLarge": "h7/sanctuary/icons/h7SanctuaryNagaBather_large.png",
+			"iconSmall": "h7/sanctuary/icons/h7SanctuaryNagaBather_small.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": {
+				"frameAngles": [
+					90,
+					60,
+					45,
+					30,
+					0,
+					-30,
+					-45,
+					-60,
+					-90
+				],
+				"offset": {
+					"upperX": 33,
+					"upperY": -96,
+					"middleX": 75,
+					"middleY": -91,
+					"lowerX": 89,
+					"lowerY": -74
+				},
+				"attackClimaxFrame": 7,
+				"projectile": "h7/projectiles/H7ArrowProjectile_s85.json"
+			}
+		},
+		"sound": {
+			"attack": "h7/medusa_attacklaunchmelee.ogg",
+			"shoot": "h7/creature_arcane_archer_attack_ranged.ogg",
+			"defend": "h7/medusa_defend.ogg",
+			"wince": "h7/medusa_hit.ogg",
+			"killed": "h7/medusa_die.ogg",
+			"move": "h7/medusa_move_ground1.ogg"
+		}
+	},
+	"toa-sanctuary-town:springSpiritAU": {
+		"graphics": {
+			"animation": "h7/sanctuary/Sawaonna/battle.json",
+			"map": "h7/sanctuary/Sawaonna/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/sanctuary/Sawaonna/map/atkL.png",
+			"mapAttackFromRight": "h7/sanctuary/Sawaonna/map/atkR.png",
+			"iconLarge": "h7/sanctuary/icons/h7SanctuarySawaonna_large.png",
+			"iconSmall": "h7/sanctuary/icons/h7SanctuarySawaonna_small.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": {
+				"frameAngles": [
+					90,
+					60,
+					45,
+					30,
+					0,
+					-30,
+					-45,
+					-60,
+					-90
+				],
+				"offset": {
+					"upperX": 39,
+					"upperY": -55,
+					"middleX": 39,
+					"middleY": -54,
+					"lowerX": 23,
+					"lowerY": -46
+				},
+				"attackClimaxFrame": 5,
+				"projectile": "h7/projectiles/A_Projectile_Water_Bullet_s85.json"
+			}
+		},
+		"sound": {
+			"attack": "h7/mermaid_attacklaunchmelee.ogg",
+			"shoot": "h7/mermaid_attacklaunchranged.ogg",
+			"defend": "h7/mermaid_defend.ogg",
+			"wince": "h7/mermaid_hit.ogg",
+			"killed": "h7/mermaid_die.ogg",
+			"move": "h7/mermaid_move1.ogg"
+		}
+	},
+	"toa-sanctuary-town:mizuKamiAU": {
+		"graphics": {
+			"animation": "h7/sanctuary/Mizuonna/battle.json",
+			"map": "h7/sanctuary/Mizuonna/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/sanctuary/Mizuonna/map/atkL.png",
+			"mapAttackFromRight": "h7/sanctuary/Mizuonna/map/atkR.png",
+			"iconLarge": "h7/sanctuary/icons/h7SanctuaryMizuonna_large.png",
+			"iconSmall": "h7/sanctuary/icons/h7SanctuaryMizuonna_small.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": {
+				"frameAngles": [
+					90,
+					60,
+					45,
+					30,
+					0,
+					-30,
+					-45,
+					-60,
+					-90
+				],
+				"offset": {
+					"upperX": 39,
+					"upperY": -55,
+					"middleX": 39,
+					"middleY": -54,
+					"lowerX": 23,
+					"lowerY": -47
+				},
+				"attackClimaxFrame": 5,
+				"projectile": "h7/projectiles/A_Projectile_Water_Bullet_s85.json"
+			}
+		},
+		"sound": {
+			"attack": "h7/mermaid_attacklaunchmelee.ogg",
+			"shoot": "h7/mermaid_attacklaunchranged.ogg",
+			"defend": "h7/mermaid_defend.ogg",
+			"wince": "h7/mermaid_hit.ogg",
+			"killed": "h7/mermaid_die.ogg",
+			"move": "h7/mermaid_move1.ogg"
+		}
+	},
+	"toa-sanctuary-town:kenshiAU": {
+		"graphics": {
+			"animation": "h7/sanctuary/Ronin/battle.json",
+			"map": "h7/sanctuary/Ronin/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/sanctuary/Ronin/map/atkL.png",
+			"mapAttackFromRight": "h7/sanctuary/Ronin/map/atkR.png",
+			"iconLarge": "h7/sanctuary/icons/h7SanctuaryRonin_large.png",
+			"iconSmall": "h7/sanctuary/icons/h7SanctuaryRonin_small.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"sound": {
+			"attack": "h7/creature_black_guard_attack.ogg",
+			"defend": "h7/creature_black_guard_defend.ogg",
+			"wince": "h7/creature_black_guard_hit.ogg",
+			"killed": "h7/creature_black_guard_die.ogg",
+			"move": "h7/creature_black_guard_move_01.ogg"
+		}
+	},
+	"toa-sanctuary-town:kenseiAU": {
+		"graphics": {
+			"animation": "h7/sanctuary/Daimyo/battle.json",
+			"map": "h7/sanctuary/Daimyo/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/sanctuary/Daimyo/map/atkL.png",
+			"mapAttackFromRight": "h7/sanctuary/Daimyo/map/atkR.png",
+			"iconLarge": "h7/sanctuary/icons/h7SanctuaryDaimyo_large.png",
+			"iconSmall": "h7/sanctuary/icons/h7SanctuaryDaimyo_small.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"sound": {
+			"attack": "h7/creature_black_guard_attack.ogg",
+			"defend": "h7/creature_black_guard_defend.ogg",
+			"wince": "h7/creature_black_guard_hit.ogg",
+			"killed": "h7/creature_black_guard_die.ogg",
+			"move": "h7/creature_black_guard_move_01.ogg"
+		}
+	}
+}

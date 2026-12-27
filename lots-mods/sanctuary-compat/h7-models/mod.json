@@ -1,0 +1,18 @@
+{
+	"name": "LotS: Sanctuary with the Heroes VII models",
+	"description": "Tiers 1-4 and 6 of the Sanctuary town use the Heroes VII models of Heroes Memorial (graphics and sounds only; stats and abilities stay as in the Sanctuary): Shark Warrior / Wanizame, Kappa / Kappa Shoya, Naga Yokujin / Naga Ryoshi, Water Maiden / Mizu-Onna, Ronin / Daimyo.",
+	"polish": {
+		"name": "LotS: Sanktuarium z modelami z Heroes VII",
+		"description": "Poziomy 1-4 i 6 Sanktuarium mają modele z Heroes VII z Heroes Memorial (tylko grafika i dźwięki; statystyki i zdolności bez zmian)."
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Compatibility",
+	"depends": [
+		"toa-sanctuary-town",
+		"heroes-memorial.h7"
+	],
+	"creatures": [
+		"config/creatures.json"
+	]
+}
