@@ -191,6 +191,7 @@ EntityTypeEnum bonusSubtypeEntityType(BonusType type)
 		case BonusType::LOTS_SPELL_EXTRA_TARGETS:
 		case BonusType::LOTS_CAST_USES_SHOT:
 		case BonusType::LOTS_CAST_ADJACENT:
+		case BonusType::LOTS_OPENING_SPELL_POOL:
 			return EntityTypeEnum::SPELL;
 
 		case BonusType::CREATURE_GROWTH_PERCENT: // LotS: optional creature subtype limits the bonus to that creature's dwelling
