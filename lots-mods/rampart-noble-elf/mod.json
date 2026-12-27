@@ -1,0 +1,25 @@
+{
+	"name": "Rampart: Noble Elf",
+	"description": "Noble Elf: an alternative upgrade of the Wood Elf (Heroes VII Huntsman model from Heroes Memorial), one shot, Arrow of Fate. Needs the LotS build of VCMI.",
+	"polish": {
+		"name": "Bastion: Szlachetny Elf",
+		"description": "Szlachetny Elf: alternatywne ulepszenie Elfa Leśnego (model Łowcy z Heroes VII z Heroes Memorial), jeden strzał, Strzała Przeznaczenia.",
+		"translations": [
+			"config/lots/polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Creatures",
+	"depends": [
+		"tears-of-ashan2",
+		"legacy-of-the-silence.toa2-fixes",
+		"heroes-memorial.h7"
+	],
+	"creatures": [
+		"config/lots/creatures/noble-elf.json"
+	],
+	"factions": [
+		"config/lots/towns/rampart-noble-elf.json"
+	]
+}

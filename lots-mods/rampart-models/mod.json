@@ -1,0 +1,18 @@
+{
+	"name": "Rampart: new models",
+	"description": "The Pristine Unicorn uses the Heroes V Silver Unicorn model and the Diamond Dragon the Heroes V Crystal Dragon model from Heroes Memorial (graphics and sounds only).",
+	"polish": {
+		"name": "Bastion: nowe modele",
+		"description": "Nieskalany jednorożec ma model Srebrnego jednorożca, a Diamentowy smok model Kryształowego smoka z Heroes V z Heroes Memorial (tylko grafika i dźwięki)."
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Graphical",
+	"depends": [
+		"tears-of-ashan2",
+		"heroes-memorial.h5"
+	],
+	"creatures": [
+		"config/lots/creatures.json"
+	]
+}

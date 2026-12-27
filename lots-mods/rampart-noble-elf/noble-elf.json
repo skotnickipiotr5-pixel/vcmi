@@ -1,0 +1,110 @@
+{
+	"lotsNobleElf": {
+		"name": {
+			"singular": "Noble Elf",
+			"plural": "Noble Elves"
+		},
+		"faction": "rampart",
+		"level": 3,
+		"cost": {
+			"gold": 225
+		},
+		"attack": 10,
+		"defense": 4,
+		"hitPoints": 15,
+		"speed": 8,
+		"damage": {
+			"min": 4,
+			"max": 6
+		},
+		"growth": 7,
+		"shots": 24,
+		"fightValue": 215,
+		"aiValue": 340,
+		"advMapAmount": {
+			"min": 12,
+			"max": 17
+		},
+		"upgrades": [
+			"core:grandElf",
+			"tears-of-ashan2:elfWardancerAU"
+		],
+		"abilities": {
+			"shooter": {
+				"type": "SHOOTER"
+			},
+			"fateArrow": {
+				"type": "LOTS_FATE_ARROW",
+				"val": 50
+			}
+		},
+		"graphics": {
+			"animation": "h7/Hunter/battle.json",
+			"map": "h7/Hunter/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h7/Hunter/map/atkL.png",
+			"mapAttackFromRight": "h7/Hunter/map/atkR.png",
+			"iconLarge": "h7/Hunter/iconLarge.png",
+			"iconSmall": "h7/Hunter/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": {
+				"frameAngles": [
+					90,
+					60,
+					45,
+					30,
+					0,
+					-30,
+					-45,
+					-60,
+					-90
+				],
+				"offset": {
+					"upperX": 35,
+					"upperY": -65,
+					"middleX": 32,
+					"middleY": -59,
+					"lowerX": 17,
+					"lowerY": -53
+				},
+				"attackClimaxFrame": 10,
+				"projectile": "h7/projectiles/H7ArrowProjectile.json"
+			}
+		},
+		"sound": {
+			"attack": "h7/creature_hunter_attack.ogg",
+			"shoot": "h7/creature_hunter_attack_ranged.ogg",
+			"defend": "h7/creature_hunter_defend.ogg",
+			"wince": "h7/creature_hunter_hit.ogg",
+			"killed": "h7/creature_hunter_die.ogg",
+			"move": "h7/creature_hunter_move.ogg"
+		}
+	},
+	"core:woodElf": {
+		"upgrades": [
+			"core:grandElf",
+			"tears-of-ashan2:elfWardancerAU",
+			"lotsNobleElf"
+		]
+	},
+	"core:grandElf": {
+		"upgrades": [
+			"tears-of-ashan2:elfWardancerAU",
+			"lotsNobleElf"
+		]
+	},
+	"tears-of-ashan2:elfWardancerAU": {
+		"upgrades": [
+			"core:grandElf",
+			"lotsNobleElf"
+		]
+	}
+}

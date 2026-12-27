@@ -1,0 +1,60 @@
+{
+	"tears-of-ashan2:pristineUnicornAU": {
+		"graphics": {
+			"animation": "h5/Preserve_War_Unicorn/battle.json",
+			"map": "h5/Preserve_War_Unicorn/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Preserve_War_Unicorn/map/atkL.png",
+			"mapAttackFromRight": "h5/Preserve_War_Unicorn/map/atkR.png",
+			"iconLarge": "h5/Preserve_War_Unicorn/iconLarge.png",
+			"iconSmall": "h5/Preserve_War_Unicorn/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": null
+		},
+		"sound": {
+			"attack": "h5/h5_WarUnicorn_attack.ogg",
+			"wince": "h5/h5_WarUnicorn_hit.ogg",
+			"defend": "h5/h5_WarUnicorn_hit.ogg",
+			"killed": "h5/h5_WarUnicorn_death.ogg",
+			"move": "h5/h5_WarUnicorn_move.ogg"
+		},
+		"doubleWide": true
+	},
+	"tears-of-ashan2:diamondDragonAU": {
+		"graphics": {
+			"animation": "h5/Preserve_3rd_RainbowDragon/battle.json",
+			"map": "h5/Preserve_3rd_RainbowDragon/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Preserve_3rd_RainbowDragon/map/atkL.png",
+			"mapAttackFromRight": "h5/Preserve_3rd_RainbowDragon/map/atkR.png",
+			"iconLarge": "h5/Preserve_3rd_RainbowDragon/iconLarge.png",
+			"iconSmall": "h5/Preserve_3rd_RainbowDragon/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": null
+		},
+		"sound": {
+			"attack": "h5/h5_Preserve_T7_attack00.ogg",
+			"wince": "h5/h5_Preserve_T7_hit.ogg",
+			"defend": "h5/h5_Preserve_T7_hit.ogg",
+			"killed": "h5/h5_Preserve_T7_death.ogg",
+			"move": "h5/h5_Preserve_T7_move.ogg"
+		},
+		"doubleWide": true
+	}
+}
