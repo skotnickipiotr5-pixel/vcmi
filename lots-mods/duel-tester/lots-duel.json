@@ -1,0 +1,29 @@
+{
+	// Symulator pojedynkow LotS. Kazda para jednostek walczy battlesPerPair razy
+	// (polowa bitew jako atakujacy, polowa jako obronca), bez bohaterow, oba wojska prowadzi AI bitewne.
+	// Wyniki: Dokumenty\My Games\vcmi-lots\logs\LotS_duels.txt (oraz .csv do Excela),
+	// plik uaktualnia sie po kazdej parze, wiec mozna go podgladac w trakcie.
+
+	"battlesPerPair" : 6,		// liczba bitew na pare (parzysta)
+	"budget" : 30000,			// wartosc jednej armii w zlocie; liczba jednostek = budzet / koszt
+	"maxRounds" : 50,			// po tylu rundach bitwa konczy sie remisem
+	"terrain" : "sand",			// teren bitwy (piasek nie jest rodzimy dla zadnego miasta)
+	// wartosc surowcow w zlocie przy liczeniu kosztu jednostki
+	"resourceValue" : { "wood" : 250, "ore" : 250, "mercury" : 500, "sulfur" : 500, "crystal" : 500, "gems" : 500 },
+
+	// Grupy do przetestowania. "units" wybiera jednostki:
+	//   "level" : 1-8, "tier" : "base" (nieulepszone) / "upgraded" (ulepszone) / "all"
+	//   "factions" : [ "castle", "tower", ... ] - tylko te miasta (puste = wszystkie)
+	//   "creatures" : [ "archangel", "tears-of-ashan2:seraphAU" ] - konkretne jednostki
+	//   "exclude" : [ ... ] - pominiete jednostki
+	// Bez "opponents" kazda jednostka walczy z kazda z grupy.
+	// Z "opponents" kazda jednostka z "units" walczy tylko z kazda z "opponents".
+	"groups" : [
+		{
+			"name" : "Poziom 7 - wszystkie ulepszone kontra ulepszone z miast H3",
+			"units" : { "level" : 7, "tier" : "upgraded" },
+			"opponents" : { "level" : 7, "tier" : "upgraded",
+				"factions" : [ "castle", "rampart", "tower", "inferno", "necropolis", "dungeon", "stronghold", "fortress" ] }
+		}
+	]
+}
