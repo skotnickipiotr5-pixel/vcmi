@@ -1,9 +1,9 @@
 {
 	"name": "Rampart: new models",
-	"description": "The Pristine Unicorn uses the Heroes V Silver Unicorn model, the Diamond Dragon the Heroes V Crystal Dragon model, and the Silver Dragon becomes the Emerald Dragon with the Heroes V Emerald Dragon model (Heroes Memorial; abilities and stats unchanged).",
+	"description": "The Pristine Unicorn uses the Heroes V Silver Unicorn model, the Diamond Dragon the Heroes V Crystal Dragon model, and the Silver Dragon becomes the Emerald Dragon with the Heroes V Emerald Dragon model (Heroes Memorial; abilities and stats unchanged). The Sun Unicorn becomes the Rainbow Unicorn with the Heroes IV Unicorn model.",
 	"polish": {
 		"name": "Bastion: nowe modele",
-		"description": "Nieskalany jednorożec ma model Srebrnego jednorożca, Diamentowy smok model Kryształowego smoka, a Srebrny smok staje się Szmaragdowym smokiem z modelem Szmaragdowego smoka z Heroes V (Heroes Memorial; zdolności i statystyki bez zmian).",
+		"description": "Nieskalany jednorożec ma model Srebrnego jednorożca, Diamentowy smok model Kryształowego smoka, a Srebrny smok staje się Szmaragdowym smokiem z modelem Szmaragdowego smoka z Heroes V (Heroes Memorial; zdolności i statystyki bez zmian). Słoneczny jednorożec staje się Tęczowym jednorożcem z modelem Jednorożca z Heroes IV.",
 		"translations": [
 			"config/lots/polish.json"
 		]
@@ -12,8 +12,9 @@
 	"author": "Legacy of the Silence port",
 	"modType": "Graphical",
 	"depends": [
-		"tears-of-ashan2",
-		"heroes-memorial.h5"
+		"heroes-memorial.h4",
+		"heroes-memorial.h5",
+		"tears-of-ashan2"
 	],
 	"creatures": [
 		"config/lots/creatures.json"

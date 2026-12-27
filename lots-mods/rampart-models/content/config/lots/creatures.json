@@ -89,5 +89,37 @@
 			"singular": "Emerald Dragon",
 			"plural": "Emerald Dragons"
 		}
+	},
+	"tears-of-ashan2:sunUnicorn": {
+		"graphics": {
+			"animation": "h4/Unicorn/battle.json",
+			"map": "h4/Unicorn/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h4/Unicorn/map/atkL.png",
+			"mapAttackFromRight": "h4/Unicorn/map/atkR.png",
+			"iconLarge": "h4/Unicorn/iconLarge.png",
+			"iconSmall": "h4/Unicorn/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": null
+		},
+		"sound": {
+			"attack": "h4/unicorn_melee.ogg",
+			"wince": "h4/unicorn_flinch.ogg",
+			"killed": "h4/unicorn_die.ogg",
+			"move": "h4/unicorn_walk.ogg"
+		},
+		"doubleWide": true,
+		"name": {
+			"singular": "Rainbow Unicorn",
+			"plural": "Rainbow Unicorns"
+		}
 	}
 }
