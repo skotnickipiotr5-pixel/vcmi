@@ -205,9 +205,7 @@
 				[
 					[
 						"dwellingLvl1",
-						"dwellingUpLvl1"
-					],
-					[
+						"dwellingUpLvl1",
 						"lotsDwellingLvl1B",
 						"lotsDwellingUpLvl1B"
 					],
@@ -244,9 +242,7 @@
 					],
 					[
 						"dwellingLvl7",
-						"dwellingUpLvl7"
-					],
-					[
+						"dwellingUpLvl7",
 						"dwellingLvl7B",
 						"dwellingUpLvl7B"
 					],
@@ -259,7 +255,11 @@
 				2,
 				0
 			],
-			"hallBackground": "lotsCastlePeasants/castleHallBg.png"
+			"hallBackground": "lotsCastlePeasants/castleHallBg.png",
+			"lotsHallAlternatives": [
+				"lotsDwellingLvl1B",
+				"dwellingLvl7B"
+			]
 		}
 	}
 }

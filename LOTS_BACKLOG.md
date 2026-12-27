@@ -273,3 +273,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 ## 27.12.2026 - later
 - Check: do the Light and Dark Magic skills of the Heroes Memorial mod add new spells? (user question, to answer later)
 - Tower: Combat Mage (H5) as an extra upgrade of the Mage, H5 Djinn Vizier as an extra upgrade of the Genie - stats to approve first.
+- (27.12) Deploy after the build with lotsHallAlternatives (run 52074995736): /mnt/user-data/outputs/pending-engine/hall-slots/ ->
+  castle-peasants content/config/lots/towns/castle-peasants.json and content/data/lotsCastlePeasants/castleHallBg.png
+  (Castle hall: Guardhouse/Peasant Huts and Portal of Glory/level-7 alternative share one slot each). Other towns with
+  alternative dwellings (Rampart Druid Circle etc.) to move to shared slots too (user wants it for all towns).
