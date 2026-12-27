@@ -1,0 +1,16 @@
+{
+	"images": [
+		{
+			"frame": 53,
+			"file": "town-screen/tower/frames/TPTGolm2"
+		},
+		{
+			"frame": 61,
+			"file": "town-screen/tower/frames/TPTMag2"
+		},
+		{
+			"frame": 55,
+			"file": "town-screen/tower/frames/TPTGen2"
+		}
+	]
+}

@@ -1,0 +1,25 @@
+{
+	"name": "Tower: more Heroes V upgrades",
+	"description": "Tower: the Magnetic Golem (Heroes V, as in Heroes Memorial), the Combat Mage and the Djinn Vizier (Heroes V, stats matched to their lines) as more upgrades of the Golem, Mage and Genie.",
+	"polish": {
+		"name": "Wieża: kolejne ulepszenia z Heroes V",
+		"description": "Wieża: Magnetyczny golem (Heroes V, jak w Heroes Memorial), Mag bitewny i Dżin wezyr (Heroes V, statystyki dopasowane do linii) jako kolejne ulepszenia Golema, Maga i Dżina.",
+		"translations": [
+			"config/lots/tower/polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Creatures",
+	"depends": [
+		"tears-of-ashan2",
+		"heroes-memorial.h5",
+		"legacy-of-the-silence.town-tweaks.toa2-tower"
+	],
+	"creatures": [
+		"config/lots/tower/creatures.json"
+	],
+	"factions": [
+		"config/lots/tower/town.json"
+	]
+}

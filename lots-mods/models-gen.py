@@ -8,15 +8,15 @@ L8 = "legacy-of-the-silence.level8:"
 MODS = {
     "tower-models": {
         "name": ("Tower: new models", "Wieża: nowe modele"),
-        "desc": ("Heroes Memorial models: Obsidian Gargoyle (H5), Marble Gargoyle (H7 Gargoyle), Magnetic Golem (H5, with its Heroes V abilities), "
+        "desc": ("Heroes Memorial models: Obsidian Gargoyle (H5), Marble Gargoyle (H7 Gargoyle), Magnetic Golem (H5 Steel Golem), "
                  "Genie Vizier renamed to Djinn Channeler (H7 model), Naga Guardian (H4 Naga), Thunderlord (H5 Titan). Other stats and abilities unchanged.",
-                 "Modele z Heroes Memorial: Obsydianowy gargulec (H5), Marmurowy gargulec (Gargulec z H7), Magnetyczny golem (H5, ze zdolnościami z Heroes V), "
+                 "Modele z Heroes Memorial: Obsydianowy gargulec (H5), Marmurowy gargulec (Gargulec z H7), Magnetyczny golem (Stalowy golem z H5), "
                  "Dżin wezyr przemianowany na Dżina przewodnika (model z H7), Naga strażniczka (Naga z H4), Władca Piorunów (Tytan z H5). Pozostałe statystyki i zdolności bez zmian."),
         "depends": ["tears-of-ashan2", "heroes-memorial.h4", "heroes-memorial.h5", "heroes-memorial.h7", "legacy-of-the-silence.level8"],
         "units": [
             ("core:obsidianGargoyle", "heroes-memorial.h5:h5AcademyObsidianGargoyle"),
             (T + "marbleGargoyle", "heroes-memorial.h7:h7AcademyGargoyle"),
-            (T + "magneticGolemAU", "heroes-memorial.h5:h5Academy3rdObsidianGolem"),
+            (T + "magneticGolemAU", "heroes-memorial.h5:h5AcademySteelGolem"),
             (T + "genieVizierAU", "heroes-memorial.h7:h7AcademyDjinnChanneler"),
             (T + "nagaGuardian", "heroes-memorial.h4:h4Naga"),
             (L8 + "lots8Colossus", "heroes-memorial.h5:h5AcademyTitan"),
@@ -26,9 +26,9 @@ MODS = {
     "inferno-models": {
         "name": ("Inferno: new models", "Inferno: nowe modele"),
         "desc": ("Heroes Memorial models: Vermin (H5 Devil Spawn), Fire Hound (H7 Hell Hound), Deadly Hound (H5 Hell Hound), "
-                 "Gore Demon (H7 Horned Overseer, gains Cursed Claws), Arch Demon (H5 Arch Devil), Reaper Devil (H7 Arch Devil). Stats unchanged.",
+                 "Gore Demon (H7 Horned Overseer, gains Cursed Claws), Arch Demon (H5 Arch Devil), Reaper Devil (H7 Arch Devil), Succubus, Succubus Seducer and Lilim (H5 Succubus, Succubus Seducer, Succubus Mistress). Stats unchanged.",
                  "Modele z Heroes Memorial: Szkodnik (Diabelski pomiot z H5), Ognisty ogar (Piekielny ogar z H7), Zabójczy ogar (Piekielny ogar z H5), "
-                 "Krwawy demon (Rogaty nadzorca z H7, dostaje Przeklęte pazury), Arcydemon (Arcydiabeł z H5), Diabeł żniwiarz (Arcydiabeł z H7). Statystyki bez zmian."),
+                 "Krwawy demon (Rogaty nadzorca z H7, dostaje Przeklęte pazury), Arcydemon (Arcydiabeł z H5), Diabeł żniwiarz (Arcydiabeł z H7), Sukkub, Sukkub uwodzicielka i Lilim (Sukkub, Sukkub uwodzicielka i Pani sukkubów z H5). Statystyki bez zmian."),
         "depends": ["tears-of-ashan2", "heroes-memorial.h5", "heroes-memorial.h7"],
         "units": [
             (T + "verminAU", "heroes-memorial.h5:h5InfernoFamiliar"),
@@ -37,6 +37,9 @@ MODS = {
             (T + "goreDemonAU", "heroes-memorial.h7:h7InfernoSupervisorDemon"),
             (T + "archDemonAU", "heroes-memorial.h5:h5InfernoArchDevil"),
             (T + "reaperDevil", "heroes-memorial.h7:h7InfernoArchDevil"),
+            (T + "succubusAU", "heroes-memorial.h5:h5InfernoSuccubus"),
+            (T + "succubusSeducerAU", "heroes-memorial.h5:h5Inferno3rdSuccubusSeducer"),
+            (T + "lilimAU", "heroes-memorial.h5:h5InfernoInfernalSuccubus"),
         ],
         "names": {},
     },
@@ -52,16 +55,9 @@ ABILITIES = {
 }
 ABILITY_PL = {
     (T + "goreDemonAU", "h7InfClaw"): "{Przeklęte pazury}\nZranione żywe jednostki wroga nie mogą się leczyć przez 2 rundy.",
-    (T + "magneticGolemAU", "mechanical"): "{Mechaniczny}\nJednostka mechaniczna\nOdporna na czary umysłu",
-    (T + "magneticGolemAU", "h5EnchantedObsidian"): "{Zaklęty obsydian}\nOdporny na czary inne niż obrażeniowe\nCzary obrażeniowe leczą go o 50%",
-    (T + "magneticGolemAU", "h5MagicMagnetism"): "{Magiczny magnetyzm}\nSojusznicy trafieni czarem obszarowym otrzymują mniej obrażeń; połowa z tego leczy golema",
 }
 # the Magnetic Golem takes the Heroes V abilities instead of the Tears of Ashan 2 ones
-REPLACE = {
-    T + "magneticGolemAU": (["nonliving", "disruptingRayImmunity", "slowImmunity", "curseImmunity", "misfortuneImmunity",
-                             "weaknessImmunity", "petrifyImmunity", "castsSlow", "slowPower"],
-                            "heroes-memorial.h5:h5Academy3rdObsidianGolem", ["mechanical", "mindImmunity", "h5EnchantedObsidian", "h5MagicMagnetism"]),
-}
+REPLACE = {}
 SCOPE_FIX = {"h5EnchantedObsidian": "heroes-memorial.h5:h5EnchantedObsidian", "h5MagicMagnetism": "heroes-memorial.h5:h5MagicMagnetism"}
 
 

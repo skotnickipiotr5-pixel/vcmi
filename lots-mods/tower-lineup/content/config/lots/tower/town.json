@@ -1,0 +1,99 @@
+{
+	"core:tower": {
+		"town": {
+			"creatures": {
+				"modify@3": [
+					"core:ironGolem",
+					"core:stoneGolem",
+					"tears-of-ashan2:magneticGolemAU",
+					"heroes-memorial.h5:h5Academy3rdObsidianGolem"
+				],
+				"modify@4": [
+					"core:mage",
+					"core:archMage",
+					"tears-of-ashan2:battleMageAU",
+					"tears-of-ashan2:masterMage",
+					"heroes-memorial.h5:h5Academy3rdCombatMage"
+				],
+				"modify@5": [
+					"core:genie",
+					"core:masterGenie",
+					"tears-of-ashan2:genieVizierAU",
+					"heroes-memorial.h5:h5Academy3rdDjinnVizier"
+				]
+			},
+			"buildings": {
+				"dwellingUp3Lvl3": {
+					"id": 53,
+					"name": "Upg. Golem Factory",
+					"description": "Allows you to recruit Magnetic Golems.",
+					"mode": "auto",
+					"upgrades": "dwellingLvl3",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl3"
+						]
+					]
+				},
+				"dwellingUp4Lvl4": {
+					"id": 61,
+					"name": "Upg. Mage Tower",
+					"description": "Allows you to recruit Combat Magi.",
+					"mode": "auto",
+					"upgrades": "dwellingLvl4",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl4"
+						]
+					]
+				},
+				"dwellingUp3Lvl5": {
+					"id": 55,
+					"name": "Upg. Altar of Wishes",
+					"description": "Allows you to recruit Djinn Viziers.",
+					"mode": "auto",
+					"upgrades": "dwellingLvl5",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl5"
+						]
+					]
+				}
+			},
+			"structures": {
+				"dwellingUp3Lvl3": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"hidden": true,
+					"builds": "dwellingUpLvl3",
+					"x": 209,
+					"y": 177,
+					"z": 1,
+					"border": "TOTGOL2A.PCX"
+				},
+				"dwellingUp4Lvl4": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"hidden": true,
+					"builds": "dwellingUpLvl4",
+					"x": 613,
+					"y": 95,
+					"border": "TOTMAG2.PCX"
+				},
+				"dwellingUp3Lvl5": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"hidden": true,
+					"builds": "dwellingUpLvl5",
+					"x": 511,
+					"y": 75,
+					"z": 1,
+					"border": "TOTGEN2.PCX"
+				}
+			}
+		}
+	}
+}

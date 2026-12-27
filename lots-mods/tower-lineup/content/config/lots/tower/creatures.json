@@ -1,0 +1,174 @@
+{
+	"heroes-memorial.h5:h5Academy3rdObsidianGolem": {
+		"level": 3,
+		"faction": "tower",
+		"growth": 6,
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 200
+		},
+		"upgrades": [
+			"core:stoneGolem",
+			"tears-of-ashan2:magneticGolemAU"
+		],
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 6,
+				"hidden": true
+			}
+		},
+		"name": {
+			"singular": "Magnetic Golem",
+			"plural": "Magnetic Golems"
+		}
+	},
+	"heroes-memorial.h5:h5Academy3rdCombatMage": {
+		"level": 4,
+		"faction": "tower",
+		"growth": 4,
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 500
+		},
+		"upgrades": [
+			"core:archMage",
+			"tears-of-ashan2:battleMageAU",
+			"tears-of-ashan2:masterMage"
+		],
+		"attack": 13,
+		"defense": 10,
+		"damage": {
+			"min": 7,
+			"max": 8
+		},
+		"hitPoints": 30,
+		"speed": 6,
+		"shots": 20,
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 4,
+				"hidden": true
+			}
+		},
+		"name": {
+			"singular": "Combat Mage",
+			"plural": "Combat Magi"
+		}
+	},
+	"heroes-memorial.h5:h5Academy3rdDjinnVizier": {
+		"level": 5,
+		"faction": "tower",
+		"growth": 3,
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 625
+		},
+		"upgrades": [
+			"core:masterGenie",
+			"tears-of-ashan2:genieVizierAU"
+		],
+		"attack": 13,
+		"defense": 12,
+		"damage": {
+			"min": 13,
+			"max": 17
+		},
+		"hitPoints": 45,
+		"speed": 10,
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 3,
+				"hidden": true
+			}
+		},
+		"name": {
+			"singular": "Djinn Vizier",
+			"plural": "Djinn Viziers"
+		}
+	},
+	"core:ironGolem": {
+		"upgrades": [
+			"core:stoneGolem",
+			"tears-of-ashan2:magneticGolemAU",
+			"heroes-memorial.h5:h5Academy3rdObsidianGolem"
+		]
+	},
+	"core:stoneGolem": {
+		"upgrades": [
+			"tears-of-ashan2:magneticGolemAU",
+			"heroes-memorial.h5:h5Academy3rdObsidianGolem"
+		]
+	},
+	"tears-of-ashan2:magneticGolemAU": {
+		"upgrades": [
+			"core:stoneGolem",
+			"heroes-memorial.h5:h5Academy3rdObsidianGolem"
+		]
+	},
+	"core:mage": {
+		"upgrades": [
+			"core:archMage",
+			"tears-of-ashan2:battleMageAU",
+			"tears-of-ashan2:masterMage",
+			"heroes-memorial.h5:h5Academy3rdCombatMage"
+		]
+	},
+	"core:archMage": {
+		"upgrades": [
+			"tears-of-ashan2:battleMageAU",
+			"tears-of-ashan2:masterMage",
+			"heroes-memorial.h5:h5Academy3rdCombatMage"
+		]
+	},
+	"tears-of-ashan2:battleMageAU": {
+		"upgrades": [
+			"core:archMage",
+			"tears-of-ashan2:masterMage",
+			"heroes-memorial.h5:h5Academy3rdCombatMage"
+		]
+	},
+	"tears-of-ashan2:masterMage": {
+		"upgrades": [
+			"core:archMage",
+			"tears-of-ashan2:battleMageAU",
+			"heroes-memorial.h5:h5Academy3rdCombatMage"
+		]
+	},
+	"core:genie": {
+		"upgrades": [
+			"core:masterGenie",
+			"tears-of-ashan2:genieVizierAU",
+			"heroes-memorial.h5:h5Academy3rdDjinnVizier"
+		]
+	},
+	"core:masterGenie": {
+		"upgrades": [
+			"tears-of-ashan2:genieVizierAU",
+			"heroes-memorial.h5:h5Academy3rdDjinnVizier"
+		]
+	},
+	"tears-of-ashan2:genieVizierAU": {
+		"upgrades": [
+			"core:masterGenie",
+			"heroes-memorial.h5:h5Academy3rdDjinnVizier"
+		]
+	}
+}

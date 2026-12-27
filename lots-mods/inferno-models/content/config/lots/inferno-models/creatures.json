@@ -184,5 +184,374 @@
 			"startMoving": "h7/inferno/ArchDevil_startMoving",
 			"endMoving": "h7/inferno/ArchDevil_endMoving"
 		}
+	},
+	"tears-of-ashan2:succubusAU": {
+		"graphics": {
+			"animation": "h5/Inferno_Succubus/battle.json",
+			"map": "h5/Inferno_Succubus/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Inferno_Succubus/map/atkL.png",
+			"mapAttackFromRight": "h5/Inferno_Succubus/map/atkR.png",
+			"iconLarge": "h5/Inferno_Succubus/iconLarge.png",
+			"iconSmall": "h5/Inferno_Succubus/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": {
+				"frameAngles": [
+					90,
+					60,
+					45,
+					30,
+					0,
+					-30,
+					-45,
+					-60,
+					-90
+				],
+				"offset": {
+					"upperX": 16,
+					"upperY": -52,
+					"middleX": 15,
+					"middleY": -47,
+					"lowerX": -2,
+					"lowerY": -43
+				},
+				"attackClimaxFrame": 6,
+				"ray": [
+					{
+						"start": [
+							127,
+							84,
+							27,
+							160
+						],
+						"end": [
+							84,
+							56,
+							18,
+							60
+						]
+					},
+					{
+						"start": [
+							254,
+							169,
+							54,
+							255
+						],
+						"end": [
+							254,
+							169,
+							54,
+							120
+						]
+					},
+					{
+						"start": [
+							255,
+							249,
+							134,
+							255
+						],
+						"end": [
+							254,
+							169,
+							54,
+							200
+						]
+					},
+					{
+						"start": [
+							254,
+							169,
+							54,
+							255
+						],
+						"end": [
+							254,
+							169,
+							54,
+							120
+						]
+					},
+					{
+						"start": [
+							127,
+							84,
+							27,
+							160
+						],
+						"end": [
+							84,
+							56,
+							18,
+							60
+						]
+					}
+				]
+			}
+		},
+		"doubleWide": false,
+		"sound": {
+			"attack": "h5/h5_Succubus_attack.ogg",
+			"wince": "h5/h5_Succubus_hit.ogg",
+			"defend": "h5/h5_Succubus_hit.ogg",
+			"killed": "h5/h5_Succubus_death.ogg",
+			"move": "h5/h5_Succubus_move.ogg",
+			"shoot": "h5/h5_Succubus_rangeattack.ogg"
+		}
+	},
+	"tears-of-ashan2:succubusSeducerAU": {
+		"graphics": {
+			"animation": "h5/Inferno_3rd_SuccubusSeducer/battle.json",
+			"map": "h5/Inferno_3rd_SuccubusSeducer/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Inferno_3rd_SuccubusSeducer/map/atkL.png",
+			"mapAttackFromRight": "h5/Inferno_3rd_SuccubusSeducer/map/atkR.png",
+			"iconLarge": "h5/Inferno_3rd_SuccubusSeducer/iconLarge.png",
+			"iconSmall": "h5/Inferno_3rd_SuccubusSeducer/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": {
+				"frameAngles": [
+					90,
+					60,
+					45,
+					30,
+					0,
+					-30,
+					-45,
+					-60,
+					-90
+				],
+				"offset": {
+					"upperX": 16,
+					"upperY": -52,
+					"middleX": 14,
+					"middleY": -46,
+					"lowerX": -2,
+					"lowerY": -43
+				},
+				"attackClimaxFrame": 6,
+				"ray": [
+					{
+						"start": [
+							127,
+							84,
+							27,
+							160
+						],
+						"end": [
+							84,
+							56,
+							18,
+							60
+						]
+					},
+					{
+						"start": [
+							254,
+							169,
+							54,
+							255
+						],
+						"end": [
+							254,
+							169,
+							54,
+							120
+						]
+					},
+					{
+						"start": [
+							255,
+							249,
+							134,
+							255
+						],
+						"end": [
+							254,
+							169,
+							54,
+							200
+						]
+					},
+					{
+						"start": [
+							254,
+							169,
+							54,
+							255
+						],
+						"end": [
+							254,
+							169,
+							54,
+							120
+						]
+					},
+					{
+						"start": [
+							127,
+							84,
+							27,
+							160
+						],
+						"end": [
+							84,
+							56,
+							18,
+							60
+						]
+					}
+				]
+			}
+		},
+		"doubleWide": false,
+		"sound": {
+			"attack": "h5/h5_Inferno_T4_attack00.ogg",
+			"wince": "h5/h5_Inferno_T4_hit.ogg",
+			"defend": "h5/h5_Inferno_T4_hit.ogg",
+			"killed": "h5/h5_Inferno_T4_death.ogg",
+			"move": "h5/h5_Inferno_T4_move.ogg",
+			"shoot": "h5/h5_Inferno_T4_rangeattack.ogg"
+		}
+	},
+	"tears-of-ashan2:lilimAU": {
+		"graphics": {
+			"animation": "h5/Inferno_InfernalSuccubus/battle.json",
+			"map": "h5/Inferno_InfernalSuccubus/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Inferno_InfernalSuccubus/map/atkL.png",
+			"mapAttackFromRight": "h5/Inferno_InfernalSuccubus/map/atkR.png",
+			"iconLarge": "h5/Inferno_InfernalSuccubus/iconLarge.png",
+			"iconSmall": "h5/Inferno_InfernalSuccubus/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": {
+				"frameAngles": [
+					90,
+					60,
+					45,
+					30,
+					0,
+					-30,
+					-45,
+					-60,
+					-90
+				],
+				"offset": {
+					"upperX": 16,
+					"upperY": -52,
+					"middleX": 14,
+					"middleY": -46,
+					"lowerX": -2,
+					"lowerY": -43
+				},
+				"attackClimaxFrame": 6,
+				"ray": [
+					{
+						"start": [
+							127,
+							84,
+							27,
+							160
+						],
+						"end": [
+							84,
+							56,
+							18,
+							60
+						]
+					},
+					{
+						"start": [
+							254,
+							169,
+							54,
+							255
+						],
+						"end": [
+							254,
+							169,
+							54,
+							120
+						]
+					},
+					{
+						"start": [
+							255,
+							249,
+							134,
+							255
+						],
+						"end": [
+							254,
+							169,
+							54,
+							200
+						]
+					},
+					{
+						"start": [
+							254,
+							169,
+							54,
+							255
+						],
+						"end": [
+							254,
+							169,
+							54,
+							120
+						]
+					},
+					{
+						"start": [
+							127,
+							84,
+							27,
+							160
+						],
+						"end": [
+							84,
+							56,
+							18,
+							60
+						]
+					}
+				]
+			}
+		},
+		"doubleWide": false,
+		"sound": {
+			"attack": "h5/h5_InfernalSuccubus_attack00.ogg",
+			"wince": "h5/h5_InfernalSuccubus_hit.ogg",
+			"defend": "h5/h5_InfernalSuccubus_hit.ogg",
+			"killed": "h5/h5_InfernalSuccubus_death.ogg",
+			"move": "h5/h5_InfernalSuccubus_move.ogg",
+			"shoot": "h5/h5_InfernalSuccubus_rangeattack.ogg"
+		}
 	}
 }

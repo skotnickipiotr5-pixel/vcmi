@@ -58,16 +58,16 @@
 	},
 	"tears-of-ashan2:magneticGolemAU": {
 		"graphics": {
-			"animation": "h5/Academy_3rd_ObsidianGolem/battle.json",
-			"map": "h5/Academy_3rd_ObsidianGolem/map.json",
+			"animation": "h5/Academy_Steel_Golem/battle.json",
+			"map": "h5/Academy_Steel_Golem/map.json",
 			"mapMask": [
 				"VV",
 				"VA"
 			],
-			"mapAttackFromLeft": "h5/Academy_3rd_ObsidianGolem/map/atkL.png",
-			"mapAttackFromRight": "h5/Academy_3rd_ObsidianGolem/map/atkR.png",
-			"iconLarge": "h5/Academy_3rd_ObsidianGolem/iconLarge.png",
-			"iconSmall": "h5/Academy_3rd_ObsidianGolem/iconSmall.png",
+			"mapAttackFromLeft": "h5/Academy_Steel_Golem/map/atkL.png",
+			"mapAttackFromRight": "h5/Academy_Steel_Golem/map/atkR.png",
+			"iconLarge": "h5/Academy_Steel_Golem/iconLarge.png",
+			"iconSmall": "h5/Academy_Steel_Golem/iconSmall.png",
 			"animationTime": {
 				"walk": 1,
 				"attack": 1,
@@ -77,42 +77,10 @@
 		},
 		"doubleWide": false,
 		"sound": {
-			"attack": "h5/h5_Academy_T3_attack00.ogg",
-			"wince": "h5/h5_Academy_T3_hit.ogg",
-			"defend": "h5/h5_Academy_T3_hit.ogg",
-			"move": "h5/h5_Academy_T3_move.ogg"
-		},
-		"abilities": {
-			"nonliving": null,
-			"disruptingRayImmunity": null,
-			"slowImmunity": null,
-			"curseImmunity": null,
-			"misfortuneImmunity": null,
-			"weaknessImmunity": null,
-			"petrifyImmunity": null,
-			"castsSlow": null,
-			"slowPower": null,
-			"mechanical": {
-				"type": "MECHANICAL",
-				"description": "{Mechanical}\nMechanical creature\nImmune to Mind spells"
-			},
-			"mindImmunity": {
-				"type": "MIND_IMMUNITY"
-			},
-			"h5EnchantedObsidian": {
-				"icon": "h5/abilities/enchantedObsidian",
-				"type": "BATTLE_EVENT_TRIGGER",
-				"subtype": "heroes-memorial.h5:h5EnchantedObsidian",
-				"val": 50,
-				"description": "{Enchanted Obsidian}\nImmune to non-damage spells\nDamage spells heal 50%"
-			},
-			"h5MagicMagnetism": {
-				"icon": "h5/abilities/magicMagnetism",
-				"type": "BATTLE_EVENT_TRIGGER",
-				"subtype": "heroes-memorial.h5:h5MagicMagnetism",
-				"val": 5,
-				"description": "{Magic Magnetism}\nAllies in area spells take\nless; half of it heals"
-			}
+			"attack": "h5/h5_SteelGolem_attack.ogg",
+			"wince": "h5/h5_SteelGolem_hit.ogg",
+			"defend": "h5/h5_SteelGolem_hit.ogg",
+			"move": "h5/h5_SteelGolemMove.ogg"
 		}
 	},
 	"tears-of-ashan2:genieVizierAU": {
