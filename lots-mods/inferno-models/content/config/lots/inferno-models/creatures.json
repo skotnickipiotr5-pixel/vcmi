@@ -553,5 +553,89 @@
 			"move": "h5/h5_InfernalSuccubus_move.ogg",
 			"shoot": "h5/h5_InfernalSuccubus_rangeattack.ogg"
 		}
+	},
+	"tears-of-ashan2:hellSteedAU": {
+		"graphics": {
+			"animation": "h5/Inferno_Nightmare/battle.json",
+			"map": "h5/Inferno_Nightmare/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Inferno_Nightmare/map/atkL.png",
+			"mapAttackFromRight": "h5/Inferno_Nightmare/map/atkR.png",
+			"iconLarge": "h5/Inferno_Nightmare/iconLarge.png",
+			"iconSmall": "h5/Inferno_Nightmare/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": true,
+		"sound": {
+			"attack": "h5/h5_NightmareAttack.ogg",
+			"wince": "h5/h5_NightmareHit.ogg",
+			"defend": "h5/h5_NightmareHit.ogg",
+			"killed": "h5/h5_NightmareDeath.ogg",
+			"move": "h5/h5_NightmareMove.ogg"
+		}
+	},
+	"tears-of-ashan2:nightmareAU": {
+		"graphics": {
+			"animation": "h5/Inferno_FrightfulNightmare/battle.json",
+			"map": "h5/Inferno_FrightfulNightmare/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Inferno_FrightfulNightmare/map/atkL.png",
+			"mapAttackFromRight": "h5/Inferno_FrightfulNightmare/map/atkR.png",
+			"iconLarge": "h5/Inferno_FrightfulNightmare/iconLarge.png",
+			"iconSmall": "h5/Inferno_FrightfulNightmare/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": true,
+		"sound": {
+			"attack": "h5/h5_NightmareBurn_attack00.ogg",
+			"wince": "h5/h5_NightmareBurn_hit.ogg",
+			"defend": "h5/h5_NightmareBurn_hit.ogg",
+			"killed": "h5/h5_NightmareBurn_death.ogg",
+			"move": "h5/h5_NightmareBurn_move.ogg"
+		}
+	},
+	"tears-of-ashan2:hellStallionAU": {
+		"graphics": {
+			"animation": "h5/Inferno_3rd_Hellmare/battle.json",
+			"map": "h5/Inferno_3rd_Hellmare/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Inferno_3rd_Hellmare/map/atkL.png",
+			"mapAttackFromRight": "h5/Inferno_3rd_Hellmare/map/atkR.png",
+			"iconLarge": "h5/Inferno_3rd_Hellmare/iconLarge.png",
+			"iconSmall": "h5/Inferno_3rd_Hellmare/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": true,
+		"sound": {
+			"attack": "h5/h5_Inferno_T5_attack00.ogg",
+			"wince": "h5/h5_Inferno_T5_hit.ogg",
+			"defend": "h5/h5_Inferno_T5_hit.ogg",
+			"killed": "h5/h5_Inferno_T5_death.ogg",
+			"move": "h5/h5_Inferno_T5_move.ogg"
+		}
 	}
 }

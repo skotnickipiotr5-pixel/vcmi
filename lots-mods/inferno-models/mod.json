@@ -1,9 +1,9 @@
 {
 	"name": "Inferno: new models",
-	"description": "Heroes Memorial models: Vermin (H5 Devil Spawn), Fire Hound (H7 Hell Hound), Deadly Hound (H5 Hell Hound), Gore Demon (H7 Horned Overseer, gains Cursed Claws), Arch Demon (H5 Arch Devil), Reaper Devil (H7 Arch Devil), Succubus, Succubus Seducer and Lilim (H5 Succubus, Succubus Seducer, Succubus Mistress). Stats unchanged.",
+	"description": "Heroes Memorial models: Vermin (H5 Devil Spawn), Fire Hound (H7 Hell Hound), Deadly Hound (H5 Hell Hound), Gore Demon (H7 Horned Overseer, gains Cursed Claws), Arch Demon (H5 Arch Devil), Reaper Devil (H7 Arch Devil), Succubus, Succubus Seducer and Lilim (H5 Succubus, Succubus Seducer, Succubus Mistress), Hell Steed, Nightmare and Hell Stallion (H5 Hell Steed, Nightmare, Hellmare). Stats unchanged.",
 	"polish": {
 		"name": "Inferno: nowe modele",
-		"description": "Modele z Heroes Memorial: Szkodnik (Diabelski pomiot z H5), Ognisty ogar (Piekielny ogar z H7), Zabójczy ogar (Piekielny ogar z H5), Krwawy demon (Rogaty nadzorca z H7, dostaje Przeklęte pazury), Arcydemon (Arcydiabeł z H5), Diabeł żniwiarz (Arcydiabeł z H7), Sukkub, Sukkub uwodzicielka i Lilim (Sukkub, Sukkub uwodzicielka i Pani sukkubów z H5). Statystyki bez zmian.",
+		"description": "Modele z Heroes Memorial: Szkodnik (Diabelski pomiot z H5), Ognisty ogar (Piekielny ogar z H7), Zabójczy ogar (Piekielny ogar z H5), Krwawy demon (Rogaty nadzorca z H7, dostaje Przeklęte pazury), Arcydemon (Arcydiabeł z H5), Diabeł żniwiarz (Arcydiabeł z H7), Sukkub, Sukkub uwodzicielka i Lilim (Sukkub, Sukkub uwodzicielka i Pani sukkubów z H5), Piekielny rumak, Koszmar i Piekielny ogier (Piekielny rumak, Koszmar i Piekielna klacz z H5). Statystyki bez zmian.",
 		"translations": [
 			"config/lots/inferno-models/polish.json"
 		]

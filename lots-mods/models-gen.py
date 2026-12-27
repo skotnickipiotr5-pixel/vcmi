@@ -26,9 +26,9 @@ MODS = {
     "inferno-models": {
         "name": ("Inferno: new models", "Inferno: nowe modele"),
         "desc": ("Heroes Memorial models: Vermin (H5 Devil Spawn), Fire Hound (H7 Hell Hound), Deadly Hound (H5 Hell Hound), "
-                 "Gore Demon (H7 Horned Overseer, gains Cursed Claws), Arch Demon (H5 Arch Devil), Reaper Devil (H7 Arch Devil), Succubus, Succubus Seducer and Lilim (H5 Succubus, Succubus Seducer, Succubus Mistress). Stats unchanged.",
+                 "Gore Demon (H7 Horned Overseer, gains Cursed Claws), Arch Demon (H5 Arch Devil), Reaper Devil (H7 Arch Devil), Succubus, Succubus Seducer and Lilim (H5 Succubus, Succubus Seducer, Succubus Mistress), Hell Steed, Nightmare and Hell Stallion (H5 Hell Steed, Nightmare, Hellmare). Stats unchanged.",
                  "Modele z Heroes Memorial: Szkodnik (Diabelski pomiot z H5), Ognisty ogar (Piekielny ogar z H7), Zabójczy ogar (Piekielny ogar z H5), "
-                 "Krwawy demon (Rogaty nadzorca z H7, dostaje Przeklęte pazury), Arcydemon (Arcydiabeł z H5), Diabeł żniwiarz (Arcydiabeł z H7), Sukkub, Sukkub uwodzicielka i Lilim (Sukkub, Sukkub uwodzicielka i Pani sukkubów z H5). Statystyki bez zmian."),
+                 "Krwawy demon (Rogaty nadzorca z H7, dostaje Przeklęte pazury), Arcydemon (Arcydiabeł z H5), Diabeł żniwiarz (Arcydiabeł z H7), Sukkub, Sukkub uwodzicielka i Lilim (Sukkub, Sukkub uwodzicielka i Pani sukkubów z H5), Piekielny rumak, Koszmar i Piekielny ogier (Piekielny rumak, Koszmar i Piekielna klacz z H5). Statystyki bez zmian."),
         "depends": ["tears-of-ashan2", "heroes-memorial.h5", "heroes-memorial.h7"],
         "units": [
             (T + "verminAU", "heroes-memorial.h5:h5InfernoFamiliar"),
@@ -40,6 +40,9 @@ MODS = {
             (T + "succubusAU", "heroes-memorial.h5:h5InfernoSuccubus"),
             (T + "succubusSeducerAU", "heroes-memorial.h5:h5Inferno3rdSuccubusSeducer"),
             (T + "lilimAU", "heroes-memorial.h5:h5InfernoInfernalSuccubus"),
+            (T + "hellSteedAU", "heroes-memorial.h5:h5InfernoNightmare"),
+            (T + "nightmareAU", "heroes-memorial.h5:h5InfernoFrightfulNightmare"),
+            (T + "hellStallionAU", "heroes-memorial.h5:h5Inferno3rdHellmare"),
         ],
         "names": {},
     },
