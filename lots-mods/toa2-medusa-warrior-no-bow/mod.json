@@ -1,0 +1,17 @@
+{
+	"name": "Tears of Ashan 2: Medusa Warrior without the bow",
+	"description": "The Medusa Warrior fights in melee, so her bow is removed from every frame of the battle animation (the shooting frames are unused).",
+	"polish": {
+		"name": "Tears of Ashan 2: Meduza wojowniczka bez łuku",
+		"description": "Meduza wojowniczka walczy wręcz, więc z każdej klatki animacji bitewnej usunięto łuk."
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Compatibility",
+	"depends": [
+		"tears-of-ashan2"
+	],
+	"creatures": [
+		"config/lots/creatures/medusa-warrior.json"
+	]
+}

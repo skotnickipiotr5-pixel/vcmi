@@ -231,7 +231,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - Done on lots-1.8: 2, 3/21, 4 (to test), 5 (engine 4ff65d3f4: walk up to the wall + melee animation), 6 (town-tweaks
   bulwark-snow-witch, stats approved for now - abilities to be reworked later), 7, 8, 10, 12-18, 20 (to test), 22-30.
 - 9: the icons exist in 1.8; the Fort/hall placeholders are fixed by the engine (lotsHasFrame) - to verify in game.
-- Open: 11 (LotS ice barrier graphics: no asset found), 19 (Medusa Warrior bow: needs redrawing every frame or another model).
+- 11 done 27.12: the ice barrier uses LotS MTart01-04 (LotS.pac). 19 done 27.12: town-tweaks/toa2-medusa-warrior-no-bow, bow removed frame by frame (lots-mods/toa2-medusa-warrior-no-bow/tools).
 
 ## 26.12.2026 - later
 - Word document (.docx) with every unit of every town: full stats (attack, defense, damage, health, speed, growth, cost,
