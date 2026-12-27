@@ -10,7 +10,6 @@
 			"mapAttackFromLeft": "h7/sanctuary/Shark/map/atkL.png",
 			"mapAttackFromRight": "h7/sanctuary/Shark/map/atkR.png",
 			"iconLarge": "h7/sanctuary/icons/h7SanctuarySharkWarrior_large.png",
-			"iconSmall": "h7/sanctuary/icons/h7SanctuarySharkWarrior_small.png",
 			"animationTime": {
 				"walk": 1,
 				"attack": 1,
@@ -37,7 +36,6 @@
 			"mapAttackFromLeft": "h7/sanctuary/Wanizame/map/atkL.png",
 			"mapAttackFromRight": "h7/sanctuary/Wanizame/map/atkR.png",
 			"iconLarge": "h7/sanctuary/icons/h7SanctuaryWanizame_large.png",
-			"iconSmall": "h7/sanctuary/icons/h7SanctuaryWanizame_small.png",
 			"animationTime": {
 				"walk": 1,
 				"attack": 1,
@@ -64,7 +62,6 @@
 			"mapAttackFromLeft": "h7/Kappa/map/atkL.png",
 			"mapAttackFromRight": "h7/Kappa/map/atkR.png",
 			"iconLarge": "h7/Kappa/iconLarge.png",
-			"iconSmall": "h7/Kappa/iconSmall.png",
 			"animationTime": {
 				"walk": 1,
 				"attack": 1,
@@ -91,7 +88,6 @@
 			"mapAttackFromLeft": "h7/sanctuary/KappaShoya/map/atkL.png",
 			"mapAttackFromRight": "h7/sanctuary/KappaShoya/map/atkR.png",
 			"iconLarge": "h7/sanctuary/icons/h7SanctuaryKappaShoya_large.png",
-			"iconSmall": "h7/sanctuary/icons/h7SanctuaryKappaShoya_small.png",
 			"animationTime": {
 				"walk": 1,
 				"attack": 1,
@@ -118,7 +114,6 @@
 			"mapAttackFromLeft": "h7/sanctuary/NagaFisher/map/atkL.png",
 			"mapAttackFromRight": "h7/sanctuary/NagaFisher/map/atkR.png",
 			"iconLarge": "h7/sanctuary/icons/h7SanctuaryNagaFisher_large.png",
-			"iconSmall": "h7/sanctuary/icons/h7SanctuaryNagaFisher_small.png",
 			"animationTime": {
 				"walk": 1,
 				"attack": 1,
@@ -169,7 +164,6 @@
 			"mapAttackFromLeft": "h7/sanctuary/NagaBather/map/atkL.png",
 			"mapAttackFromRight": "h7/sanctuary/NagaBather/map/atkR.png",
 			"iconLarge": "h7/sanctuary/icons/h7SanctuaryNagaBather_large.png",
-			"iconSmall": "h7/sanctuary/icons/h7SanctuaryNagaBather_small.png",
 			"animationTime": {
 				"walk": 1,
 				"attack": 1,
@@ -220,7 +214,6 @@
 			"mapAttackFromLeft": "h7/sanctuary/Sawaonna/map/atkL.png",
 			"mapAttackFromRight": "h7/sanctuary/Sawaonna/map/atkR.png",
 			"iconLarge": "h7/sanctuary/icons/h7SanctuarySawaonna_large.png",
-			"iconSmall": "h7/sanctuary/icons/h7SanctuarySawaonna_small.png",
 			"animationTime": {
 				"walk": 1,
 				"attack": 1,
@@ -271,7 +264,6 @@
 			"mapAttackFromLeft": "h7/sanctuary/Mizuonna/map/atkL.png",
 			"mapAttackFromRight": "h7/sanctuary/Mizuonna/map/atkR.png",
 			"iconLarge": "h7/sanctuary/icons/h7SanctuaryMizuonna_large.png",
-			"iconSmall": "h7/sanctuary/icons/h7SanctuaryMizuonna_small.png",
 			"animationTime": {
 				"walk": 1,
 				"attack": 1,
@@ -322,7 +314,6 @@
 			"mapAttackFromLeft": "h7/sanctuary/Ronin/map/atkL.png",
 			"mapAttackFromRight": "h7/sanctuary/Ronin/map/atkR.png",
 			"iconLarge": "h7/sanctuary/icons/h7SanctuaryRonin_large.png",
-			"iconSmall": "h7/sanctuary/icons/h7SanctuaryRonin_small.png",
 			"animationTime": {
 				"walk": 1,
 				"attack": 1,
@@ -349,7 +340,6 @@
 			"mapAttackFromLeft": "h7/sanctuary/Daimyo/map/atkL.png",
 			"mapAttackFromRight": "h7/sanctuary/Daimyo/map/atkR.png",
 			"iconLarge": "h7/sanctuary/icons/h7SanctuaryDaimyo_large.png",
-			"iconSmall": "h7/sanctuary/icons/h7SanctuaryDaimyo_small.png",
 			"animationTime": {
 				"walk": 1,
 				"attack": 1,
