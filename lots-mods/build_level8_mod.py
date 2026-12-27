@@ -1093,7 +1093,8 @@ OTHER_CREATURE_ABILITIES = {
 BONUS_PL = {"Colossus": {"alliesImmune": "Wszystkie oddziały po stronie Gromowładnego są odporne na Łańcuch błyskawic."}}
 
 # battle animations of LotS used by the spells below (Data/LotS.pac)
-EFFECT_DEFS = ["meffect074", "meffect143", "meffect149", "meffect243", "gateinf"]
+EFFECT_DEFS = ["meffect074", "meffect143", "meffect149", "meffect243", "gateinf",
+               "mtart01", "mtart02", "mtart03", "mtart04"]  # MTart01-04: the Furies' ice barrier (LotS force field)
 # LotS animations of abilities (the fork plays sprites/lotsAbilities/<bonus type>.def when the ability works)
 ABILITY_ANIMS = {
     "LOTS_EVADE": "meffect189",             # Phantoms: fleeing green spirits
@@ -1285,14 +1286,15 @@ SPELLS["lotsWhip"] = _ability_spell(
                     "turns": 1}}}},
     {}, "", flags={"positive": True})  # the strike itself is the animation
 # Tartarus: the Fury's ice barrier (an impassable wall of 3 hexes for 2 rounds, like the Force Field)
-_ICE_WALL = {"range": [[""]], "animation": "C15SPE10", "appearAnimation": "C15SPE9"}
+# LotS graphics: MTart03/04 (wide, attacker side) and MTart01/02 (narrow, defender side), appear + standing loop
+_ICE_WALL = {"range": [[""]], "animation": SPR + "/effects/mtart04", "appearAnimation": SPR + "/effects/mtart03"}
 SPELLS["lotsIceBarrier"] = _ability_spell(
     "Ice Barrier", "LOCATION", "Raises an impassable wall of ice for 2 rounds. Once per battle, and only by a stack of "
     "at least 10 Furies.",
     {"obstacle": {"type": "core:obstacle", "hidden": False, "passable": False, "trap": False, "turnsRemaining": 2,
                   "attacker": dict(_ICE_WALL, shape=[[""], ["TR"], ["TR", "TL"]]),
-                  "defender": dict(_ICE_WALL, shape=[[""], ["TL"], ["TL", "TR"]], animation="C15SPE7",
-                                   appearAnimation="C15SPE6")}},
+                  "defender": dict(_ICE_WALL, shape=[[""], ["TL"], ["TL", "TR"]], animation=SPR + "/effects/mtart02",
+                                   appearAnimation=SPR + "/effects/mtart01")}},
     {}, "FORCEFLD", flags={"indifferent": True}, extra={"targetModifier": {"clearAffected": True}})
 SPELLS_PL.update({
     "lotsWhip": ("Bicz", "Podchodzi do sojuszniczego oddziału, do którego dojdzie w tej turze, i smaga go (bez obrażeń): "
