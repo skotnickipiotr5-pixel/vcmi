@@ -425,12 +425,22 @@ void CGHeroInstance::updateAppearance()
 
 // LotS: the per-hero bonuses are parsed once per settings content instead of once per hero; with the
 // several hundred bonuses of the advanced classes, parsing them for every hero of the pool took a minute
-static std::vector<std::shared_ptr<const Bonus>> lotsParsedHeroBonuses(const JsonNode & baseBonuses)
+// Every hero gets the same bonus objects (only Primary Skill bonuses, which setPrimarySkill changes in place, are
+// copied): shared bonuses are written once into a save, a replay snapshot or the game sent to the client, where a
+// copy for each of the ~1000 heroes of the pool made the game state 130 MB
+struct LotsHeroBonuses
+{
+	std::vector<std::shared_ptr<const Bonus>> copied;
+	std::vector<std::shared_ptr<Bonus>> shared;
+};
+
+static LotsHeroBonuses lotsParsedHeroBonuses(const JsonNode & baseBonuses)
 {
 	static std::mutex cacheMutex;
 	static const JsonNode * cachedNode = nullptr;
 	static std::string cachedKey;
 	static std::vector<std::shared_ptr<const Bonus>> cached;
+	static LotsHeroBonuses result;
 
 	std::lock_guard lock(cacheMutex);
 	// the settings node of a game stays in place, so its text is compared only when another node comes
@@ -444,10 +454,27 @@ static std::vector<std::shared_ptr<const Bonus>> lotsParsedHeroBonuses(const Jso
 			for(const auto & b : baseBonuses.Struct())
 				cached.push_back(JsonUtils::parseBonus(b.second, resolver));
 			cachedKey = std::move(key);
+
+			result = LotsHeroBonuses();
+			for(const auto & parsed : cached)
+			{
+				if(!parsed)
+					continue;
+				if(parsed->type == BonusType::PRIMARY_SKILL)
+				{
+					result.copied.push_back(parsed);
+					continue;
+				}
+				auto bonus = std::make_shared<Bonus>(*parsed);
+				bonus->source = BonusSource::HERO_BASE_SKILL;
+				bonus->sid = BonusSourceID();
+				bonus->duration = BonusDuration::PERMANENT;
+				result.shared.push_back(bonus);
+			}
 		}
 		cachedNode = &baseBonuses;
 	}
-	return cached;
+	return result;
 }
 
 void CGHeroInstance::initHero(IGameRandomizer & gameRandomizer, bool isFake)
@@ -548,7 +575,8 @@ void CGHeroInstance::initHero(IGameRandomizer & gameRandomizer, bool isFake)
 	// e.g. MANA_PER_KNOWLEDGE_PERCENTAGE for correct preview and initial state after recruit	for(const auto & ob : LIBRARY->modh->heroBaseBonuses)
 	// or MOVEMENT to compute initial movement before recruiting is finished
 	const JsonNode & baseBonuses = cb->getSettings().getValue(EGameSettings::BONUSES_PER_HERO);
-	for(const auto & parsed : lotsParsedHeroBonuses(baseBonuses))
+	const auto heroBonuses = lotsParsedHeroBonuses(baseBonuses);
+	for(const auto & parsed : heroBonuses.copied)
 	{
 		auto bonus = std::make_shared<Bonus>(*parsed);
 		bonus->source = BonusSource::HERO_BASE_SKILL;
@@ -556,6 +584,8 @@ void CGHeroInstance::initHero(IGameRandomizer & gameRandomizer, bool isFake)
 		bonus->duration = BonusDuration::PERMANENT;
 		addNewBonus(bonus);
 	}
+	for(const auto & bonus : heroBonuses.shared)
+		addNewBonus(bonus);
 
 	if (cb->getSettings().getBoolean(EGameSettings::MODULE_COMMANDERS) && !commander && getHeroClass()->commander.hasValue())
 	{
