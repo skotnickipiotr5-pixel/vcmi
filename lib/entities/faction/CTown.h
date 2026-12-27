@@ -109,6 +109,9 @@ public:
 		std::map<int, int> lotsHallRowCopies;
 		/// LotS: buildings that start an alternative chain inside their hall slot ("lotsHallAlternatives")
 		std::set<BuildingID> lotsHallAlternatives;
+		/// LotS: hall slots were rearranged (dwellings in the last two rows, one slot per level), so the hall draws
+		/// its frames itself instead of using the ones painted on the background
+		bool lotsHallRedraw = false;
 
 		/// list of town screen structures.
 		/// NOTE: index in vector is meaningless. Vector used instead of list for a bit faster access

@@ -1008,6 +1008,153 @@ void CTownHandler::afterLoadFinalization(LibraryLoadContext & context)
 {
 	initializeRequirements(context);
 	lotsFinalizeTopLevelDwellings();
+	for(auto & faction : objects)
+		if(faction && faction->town)
+			lotsArrangeDwellings(*faction->town);
+}
+
+void CTownHandler::lotsArrangeDwellings(CTown & town) const
+{
+	auto & rows = town.clientInfo.hallSlots;
+	if(rows.size() < 5)
+		return;
+
+	std::set<BuildingID> inHall;
+	for(const auto & row : rows)
+		for(const auto & box : row)
+			inHall.insert(box.begin(), box.end());
+
+	// every dwelling belongs to the chain of the dwelling it upgrades in the end
+	const auto rootOf = [&town](BuildingID id)
+	{
+		int depth = 0;
+		for(;;)
+		{
+			const auto & building = town.buildings.at(id);
+			const BuildingID next = building->upgrade;
+			if(next == BuildingID::NONE || !next.isDwelling() || !town.buildings.count(next))
+				return std::make_pair(id, depth);
+			id = next;
+			++depth;
+		}
+	};
+	std::map<BuildingID, std::vector<std::pair<int, BuildingID>>> chains;
+	for(const auto & [id, building] : town.buildings)
+		if(id.isDwelling())
+		{
+			const auto [root, depth] = rootOf(id);
+			chains[root].emplace_back(depth, id);
+		}
+
+	// level -> chains, the standard dwelling of the level first
+	std::array<std::vector<std::vector<BuildingID>>, 8> levels;
+	for(auto & [root, members] : chains)
+	{
+		std::sort(members.begin(), members.end());
+		if(std::none_of(members.begin(), members.end(), [&inHall](const auto & m){ return inHall.count(m.second); }))
+			continue;
+		std::vector<BuildingID> chain;
+		for(const auto & member : members)
+			chain.push_back(member.second);
+		const int level = BuildingID::getLevelIndexFromDwelling(root);
+		if(level < 0 || level >= static_cast<int>(levels.size()))
+			continue;
+		const bool standard = root == BuildingID::getDwellingFromLevel(level, 0);
+		if(standard)
+			levels[level].insert(levels[level].begin(), chain);
+		else
+			levels[level].push_back(chain);
+	}
+
+	// other buildings keep their slots; those of the last two rows move up to the first free place
+	std::vector<std::vector<BuildingID>> displaced;
+	for(size_t r = 0; r < rows.size(); ++r)
+	{
+		for(auto & box : rows[r])
+			vstd::erase_if(box, [](const BuildingID & id){ return id.isDwelling(); });
+		vstd::erase_if(rows[r], [](const std::vector<BuildingID> & box){ return box.empty(); });
+		if(r >= 3)
+		{
+			vstd::concatenate(displaced, rows[r]);
+			rows[r].clear();
+		}
+	}
+	for(auto & box : displaced)
+	{
+		size_t target = 2;
+		for(size_t r : {2, 1, 0})
+			if(rows[r].size() < 4)
+			{
+				target = r;
+				break;
+			}
+		rows[target].push_back(box);
+	}
+	rows.resize(5);
+
+	for(size_t level = 0; level < levels.size(); ++level)
+	{
+		if(levels[level].empty())
+			continue;
+		std::vector<BuildingID> slot;
+		for(size_t c = 0; c < levels[level].size(); ++c)
+		{
+			if(c > 0)
+				town.clientInfo.lotsHallAlternatives.insert(levels[level][c].front());
+			vstd::concatenate(slot, levels[level][c]);
+		}
+		rows[level < 4 ? 3 : 4].push_back(slot);
+	}
+	town.clientInfo.lotsHallRedraw = true;
+	for(size_t r = 0; r < rows.size(); ++r)
+	{
+		std::string line;
+		for(const auto & box : rows[r])
+		{
+			line += "[";
+			for(const auto & id : box)
+				line += town.buildings.at(id)->identifier + (town.clientInfo.lotsHallAlternatives.count(id) ? "*" : "") + " ";
+			line += "] ";
+		}
+		logMod->debug("LotS hall of %s, row %d: %s", town.faction->getJsonKey(), static_cast<int>(r), line);
+	}
+	town.clientInfo.lotsHallRowFixed = -1;
+	town.clientInfo.lotsHallRowSource = -1;
+	town.clientInfo.lotsHallRowCopies.clear();
+
+	// town screen: an alternative dwelling without a picture of its own is drawn as the standard one of the same depth
+	for(const auto & level : levels)
+	{
+		if(level.size() < 2)
+			continue;
+		const auto & standard = level.front();
+		for(size_t c = 1; c < level.size(); ++c)
+		{
+			for(size_t d = 0; d < level[c].size(); ++d)
+			{
+				const CBuilding * building = town.buildings.at(level[c][d]).get();
+				if(building->mode != CBuilding::BUILD_NORMAL)
+					continue;
+				const bool hasStructure = std::any_of(town.clientInfo.structures.begin(), town.clientInfo.structures.end(),
+					[building](const auto & structure){ return structure->building == building; });
+				if(hasStructure)
+					continue;
+				const CStructure * source = nullptr;
+				for(size_t s = std::min(d, standard.size() - 1) + 1; s-- > 0 && !source;)
+					for(const auto & structure : town.clientInfo.structures)
+						if(structure->building && structure->building->bid == standard[s] && !structure->hiddenUpgrade)
+							source = structure.get();
+				if(!source)
+					continue;
+				auto * copy = new CStructure(*source);
+				copy->building = building;
+				copy->buildable = building;
+				copy->identifier = building->identifier;
+				copy->campaignBonus = ImagePath();
+				town.clientInfo.structures.emplace_back(copy);
+			}
+		}
+	}
 }
 
 void CTownHandler::lotsFinalizeTopLevelDwellings()

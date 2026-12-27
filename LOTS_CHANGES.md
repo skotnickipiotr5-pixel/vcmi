@@ -412,3 +412,8 @@ Used by the LotS Seashell Pile of the Abyss.
 - Town hall: "lotsHallAlternatives" (faction town config, list of buildings) - each listed building starts an alternative chain
   inside its hall slot. Until one chain has a built building the slot shows the first chain and a click opens a list to pick
   the dwelling; afterwards the slot shows the built chain only. Lets exclusive alternative dwellings share one slot.
+- Town hall layout (all towns, CTownHandler::lotsArrangeDwellings): the last two rows hold one slot per creature level
+  (levels 1-4, 5-8); alternative dwellings of a level join that slot as alternative chains (a click lists them, a chain
+  excluded by a built alternative is not offered). Other buildings of those rows move to the first free place of rows 1-3.
+  The hall draws its own frames on a strip of the background (lotsHallRedraw), so painted frames no longer matter.
+  Town screen: an alternative dwelling without a structure uses the standard dwelling's structure of the same depth.

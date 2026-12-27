@@ -41,6 +41,9 @@ class DLL_LINKAGE CTownHandler : public CHandlerBase<FactionID, Faction, CFactio
 
 	void initializeRequirements(LibraryLoadContext & context);
 	void lotsFinalizeTopLevelDwellings();
+	/// LotS: dwellings of every level in one hall slot each (last two rows), alternative dwellings as alternatives of
+	/// that slot; alternative dwellings without a town screen picture use the one of the standard dwelling
+	void lotsArrangeDwellings(CTown & town) const;
 
 	/// loads CBuilding's into town
 	void loadBuildingRequirements(CBuilding * building, const JsonNode & source, std::vector<BuildingRequirementsHelper> & bidsToLoad) const;

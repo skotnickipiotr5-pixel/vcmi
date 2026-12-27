@@ -2085,6 +2085,28 @@ CHallInterface::CHallInterface(const CGTownInstance * Town):
 		lotsMoreRowFrames.push_back(std::make_shared<CPicture>(background->getSurface(), Rect(0, 30 + 104 * from, 769, 104), 0, 30 + 104 * row));
 
 	auto & boxList = town->getTown()->clientInfo.hallSlots;
+	// LotS: the slots no longer match the frames painted on the background - every row is covered with the
+	// background strip left of the frames (free in every layout of up to 4 slots) and gets frames of its own,
+	// copied from the first frame of the first row
+	if(info.lotsHallRedraw)
+	{
+		lotsRowFrames.reset();
+		lotsMoreRowFrames.clear();
+		for(size_t row = 0; row < boxList.size(); row++)
+		{
+			const int y = 30 + 104 * static_cast<int>(row);
+			for(int x = 4; x < 796; x += 28)
+				lotsMoreRowFrames.push_back(std::make_shared<CPicture>(background->getSurface(), Rect(4, y, std::min(28, 796 - x), 104), x, y));
+		}
+		for(size_t row = 0; row < boxList.size(); row++)
+			for(size_t col = 0; col < boxList[row].size(); col++)
+			{
+				const int count = static_cast<int>(boxList[row].size());
+				const int posX = pos.w/2 - count*154/2 - (count-1)*20 + 194*static_cast<int>(col);
+				const int posY = 35 + 104*static_cast<int>(row);
+				lotsMoreRowFrames.push_back(std::make_shared<CPicture>(background->getSurface(), Rect(31, 34, 160, 98), posX - 1, posY - 1));
+			}
+	}
 	boxes.resize(boxList.size());
 	for(size_t row=0; row<boxList.size(); row++) //for each row
 	{
@@ -2103,20 +2125,47 @@ CHallInterface::CHallInterface(const CGTownInstance * Town):
 			std::vector<const CBuilding *> alternatives;
 			if(chains.size() > 1)
 			{
-				const auto builtChain = std::find_if(chains.begin(), chains.end(), [this](const std::vector<BuildingID> & chain)
+				// next building of every chain (the last one when all are built); a chain excluded by a built
+				// alternative is left out, so exclusive dwellings show the built one alone
+				std::vector<std::pair<size_t, const CBuilding *>> options;
+				std::optional<size_t> builtChain;
+				for(size_t c = 0; c < chains.size(); ++c)
 				{
-					return std::any_of(chain.begin(), chain.end(), [this](const BuildingID & id){ return id.hasValue() && town->hasBuilt(id); });
-				});
-				if(builtChain != chains.end())
-					slot = *builtChain;
-				else
-					for(const auto & chain : chains)
-						for(const auto & id : chain)
-							if(id.hasValue() && town->getTown()->buildings.at(id)->mode == CBuilding::BUILD_NORMAL)
-							{
-								alternatives.push_back(town->getTown()->buildings.at(id).get());
-								break;
-							}
+					const CBuilding * candidate = nullptr;
+					bool built = false;
+					for(const auto & id : chains[c])
+					{
+						if(!id.hasValue())
+							continue;
+						const CBuilding * current = town->getTown()->buildings.at(id).get();
+						if(town->hasBuilt(id))
+						{
+							candidate = current;
+							built = true;
+						}
+						else if(current->mode == CBuilding::BUILD_NORMAL)
+						{
+							candidate = current;
+							break;
+						}
+					}
+					if(!candidate)
+						continue;
+					if(built && !builtChain)
+						builtChain = c;
+					if(built || GAME->interface()->cb->canBuildStructure(town, candidate->bid) != EBuildingState::FORBIDDEN)
+						options.emplace_back(c, candidate);
+				}
+				if(builtChain)
+				{
+					slot = chains[*builtChain];
+					std::stable_partition(options.begin(), options.end(), [&builtChain](const auto & o){ return o.first == *builtChain; });
+				}
+				else if(!options.empty())
+					slot = chains[options.front().first];
+				if(options.size() > 1)
+					for(const auto & option : options)
+						alternatives.push_back(option.second);
 			}
 
 			const CBuilding * building = nullptr;
