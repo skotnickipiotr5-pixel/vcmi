@@ -9,6 +9,7 @@
  */
 #include "StdInc.h"
 #include "BattleProcessor.h"
+#include "../LotsDuel.h"
 
 #include "BattleActionProcessor.h"
 #include "BattleFlowProcessor.h"
@@ -107,6 +108,36 @@ void BattleProcessor::restartBattle(const BattleID & battleID, const CArmedInsta
 	gameHandler->sendAndApply(bc);
 
 	startBattle(army1, army2, tile, hero1, hero2, layout, town, true);
+}
+
+void BattleProcessor::lotsDuelStart()
+{
+	const auto * attacker = gameHandler->lotsDuel->attackerArmy();
+	const auto * defender = gameHandler->lotsDuel->defenderArmy();
+	// no fighting heroes: no spells, war machines, retreat or surrender
+	startBattle(attacker, defender, defender->visitablePos(), nullptr, nullptr,
+		BattleLayout::createDefaultLayout(gameHandler->gameInfo(), attacker, defender), nullptr, false);
+}
+
+void BattleProcessor::lotsDuelRestart(const BattleID & battleID)
+{
+	auto battle = gameHandler->gameState().getBattle(battleID);
+	auto & lastBattleActivity = getBattleActivity(*battle);
+	lastBattleActivity.result = std::nullopt;
+
+	resultProcessor->battleCancelled(battleID);
+
+	BattleCancelled bc;
+	bc.battleID = battleID;
+	gameHandler->sendAndApply(bc);
+
+	// armies change only once the battle and its stacks are gone
+	gameHandler->lotsDuel->prepareNext();
+
+	const auto * attacker = gameHandler->lotsDuel->attackerArmy();
+	const auto * defender = gameHandler->lotsDuel->defenderArmy();
+	startBattle(attacker, defender, defender->visitablePos(), nullptr, nullptr,
+		BattleLayout::createDefaultLayout(gameHandler->gameInfo(), attacker, defender), nullptr, true);
 }
 
 void BattleProcessor::startBattle(const CArmedInstance *army1, const CArmedInstance *army2, int3 tile,

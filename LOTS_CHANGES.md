@@ -403,3 +403,9 @@ Used by the LotS Seashell Pile of the Abyss.
 
 ## Diplomacy / joining as in HotA (27.12.2026)
 - No engine change: game-rules mod sets creatures.allowJoiningForFree = false and joiningPercentage = 50 (HotA defaults: join only for gold, half the stack for the price of the whole). Diplomacy surrender discount 20/35/50% (the user: 50% at expert). The skill itself still adds +1/+2/+3 to the creatures' disposition.
+
+## 27.12.2026 - duel balance tester
+- `VCMI_client --lots-duel <config.json>`: headless battle-only game; server/LotsDuel.cpp plays single-stack duels of equal value
+  (BattleAI on both sides, no fighting heroes), restarting the battle in place for every next duel; report in logs/LotS_duels.txt/.csv.
+- Config: battlesPerPair, budget, maxRounds (draw), resourceValue, output, terrain, groups[{name, units, opponents}],
+  unit spec: creatures[], level, tier (base/upgraded/all), factions[], exclude[].

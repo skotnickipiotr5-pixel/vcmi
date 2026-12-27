@@ -40,6 +40,12 @@
 #include "../lib/GameLibrary.h"
 #include "../lib/ScopeGuard.h"
 #include "../lib/VCMIDirs.h"
+#include "../lib/StartInfo.h"
+#include "../lib/json/JsonNode.h"
+#include "../lib/modding/IdentifierStorage.h"
+#include "../lib/modding/ModScope.h"
+#include "../server/lobby/BattleOnlyMap.h"
+#include <fstream>
 
 #include <boost/program_options.hpp>
 #include <vstd/StringUtils.h>
@@ -79,6 +85,39 @@ namespace po = boost::program_options;
 namespace po_style = boost::program_options::command_line_style;
 
 static std::optional<std::string> criticalInitializationError;
+
+/// LotS fork: writes the battle-only map of the duel tester and starts it with AI on both sides
+static void startLotsDuel(const std::string & configPath)
+{
+	std::ifstream file(boost::filesystem::path(configPath).string(), std::ios::binary);
+	if(!file)
+		handleFatalError("LotS duel: cannot open config file " + configPath, false);
+	const std::string text((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+	const JsonNode config(text.data(), text.size(), configPath);
+
+	BattleOnlyModeStartInfo startInfo;
+	startInfo.selectedTerrain = TerrainId::SAND;
+	if(!config["terrain"].isNull())
+	{
+		auto terrain = LIBRARY->identifiers()->getIdentifier(ModScope::scopeGame(), "terrain", config["terrain"].String(), true);
+		if(terrain)
+			startInfo.selectedTerrain = TerrainId(*terrain);
+		else
+			logGlobal->error("LotS duel: unknown terrain '%s'", config["terrain"].String());
+	}
+	// heroes whose specialties do not touch creatures; they only carry the armies
+	startInfo.selectedHero = {HeroTypeID(4), HeroTypeID(3)};
+	for(int side = 0; side < 2; ++side)
+	{
+		startInfo.spellBook[side] = false;
+		startInfo.warMachines[side] = false;
+		for(auto & skill : startInfo.secSkillLevel[side])
+			skill = {SecondarySkill(0), MasteryLevel::NONE};
+	}
+
+	BattleOnlyMap::write(startInfo);
+	GAME->server().debugStartTest(BattleOnlyMap::fileURI, false);
+}
 
 static void init(GameLibrary & library)
 {
@@ -162,6 +201,7 @@ int main(int argc, char * argv[])
 		("spectate-skip-battle-result", "skip battle result window")
 		("onlyAI", "allow one to run without human player, all players will be default AI")
 		("headless", "runs without GUI, implies --onlyAI")
+		("lots-duel", po::value<std::string>(), "LotS: runs the duel balance tester with the given config file, implies --headless")
 		("ai", po::value<std::vector<std::string>>(), "AI to be used for the player, can be specified several times for the consecutive players")
 		("oneGoodAI", "puts one default AI and the rest will be EmptyAI")
 		("autoSkip", "automatically skip turns in GUI")
@@ -244,6 +284,9 @@ int main(int argc, char * argv[])
 	std::unique_ptr<ModManager> mods;
 	try
 	{
+		// the duel tester writes its map there, and only folders that exist now are mounted
+		if(vm.count("lots-duel"))
+			boost::filesystem::create_directories(VCMIDirs::get().userDataPath() / "Maps");
 		initializeBaseFilesystem(false);
 		mods = std::make_unique<ModManager>();
 		library->initializeFilesystem(mods->createSnapshot());
@@ -271,7 +314,8 @@ int main(int argc, char * argv[])
 
 	setSettingBool("session/onlyai", "onlyAI");
 	setSettingBool("session/disableVideo", "disable-video");
-	if(vm.count("headless"))
+	session["lotsDuel"].String() = vm.count("lots-duel") ? vm["lots-duel"].as<std::string>() : "";
+	if(vm.count("headless") || vm.count("lots-duel"))
 	{
 		session["headless"].Bool() = true;
 		session["onlyai"].Bool() = true;
@@ -417,7 +461,12 @@ int main(int argc, char * argv[])
 		session["oneGoodAI"].Bool() = vm.count("oneGoodAI");
 		session["aiSolo"].Bool() = false;
 	
-		if(vm.count("testmap"))
+		if(vm.count("lots-duel"))
+		{
+			session["onlyai"].Bool() = true;
+			startLotsDuel(session["lotsDuel"].String());
+		}
+		else if(vm.count("testmap"))
 		{
 			session["testmap"].String() = vm["testmap"].as<std::string>();
 			session["onlyai"].Bool() = true;

@@ -40,6 +40,7 @@ struct SetResources;
 struct NewStructures;
 
 class HeroPoolProcessor;
+class LotsDuel;
 class CVCMIServer;
 class CBaseForGHApply;
 class PlayerMessageProcessor;
@@ -65,6 +66,8 @@ class CGameHandler : public Environment, public IGameEventCallback
 public:
 	std::unique_ptr<HeroPoolProcessor> heroPool;
 	std::unique_ptr<BattleProcessor> battles;
+	/// LotS fork: duel balance tester, set only on a battle-only map started with --lots-duel
+	std::unique_ptr<LotsDuel> lotsDuel;
 	std::unique_ptr<ActivityProcessor> activities;
 	std::unique_ptr<TurnOrderProcessor> turnOrder;
 	std::unique_ptr<TurnTimerHandler> turnTimerHandler;

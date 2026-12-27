@@ -238,9 +238,13 @@ void CClient::initPlayerInterfaces()
 					if (gameState().getPlayerTeam(allyInfo.first) == gameState().getPlayerTeam(playerInfo.first) && allyInfo.second.isControlledByHuman())
 						alliedToHuman = true;
 
-				auto AiToGive = aiNameForPlayer(playerInfo.second, false, alliedToHuman);
+				// LotS duel tester: battles only, led directly by the combat AI
+				const bool lotsDuel = !settings["session"]["lotsDuel"].String().empty();
+				auto AiToGive = lotsDuel ? std::string("EmptyAI") : aiNameForPlayer(playerInfo.second, false, alliedToHuman);
 				logNetwork->info("Player %s will be lead by %s", color.toString(), AiToGive);
 				installNewPlayerInterface(AIFactory::createAdventureAI(AiToGive), color);
+				if(lotsDuel)
+					installNewBattleInterface(AIFactory::createBattleAI(settings["ai"]["combatEnemyAI"].String()), color);
 			}
 			else
 			{

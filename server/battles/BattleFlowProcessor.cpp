@@ -10,6 +10,7 @@
 #include "StdInc.h"
 #include "../../lib/mapObjects/CGHeroInstance.h"
 #include "BattleFlowProcessor.h"
+#include "../LotsDuel.h"
 
 #include "BattleProcessor.h"
 
@@ -1081,6 +1082,14 @@ void BattleFlowProcessor::lotsArtifactEffects(const CBattleInfoCallback & battle
 bool BattleFlowProcessor::endBattleIfRoundLimitReached(const CBattleInfoCallback & battle)
 {
 	const auto & gameInfo = gameHandler->gameInfo();
+	if(gameHandler->lotsDuel)
+	{
+		if(battle.battleGetRound() < gameHandler->lotsDuel->maxRounds())
+			return false;
+		owner->setBattleResult(battle, EBattleResult::NORMAL, BattleSide::NONE);
+		return true;
+	}
+
 	const auto maxRounds = gameInfo.getSettings().getInteger(EGameSettings::COMBAT_MAX_ROUNDS);
 	if(maxRounds <= 0 || battle.battleGetRound() < maxRounds)
 		return false;

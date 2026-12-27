@@ -9,6 +9,7 @@
  */
 #include "StdInc.h"
 #include "CGameHandler.h"
+#include "LotsDuel.h"
 
 #include "CVCMIServer.h"
 #include "TurnTimerHandler.h"
@@ -4324,6 +4325,9 @@ void CGameHandler::checkVictoryLossConditionsForPlayer(PlayerColor player)
 
 	if(gameState().getMap().battleOnly)
 	{
+		// the duel tester changes armies between battles, which must not end the game
+		if(lotsDuel && lotsDuel->running())
+			return;
 		for(const auto & playerIt : gameState().players)
 		{
 			PlayerEndsGame peg;

@@ -17,6 +17,8 @@
 #include "../CGameHandler.h"
 #include "../CVCMIServer.h"
 #include "../TurnTimerHandler.h"
+#include "../LotsDuel.h"
+#include "../battles/BattleProcessor.h"
 
 #include "../../lib/CPlayerState.h"
 #include "../../lib/mapping/CMap.h"
@@ -432,7 +434,13 @@ void TurnOrderProcessor::onGameStarted()
 		for (auto hero : heroes)
 			if (auto cmd = hero->getCommander())
 				const_cast<CCommanderInstance*>(cmd)->setAlive(false); // TODO: support commanders in battle mode setup
-		if(!towns.size() && heroes.size() == 2)
+		if(!towns.size() && heroes.size() == 2 && !LotsDuel::configPath().empty())
+		{
+			gameHandler->lotsDuel = std::make_unique<LotsDuel>(gameHandler, LotsDuel::configPath());
+			gameHandler->lotsDuel->prepareNext();
+			gameHandler->battles->lotsDuelStart();
+		}
+		else if(!towns.size() && heroes.size() == 2)
 			gameHandler->startBattle(heroes.at(0), heroes.at(1));
 		else
 			towns.at(0)->onHeroVisit(*gameHandler, heroes.at(0));

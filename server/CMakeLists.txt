@@ -26,6 +26,7 @@ set(vcmiservercommon_SRCS
 		CGameHandler.cpp
 		CreatureValueEstimator.cpp
 		LotsScouting.cpp
+		LotsDuel.cpp
 		GlobalLobbyProcessor.cpp
 		ServerLibraryReloader.cpp
 		ServerSpellCastEnvironment.cpp

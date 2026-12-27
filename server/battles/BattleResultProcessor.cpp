@@ -9,6 +9,7 @@
  */
 #include "StdInc.h"
 #include "BattleResultProcessor.h"
+#include "../LotsDuel.h"
 #include "battle/BattleInfo.h"
 
 #include "../CGameHandler.h"
@@ -347,6 +348,13 @@ void BattleResultProcessor::endBattle(const CBattleInfoCallback & battle)
 
 	gameHandler->turnTimerHandler->onBattleEnd(battle.getBattle()->getBattleID());
 	gameHandler->sendAndApply(*battleResult);
+
+	// LotS fork: the duel tester replaces the battle with the next one instead of applying its results
+	if(gameHandler->lotsDuel && gameHandler->lotsDuel->onBattleResult(*battleResult))
+	{
+		gameHandler->battles->lotsDuelRestart(battle.getBattle()->getBattleID());
+		return;
+	}
 
 	if (battleResult->questionID == QuestionID::NONE)
 		endBattleConfirm(battle);
