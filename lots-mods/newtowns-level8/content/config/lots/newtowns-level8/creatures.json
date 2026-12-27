@@ -4,13 +4,13 @@
 		"attack": 26,
 		"defense": 26,
 		"damage": {
-			"min": 32,
-			"max": 44
+			"min": 26,
+			"max": 36
 		},
-		"hitPoints": 195,
+		"hitPoints": 160,
 		"growth": 1,
 		"cost": {
-			"gold": 4450
+			"gold": 3300
 		}
 	},
 	"aom-norse:aomNorFafnirVenom": {
@@ -18,13 +18,13 @@
 		"attack": 28,
 		"defense": 27,
 		"damage": {
-			"min": 48,
-			"max": 58
+			"min": 39,
+			"max": 47
 		},
-		"hitPoints": 325,
+		"hitPoints": 265,
 		"growth": 1,
 		"cost": {
-			"gold": 6700
+			"gold": 5000
 		}
 	},
 	"aom-norse:aomNorFafnirFlame": {
@@ -32,13 +32,13 @@
 		"attack": 28,
 		"defense": 27,
 		"damage": {
-			"min": 44,
-			"max": 54
+			"min": 36,
+			"max": 44
 		},
-		"hitPoints": 285,
+		"hitPoints": 230,
 		"growth": 1,
 		"cost": {
-			"gold": 6700
+			"gold": 5000
 		}
 	},
 	"aom-norse:aomNorTitanYmir": {
@@ -201,13 +201,13 @@
 		"attack": 16,
 		"defense": 16,
 		"damage": {
-			"min": 17,
-			"max": 23
+			"min": 14,
+			"max": 19
 		},
-		"hitPoints": 135,
+		"hitPoints": 110,
 		"growth": 2,
 		"cost": {
-			"gold": 1600
+			"gold": 1250
 		}
 	},
 	"aom-egyptian:aomEgyScarabGold": {
@@ -215,13 +215,13 @@
 		"attack": 18,
 		"defense": 18,
 		"damage": {
-			"min": 19,
-			"max": 25
+			"min": 16,
+			"max": 21
 		},
-		"hitPoints": 165,
+		"hitPoints": 135,
 		"growth": 2,
 		"cost": {
-			"gold": 1950
+			"gold": 1500
 		}
 	},
 	"aom-egyptian:aomEgyScarabCrusher": {
@@ -229,13 +229,13 @@
 		"attack": 19,
 		"defense": 16,
 		"damage": {
-			"min": 23,
-			"max": 33
+			"min": 19,
+			"max": 27
 		},
-		"hitPoints": 135,
+		"hitPoints": 110,
 		"growth": 2,
 		"cost": {
-			"gold": 1950
+			"gold": 1500
 		}
 	},
 	"aom-egyptian:aomEgyAvenger": {
@@ -319,12 +319,12 @@
 		"defense": 16,
 		"damage": {
 			"min": 18,
-			"max": 24
+			"max": 23
 		},
-		"hitPoints": 125,
+		"hitPoints": 120,
 		"growth": 2,
 		"cost": {
-			"gold": 1300
+			"gold": 1250
 		}
 	},
 	"aom-greek:aomGreSirenSong": {
@@ -333,12 +333,12 @@
 		"defense": 16,
 		"damage": {
 			"min": 20,
-			"max": 27
+			"max": 26
 		},
-		"hitPoints": 160,
+		"hitPoints": 155,
 		"growth": 2,
 		"cost": {
-			"gold": 1550
+			"gold": 1500
 		}
 	},
 	"aom-greek:aomGreSirenFang": {
@@ -346,13 +346,13 @@
 		"attack": 20,
 		"defense": 16,
 		"damage": {
-			"min": 23,
-			"max": 31
+			"min": 22,
+			"max": 30
 		},
-		"hitPoints": 140,
+		"hitPoints": 135,
 		"growth": 2,
 		"cost": {
-			"gold": 1550
+			"gold": 1500
 		}
 	},
 	"aom-greek:aomGreScylla": {
@@ -361,12 +361,12 @@
 		"defense": 21,
 		"damage": {
 			"min": 34,
-			"max": 45
+			"max": 44
 		},
-		"hitPoints": 180,
+		"hitPoints": 175,
 		"growth": 1,
 		"cost": {
-			"gold": 3350
+			"gold": 3300
 		}
 	},
 	"aom-greek:aomGreScyllaSix": {
@@ -374,13 +374,13 @@
 		"attack": 29,
 		"defense": 25,
 		"damage": {
-			"min": 45,
-			"max": 62
+			"min": 44,
+			"max": 61
 		},
-		"hitPoints": 290,
+		"hitPoints": 285,
 		"growth": 1,
 		"cost": {
-			"gold": 5100
+			"gold": 5000
 		}
 	},
 	"aom-greek:aomGreScyllaReef": {
@@ -388,13 +388,13 @@
 		"attack": 27,
 		"defense": 29,
 		"damage": {
-			"min": 40,
-			"max": 57
+			"min": 39,
+			"max": 56
 		},
-		"hitPoints": 320,
+		"hitPoints": 315,
 		"growth": 1,
 		"cost": {
-			"gold": 5100
+			"gold": 5000
 		}
 	},
 	"aom-greek:aomGreCerberusFire": {
@@ -430,13 +430,13 @@
 		"attack": 16,
 		"defense": 15,
 		"damage": {
-			"min": 16,
-			"max": 23
+			"min": 15,
+			"max": 22
 		},
-		"hitPoints": 120,
+		"hitPoints": 115,
 		"growth": 2,
 		"cost": {
-			"gold": 1350
+			"gold": 1250
 		}
 	},
 	"aom-shenzhou:aomChiQilinAuspice": {
@@ -444,13 +444,13 @@
 		"attack": 18,
 		"defense": 18,
 		"damage": {
-			"min": 21,
-			"max": 29
+			"min": 20,
+			"max": 28
 		},
-		"hitPoints": 170,
+		"hitPoints": 160,
 		"growth": 2,
 		"cost": {
-			"gold": 1600
+			"gold": 1500
 		}
 	},
 	"aom-shenzhou:aomChiQilinFlame": {
@@ -458,13 +458,13 @@
 		"attack": 20,
 		"defense": 15,
 		"damage": {
-			"min": 21,
-			"max": 29
+			"min": 20,
+			"max": 28
 		},
-		"hitPoints": 130,
+		"hitPoints": 125,
 		"growth": 2,
 		"cost": {
-			"gold": 1600
+			"gold": 1500
 		}
 	},
 	"aom-shenzhou:aomChiYazi": {
@@ -592,13 +592,13 @@
 		"attack": 23,
 		"defense": 24,
 		"damage": {
-			"min": 33,
-			"max": 43
+			"min": 30,
+			"max": 39
 		},
-		"hitPoints": 225,
+		"hitPoints": 205,
 		"growth": 1,
 		"cost": {
-			"gold": 3700
+			"gold": 3250
 		}
 	},
 	"aom-takamagahara:aomJapAsuraThree": {
@@ -606,13 +606,13 @@
 		"attack": 27,
 		"defense": 28,
 		"damage": {
-			"min": 43,
-			"max": 54
+			"min": 39,
+			"max": 49
 		},
-		"hitPoints": 320,
+		"hitPoints": 295,
 		"growth": 1,
 		"cost": {
-			"gold": 5650
+			"gold": 5000
 		}
 	},
 	"aom-takamagahara:aomJapAsuraBlaze": {
@@ -620,13 +620,13 @@
 		"attack": 29,
 		"defense": 26,
 		"damage": {
-			"min": 49,
-			"max": 58
+			"min": 45,
+			"max": 53
 		},
-		"hitPoints": 290,
+		"hitPoints": 265,
 		"growth": 1,
 		"cost": {
-			"gold": 5650
+			"gold": 5000
 		}
 	},
 	"aom-takamagahara:aomJapOrochiKoshi": {
@@ -1023,6 +1023,16 @@
 		"advMapAmount": {
 			"min": 1,
 			"max": 2
+		}
+	},
+	"vcmi-lost-factory:glider": {
+		"cost": {
+			"gold": 350
+		}
+	},
+	"vcmi-lost-factory:sapperGlider": {
+		"cost": {
+			"gold": 450
 		}
 	}
 }

@@ -19,6 +19,9 @@
 #include "../lib/entities/faction/CFaction.h"
 #include "../lib/entities/faction/CTown.h"
 #include "../lib/entities/faction/CTownHandler.h"
+#include "../lib/entities/building/CBuilding.h"
+#include "../lib/bonuses/Bonus.h"
+#include "../lib/bonuses/BonusParameters.h"
 #include "../lib/gameState/CGameState.h"
 #include "../lib/mapObjects/CGHeroInstance.h"
 #include "../lib/mapping/CMap.h"
@@ -72,23 +75,41 @@ void LotsDuel::loadConfig(const JsonNode & config)
 		budget = std::max(1.0, config["budget"].Float());
 	if(!config["output"].isNull())
 		outputName = config["output"].String();
+	if(!config["weeks"].isNull())
+		weeks = std::max<int>(1, config["weeks"].Integer());
+	if(!config["castle"].isNull())
+		withCastle = config["castle"].Bool();
+	const std::string defaultMode = config["mode"].isNull() ? "budget" : config["mode"].String();
 
+	// a group in mode "both" is played twice: once with equal gold, once growth against growth
+	std::vector<std::pair<const JsonNode *, bool>> groupConfigs;
 	for(const auto & groupConfig : config["groups"].Vector())
 	{
+		const std::string mode = groupConfig["mode"].isNull() ? defaultMode : groupConfig["mode"].String();
+		if(mode != "growth")
+			groupConfigs.emplace_back(&groupConfig, false);
+		if(mode == "growth" || mode == "both")
+			groupConfigs.emplace_back(&groupConfig, true);
+	}
+
+	for(const auto & [groupConfigPtr, growthMode] : groupConfigs)
+	{
+		const JsonNode & groupConfig = *groupConfigPtr;
 		Group group;
-		group.name = groupConfig["name"].String();
+		group.growthMode = growthMode;
+		group.name = groupConfig["name"].String() + (growthMode ? " [przyrost na przyrost]" : " [rowny budzet]");
 
 		std::vector<CreatureID> first = selectCreatures(groupConfig["units"]);
 		std::vector<CreatureID> second;
 		if(!groupConfig["opponents"].isNull())
 			second = selectCreatures(groupConfig["opponents"]);
 
-		auto indexOf = [&group, &config, this](const CreatureID & id)
+		auto indexOf = [&group, &config, growthMode, this](const CreatureID & id)
 		{
 			for(size_t i = 0; i < group.units.size(); ++i)
 				if(group.units[i].id == id)
 					return i;
-			group.units.push_back(makeUnit(id, config));
+			group.units.push_back(makeUnit(id, config, growthMode));
 			return group.units.size() - 1;
 		};
 
@@ -202,7 +223,83 @@ std::vector<CreatureID> LotsDuel::selectCreatures(const JsonNode & spec) const
 	return result;
 }
 
-LotsDuel::Unit LotsDuel::makeUnit(const CreatureID & id, const JsonNode & config) const
+int LotsDuel::weeklyGrowth(const CreatureID & id) const
+{
+	const CCreature * creature = id.toCreature();
+	const int base = creature->getGrowth();
+
+	const CTown * town = nullptr;
+	int level = -1;
+	if(const auto * faction = creature->getFactionID().toFaction(); faction && faction->getTown())
+	{
+		const auto & lines = faction->getTown()->creatures;
+		for(size_t l = 0; l < lines.size() && level < 0; ++l)
+			if(vstd::contains(lines[l], id))
+			{
+				town = faction->getTown();
+				level = static_cast<int>(l);
+			}
+	}
+	if(!town) // neutral creature: its basic growth only
+		return std::max(1, base);
+
+	const int castleBonus = withCastle ? base : 0;
+	int total = base + castleBonus;
+
+	for(int horde = 0; horde < 2; ++horde)
+		if(town->hordeLvl.count(horde) && town->hordeLvl.at(horde) == level)
+			total += creature->getHorde();
+
+	// growth bonuses of the town's buildings for this line; of a building and its upgrades only the best counts
+	std::map<BuildingID, int> perChain;
+	for(const auto & [bid, building] : town->buildings)
+	{
+		if(bid == BuildingID::GRAIL || building->mode == CBuilding::BUILD_GRAIL)
+			continue;
+		int gain = 0;
+		for(const auto & bonus : building->buildingBonuses)
+		{
+			if(bonus->type == BonusType::CREATURE_GROWTH && bonus->subtype == BonusCustomSubtype::creatureLevel(level + 1))
+				gain += bonus->val;
+			if(bonus->type == BonusType::CREATURE_GROWTH_PERCENT && bonus->subtype.hasValue()
+				&& vstd::contains(town->creatures[level], bonus->subtype.as<CreatureID>()))
+			{
+				int growth = bonus->val * (base + castleBonus) / 100;
+				if(bonus->parameters && bonus->val > 0 && !bonus->parameters->isVector())
+				{
+					try
+					{
+						growth = std::max<int>(growth, bonus->parameters->toNumber());
+					}
+					catch(const std::runtime_error &)
+					{
+					}
+				}
+				gain += growth;
+			}
+		}
+		if(!gain)
+			continue;
+		BuildingID root = bid;
+		for(int guard = 0; guard < 16; ++guard)
+		{
+			auto it = town->buildings.find(root);
+			if(it == town->buildings.end() || it->second->upgrade == BuildingID::NONE)
+				break;
+			root = it->second->upgrade;
+		}
+		perChain[root] = std::max(perChain[root], gain);
+	}
+	for(const auto & entry : perChain)
+		total += entry.second;
+
+	// LotS: the 8th level grows by one a week at most
+	if(creature->getLevel() >= 8)
+		total = std::min(total, 1);
+	return std::max(1, total);
+}
+
+LotsDuel::Unit LotsDuel::makeUnit(const CreatureID & id, const JsonNode & config, bool growthMode) const
 {
 	static const std::map<std::string, GameResID> resources = {
 		{"wood", GameResID::WOOD}, {"mercury", GameResID::MERCURY}, {"ore", GameResID::ORE}, {"sulfur", GameResID::SULFUR},
@@ -219,7 +316,10 @@ LotsDuel::Unit LotsDuel::makeUnit(const CreatureID & id, const JsonNode & config
 		unit.value += cost[res] * weight;
 	}
 	unit.value = std::max(1.0, unit.value);
-	unit.count = std::max(1, static_cast<int>(std::lround(budget / unit.value)));
+	if(growthMode)
+		unit.count = weeklyGrowth(id) * weeks;
+	else
+		unit.count = std::max(1, static_cast<int>(std::lround(budget / unit.value)));
 	return unit;
 }
 
@@ -306,7 +406,8 @@ void LotsDuel::writeReport() const
 	};
 
 	text << "Symulator pojedynkow LotS - rozegrano " << playedBattles << " z " << totalBattles << " bitew\n";
-	text << "Budzet armii: " << budget << " zlota (surowce przeliczone na zloto), " << battlesPerPair
+	text << "Budzet armii: " << budget << " zlota (surowce przeliczone na zloto); przyrost: " << weeks << " tydz., "
+		 << (withCastle ? "z zamkiem" : "bez zamku") << ", z budynkami zwiekszajacymi przyrost; " << battlesPerPair
 		 << " bitew na pare (polowa jako atakujacy), limit " << roundLimit << " rund = remis\n\n";
 	csv << "group;unitA;idA;countA;unitB;idB;countB;battles;winsA;winsB;draws;survivorsA;survivorsB;avgRounds\n";
 

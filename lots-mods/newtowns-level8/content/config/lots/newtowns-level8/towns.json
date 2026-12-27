@@ -997,6 +997,12 @@
 	"hota.factory:factory": {
 		"town": {
 			"creatures": {
+				"modify@4": [
+					"hota.factory:automaton",
+					"hota.factory:sentinelAutomaton",
+					"vcmi-lost-factory:glider",
+					"vcmi-lost-factory:sapperGlider"
+				],
 				"modify@6": [
 					"hota.factory:gunslinger",
 					"hota.factory:bountyHunter",
@@ -1008,6 +1014,87 @@
 				]
 			},
 			"buildings": {
+				"dwellingLvl4": {
+					"description": "The Manufactory allows you to recruit Automatons.",
+					"name": "Manufactory",
+					"cost": {
+						"gold": 2000,
+						"ore": 10,
+						"wood": 5
+					},
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"blacksmith"
+							],
+							[
+								"dwellingLvl2"
+							]
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl4G",
+								"lotsDwellingUpLvl4G"
+							]
+						]
+					]
+				},
+				"dwellingUpLvl4": {
+					"description": "The Upg. Manufactory allows you to recruit Sentinel Automatons.",
+					"name": "Upg. Manufactory",
+					"cost": {
+						"gold": 2000,
+						"ore": 10,
+						"mercury": 5
+					},
+					"upgrades": "dwellingLvl4"
+				},
+				"lotsDwellingLvl4G": {
+					"id": 47,
+					"name": "Glider Hangar",
+					"description": "The Glider Hangar allows you to recruit Gliders.",
+					"cost": {
+						"gold": 2000,
+						"ore": 10,
+						"wood": 5
+					},
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"blacksmith"
+							],
+							[
+								"dwellingLvl2"
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl4",
+								"dwellingUpLvl4"
+							]
+						]
+					]
+				},
+				"lotsDwellingUpLvl4G": {
+					"id": 54,
+					"name": "Upg. Glider Hangar",
+					"description": "The Upg. Glider Hangar allows you to recruit Sapper Gliders.",
+					"cost": {
+						"gold": 2000,
+						"ore": 10,
+						"mercury": 5
+					},
+					"upgrades": "lotsDwellingLvl4G",
+					"requires": [
+						"lotsDwellingLvl4G"
+					]
+				},
 				"dwellingLvl6": {
 					"description": "The Watchtower allows you to recruit Gunslingers.",
 					"name": "Watchtower",
@@ -1100,6 +1187,42 @@
 				}
 			},
 			"structures": {
+				"dwellingLvl4": {
+					"animation": "hota/factory/town/buildings/TBFadw_3",
+					"area": "hota/factory/town-screen/buildings-area/TZFadw_3",
+					"border": "hota/factory/town-screen/buildings-border/TOFadw_3",
+					"campaignBonus": "hota/factory/town/icons/campaignBonuses/BOFCman1",
+					"x": 516,
+					"y": 211,
+					"z": 3
+				},
+				"dwellingUpLvl4": {
+					"animation": "hota/factory/town/buildings/TBFaup_3",
+					"area": "hota/factory/town-screen/buildings-area/TZFaup_3",
+					"border": "hota/factory/town-screen/buildings-border/TOFaup_3",
+					"campaignBonus": "hota/factory/town/icons/campaignBonuses/BOFCman2",
+					"x": 516,
+					"y": 211,
+					"z": 3
+				},
+				"lotsDwellingLvl4G": {
+					"animation": "hota/factory/town/buildings/TBFadw_3",
+					"area": "hota/factory/town-screen/buildings-area/TZFadw_3",
+					"border": "hota/factory/town-screen/buildings-border/TOFadw_3",
+					"campaignBonus": "hota/factory/town/icons/campaignBonuses/BOFCman1",
+					"x": 516,
+					"y": 211,
+					"z": 3
+				},
+				"lotsDwellingUpLvl4G": {
+					"animation": "hota/factory/town/buildings/TBFaup_3",
+					"area": "hota/factory/town-screen/buildings-area/TZFaup_3",
+					"border": "hota/factory/town-screen/buildings-border/TOFaup_3",
+					"campaignBonus": "hota/factory/town/icons/campaignBonuses/BOFCman2",
+					"x": 516,
+					"y": 211,
+					"z": 3
+				},
 				"dwellingLvl6": {
 					"animation": "hota/factory/town/buildings/TBFadw_5",
 					"area": "hota/factory/town-screen/buildings-area/TZFadw_5",

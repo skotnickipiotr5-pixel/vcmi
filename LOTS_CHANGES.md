@@ -417,3 +417,4 @@ Used by the LotS Seashell Pile of the Abyss.
   excluded by a built alternative is not offered). Other buildings of those rows move to the first free place of rows 1-3.
   The hall draws its own frames on a strip of the background (lotsHallRedraw), so painted frames no longer matter.
   Town screen: an alternative dwelling without a structure uses the standard dwelling's structure of the same depth.
+- (27.12) Duel tester: "mode" budget / growth / both (also per group). Growth mode: the weekly growth of the creature in its town (with Castle when "castle", the horde buildings, CREATURE_GROWTH of its level and LotS creature-limited CREATURE_GROWTH_PERCENT from buildings; best of an upgrade chain; level 8 at most 1), times "weeks".

@@ -63,6 +63,7 @@ private:
 		std::string name;
 		std::vector<Unit> units;
 		std::vector<size_t> pairs;
+		bool growthMode = false; ///< armies of one (or more) weeks of growth instead of equal gold value
 	};
 
 	CGameHandler * gh;
@@ -75,13 +76,17 @@ private:
 	int battlesPerPair = 10;
 	int roundLimit = 100;
 	double budget = 20000;
+	int weeks = 1;
+	bool withCastle = true;
 	int totalBattles = 0;
 	int playedBattles = 0;
 	std::string outputName = "LotS_duels";
 
 	void loadConfig(const JsonNode & config);
 	std::vector<CreatureID> selectCreatures(const JsonNode & spec) const;
-	Unit makeUnit(const CreatureID & id, const JsonNode & config) const;
+	Unit makeUnit(const CreatureID & id, const JsonNode & config, bool growthMode) const;
+	/// Weekly growth of the creature in its town, with the horde buildings and other buildings that raise it
+	int weeklyGrowth(const CreatureID & id) const;
 	void setArmy(const CGHeroInstance * hero, const Unit & unit);
 	/// Unit of the pair that stands on the attacker side in the current battle
 	bool firstOnAttackerSide() const { return currentBattle % 2 == 0; }

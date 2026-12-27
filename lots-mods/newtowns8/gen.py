@@ -66,6 +66,41 @@ def differentiate_prices(new):
                 new[i]['cost'] = {'gold': int(round(price * factor / 50) * 50)}
 
 
+CAP = {6: 1500, 7: 5000}
+
+
+def cap_prices(new):
+    """(the user, 27.12) no level-6 creature above 1500 gold, no level-7 one above 5000: a dearer line gets the cap and
+    loses strength in the measure of its price (power ~ price^(1/0.7)), its damage and health by the same factor"""
+    for level in (6, 7):
+        for mod, ls in stats.AOM.items():
+            ids = ls.get(level, '').split()
+            if not ids:
+                continue
+            up = max(new[i]['cost']['gold'] for i in ids[1:])
+            if up <= CAP[level] and new[ids[0]]['cost']['gold'] <= CAP[level]:
+                continue
+            r = CAP[level] / up
+            s = (r ** (1 / 0.7)) ** 0.5
+            for k, i in enumerate(ids):
+                n = new[i]
+                n['damage'] = {'min': max(1, round(n['damage']['min'] * s)), 'max': 0}
+                n['damage']['max'] = max(n['damage']['min'], round(new_max(i, new) * s))
+                n['hitPoints'] = round(n['hitPoints'] * s / 5) * 5
+                if k:
+                    n['cost'] = {'gold': CAP[level]}
+                else:
+                    base = round(stats.TARGET[level]['base'][4] * CAP[level] / stats.TARGET[level]['upg'][4] / 50) * 50
+                    n['cost'] = {'gold': int(min(base, round(n['cost']['gold'] * r / 50) * 50))}
+
+
+_MAX = {}
+
+
+def new_max(i, new):
+    return _MAX.setdefault(i, new[i]['damage']['max'])
+
+
 def level8_cost(res):
     return {"wood": 0, "ore": 0, **{r: 4 if r == res else 0 for r in RARE}, "gold": 12000}
 
@@ -96,6 +131,9 @@ def main():
                 for i, n in zip(ids, stats.promote([c[x] for x in ids], level)):
                     new[i] = n
     differentiate_prices(new)
+    for i in new:
+        new_max(i, new)
+    cap_prices(new)
     for mod, lines in stats.AOM.items():
         c = stats.ALLC[mod]
         for level, ids in lines.items():
@@ -216,9 +254,27 @@ def write_factory(creatures, towns, pl):
     b6, bu6 = town['buildings']['dwellingLvl6'], town['buildings']['dwellingUpLvl6']
     s6, su6 = town['structures']['dwellingLvl6'], town['structures']['dwellingUpLvl6']
     T, F = 'vcmi-lost-factory:technomage', 'vcmi-lost-factory:ferrokinetic'
+    # level 4 (the user, 27.12): the Manufactory (Automatons) again, the Glider Hangar of the Lost Factory as its exclusive
+    # alternative; the Gliders cost as much as the Automatons
+    b4, bu4 = town['buildings']['dwellingLvl4'], town['buildings']['dwellingUpLvl4']
+    s4, su4 = town['structures']['dwellingLvl4'], town['structures']['dwellingUpLvl4']
+    G, S = 'vcmi-lost-factory:glider', 'vcmi-lost-factory:sapperGlider'
+    creatures[G] = {'cost': {'gold': 350}}
+    creatures[S] = {'cost': {'gold': 450}}
+    pl['creatures.vcmi-lost-factory.glider.name.singular'] = 'Szybowiec'
+    pl['creatures.vcmi-lost-factory.glider.name.plural'] = 'Szybowce'
+    pl['creatures.vcmi-lost-factory.sapperGlider.name.singular'] = 'Szybowiec saperski'
+    pl['creatures.vcmi-lost-factory.sapperGlider.name.plural'] = 'Szybowce saperskie'
     towns['hota.factory:factory'] = {'town': {
-        'creatures': {'modify@6': ['hota.factory:gunslinger', 'hota.factory:bountyHunter', T, F], 'modify@8': [SCOPE + ':lotsDevourer']},
+        'creatures': {'modify@4': ['hota.factory:automaton', 'hota.factory:sentinelAutomaton', G, S],
+                      'modify@6': ['hota.factory:gunslinger', 'hota.factory:bountyHunter', T, F], 'modify@8': [SCOPE + ':lotsDevourer']},
         'buildings': {
+            'dwellingLvl4': dict(b4, requires=['allOf', b4['requires'], ['noneOf', ['lotsDwellingLvl4G', 'lotsDwellingUpLvl4G']]]),
+            'dwellingUpLvl4': dict(bu4),
+            'lotsDwellingLvl4G': {'id': 47, 'name': 'Glider Hangar', 'description': 'The Glider Hangar allows you to recruit Gliders.',
+                                  'cost': b4['cost'], 'requires': ['allOf', b4['requires'], ['noneOf', ['dwellingLvl4', 'dwellingUpLvl4']]]},
+            'lotsDwellingUpLvl4G': {'id': 54, 'name': 'Upg. Glider Hangar', 'description': 'The Upg. Glider Hangar allows you to recruit Sapper Gliders.',
+                                    'cost': bu4['cost'], 'upgrades': 'lotsDwellingLvl4G', 'requires': ['lotsDwellingLvl4G']},
             'dwellingLvl6': dict(b6, requires=['allOf', b6['requires'], ['noneOf', ['lotsDwellingLvl6T', 'lotsDwellingUpLvl6T']]]),
             'dwellingUpLvl6': dict(bu6),
             # creature 2 and 3 of level 6
@@ -231,6 +287,8 @@ def write_factory(creatures, towns, pl):
             'dwellingLvl8': {'name': 'Devourer Works', 'description': 'Allows you to recruit Devourers.'},
         },
         'structures': {
+            'dwellingLvl4': s4, 'dwellingUpLvl4': su4,
+            'lotsDwellingLvl4G': dict(s4), 'lotsDwellingUpLvl4G': dict(su4),
             'dwellingLvl6': s6, 'dwellingUpLvl6': su6,
             'lotsDwellingLvl6T': {'animation': 'technomage/works/Coilworks', 'area': 'technomage/works/Coilworks-area',
                                   'border': 'technomage/works/Coilworks-edge', 'x': s6['x'], 'y': s6['y']},
@@ -238,7 +296,9 @@ def write_factory(creatures, towns, pl):
                                     'border': 'technomage/works/Coilworks-Up-edge', 'x': su6['x'], 'y': su6['y']},
         },
     }}
-    for b, (n, d) in {'lotsDwellingLvl6T': ('Huta Indukcyjna', 'Pozwala rekrutować: Technomagowie.'),
+    for b, (n, d) in {'lotsDwellingLvl4G': ('Hangar Szybowców', 'Pozwala rekrutować: Szybowce.'),
+                      'lotsDwellingUpLvl4G': ('Ul. Hangar Szybowców', 'Pozwala rekrutować: Szybowce saperskie.'),
+                      'lotsDwellingLvl6T': ('Huta Indukcyjna', 'Pozwala rekrutować: Technomagowie.'),
                       'lotsDwellingUpLvl6T': ('Ul. Huta Indukcyjna', 'Pozwala rekrutować: Ferrokinetycy.')}.items():
         pl[f"building.{SCOPE}.factory.{b}.name"] = n
         pl[f"building.{SCOPE}.factory.{b}.description"] = d

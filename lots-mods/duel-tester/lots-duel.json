@@ -5,7 +5,15 @@
 	// plik uaktualnia sie po kazdej parze, wiec mozna go podgladac w trakcie.
 
 	"battlesPerPair" : 6,		// liczba bitew na pare (parzysta)
+	// Tryb walk (mozna tez wpisac osobno w kazdej grupie):
+	//   "budget" - armie o rownej wartosci w zlocie (ponizej "budget")
+	//   "growth" - przyrost na przyrost: tygodniowy przyrost jednostki w jej miescie,
+	//              z budynkami zwiekszajacymi przyrost (hordy itp.), np. 3 Feniksy na 2 Archaniolow
+	//   "both"   - kazda grupa rozgrywana dwa razy, w obu trybach (osobne wyniki)
+	"mode" : "both",
 	"budget" : 30000,			// wartosc jednej armii w zlocie; liczba jednostek = budzet / koszt
+	"weeks" : 1,				// tryb przyrostu: ile tygodni przyrostu w armii (wiecej = mniej losowosci)
+	"castle" : true,			// tryb przyrostu: z Zamkiem (podwojony podstawowy przyrost)
 	"maxRounds" : 50,			// po tylu rundach bitwa konczy sie remisem
 	"terrain" : "sand",			// teren bitwy (piasek nie jest rodzimy dla zadnego miasta)
 	// wartosc surowcow w zlocie przy liczeniu kosztu jednostki
