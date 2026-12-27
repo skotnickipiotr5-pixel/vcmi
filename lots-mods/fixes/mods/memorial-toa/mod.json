@@ -1,0 +1,53 @@
+{
+	"name": "Memorial: Light and Dark magic of Tears of Ashan",
+	"description": "Heroes IV-VII Memorial uses the Light and Dark schools and skills of Tears of Ashan: its spells, creatures and artifacts are moved to them, its own two skills and spellbook bookmarks are hidden, the Magic Academies teach by the Tears of Ashan skills. Spells repeating one already in the game are not taught; of spells repeated between the memorial generations the newest stays.",
+	"polish": {
+		"name": "Memorial: magia Światła i Ciemności z Tears of Ashan",
+		"description": "Heroes IV-VII Memorial korzysta ze szkół i umiejętności Światła i Ciemności z Tears of Ashan: jego czary, jednostki i artefakty przechodzą do nich, własne dwie umiejętności i zakładki księgi są ukryte, Akademie Magii uczą według umiejętności z Tears of Ashan. Czary powtarzające te, które już są w grze, nie są nauczane; z powtórzeń między generacjami zostaje najnowsza."
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Compatibility",
+	"depends": [
+		"heroes-memorial",
+		"heroes-memorial.h4",
+		"heroes-memorial.h5",
+		"heroes-memorial.h6",
+		"heroes-memorial.h7",
+		"heroes-memorial.dynasty-weapons",
+		"tears-of-ashan2"
+	],
+	"spellSchools": {
+		"heroes-memorial:lightSchool": {
+			"schoolBookmark": ""
+		},
+		"heroes-memorial:darkSchool": {
+			"schoolBookmark": ""
+		}
+	},
+	"creatures": [
+		"config/lots/memorial-toa/creatures-h4.json",
+		"config/lots/memorial-toa/creatures-h5.json",
+		"config/lots/memorial-toa/creatures-h6.json",
+		"config/lots/memorial-toa/creatures-h7.json"
+	],
+	"spells": [
+		"config/lots/memorial-toa/spells-h4.json",
+		"config/lots/memorial-toa/spells-h5.json",
+		"config/lots/memorial-toa/spells-h6.json",
+		"config/lots/memorial-toa/spells-h7.json"
+	],
+	"artifacts": [
+		"config/lots/memorial-toa/artifacts-h4.json",
+		"config/lots/memorial-toa/artifacts-h6.json",
+		"config/lots/memorial-toa/artifacts-dynasty.json"
+	],
+	"objects": [
+		"config/lots/memorial-toa/objects-h4.json",
+		"config/lots/memorial-toa/objects-h7.json",
+		"config/lots/memorial-toa/academies.json"
+	],
+	"skills": [
+		"config/lots/memorial-toa/skills-memorial.json"
+	]
+}

@@ -1,0 +1,731 @@
+{
+	"heroes-memorial.h6:h6HavenRadiantGlory": {
+		"abilities": {
+			"shadowWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			}
+		},
+		"stackExperience": {
+			"modify@8": {
+				"bonus": {
+					"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6HavenBlazingGlory": {
+		"abilities": {
+			"shadowWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			}
+		},
+		"stackExperience": {
+			"modify@8": {
+				"bonus": {
+					"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroSkeleton": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroSkeletalSpearman": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroGhoul": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroRavenous": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroGhost": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroSpectre": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroLich": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroArchlich": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroLamasu": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroPutrid": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroVampire": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroVampireLord": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroFateSpinner": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroFateWeaver": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroFateSpinnerSpider": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NecroFateWeaverSpider": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6InfernoManiac": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"memorialGateI": null,
+			"memorialGateII": null,
+			"memorialGateIII": null
+		}
+	},
+	"heroes-memorial.h6:h6InfernoDemented": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"memorialGateI": null,
+			"memorialGateII": null,
+			"memorialGateIII": null
+		}
+	},
+	"heroes-memorial.h6:h6InfernoHellhound": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"memorialGateI": null,
+			"memorialGateII": null,
+			"memorialGateIII": null
+		}
+	},
+	"heroes-memorial.h6:h6InfernoCerberus": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"memorialGateI": null,
+			"memorialGateII": null,
+			"memorialGateIII": null
+		}
+	},
+	"heroes-memorial.h6:h6InfernoSuccubus": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"memorialGateI": null,
+			"memorialGateII": null,
+			"memorialGateIII": null
+		}
+	},
+	"heroes-memorial.h6:h6InfernoLilim": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"memorialGateI": null,
+			"memorialGateII": null,
+			"memorialGateIII": null
+		}
+	},
+	"heroes-memorial.h6:h6InfernoBreeder": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"memorialGateI": null,
+			"memorialGateII": null,
+			"memorialGateIII": null
+		}
+	},
+	"heroes-memorial.h6:h6InfernoMotherBreeder": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"memorialGateI": null,
+			"memorialGateII": null,
+			"memorialGateIII": null
+		}
+	},
+	"heroes-memorial.h6:h6InfernoTormentor": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"memorialGateI": null,
+			"memorialGateII": null,
+			"memorialGateIII": null
+		}
+	},
+	"heroes-memorial.h6:h6InfernoLacerator": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"memorialGateI": null,
+			"memorialGateII": null,
+			"memorialGateIII": null
+		}
+	},
+	"heroes-memorial.h6:h6InfernoJuggernaut": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"memorialGateI": null,
+			"memorialGateII": null,
+			"memorialGateIII": null
+		}
+	},
+	"heroes-memorial.h6:h6InfernoRavager": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"memorialGateI": null,
+			"memorialGateII": null,
+			"memorialGateIII": null
+		}
+	},
+	"heroes-memorial.h6:h6InfernoPitFiend": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"memorialGateI": null,
+			"memorialGateII": null,
+			"memorialGateIII": null
+		}
+	},
+	"heroes-memorial.h6:h6InfernoPitLord": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"memorialGateI": null,
+			"memorialGateII": null,
+			"memorialGateIII": null
+		}
+	},
+	"heroes-memorial.h6:h6StrongholdMauler": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lineageLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6StrongholdCrusher": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lineageLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6StrongholdGoblin": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lineageLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6StrongholdGoblinHunter": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lineageLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6StrongholdDreamwalker": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lineageLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6StrongholdDreamreaver": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lineageLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6StrongholdJaguarWarrior": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lineageLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6StrongholdPantherWarrior": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lineageLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6StrongholdCyclops": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lineageLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6StrongholdEnragedCyclops": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lineageLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6DungeonAssassin": {
+		"abilities": {
+			"malassa": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"malassaLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		},
+		"stackExperience": {
+			"modify@8": {
+				"bonus": {
+					"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6DungeonShade": {
+		"abilities": {
+			"malassa": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"malassaLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"poisonBlade": {
+				"addInfo": {
+					"school": "tears-of-ashan2:02darkSchool"
+				}
+			}
+		},
+		"stackExperience": {
+			"modify@8": {
+				"bonus": {
+					"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6DungeonStalker": {
+		"abilities": {
+			"malassa": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"malassaLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6DungeonChakramDancer": {
+		"abilities": {
+			"malassa": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"malassaLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6DungeonShadowLurker": {
+		"abilities": {
+			"malassa": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"malassaLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		},
+		"stackExperience": {
+			"modify@8": {
+				"bonus": {
+					"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6DungeonShadowWatcher": {
+		"abilities": {
+			"malassa": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"malassaLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		},
+		"stackExperience": {
+			"modify@8": {
+				"bonus": {
+					"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6DungeonManticore": {
+		"abilities": {
+			"malassa": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"malassaLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6DungeonScorpicore": {
+		"abilities": {
+			"malassa": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"malassaLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6DungeonFaceless": {
+		"abilities": {
+			"malassa": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"malassaLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		},
+		"stackExperience": {
+			"modify@8": {
+				"bonus": {
+					"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6DungeonFacelessPuppeteer": {
+		"abilities": {
+			"malassa": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"malassaLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		},
+		"stackExperience": {
+			"modify@8": {
+				"bonus": {
+					"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6DungeonMinotaur": {
+		"abilities": {
+			"malassa": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"malassaLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6DungeonMinotaurGuard": {
+		"abilities": {
+			"malassa": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"malassaLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6DungeonShadowDragon": {
+		"abilities": {
+			"malassa": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"malassaLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		},
+		"stackExperience": {
+			"modify@7": {
+				"bonus": {
+					"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6DungeonBlackDragon": {
+		"abilities": {
+			"malassa": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"malassaLight": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		},
+		"stackExperience": {
+			"modify@7": {
+				"bonus": {
+					"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NeutralLightElemental": {
+		"abilities": {
+			"affinity": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"affinityImmune": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		},
+		"stackExperience": {
+			"modify@7": {
+				"bonus": {
+					"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NeutralDarknessElemental": {
+		"abilities": {
+			"affinity": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			},
+			"affinityImmune": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			}
+		},
+		"stackExperience": {
+			"modify@7": {
+				"bonus": {
+					"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NeutralPhoenix": {
+		"abilities": {
+			"deathWard": {
+				"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6NeutralSpectralDragon": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6BossAbyssalWorm": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6BossAzkaal": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6BossBreederQueen": {
+		"abilities": {
+			"toaDemonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6BossMotherNamtaru": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6BossDragonwraith": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6BossMichaelGuard": {
+		"abilities": {
+			"lightImmune": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h6BossNamtaruGhost": {
+		"abilities": {
+			"lightWeak": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	}
+}

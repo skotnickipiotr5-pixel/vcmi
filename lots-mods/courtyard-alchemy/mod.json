@@ -14,6 +14,14 @@
 	"depends": [
 		"courtyard"
 	],
+	"spellSchools": {
+		"alchemySchool": {
+			"name": "Alchemy",
+			"schoolBookmark": "lots/alchemySchool/bookmark.json",
+			"schoolBorders": "lots/alchemySchool/frames.json",
+			"schoolHeader": "lots/alchemySchool/header.png"
+		}
+	},
 	"spells": [
 		"config/lots/potions.json"
 	],

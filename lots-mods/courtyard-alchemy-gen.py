@@ -111,6 +111,9 @@ COST={'regenerationPotion':2,'weaponPoisonPotion':2,'transmutationPotion':3,'dra
 for sid,c in COST.items():
     key=sid if sid in spells else 'courtyard:'+sid
     spells.setdefault(key,{}).setdefault('levels',{}).setdefault('base',{})['cost']=c
+# the user, 27.12: potions get a spell school of their own, Alchemy, with a spellbook bookmark
+for k, v in spells.items():
+    v['school'] = {'alchemySchool': True} if not k.startswith('courtyard:') else {f'{SC}:alchemySchool': True}
 w('config/lots/potions.json', spells)
 ALL=[s for g in GROUPS for s,_ in g]
 
@@ -146,10 +149,26 @@ mod={"name":"Courtyard: Alchemy and new potions",
  "description":"New secondary skill Alchemy for the Courtyard heroes (replaces First Aid for potions), 6 new potions, stronger potions. Needs the LotS build of VCMI.",
  "polish":{"name":"Dwór: Alchemia i nowe mikstury","description":"Nowa umiejętność drugorzędna Alchemia dla bohaterów Dworu (zamiast Pierwszej pomocy dla mikstur), 6 nowych mikstur, silniejsze mikstury.","translations":["config/lots/polish.json"]},
  "version":"0.1.0","author":"Legacy of the Silence port","modType":"Mechanics","depends":["courtyard"],
+ "spellSchools":{"alchemySchool":{"name":"Alchemy","schoolBookmark":"lots/alchemySchool/bookmark.json",
+   "schoolBorders":"lots/alchemySchool/frames.json","schoolHeader":"lots/alchemySchool/header.png"}},
  "spells":["config/lots/potions.json"],"skills":["config/lots/skills.json"],"heroClasses":["config/lots/classes.json"],"heroes":["config/lots/heroes.json"]}
 json.dump(mod, open(O+'/mod.json','w'), ensure_ascii=False, indent='\t')
 
 # graphics
 for a in os.listdir('/tmp/newpot/out'):
     shutil.copytree('/tmp/newpot/out/'+a, f'{C}/sprites/lots/potions/{a}')
+# Alchemy school graphics (flask on the bookmark and header of the memorial Light school, see /tmp/alch)
+os.makedirs(f'{C}/sprites/lots/alchemySchool', exist_ok=True)
+for i in (0, 1):
+    shutil.copy(f'/tmp/alch/alchemyBookmark{i}.png', f'{C}/sprites/lots/alchemySchool/bookmark{i}.png')
+for i in range(4):
+    shutil.copy(f'/tmp/alch/lightFrame{i}.png', f'{C}/sprites/lots/alchemySchool/frame{i}.png')
+shutil.copy('/tmp/alch/alchemyHeader.png', f'{C}/sprites/lots/alchemySchool/header.png')
+json.dump({'images': [{'frame': i, 'file': f'lots/alchemySchool/bookmark{i}.png'} for i in (0, 1)]},
+          open(f'{C}/sprites/lots/alchemySchool/bookmark.json', 'w'), indent='\t')
+json.dump({'images': [{'frame': i, 'file': f'lots/alchemySchool/frame{i}.png'} for i in range(4)]},
+          open(f'{C}/sprites/lots/alchemySchool/frames.json', 'w'), indent='\t')
+pl2 = json.load(open(C + '/config/lots/polish.json'))
+pl2[f'spellSchool.{SC}.alchemySchool.name'] = 'Alchemia'
+w('config/lots/polish.json', pl2)
 print(len(spells), 'ok')

@@ -1,0 +1,16 @@
+{
+	"heroes-memorial.h6:h7ArtGriffinsMantle": {
+		"bonuses": {
+			"light": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h6:h7ArtGriffinBattleGarb": {
+		"bonuses": {
+			"h7ArtGriffinsMantle_light": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	}
+}

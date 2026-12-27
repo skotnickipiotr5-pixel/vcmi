@@ -1,0 +1,24 @@
+{
+	"heroes-memorial.h4:h4MemorialSanctum": {
+		"types": {
+			"h4MemorialSanctum": {
+				"rewards": {
+					"modify@1": {
+						"bonuses": {
+							"modify@2": {
+								"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+							}
+						}
+					},
+					"modify@3": {
+						"bonuses": {
+							"modify@2": {
+								"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

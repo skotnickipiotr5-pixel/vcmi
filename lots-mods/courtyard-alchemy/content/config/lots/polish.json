@@ -48,5 +48,6 @@
 	"skill.legacy-of-the-silence.town-tweaks.courtyard-alchemy.alchemy.name": "Alchemia",
 	"skill.legacy-of-the-silence.town-tweaks.courtyard-alchemy.alchemy.description.basic": "{Alchemia - poziom podstawowy}\n\nWóz z eliksirami warzy mikstury na poziomie podstawowym i daje też Smoczy Eliksir, Eliksir Furii i Krwawy Eliksir.",
 	"skill.legacy-of-the-silence.town-tweaks.courtyard-alchemy.alchemy.description.advanced": "{Alchemia - poziom zaawansowany}\n\nWóz z eliksirami warzy mikstury na poziomie zaawansowanym i daje też Eliksir Wytrzymałości, Miksturę Kamiennej Skóry i Eliksir Celności. Mikstury działają 1 turę dłużej, Wóz ma +50% punktów życia.",
-	"skill.legacy-of-the-silence.town-tweaks.courtyard-alchemy.alchemy.description.expert": "{Alchemia - poziom mistrzowski}\n\nWóz z eliksirami warzy mikstury na poziomie mistrzowskim i daje też Eteryczny Eliksir i Tynkturę Jasnego Umysłu. Mikstury działają 1 turę dłużej, Wóz ma +50% punktów życia, a bohater może użyć dodatkowej mikstury w każdej turze walki."
+	"skill.legacy-of-the-silence.town-tweaks.courtyard-alchemy.alchemy.description.expert": "{Alchemia - poziom mistrzowski}\n\nWóz z eliksirami warzy mikstury na poziomie mistrzowskim i daje też Eteryczny Eliksir i Tynkturę Jasnego Umysłu. Mikstury działają 1 turę dłużej, Wóz ma +50% punktów życia, a bohater może użyć dodatkowej mikstury w każdej turze walki.",
+	"spellSchool.legacy-of-the-silence.town-tweaks.courtyard-alchemy.alchemySchool.name": "Alchemia"
 }

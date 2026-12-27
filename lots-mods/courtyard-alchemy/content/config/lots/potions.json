@@ -4,10 +4,7 @@
 		"targetType": "CREATURE",
 		"name": "Elixir of Fury",
 		"school": {
-			"air": false,
-			"earth": false,
-			"fire": false,
-			"water": false
+			"alchemySchool": true
 		},
 		"level": 2,
 		"power": 1,
@@ -135,10 +132,7 @@
 		"targetType": "CREATURE",
 		"name": "Blood Elixir",
 		"school": {
-			"air": false,
-			"earth": false,
-			"fire": false,
-			"water": false
+			"alchemySchool": true
 		},
 		"level": 2,
 		"power": 1,
@@ -250,10 +244,7 @@
 		"targetType": "CREATURE",
 		"name": "Stoneskin Draught",
 		"school": {
-			"air": false,
-			"earth": false,
-			"fire": false,
-			"water": false
+			"alchemySchool": true
 		},
 		"level": 3,
 		"power": 1,
@@ -389,10 +380,7 @@
 		"targetType": "CREATURE",
 		"name": "Elixir of Precision",
 		"school": {
-			"air": false,
-			"earth": false,
-			"fire": false,
-			"water": false
+			"alchemySchool": true
 		},
 		"level": 3,
 		"power": 1,
@@ -543,10 +531,7 @@
 		"targetType": "CREATURE",
 		"name": "Tincture of Clear Mind",
 		"school": {
-			"air": false,
-			"earth": false,
-			"fire": false,
-			"water": false
+			"alchemySchool": true
 		},
 		"level": 4,
 		"power": 1,
@@ -801,10 +786,7 @@
 		"targetType": "CREATURE",
 		"name": "Draught of Transmutation",
 		"school": {
-			"air": false,
-			"earth": false,
-			"fire": false,
-			"water": false
+			"alchemySchool": true
 		},
 		"level": 1,
 		"power": 1,
@@ -953,6 +935,9 @@
 			"base": {
 				"cost": 2
 			}
+		},
+		"school": {
+			"legacy-of-the-silence.town-tweaks.courtyard-alchemy:alchemySchool": true
 		}
 	},
 	"courtyard:toughnessPotion": {
@@ -1004,6 +989,9 @@
 			"base": {
 				"cost": 8
 			}
+		},
+		"school": {
+			"legacy-of-the-silence.town-tweaks.courtyard-alchemy:alchemySchool": true
 		}
 	},
 	"courtyard:etheralPotion": {
@@ -1056,6 +1044,9 @@
 				},
 				"description": "{Supreme Etheral Extract}\n\nGrants unit ability to fly and 35% damage reduction from spells and attacks."
 			}
+		},
+		"school": {
+			"legacy-of-the-silence.town-tweaks.courtyard-alchemy:alchemySchool": true
 		}
 	},
 	"courtyard:dragonPotion": {
@@ -1085,6 +1076,9 @@
 			"base": {
 				"cost": 5
 			}
+		},
+		"school": {
+			"legacy-of-the-silence.town-tweaks.courtyard-alchemy:alchemySchool": true
 		}
 	},
 	"courtyard:potionSupply": {
@@ -1311,6 +1305,9 @@
 					}
 				}
 			}
+		},
+		"school": {
+			"legacy-of-the-silence.town-tweaks.courtyard-alchemy:alchemySchool": true
 		}
 	},
 	"courtyard:regenerationPotion": {
@@ -1318,6 +1315,9 @@
 			"base": {
 				"cost": 2
 			}
+		},
+		"school": {
+			"legacy-of-the-silence.town-tweaks.courtyard-alchemy:alchemySchool": true
 		}
 	}
 }

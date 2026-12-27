@@ -1,0 +1,65 @@
+{
+	"heroes-memorial.h4:h4Crusader": {
+		"abilities": {
+			"deathWard": {
+				"addInfo": {
+					"school": "tears-of-ashan2:02darkSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h4:h4Monk": {
+		"abilities": {
+			"deathWard": {
+				"addInfo": {
+					"school": "tears-of-ashan2:02darkSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h4:h4Imp": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h4:h4Cerberus": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h4:h4Archdevil": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			},
+			"lifeWard": {
+				"addInfo": {
+					"school": "tears-of-ashan2:01lightSchool"
+				}
+			}
+		}
+	},
+	"heroes-memorial.h4:h4IceDemon": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:spellSchool.01lightSchool"
+			}
+		}
+	}
+}

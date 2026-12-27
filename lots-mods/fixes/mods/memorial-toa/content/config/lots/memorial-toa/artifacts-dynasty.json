@@ -1,0 +1,114 @@
+{
+	"heroes-memorial.dynasty-weapons:h6dynEdgeOfChaos3": {
+		"bonuses": {
+			"h6dyn_L3": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynEdgeOfChaos4": {
+		"bonuses": {
+			"h6dyn_L3": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynEdgeOfChaos5": {
+		"bonuses": {
+			"h6dyn_L3": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynHeartrendingSong1": {
+		"bonuses": {
+			"h6dyn_L1": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynHeartrendingSong2": {
+		"bonuses": {
+			"h6dyn_L1": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynHeartrendingSong3": {
+		"bonuses": {
+			"h6dyn_L1": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynHeartrendingSong4": {
+		"bonuses": {
+			"h6dyn_L1": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynHeartrendingSong5": {
+		"bonuses": {
+			"h6dyn_L1": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynSoulreaverStaff1": {
+		"bonuses": {
+			"h6dyn_L1": {
+				"subtype": "tears-of-ashan2:02darkSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynSoulreaverStaff2": {
+		"bonuses": {
+			"h6dyn_L1": {
+				"subtype": "tears-of-ashan2:02darkSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynSoulreaverStaff3": {
+		"bonuses": {
+			"h6dyn_L1": {
+				"subtype": "tears-of-ashan2:02darkSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynSoulreaverStaff4": {
+		"bonuses": {
+			"h6dyn_L1": {
+				"subtype": "tears-of-ashan2:02darkSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynSoulreaverStaff5": {
+		"bonuses": {
+			"h6dyn_L1": {
+				"subtype": "tears-of-ashan2:02darkSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynNamelessStaff3": {
+		"bonuses": {
+			"h6dyn_L3": {
+				"subtype": "tears-of-ashan2:02darkSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynNamelessStaff4": {
+		"bonuses": {
+			"h6dyn_L3": {
+				"subtype": "tears-of-ashan2:02darkSchool"
+			}
+		}
+	},
+	"heroes-memorial.dynasty-weapons:h6dynNamelessStaff5": {
+		"bonuses": {
+			"h6dyn_L3": {
+				"subtype": "tears-of-ashan2:02darkSchool"
+			}
+		}
+	}
+}

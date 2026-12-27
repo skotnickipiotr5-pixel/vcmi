@@ -1,0 +1,12 @@
+{
+	"heroes-memorial:memorialLightMagic": {
+		"tags": {
+			"special": true
+		}
+	},
+	"heroes-memorial:memorialDarkMagic": {
+		"tags": {
+			"special": true
+		}
+	}
+}

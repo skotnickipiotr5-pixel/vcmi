@@ -1,0 +1,38 @@
+{
+	"heroes-memorial.h7:h7WarfareSmithy": {
+		"types": {
+			"h7WarfareSmithy": {
+				"rewards": {
+					"modify@11": {
+						"limiter": {
+							"noneOf": {
+								"modify@1": {
+									"heroClasses": {
+										"appendItems": [
+											"tears-of-ashan2:gatekeeper",
+											"tears-of-ashan2:gatekeeperDevilSpec",
+											"tears-of-ashan2:gatekeeperNightmareSpec",
+											"tears-of-ashan2:gatekeeperSuccubusSpec"
+										]
+									}
+								}
+							}
+						}
+					},
+					"modify@19": {
+						"limiter": {
+							"heroClasses": {
+								"appendItems": [
+									"tears-of-ashan2:gatekeeper",
+									"tears-of-ashan2:gatekeeperDevilSpec",
+									"tears-of-ashan2:gatekeeperNightmareSpec",
+									"tears-of-ashan2:gatekeeperSuccubusSpec"
+								]
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,276 @@
+{
+	"heroes-memorial.h6:h6AbSearingLight": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6DarkEmbraced": {
+		"levels": {
+			"base": {
+				"battleEffects": {
+					"status": {
+						"bonus": {
+							"darkWeak": {
+								"subtype": "tears-of-ashan2:spellSchool.02darkSchool"
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6AbSearingLightN": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6AbWordOfLight": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6AbLastWish": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6AbShrivellingBreath": {
+		"levels": {
+			"base": {
+				"battleEffects": {
+					"breath": {
+						"school": "tears-of-ashan2:02darkSchool"
+					}
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6SpCelestialArmor": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpRetributionAura": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpHeal": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpMassCelestialArmor": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpMassHeal": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpSunburst": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpMeditation": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpSummonLightElemental": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpBlindness": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpPurity": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpLifeDrain": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpAgony": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpDespair": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpWeakness": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpPurge": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpMassLifeDrain": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpMassAgony": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpMassDespair": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpMassWeakness": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpManaLeech": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpPuppetMaster": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpSummonDarkElemental": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpTerror": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpTimeStasis": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpResurrection": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpDivineIntervention": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpWordOfLight": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		},
+		"levels": {
+			"base": {
+				"battleEffects": {
+					"2main": {
+						"school": "tears-of-ashan2:01lightSchool"
+					}
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6SpArmageddon": {
+		"levels": {
+			"base": {
+				"battleEffects": {
+					"2main": {
+						"exclude": [
+							"heroes-memorial:MEMORIAL_DEMONIC",
+							"tears-of-ashan2:DEMONIC"
+						]
+					}
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6SpSacrifice": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpNetherCurse": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		},
+		"levels": {
+			"base": {
+				"battleEffects": {
+					"2main": {
+						"school": "tears-of-ashan2:02darkSchool"
+					}
+				}
+			}
+		}
+	},
+	"heroes-memorial.h6:h6SpSoulMark": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpShadowVeil": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h6:h6SpShadowImplosion": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	}
+}

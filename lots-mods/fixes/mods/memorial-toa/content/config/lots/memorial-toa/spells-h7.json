@@ -1,0 +1,116 @@
+{
+	"heroes-memorial.h7:h7Heal": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7SunBeam": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7CelestialArmor": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7CleansingLight": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7Retribution": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7SunBurst": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7Resurrection": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7Martyr": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7Despair": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7Weakness": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7FaceOfFear": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7Purge": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7Agony": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7ShadowImage": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7ShadowCloak": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7HauntingPlague": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7Bless": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7Curse": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7AnimateDead": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	}
+}

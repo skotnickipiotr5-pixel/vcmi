@@ -1,0 +1,12 @@
+{
+	"images": [
+		{
+			"frame": 0,
+			"file": "lots/alchemySchool/bookmark0.png"
+		},
+		{
+			"frame": 1,
+			"file": "lots/alchemySchool/bookmark1.png"
+		}
+	]
+}

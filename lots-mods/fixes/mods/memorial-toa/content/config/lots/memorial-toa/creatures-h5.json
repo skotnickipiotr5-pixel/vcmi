@@ -1,0 +1,212 @@
+{
+	"heroes-memorial.h5:h5Inferno3rdArchDemon": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5Inferno3rdFirebreatherHound": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5Inferno3rdHellmare": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5Inferno3rdHornedLeaper": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5Inferno3rdPitSpawn": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5Inferno3rdQuasit": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5Inferno3rdSuccubusSeducer": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5InfernoArchDevil": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5InfernoBalor": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5InfernoCerberius": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5InfernoDemon": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5InfernoDevil": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5InfernoFamiliar": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5InfernoFrightfulNightmare": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5InfernoHellHound": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5InfernoHornedDemon": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5InfernoImp": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5InfernoInfernalSuccubus": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5InfernoNightmare": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5InfernoPitFiend": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5InfernoSuccubus": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	}
+}
