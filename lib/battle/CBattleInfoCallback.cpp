@@ -155,7 +155,7 @@ ESpellCastProblem CBattleInfoCallback::battleCanCastSpell(const spells::Caster *
 		// LotS: classes Magic Block / Oppression of the enemy hero - no spells in the first round
 		if(battleGetRound() <= 1)
 		{
-			const auto * enemyHero = battleGetFightingHero(otherSide(side));
+			const auto * enemyHero = getBattle()->getSideHero(otherSide(side)); // also for the side this player does not know
 			if(enemyHero && enemyHero->hasBonusOfType(BonusType::LOTS_MAGIC_BLOCK))
 				return ESpellCastProblem::MAGIC_IS_BLOCKED;
 		}
@@ -1076,7 +1076,7 @@ DamageEstimation CBattleInfoCallback::calculateDmgRange(const BattleAttackInfo &
 	// LotS: classes Natural Protection / Guardian - every attack on the hero's units deals val x hero level less damage
 	if(info.defender)
 	{
-		const auto * defenderHero = battleGetFightingHero(info.defender->unitSide());
+		const auto * defenderHero = getBattle()->getSideHero(info.defender->unitSide()); // the client estimates damage on enemy units too
 		const int64_t reduction = defenderHero ? static_cast<int64_t>(defenderHero->valOfBonuses(BonusType::LOTS_FLAT_DAMAGE_REDUCTION)) * defenderHero->level : 0;
 		if(reduction > 0)
 		{
@@ -1812,7 +1812,7 @@ AttackableTiles CBattleInfoCallback::getPotentiallyAttackableHexes(
 		at.hostileCreaturePositions.insert(processTargets({2,6}));
 
 	// LotS class Raid: breath of the hero's units hurts only enemies
-	const auto * raidHero = battleGetFightingHero(attacker->unitSide());
+	const auto * raidHero = getBattle()->getSideHero(attacker->unitSide()); // the client computes the attacks of enemy units too
 	auto & breathPositions = (raidHero && raidHero->hasBonusOfType(BonusType::LOTS_RAID)) ? at.hostileCreaturePositions : at.friendlyCreaturePositions;
 
 	if(attacker->hasBonusOfType(BonusType::WIDE_BREATH))
