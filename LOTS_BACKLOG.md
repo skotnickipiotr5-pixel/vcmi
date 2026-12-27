@@ -267,3 +267,5 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 ## Tłumaczenia — na potem (user, 26.12)
 - Polskie nazwy i opisy umiejętności nowych jednostek Zamku pochodzących z Heroes Memorial (h4/h5/h6/h7), np. Obrońca wiary: Cleave, Enrage, Large Shield są po angielsku. Dodać `texts-polish` / nadpisania opisów bonusów w modzie castle-lineup (generator `lots-mods/castle-lineup-gen.py`). Bez potrzeby nowego buildu.
 - Przy okazji sprawdzić pozostałe jednostki Memorial użyte w innych miastach i Sanktuarium (brak polskiego tłumaczenia).
+
+- 27.12: joining/Diplomacy as in HotA done via game settings (see LOTS_CHANGES.md).
