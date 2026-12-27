@@ -1,0 +1,212 @@
+{
+	"heroes-memorial.h5:h5PreserveTreantGuardian": {
+		"level": 5,
+		"faction": "rampart",
+		"attack": 11,
+		"defense": 15,
+		"damage": {
+			"min": 10,
+			"max": 15
+		},
+		"hitPoints": 80,
+		"speed": 4,
+		"growth": 3,
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 550
+		},
+		"upgrades": [
+			"core:dendroidSoldier",
+			"tears-of-ashan2:dendroidShamanAU",
+			"heroes-memorial.h5:h5Preserve3rdAngerTreant"
+		],
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 3,
+				"hidden": true
+			}
+		},
+		"name": {
+			"singular": "Ancient Treant",
+			"plural": "Ancient Treants"
+		}
+	},
+	"heroes-memorial.h5:h5Preserve3rdAngerTreant": {
+		"level": 5,
+		"faction": "rampart",
+		"attack": 13,
+		"defense": 12,
+		"damage": {
+			"min": 11,
+			"max": 16
+		},
+		"hitPoints": 70,
+		"speed": 5,
+		"growth": 3,
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 550
+		},
+		"upgrades": [
+			"core:dendroidSoldier",
+			"tears-of-ashan2:dendroidShamanAU",
+			"heroes-memorial.h5:h5PreserveTreantGuardian"
+		],
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 3,
+				"hidden": true
+			}
+		},
+		"name": {
+			"singular": "Savage Treant",
+			"plural": "Savage Treants"
+		}
+	},
+	"core:dendroidGuard": {
+		"upgrades": [
+			"core:dendroidSoldier",
+			"tears-of-ashan2:dendroidShamanAU",
+			"heroes-memorial.h5:h5PreserveTreantGuardian",
+			"heroes-memorial.h5:h5Preserve3rdAngerTreant"
+		]
+	},
+	"core:dendroidSoldier": {
+		"upgrades": [
+			"tears-of-ashan2:dendroidShamanAU",
+			"heroes-memorial.h5:h5PreserveTreantGuardian",
+			"heroes-memorial.h5:h5Preserve3rdAngerTreant"
+		]
+	},
+	"tears-of-ashan2:dendroidShamanAU": {
+		"upgrades": [
+			"core:dendroidSoldier",
+			"heroes-memorial.h5:h5PreserveTreantGuardian",
+			"heroes-memorial.h5:h5Preserve3rdAngerTreant"
+		]
+	},
+	"heroes-memorial.h5:h5PreserveDruid": {
+		"level": 5,
+		"faction": "rampart",
+		"attack": 12,
+		"defense": 10,
+		"damage": {
+			"min": 10,
+			"max": 13
+		},
+		"hitPoints": 36,
+		"speed": 5,
+		"growth": 3,
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 400
+		},
+		"upgrades": [
+			"heroes-memorial.h5:h5PreserveDruidElder",
+			"heroes-memorial.h5:h5Preserve3rdHighDruid"
+		],
+		"shots": 12,
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 3,
+				"hidden": true
+			}
+		},
+		"name": {
+			"singular": "Forest Druid",
+			"plural": "Forest Druids"
+		}
+	},
+	"heroes-memorial.h5:h5PreserveDruidElder": {
+		"level": 5,
+		"faction": "rampart",
+		"attack": 14,
+		"defense": 12,
+		"damage": {
+			"min": 11,
+			"max": 15
+		},
+		"hitPoints": 40,
+		"speed": 6,
+		"growth": 3,
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 600
+		},
+		"upgrades": [
+			"heroes-memorial.h5:h5Preserve3rdHighDruid"
+		],
+		"shots": 16,
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 3,
+				"hidden": true
+			}
+		},
+		"name": {
+			"singular": "Elder Druid",
+			"plural": "Elder Druids"
+		}
+	},
+	"heroes-memorial.h5:h5Preserve3rdHighDruid": {
+		"level": 5,
+		"faction": "rampart",
+		"attack": 15,
+		"defense": 11,
+		"damage": {
+			"min": 12,
+			"max": 15
+		},
+		"hitPoints": 40,
+		"speed": 6,
+		"growth": 3,
+		"cost": {
+			"wood": null,
+			"mercury": null,
+			"ore": null,
+			"sulfur": null,
+			"crystal": null,
+			"gems": null,
+			"gold": 600
+		},
+		"upgrades": [
+			"heroes-memorial.h5:h5PreserveDruidElder"
+		],
+		"shots": 16,
+		"abilities": {
+			"h5Growth": {
+				"type": "H5_GROWTH_H5C",
+				"val": 3,
+				"hidden": true
+			}
+		},
+		"name": {
+			"singular": "Greater Druid",
+			"plural": "Greater Druids"
+		}
+	}
+}

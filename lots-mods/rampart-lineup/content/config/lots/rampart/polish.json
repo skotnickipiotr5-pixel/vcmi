@@ -1,0 +1,22 @@
+{
+	"creatures.heroes-memorial.h5.h5PreserveTreantGuardian.name.singular": "Pradawny ent",
+	"creatures.heroes-memorial.h5.h5PreserveTreantGuardian.name.plural": "Pradawne enty",
+	"creatures.heroes-memorial.h5.h5Preserve3rdAngerTreant.name.singular": "Dziki ent",
+	"creatures.heroes-memorial.h5.h5Preserve3rdAngerTreant.name.plural": "Dzikie enty",
+	"creatures.heroes-memorial.h5.h5PreserveDruid.name.singular": "Druid leśny",
+	"creatures.heroes-memorial.h5.h5PreserveDruid.name.plural": "Druidzi leśni",
+	"creatures.heroes-memorial.h5.h5PreserveDruidElder.name.singular": "Starszy druid",
+	"creatures.heroes-memorial.h5.h5PreserveDruidElder.name.plural": "Starsi druidzi",
+	"creatures.heroes-memorial.h5.h5Preserve3rdHighDruid.name.singular": "Wielki druid",
+	"creatures.heroes-memorial.h5.h5Preserve3rdHighDruid.name.plural": "Wielcy druidzi",
+	"building.legacy-of-the-silence.town-tweaks.rampart-lineup.rampart.dwellingUp3Lvl5.name": "Ul. Łuk Drzewców",
+	"building.legacy-of-the-silence.town-tweaks.rampart-lineup.rampart.dwellingUp3Lvl5.description": "Pozwala rekrutować: Pradawne enty.",
+	"building.legacy-of-the-silence.town-tweaks.rampart-lineup.rampart.dwellingUp4Lvl5.name": "Ul. Łuk Drzewców",
+	"building.legacy-of-the-silence.town-tweaks.rampart-lineup.rampart.dwellingUp4Lvl5.description": "Pozwala rekrutować: Dzikie enty.",
+	"building.legacy-of-the-silence.town-tweaks.rampart-lineup.rampart.lotsDwellingLvl5D.name": "Krąg Druidów",
+	"building.legacy-of-the-silence.town-tweaks.rampart-lineup.rampart.lotsDwellingLvl5D.description": "Pozwala rekrutować: Druidzi leśni.",
+	"building.legacy-of-the-silence.town-tweaks.rampart-lineup.rampart.lotsDwellingUpLvl5D.name": "Ul. Krąg Druidów",
+	"building.legacy-of-the-silence.town-tweaks.rampart-lineup.rampart.lotsDwellingUpLvl5D.description": "Pozwala rekrutować: Starsi druidzi.",
+	"building.legacy-of-the-silence.town-tweaks.rampart-lineup.rampart.lotsDwellingUp2Lvl5D.name": "Ul. Krąg Druidów",
+	"building.legacy-of-the-silence.town-tweaks.rampart-lineup.rampart.lotsDwellingUp2Lvl5D.description": "Pozwala rekrutować: Wielcy druidzi."
+}

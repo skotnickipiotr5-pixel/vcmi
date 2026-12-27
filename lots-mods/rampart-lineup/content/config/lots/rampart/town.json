@@ -1,0 +1,245 @@
+{
+	"core:rampart": {
+		"town": {
+			"creatures": {
+				"modify@5": [
+					"dendroidGuard",
+					"dendroidSoldier",
+					"tears-of-ashan2:dendroidShamanAU",
+					"heroes-memorial.h5:h5PreserveTreantGuardian",
+					"heroes-memorial.h5:h5Preserve3rdAngerTreant",
+					"heroes-memorial.h5:h5PreserveDruid",
+					"heroes-memorial.h5:h5PreserveDruidElder",
+					"heroes-memorial.h5:h5Preserve3rdHighDruid"
+				]
+			},
+			"buildings": {
+				"dwellingLvl5": {
+					"requires": [
+						"allOf",
+						[
+							"anyOf",
+							[
+								"dwellingLvl4",
+								"dwellingUpLvl4",
+								"dwellingUp4Lvl4"
+							],
+							[
+								"dwellingLvl4B",
+								"dwellingUpLvl4B"
+							]
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl5D",
+								"lotsDwellingUpLvl5D"
+							]
+						]
+					]
+				},
+				"dwellingLvl8": {
+					"requires": [
+						"allOf",
+						[
+							"castle"
+						],
+						[
+							"dwellingLvl1"
+						],
+						[
+							"dwellingLvl2"
+						],
+						[
+							"dwellingLvl3"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl4"
+							],
+							[
+								"dwellingLvl4B"
+							]
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl5"
+							],
+							[
+								"lotsDwellingLvl5D"
+							]
+						],
+						[
+							"dwellingLvl6"
+						],
+						[
+							"dwellingLvl7"
+						]
+					]
+				},
+				"dwellingUp3Lvl5": {
+					"id": 55,
+					"name": "Upg. Dendroid Arches",
+					"description": "Allows you to recruit Ancient Treants.",
+					"mode": "auto",
+					"upgrades": "dwellingLvl5",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl5"
+						]
+					]
+				},
+				"dwellingUp4Lvl5": {
+					"id": 62,
+					"name": "Upg. Dendroid Arches",
+					"description": "Allows you to recruit Savage Treants.",
+					"mode": "auto",
+					"upgrades": "dwellingLvl5",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl5"
+						]
+					]
+				},
+				"lotsDwellingLvl5D": {
+					"id": 69,
+					"name": "Druid Circle",
+					"description": "Allows you to recruit Forest Druids.",
+					"cost": {
+						"gold": 3100,
+						"wood": 5
+					},
+					"requires": [
+						"allOf",
+						[
+							"anyOf",
+							[
+								"dwellingLvl4",
+								"dwellingUpLvl4",
+								"dwellingUp4Lvl4"
+							],
+							[
+								"dwellingLvl4B",
+								"dwellingUpLvl4B"
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl5",
+								"dwellingUpLvl5"
+							]
+						]
+					]
+				},
+				"lotsDwellingUpLvl5D": {
+					"id": 1004,
+					"name": "Upg. Druid Circle",
+					"description": "Allows you to recruit Elder Druids.",
+					"cost": {
+						"gold": 1900,
+						"wood": 3
+					},
+					"upgrades": "lotsDwellingLvl5D",
+					"requires": [
+						"allOf",
+						[
+							"lotsDwellingLvl5D"
+						]
+					]
+				},
+				"lotsDwellingUp2Lvl5D": {
+					"id": 1014,
+					"name": "Upg. Druid Circle",
+					"description": "Allows you to recruit Greater Druids.",
+					"mode": "auto",
+					"upgrades": "lotsDwellingLvl5D",
+					"requires": [
+						"allOf",
+						[
+							"lotsDwellingUpLvl5D"
+						]
+					]
+				}
+			},
+			"structures": {
+				"dwellingUp3Lvl5": {
+					"animation": "town-screen/cyan",
+					"x": 63,
+					"y": 146,
+					"z": -1,
+					"border": "TORTRE2.PCX",
+					"area": "town-screen/cyan",
+					"hidden": true,
+					"builds": "dwellingUpLvl5"
+				},
+				"dwellingUp4Lvl5": {
+					"animation": "town-screen/cyan",
+					"x": 63,
+					"y": 146,
+					"z": -1,
+					"border": "TORTRE2.PCX",
+					"area": "town-screen/cyan",
+					"hidden": true,
+					"builds": "dwellingUpLvl5"
+				},
+				"lotsDwellingLvl5D": {
+					"animation": "TBRMDW_4.def",
+					"x": 68,
+					"y": 146,
+					"z": -1,
+					"border": "TORTRE1.bmp",
+					"area": "TZRTRE1.bmp"
+				},
+				"lotsDwellingUpLvl5D": {
+					"animation": "TBRMUP_4.def",
+					"x": 63,
+					"y": 146,
+					"z": -1,
+					"border": "TORTRE2.bmp",
+					"area": "TZRTRE2.bmp"
+				},
+				"lotsDwellingUp2Lvl5D": {
+					"animation": "town-screen/cyan",
+					"x": 63,
+					"y": 146,
+					"z": -1,
+					"border": "TORTRE2.PCX",
+					"area": "town-screen/cyan",
+					"hidden": true,
+					"builds": "lotsDwellingUpLvl5D"
+				}
+			},
+			"hallSlots": {
+				"modify@2": [
+					[
+						"marketplace",
+						"resourceSilo"
+					],
+					[
+						"mageGuild1",
+						"mageGuild2",
+						"mageGuild3",
+						"mageGuild4",
+						"mageGuild5"
+					],
+					[
+						"special1",
+						"special2"
+					],
+					[
+						"lotsDwellingLvl5D",
+						"lotsDwellingUpLvl5D"
+					]
+				]
+			},
+			"lotsHallRowFrames": {
+				"1": 0
+			}
+		}
+	}
+}

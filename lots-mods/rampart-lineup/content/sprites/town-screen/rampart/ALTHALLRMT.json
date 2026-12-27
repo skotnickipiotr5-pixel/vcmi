@@ -1,0 +1,16 @@
+{
+	"images": [
+		{
+			"frame": 69,
+			"file": "lotsRampart/hall/druidCircle.png"
+		},
+		{
+			"frame": 1004,
+			"file": "lotsRampart/hall/druidCircleUp.png"
+		},
+		{
+			"frame": 1014,
+			"file": "lotsRampart/hall/druidCircleUp.png"
+		}
+	]
+}

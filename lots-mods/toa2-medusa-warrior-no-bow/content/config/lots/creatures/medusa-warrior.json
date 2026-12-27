@@ -1,7 +1,31 @@
 {
 	"tears-of-ashan2:medusaWarriorAU": {
 		"graphics": {
-			"animation": "lotsDungeon/medusaWarriorNoBow"
-		}
+			"animation": "h4/Medusa/battle.json",
+			"map": "h4/Medusa/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h4/Medusa/map/atkL.png",
+			"mapAttackFromRight": "h4/Medusa/map/atkR.png",
+			"iconLarge": "h4/Medusa/iconLarge.png",
+			"iconSmall": "h4/Medusa/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": null
+		},
+		"sound": {
+			"attack": "h4/medusa_melee.ogg",
+			"wince": "h4/medusa_flinch.ogg",
+			"killed": "h4/medusa_die.ogg",
+			"move": "h4/medusa_walk.ogg",
+			"shoot": "h4/medusa_ranged.ogg"
+		},
+		"doubleWide": false
 	}
 }

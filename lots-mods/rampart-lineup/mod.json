@@ -1,0 +1,25 @@
+{
+	"name": "Rampart: level 5 treants and druids",
+	"description": "Rampart level 5: the Ancient and Savage Treants (Heroes V, Heroes Memorial) as more Dendroid upgrades, and the Druid Circle (Forest, Elder and Greater Druids from Heroes V) as an alternative to the Dendroid Arches - only one of the two can be built. Stats matched to level 5.",
+	"polish": {
+		"name": "Bastion: enty i druidzi na 5. poziomie",
+		"description": "Bastion, 5. poziom: Pradawny i Dziki ent (Heroes V, Heroes Memorial) jako kolejne ulepszenia Drzewców oraz Krąg Druidów (Druid leśny, Starszy i Wielki druid z Heroes V) jako alternatywa dla Łuku Drzewców - można zbudować tylko jedno z nich. Statystyki dopasowane do 5. poziomu.",
+		"translations": [
+			"config/lots/rampart/polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Creatures",
+	"depends": [
+		"tears-of-ashan2",
+		"heroes-memorial.h5",
+		"legacy-of-the-silence.level8.ashan"
+	],
+	"creatures": [
+		"config/lots/rampart/creatures.json"
+	],
+	"factions": [
+		"config/lots/rampart/town.json"
+	]
+}

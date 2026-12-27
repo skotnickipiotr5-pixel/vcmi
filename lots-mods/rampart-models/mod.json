@@ -1,9 +1,12 @@
 {
 	"name": "Rampart: new models",
-	"description": "The Pristine Unicorn uses the Heroes V Silver Unicorn model and the Diamond Dragon the Heroes V Crystal Dragon model from Heroes Memorial (graphics and sounds only).",
+	"description": "The Pristine Unicorn uses the Heroes V Silver Unicorn model, the Diamond Dragon the Heroes V Crystal Dragon model, and the Silver Dragon becomes the Emerald Dragon with the Heroes V Emerald Dragon model (Heroes Memorial; abilities and stats unchanged).",
 	"polish": {
 		"name": "Bastion: nowe modele",
-		"description": "Nieskalany jednorożec ma model Srebrnego jednorożca, a Diamentowy smok model Kryształowego smoka z Heroes V z Heroes Memorial (tylko grafika i dźwięki)."
+		"description": "Nieskalany jednorożec ma model Srebrnego jednorożca, Diamentowy smok model Kryształowego smoka, a Srebrny smok staje się Szmaragdowym smokiem z modelem Szmaragdowego smoka z Heroes V (Heroes Memorial; zdolności i statystyki bez zmian).",
+		"translations": [
+			"config/lots/polish.json"
+		]
 	},
 	"version": "0.1.0",
 	"author": "Legacy of the Silence port",

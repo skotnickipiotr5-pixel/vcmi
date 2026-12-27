@@ -56,5 +56,38 @@
 			"move": "h5/h5_Preserve_T7_move.ogg"
 		},
 		"doubleWide": true
+	},
+	"tears-of-ashan2:silverDragon": {
+		"graphics": {
+			"animation": "h5/Preserve_Gold_Dragon/battle.json",
+			"map": "h5/Preserve_Gold_Dragon/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Preserve_Gold_Dragon/map/atkL.png",
+			"mapAttackFromRight": "h5/Preserve_Gold_Dragon/map/atkR.png",
+			"iconLarge": "h5/Preserve_Gold_Dragon/iconLarge.png",
+			"iconSmall": "h5/Preserve_Gold_Dragon/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": null
+		},
+		"sound": {
+			"attack": "h5/h5_GreenDragonUpgrade_Attack.ogg",
+			"wince": "h5/h5_GreenDragonUpgrade_Hit.ogg",
+			"defend": "h5/h5_GreenDragonUpgrade_Hit.ogg",
+			"killed": "h5/h5_GreenDragonUpgrade_Death.ogg",
+			"move": "h5/h5_GreenDragonUpgrade_Move.ogg"
+		},
+		"doubleWide": true,
+		"name": {
+			"singular": "Emerald Dragon",
+			"plural": "Emerald Dragons"
+		}
 	}
 }

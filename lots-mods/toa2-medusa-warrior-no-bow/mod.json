@@ -1,15 +1,16 @@
 {
-	"name": "Tears of Ashan 2: Medusa Warrior without the bow",
-	"description": "The Medusa Warrior fights in melee, so her bow is removed from every frame of the battle animation (the shooting frames are unused).",
+	"name": "Tears of Ashan 2: Medusa Warrior with the Heroes IV Medusa model",
+	"description": "The Medusa Warrior fights in melee; she uses the Heroes IV Medusa model of Heroes Memorial (graphics and sounds only).",
 	"polish": {
-		"name": "Tears of Ashan 2: Meduza wojowniczka bez łuku",
-		"description": "Meduza wojowniczka walczy wręcz, więc z każdej klatki animacji bitewnej usunięto łuk."
+		"name": "Tears of Ashan 2: Meduza wojowniczka z modelem z Heroes IV",
+		"description": "Meduza wojowniczka walczy wręcz; ma model Meduzy z Heroes IV z Heroes Memorial (tylko grafika i dźwięki)."
 	},
 	"version": "0.1.0",
 	"author": "Legacy of the Silence port",
 	"modType": "Compatibility",
 	"depends": [
-		"tears-of-ashan2"
+		"tears-of-ashan2",
+		"heroes-memorial.h4"
 	],
 	"creatures": [
 		"config/lots/creatures/medusa-warrior.json"
