@@ -209,16 +209,16 @@ void CGCreature::onHeroVisit(IGameEventCallback & gameEvents, const CGHeroInstan
 			BlockingDialog ynd(true,false);
 			ynd.player = h->tempOwner;
 			ynd.components.emplace_back(ComponentType::RESOURCE, GameResID(GameResID::GOLD), action);
-			if(getJoiningAmount() < getStackCount(SlotID(0)))
+			if(getJoiningAmount(h, true) < getStackCount(SlotID(0)))
 			{
 				ynd.text.appendTextID("vcmi.adventureMap.monsterJoinPartialForGold");
-				ynd.text.replaceNumber(getJoiningAmount());
+				ynd.text.replaceNumber(getJoiningAmount(h, true));
 				ynd.text.replaceNumber(getStackCount(SlotID(0)));
 			}
 			else
 			{
 				ynd.text.appendTextID("core.advevent.90");
-				ynd.text.replaceNumber(getJoiningAmount());
+				ynd.text.replaceNumber(getJoiningAmount(h, true));
 			}
 			ynd.text.replaceNumber(action);
 			ynd.text.replaceNamePlural(getCreature()->getId());
@@ -250,6 +250,14 @@ int CGCreature::getEffectiveJoiningPercentage() const
 TQuantity CGCreature::getJoiningAmount() const
 {
 	return std::max(static_cast<int64_t>(1), static_cast<int64_t>(getStackCount(SlotID(0))) * getEffectiveJoiningPercentage() / 100);
+}
+
+TQuantity CGCreature::getJoiningAmount(const CGHeroInstance * h, bool forGold) const
+{
+	int percentage = getEffectiveJoiningPercentage();
+	if(forGold && h && h->hasBonusOfType(BonusType::LOTS_DIPLOMACY_JOIN))
+		vstd::amin(percentage, h->valOfBonuses(BonusType::LOTS_DIPLOMACY_JOIN));
+	return std::max(static_cast<int64_t>(1), static_cast<int64_t>(getStackCount(SlotID(0))) * percentage / 100);
 }
 
 void CGCreature::pickRandomObject(IGameRandomizer & gameRandomizer)
@@ -420,7 +428,8 @@ int CGCreature::takenAction(const CGHeroInstance *h, bool allowJoin) const
 		if((cb->getSettings().getBoolean(EGameSettings::CREATURES_ALLOW_JOINING_FOR_FREE) || initialCharacter == Character::COMPLIANT) && diplomacy + sympathy + 1 >= agression && !joinOnlyForMoney)
 			return JOIN_FOR_FREE;
 
-		if(diplomacy * 2 + sympathy + 1 >= agression)
+		// LotS: joining for gold needs Diplomacy (LOTS_DIPLOMACY_JOIN); the hero pays for the whole stack, a part of it joins
+		if(h->hasBonusOfType(BonusType::LOTS_DIPLOMACY_JOIN) && diplomacy * 2 + sympathy + 1 >= agression)
 		{
 			int32_t recruitCost = getCreature()->getRecruitCost(EGameResID::GOLD);
 			int32_t stackCount = getStackCount(SlotID(0));
@@ -482,7 +491,7 @@ void CGCreature::joinDecision(IGameEventCallback & gameEvents, const CGHeroInsta
 
 		giveReward(gameEvents, h);
 
-		const TQuantity joiningAmount = getJoiningAmount();
+		const TQuantity joiningAmount = getJoiningAmount(h, cost > 0);
 		if(joiningAmount != getStackCount(SlotID(0)))
 			gameEvents.changeStackCount(StackLocation(id, SlotID(0)), joiningAmount, ChangeValueMode::ABSOLUTE);
 

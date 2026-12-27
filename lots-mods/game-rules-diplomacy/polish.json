@@ -1,0 +1,5 @@
+{
+	"skill.core.diplomacy.description.basic": "{Podstawowa Dyplomacja}\n\nWędrujące potwory, które chcą dołączyć do armii, proponują to za cenę całego oddziału; dołącza 30% oddziału, reszta odchodzi. Poddanie się w bitwie kosztuje 20% mniej.",
+	"skill.core.diplomacy.description.advanced": "{Zaawansowana Dyplomacja}\n\nWędrujące potwory, które chcą dołączyć do armii, proponują to za cenę całego oddziału; dołącza 40% oddziału, reszta odchodzi. Poddanie się w bitwie kosztuje 35% mniej.",
+	"skill.core.diplomacy.description.expert": "{Ekspercka Dyplomacja}\n\nWędrujące potwory, które chcą dołączyć do armii, proponują to za cenę całego oddziału; dołącza 50% oddziału, reszta odchodzi. Poddanie się w bitwie kosztuje 50% mniej."
+}
