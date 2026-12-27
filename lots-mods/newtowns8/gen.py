@@ -122,6 +122,7 @@ def merged_abilities(first, second):
 
 def main():
     creatures, towns, pl, en = {}, {}, {}, {}
+    spells = {}
     new = {}
     for mod, lines in stats.AOM.items():
         c = stats.ALLC[mod]
@@ -205,6 +206,8 @@ def main():
     pl[f"building.{SCOPE}.h75Citadel.dwellingLvl8.name"] = 'Legowisko Tyrana'
     pl[f"building.{SCOPE}.h75Citadel.dwellingLvl8.description"] = 'Pozwala rekrutować: T-Reksy.'
 
+    new_towns_sea_wasp(creatures, towns, pl, spells)
+
     write_factory(creatures, towns, pl)
 
     cfg = os.path.join(OUT, 'content', 'config', 'lots', SUB)
@@ -212,20 +215,158 @@ def main():
     json.dump(creatures, open(os.path.join(cfg, 'creatures.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
     json.dump(towns, open(os.path.join(cfg, 'towns.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
     json.dump(pl, open(os.path.join(cfg, 'polish.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
+    json.dump(spells, open(os.path.join(cfg, 'spells.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
+    whirlpool_sprites(os.path.join(OUT, 'content', 'sprites', 'lots', 'whirlpool'))
     json.dump({
         'name': 'New towns: 8th level',
-        'description': 'Age of Mythology towns: the levels 6-7 lines moved up to their levels, the 8th level is the first upgrade of the last line alone, with the abilities of the second upgrade too. 8th levels for Atlantis (Bronze Colossus), Summit (Xingtian), Xel (Xel Colossus), Sanctuary (Bushi Jinja), Grod (Kraken) and Citadel (T-Rex from the Factory). Factory: the Devourer of the Lost Factory as the 8th level, Dreadnoughts and Juggernauts back on level 7, Technomages as an alternative level-6 dwelling to the Watchtower.',
+        'description': 'Age of Mythology towns: the levels 6-7 lines moved up to their levels, the 8th level is the first upgrade of the last line alone, with the abilities of the second upgrade too. 8th levels for Atlantis (Bronze Colossus), Summit (Xingtian), Xel (Xel Colossus), Sanctuary (Bushi Jinja), Grod (Kraken), Citadel (T-Rex from the Factory), Atlantis (Sea Monster) and Hive Armada (Wasp Queen). Factory: the Devourer of the Lost Factory as the 8th level, Dreadnoughts and Juggernauts back on level 7, Technomages as an alternative level-6 dwelling to the Watchtower.',
         'polish': {'name': 'Nowe miasta: 8. poziom',
-                   'description': 'Miasta Age of Mythology: linie 6.-7. poziomu przeniesione na swoje poziomy, 8. poziom to samo pierwsze ulepszenie ostatniej linii ze zdolnościami także drugiego. 8. poziomy dla Atlantydy (Kolos z Brązu), Szczytu (Xingtian), Xel (Kolos Xel), Sanctuary (Bushi Jinja), Grodu (Kraken) i Cytadeli (T-Reks z Fabryki). Fabryka: Pożeracz z Lost Factory jako 8. poziom, Pancerniki i Juggernauty z powrotem na 7. poziomie, Technomagowie jako alternatywne siedlisko 6. poziomu obok Wieży Strażniczej.',
+                   'description': 'Miasta Age of Mythology: linie 6.-7. poziomu przeniesione na swoje poziomy, 8. poziom to samo pierwsze ulepszenie ostatniej linii ze zdolnościami także drugiego. 8. poziomy dla Atlantydy (Kolos z Brązu), Szczytu (Xingtian), Xel (Kolos Xel), Sanctuary (Bushi Jinja), Grodu (Kraken), Cytadeli (T-Reks z Fabryki), Atlantydy (Potwór Morski) i Armady Roju (Królowa Os). Fabryka: Pożeracz z Lost Factory jako 8. poziom, Pancerniki i Juggernauty z powrotem na 7. poziomie, Technomagowie jako alternatywne siedlisko 6. poziomu obok Wieży Strażniczej.',
                    'translations': [f'config/lots/{SUB}/polish.json']},
         'version': '0.1.0', 'author': 'Legacy of the Silence port', 'modType': 'Creatures',
         'depends': ['aom-norse', 'aom-aztec', 'aom-egyptian', 'aom-greek', 'aom-shenzhou', 'aom-takamagahara', 'aom-atlantean',
                     'summit-town', 'h75-xel', 'h75-citadel', 'toa-sanctuary-town', 'grod-town', 'heroes-memorial.h7',
                     'hota.factory', 'vcmi-lost-factory', 'new-monsters-pack.extra-creature-pack', 'legacy-of-the-silence.level8',
-                    'legacy-of-the-silence.town-tweaks.factory-black-hunter'],
+                    'legacy-of-the-silence.town-tweaks.factory-black-hunter', 'atlantis-town-new', 'hive-armada-town',
+                    'heroes-memorial.h4', WASPS],
         'creatures': [f'config/lots/{SUB}/creatures.json'], 'factions': [f'config/lots/{SUB}/towns.json'],
+        'spells': [f'config/lots/{SUB}/spells.json'],
     }, open(os.path.join(OUT, 'mod.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
     print(len(creatures), 'creatures,', len(towns), 'towns')
+
+
+WASPS = 'new-monsters-pack.kurek-creatures.new-content-for-neutral.wasps'
+VORTEX = U + 'aom-atlantean/Content/sprites/aom/atlantean/fx/spVortex/'
+SEVEN = [[""], ["TL"], ["TR"], ["L"], ["R"], ["BL"], ["BR"]]
+
+
+def whirlpool_sprites(out):
+    """the AoM vortex as a battlefield obstacle: a spell obstacle is drawn with the bottom-left corner of its picture
+    at the bottom-left of its hex, so the whirlpool is anchored at the lower-left hex of the fireball-sized area
+    (range BL) and each frame is moved so the swirl sits over the middle hex"""
+    from PIL import Image
+    os.makedirs(out, exist_ok=True)
+    # swirl centre of the AoM frame (95, 180) -> 58 right, 68 up of the anchor (the centre hex is 44 right: closer would cut it); stretched upright to cover the three
+    # rows, the light column cut at 190 pixels above the centre
+    sx, sy, cx, cy = 0.65, 1.6, 58, 68
+    w, h = 124, 200 + cy
+    frames = []
+    for i in range(15):
+        im = Image.open(f'{VORTEX}{i:02d}.png').convert('RGBA')
+        im = im.resize((round(im.width * sx), round(im.height * sy)), Image.LANCZOS)
+        canvas = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        canvas.paste(im, (cx - round(95 * sx), h - cy - round(180 * sy)), im)
+        canvas.save(os.path.join(out, f'{i:02d}.png'))
+        frames.append(f'{i:02d}.png')
+    # the swirl loops (the first and last frames are its build-up and fade)
+    loop = frames[3:13]
+    # spell icons: the swirl of a middle frame on dark water
+    swirl = Image.open(f'{VORTEX}07.png').convert('RGBA').crop((8, 140, 184, 214))
+    for name, size in (('Book', (78, 65)), ('Scroll', (83, 61)), ('Effect', (48, 36)), ('Immune', (58, 64))):
+        icon = Image.new('RGBA', size, (12, 30, 58, 255))
+        sw = swirl.resize((size[0], max(1, round(swirl.height * size[0] / swirl.width))), Image.LANCZOS)
+        icon.alpha_composite(sw, (0, (size[1] - sw.height) // 2))
+        icon.save(os.path.join(out, '..', f'whirlpool-icon{name}.png'))
+    json.dump({'basepath': 'lots/whirlpool/', 'sequences': [{'group': 0, 'frames': loop}]},
+              open(os.path.join(out, '..', 'whirlpool.json'), 'w'), indent='\t')
+    json.dump({'basepath': 'lots/whirlpool/', 'sequences': [{'group': 0, 'frames': frames[:4]}]},
+              open(os.path.join(out, '..', 'whirlpoolAppear.json'), 'w'), indent='\t')
+    json.dump({'basepath': 'lots/whirlpool/', 'sequences': [{'group': 0, 'frames': frames[12:]}]},
+              open(os.path.join(out, '..', 'whirlpoolRemove.json'), 'w'), indent='\t')
+
+
+def whirlpool_spell():
+    side = {'range': [["BL"]],
+            # the area seen from its lower-left hex: itself, the centre (TR) and the centre's other neighbours
+            'shape': [[""], ["R"], ["TR"], ["TL"], ["TR", "TL"], ["TR", "TR"], ["TR", "R"]],
+            'animation': 'lots/whirlpool', 'appearAnimation': 'lots/whirlpoolAppear',
+            'removalAnimation': 'lots/whirlpoolRemove'}
+    obstacle = {'type': 'obstacle', 'hidden': False, 'passable': False, 'trap': False, 'turnsRemaining': -1,
+                'attacker': side, 'defender': side}
+    desc = ("{Whirlpool}\n\nOnce per battle the Sea Monster opens a whirlpool the size of a Fireball: "
+            "nobody can enter it until the end of the battle.")
+    return {'lotsWhirlpool': {
+        'name': 'Whirlpool', 'type': 'combat', 'targetType': 'LOCATION', 'level': 3,
+        'school': {'air': False, 'earth': False, 'fire': False, 'water': True},
+        'defaultGainChance': 0, 'gainChance': {},
+        'flags': {'indifferent': True, 'special': True},
+        'sounds': {'cast': 'FORCEFLD'},
+        'graphics': {f'icon{n}': f'lots/whirlpool-icon{n}' for n in ('Book', 'Scroll', 'Effect', 'Immune')}
+        | {'iconScenarioBonus': 'lots/whirlpool-iconImmune'},
+        'levels': {lv: ({'range': '0', 'cost': 0, 'power': 0, 'description': desc,
+                         'targetModifier': {'clearAffected': True}, 'battleEffects': {'obstacle': obstacle}}
+                        if lv == 'none' else {'cost': 0, 'description': desc})
+                   for lv in ('none', 'basic', 'advanced', 'expert')},
+    }}
+
+
+def new_towns_sea_wasp(creatures, towns, pl, spells):
+    """the user, 27.12: Atlantis gets the Sea Monster (no swallow - the Factory Devourer swallows already; blinds,
+    hits all around, water immunity, half fire damage, a once-per-battle whirlpool), Hive Armada the Wasp Queen
+    (flying, venom, stings, mind and poison immunity, a basic Wasp Swarm on a random enemy after every attack).
+    Neither town has a picture for the dwelling: the engine draws it in place of the grail."""
+    spells.update(whirlpool_spell())
+    pl[f"spell.{SCOPE}.lotsWhirlpool.name"] = 'Wir'
+    for lv in ('none', 'basic', 'advanced', 'expert'):
+        pl[f"spell.{SCOPE}.lotsWhirlpool.description.{lv}"] = (
+            "{Wir}\n\nRaz na bitwę Potwór Morski otwiera wir wielkości Kuli Ognia: "
+            "nikt nie może na niego wejść do końca bitwy.")
+
+    sea = 'heroes-memorial.h4:h4SeaMonster'
+    src = stats.MEM[sea]
+    e = stats.eighth(src)
+    e.update({'cost': level8_cost('mercury'), 'upgrades': [], 'faction': 'atlantis'})
+    e['abilities'] = {
+        'swallow': None,
+        'lotsBlind': {'type': 'SPELL_AFTER_ATTACK', 'subtype': 'spell.blind', 'val': 25, 'addInfo': [3, 0]},
+        'lotsAllAround': {'type': 'ATTACKS_ALL_ADJACENT'},
+        'lotsWaterImmunity': {'type': 'SPELL_SCHOOL_IMMUNITY', 'subtype': 'water'},
+        'lotsFireResist': {'type': 'SPELL_DAMAGE_REDUCTION', 'subtype': 'fire', 'val': 50},
+        'lotsWhirlpool': {'type': 'SPELLCASTER', 'subtype': 'spell.lotsWhirlpool', 'val': 3},
+        'lotsWhirlpoolCasts': {'type': 'CASTS', 'val': 1},
+    }
+    e['description'] = ("Beware these legendary beasts of the deep: their blows blind and strike everything around "
+                        "them, and once per battle they open a whirlpool nobody can cross.")
+    creatures[sea] = e
+    pl["creatures.heroes-memorial.h4.h4SeaMonster.name.singular"] = 'Potwór Morski'
+    pl["creatures.heroes-memorial.h4.h4SeaMonster.name.plural"] = 'Potwory Morskie'
+    pl["creatures.heroes-memorial.h4.h4SeaMonster.description"] = (
+        "Strzeż się tych legendarnych bestii głębin: ich ciosy oślepiają i trafiają wszystko wokół, "
+        "a raz na bitwę otwierają wir, przez który nikt nie przejdzie.")
+    towns['atlantis-town-new:atlantis'] = {'town': {
+        'creatures': {'append': [sea]},
+        'buildings': {'dwellingLvl8': {'name': 'Abyssal Grotto', 'description': 'Allows you to recruit Sea Monsters.',
+                                       'cost': DWELLING8_COST, 'lotsRequiresAllDwellings': True}}}}
+    pl[f"building.{SCOPE}.atlantis.dwellingLvl8.name"] = 'Grota Otchłani'
+    pl[f"building.{SCOPE}.atlantis.dwellingLvl8.description"] = 'Pozwala rekrutować: Potwory Morskie.'
+
+    # the Wasp Queen of the Wasps mod stays its boss: the town gets a copy
+    wz = zipfile.ZipFile(U + 'new-monsters-pack/Mods/kurek-creatures/mods/New-content-for-Neutral/mods/Wasps/content.zip')
+    q = loads(wz.read('config/wasps/waspqueen.json').decode('utf-8-sig'))['waspqueen']
+    e = stats.eighth(q)
+    keep = {k: q['abilities'][k] for k in ('venom', 'mindimmunity', 'flying', 'stings', 'poisonImmunity')}
+    keep['lotsSwarmCall'] = {'type': 'LOTS_ATTACK_SPELL_RANDOM_ENEMY', 'subtype': f'spell.{WASPS}:waspswarmability', 'val': 1}
+    # the swarm's damage: 15 x spell power, 0.7 spell power per queen (about 10 damage per queen and attack)
+    keep['lotsSwarmPower'] = {'type': 'CREATURE_SPELL_POWER', 'val': 70, 'hidden': True}
+    e.update({'name': {'singular': 'Wasp Queen', 'plural': 'Wasp Queens'}, 'faction': 'hive-armada',
+              'cost': level8_cost('sulfur'), 'upgrades': [], 'doubleWide': q['doubleWide'],
+              'graphics': q['graphics'], 'sound': q['sound'], 'abilities': keep,
+              'advMapAmount': {'min': 1, 'max': 2}, 'stackExperience': q.get('stackExperience', []),
+              'description': ("{green|Wasp Queen}\n\nThe heart and mind of the colony. After every attack she sends a "
+                              "wasp swarm at a random enemy; her sting poisons and pierces armour.")})
+    e['graphics'] = {k: v for k, v in q['graphics'].items()}
+    creatures['lotsWaspQueen'] = e
+    pl[f"creatures.{SCOPE}.lotsWaspQueen.name.singular"] = 'Królowa Os'
+    pl[f"creatures.{SCOPE}.lotsWaspQueen.name.plural"] = 'Królowe Os'
+    pl[f"creatures.{SCOPE}.lotsWaspQueen.description"] = (
+        "{green|Królowa Os}\n\nSerce i umysł roju. Po każdym ataku posyła rój os na losowego wroga; "
+        "jej żądło zatruwa i przebija pancerz.")
+    towns['hive-armada-town:hive-armada'] = {'town': {
+        'creatures': {'append': [f'{SCOPE}:lotsWaspQueen']},
+        'buildings': {'dwellingLvl8': {'name': 'Royal Nest', 'description': 'Allows you to recruit Wasp Queens.',
+                                       'cost': DWELLING8_COST, 'lotsRequiresAllDwellings': True}}}}
+    pl[f"building.{SCOPE}.hive-armada.dwellingLvl8.name"] = 'Królewskie Gniazdo'
+    pl[f"building.{SCOPE}.hive-armada.dwellingLvl8.description"] = 'Pozwala rekrutować: Królowe Os.'
 
 
 def first_name(c, cid, polish=False):

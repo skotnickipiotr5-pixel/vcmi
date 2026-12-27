@@ -994,6 +994,56 @@
 			}
 		}
 	},
+	"atlantis-town-new:atlantis": {
+		"town": {
+			"creatures": {
+				"append": [
+					"heroes-memorial.h4:h4SeaMonster"
+				]
+			},
+			"buildings": {
+				"dwellingLvl8": {
+					"name": "Abyssal Grotto",
+					"description": "Allows you to recruit Sea Monsters.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"lotsRequiresAllDwellings": true
+				}
+			}
+		}
+	},
+	"hive-armada-town:hive-armada": {
+		"town": {
+			"creatures": {
+				"append": [
+					"legacy-of-the-silence.town-tweaks.newtowns-level8:lotsWaspQueen"
+				]
+			},
+			"buildings": {
+				"dwellingLvl8": {
+					"name": "Royal Nest",
+					"description": "Allows you to recruit Wasp Queens.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"lotsRequiresAllDwellings": true
+				}
+			}
+		}
+	},
 	"hota.factory:factory": {
 		"town": {
 			"creatures": {

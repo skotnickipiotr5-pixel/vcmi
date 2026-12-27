@@ -1,0 +1,13 @@
+{
+	"basepath": "lots/whirlpool/",
+	"sequences": [
+		{
+			"group": 0,
+			"frames": [
+				"12.png",
+				"13.png",
+				"14.png"
+			]
+		}
+	]
+}

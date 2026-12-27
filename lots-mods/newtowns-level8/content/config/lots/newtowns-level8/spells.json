@@ -1,0 +1,134 @@
+{
+	"lotsWhirlpool": {
+		"name": "Whirlpool",
+		"type": "combat",
+		"targetType": "LOCATION",
+		"level": 3,
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": true
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"flags": {
+			"indifferent": true,
+			"special": true
+		},
+		"sounds": {
+			"cast": "FORCEFLD"
+		},
+		"graphics": {
+			"iconBook": "lots/whirlpool-iconBook",
+			"iconScroll": "lots/whirlpool-iconScroll",
+			"iconEffect": "lots/whirlpool-iconEffect",
+			"iconImmune": "lots/whirlpool-iconImmune",
+			"iconScenarioBonus": "lots/whirlpool-iconImmune"
+		},
+		"levels": {
+			"none": {
+				"range": "0",
+				"cost": 0,
+				"power": 0,
+				"description": "{Whirlpool}\n\nOnce per battle the Sea Monster opens a whirlpool the size of a Fireball: nobody can enter it until the end of the battle.",
+				"targetModifier": {
+					"clearAffected": true
+				},
+				"battleEffects": {
+					"obstacle": {
+						"type": "obstacle",
+						"hidden": false,
+						"passable": false,
+						"trap": false,
+						"turnsRemaining": -1,
+						"attacker": {
+							"range": [
+								[
+									"BL"
+								]
+							],
+							"shape": [
+								[
+									""
+								],
+								[
+									"R"
+								],
+								[
+									"TR"
+								],
+								[
+									"TL"
+								],
+								[
+									"TR",
+									"TL"
+								],
+								[
+									"TR",
+									"TR"
+								],
+								[
+									"TR",
+									"R"
+								]
+							],
+							"animation": "lots/whirlpool",
+							"appearAnimation": "lots/whirlpoolAppear",
+							"removalAnimation": "lots/whirlpoolRemove"
+						},
+						"defender": {
+							"range": [
+								[
+									"BL"
+								]
+							],
+							"shape": [
+								[
+									""
+								],
+								[
+									"R"
+								],
+								[
+									"TR"
+								],
+								[
+									"TL"
+								],
+								[
+									"TR",
+									"TL"
+								],
+								[
+									"TR",
+									"TR"
+								],
+								[
+									"TR",
+									"R"
+								]
+							],
+							"animation": "lots/whirlpool",
+							"appearAnimation": "lots/whirlpoolAppear",
+							"removalAnimation": "lots/whirlpoolRemove"
+						}
+					}
+				}
+			},
+			"basic": {
+				"cost": 0,
+				"description": "{Whirlpool}\n\nOnce per battle the Sea Monster opens a whirlpool the size of a Fireball: nobody can enter it until the end of the battle."
+			},
+			"advanced": {
+				"cost": 0,
+				"description": "{Whirlpool}\n\nOnce per battle the Sea Monster opens a whirlpool the size of a Fireball: nobody can enter it until the end of the battle."
+			},
+			"expert": {
+				"cost": 0,
+				"description": "{Whirlpool}\n\nOnce per battle the Sea Monster opens a whirlpool the size of a Fireball: nobody can enter it until the end of the battle."
+			}
+		}
+	}
+}

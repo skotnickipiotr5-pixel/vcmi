@@ -284,5 +284,6 @@
 	"core.bonus.LOTS_UNSTOPPABLE.description": "{Unstoppable}\nCannot be pushed back, slowed or immobilized.",
 	"core.bonus.LOTS_STEADFAST.description": "{Steadfast}\nTakes no extra damage from critical strikes (luck, death blow) or the special damage abilities of the attacker.",
 	"core.bonus.LOTS_MIGHTY_BLOW.description": "{Mighty Blow}\nIts melee attack also hits enemies next to the target for ${val}% of its damage and enemies 2 hexes away from the target for half of that.",
-	"vcmi.lotsBattle.mightyBlow": "%s strikes a mighty blow."
+	"vcmi.lotsBattle.mightyBlow": "%s strikes a mighty blow.",
+	"core.bonus.LOTS_ATTACK_SPELL_RANDOM_ENEMY.description": "{Swarm Call}\\nAfter every attack it sends a wasp swarm at a random enemy."
 }

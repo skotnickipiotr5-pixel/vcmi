@@ -818,6 +818,266 @@
 	"new-monsters-pack.extra-creature-pack:expTRex": {
 		"faction": "h75Citadel"
 	},
+	"heroes-memorial.h4:h4SeaMonster": {
+		"level": 8,
+		"attack": 31,
+		"defense": 30,
+		"damage": {
+			"min": 49,
+			"max": 71
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 4,
+			"sulfur": 0,
+			"crystal": 0,
+			"gems": 0,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"faction": "atlantis",
+		"abilities": {
+			"swallow": null,
+			"lotsBlind": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "spell.blind",
+				"val": 25,
+				"addInfo": [
+					3,
+					0
+				]
+			},
+			"lotsAllAround": {
+				"type": "ATTACKS_ALL_ADJACENT"
+			},
+			"lotsWaterImmunity": {
+				"type": "SPELL_SCHOOL_IMMUNITY",
+				"subtype": "water"
+			},
+			"lotsFireResist": {
+				"type": "SPELL_DAMAGE_REDUCTION",
+				"subtype": "fire",
+				"val": 50
+			},
+			"lotsWhirlpool": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsWhirlpool",
+				"val": 3
+			},
+			"lotsWhirlpoolCasts": {
+				"type": "CASTS",
+				"val": 1
+			}
+		},
+		"description": "Beware these legendary beasts of the deep: their blows blind and strike everything around them, and once per battle they open a whirlpool nobody can cross."
+	},
+	"lotsWaspQueen": {
+		"level": 8,
+		"attack": 31,
+		"defense": 30,
+		"damage": {
+			"min": 51,
+			"max": 69
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 0,
+			"sulfur": 4,
+			"crystal": 0,
+			"gems": 0,
+			"gold": 12000
+		},
+		"name": {
+			"singular": "Wasp Queen",
+			"plural": "Wasp Queens"
+		},
+		"faction": "hive-armada",
+		"upgrades": [],
+		"doubleWide": true,
+		"graphics": {
+			"iconSmall": "wasps/queenunitportsmall.png",
+			"iconLarge": "wasps/queenunitportbig2.png",
+			"map": "wasps/unitwaspqueenmap.def",
+			"mapMask": [
+				"VVV",
+				"VAV"
+			],
+			"animation": "wasps/unitwaspqueen.def",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1.3,
+				"idle": 15.0,
+				"attack": 1.2
+			}
+		},
+		"sound": {
+			"attack": "waspsounds/queenattack.wav",
+			"defend": "waspsounds/queendefend.wav",
+			"killed": "waspsounds/queendeath.wav",
+			"move": "waspsounds/queenmove.wav",
+			"startMoving": "waspsounds/queenstartmove.wav",
+			"endMoving": "waspsounds/queenstopmove.wav",
+			"wince": "waspsounds/queenwince.wav"
+		},
+		"abilities": {
+			"venom": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "poison",
+				"val": 30,
+				"icon": "wasps/bonuspoisonwasp.png",
+				"description": "{Venomous Sting}\nTarget loses 10% max HP per round. 30% chance, 3 rounds."
+			},
+			"mindimmunity": {
+				"type": "MIND_IMMUNITY"
+			},
+			"flying": {
+				"type": "FLYING",
+				"subtype": "movementFlying",
+				"icon": "wasps/e_flywasp.png"
+			},
+			"stings": {
+				"type": "ENEMY_DEFENCE_REDUCTION",
+				"val": 30,
+				"icon": "wasps/bonusqueenrdef.png"
+			},
+			"poisonImmunity": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "poison"
+			},
+			"lotsSwarmCall": {
+				"type": "LOTS_ATTACK_SPELL_RANDOM_ENEMY",
+				"subtype": "spell.new-monsters-pack.kurek-creatures.new-content-for-neutral.wasps:waspswarmability",
+				"val": 1
+			},
+			"lotsSwarmPower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 70,
+				"hidden": true
+			}
+		},
+		"advMapAmount": {
+			"min": 1,
+			"max": 2
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "attack"
+				},
+				"values": [
+					1,
+					2,
+					2,
+					3,
+					4,
+					5,
+					6,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "defence"
+				},
+				"values": [
+					1,
+					2,
+					2,
+					3,
+					4,
+					4,
+					5,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					5
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					4
+				]
+			},
+			{
+				"bonus": {
+					"type": "STACK_HEALTH",
+					"valueType": "PERCENT_TO_BASE"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			},
+			{
+				"bonus": {
+					"type": "STACKS_SPEED"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1
+				]
+			}
+		],
+		"description": "{green|Wasp Queen}\n\nThe heart and mind of the colony. After every attack she sends a wasp swarm at a random enemy; her sting poisons and pierces armour."
+	},
 	"hota.factory:hotaDreadnought": {
 		"name": {
 			"plural": "Dreadnoughts",

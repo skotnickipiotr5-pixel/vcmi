@@ -477,6 +477,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_DEVASTATION_UPGRADE) /* LotS artifact Legend Mage's Robe: the spells of LOTS_DEVASTATION are only Meteor Shower, Chain Lightning, Implosion and Frost Ring (for Blizzard) */ \
 	BONUS_NAME(LOTS_COMMUNION_UPGRADE) /* LotS artifact Boots of the Beast Lord: LOTS_COMMUNION summons creatures of level 7 native to the terrain */ \
 	BONUS_NAME(LOTS_WARPATH_BOOST) /* LotS artifact Evangelist: a hero with Warpath from its class gets val% more movement from it */ \
+	BONUS_NAME(LOTS_ATTACK_SPELL_RANDOM_ENEMY) /* LotS: after attacking casts the spell (subtype) on a random enemy unit; val: spell level */ \
 	BONUS_NAME(LOTS_MIGHTY_BLOW) /* LotS: its melee attack also hits enemies next to the target for val% of its damage and enemies 2 hexes from it for val/2% */ \
 
 	/* end of list */

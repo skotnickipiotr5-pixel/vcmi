@@ -2916,6 +2916,36 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 		}
 	}
 
+	// LotS: LOTS_ATTACK_SPELL_RANDOM_ENEMY (Wasp Queen) - after attacking casts the spell on a random enemy unit
+	if(stack->alive() && stack->hasBonusOfType(BonusType::LOTS_ATTACK_SPELL_RANDOM_ENEMY))
+	{
+		for(const auto & bonus : *stack->getBonusesOfType(BonusType::LOTS_ATTACK_SPELL_RANDOM_ENEMY))
+		{
+			const CSpell * spell = bonus->subtype.as<SpellID>().hasValue() ? bonus->subtype.as<SpellID>().toSpell() : nullptr;
+			if(!spell)
+				continue;
+			auto enemies = battle.battleGetUnitsIf([stack](const battle::Unit * u)
+			{
+				return u->alive() && !u->isGhost() && !u->isTurret() && u->unitSide() != stack->unitSide();
+			});
+			if(enemies.empty())
+				break;
+			RandomGeneratorUtil::randomShuffle(enemies, gameHandler->getRandomGenerator());
+			spells::AbilityCaster caster(stack, std::clamp(bonus->val, 0, 3));
+			for(const battle::Unit * enemy : enemies)
+			{
+				spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
+				spells::Target spellTarget;
+				spellTarget.emplace_back(enemy);
+				// a target the spell can't affect (an undead for the wasp swarm) is skipped for the next one
+				if(!spell->battleMechanics(&parameters)->canBeCastAt(spellTarget))
+					continue;
+				parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
+				break;
+			}
+		}
+	}
+
 	// LotS: LOTS_DESTROY_CORPSES (Reapers) - the annihilated stack cannot be resurrected
 	if(!target->alive() && target->unitSide() != stack->unitSide() && stack->hasBonusOfType(BonusType::LOTS_DESTROY_CORPSES)
 		&& !target->hasBonusOfType(BonusType::LOTS_CORPSE_DESTROYED))
