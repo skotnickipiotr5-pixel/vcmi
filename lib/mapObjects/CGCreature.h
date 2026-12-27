@@ -66,8 +66,6 @@ public:
 	CreatureID getCreatureID() const;
 	const CCreature * getCreature() const;
 	TQuantity getJoiningAmount() const;
-	/// LotS: amount joining this hero - for gold the hero's Diplomacy percentage (LOTS_DIPLOMACY_JOIN) caps it
-	TQuantity getJoiningAmount(const CGHeroInstance * h, bool forGold) const;
 	/// Percentage of the stack that joins the hero. HotA maps store this per object;
 	/// -1 means the map did not set it, in which case the global setting applies.
 	int getEffectiveJoiningPercentage() const;
