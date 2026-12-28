@@ -398,6 +398,8 @@ def write_factory(creatures, towns, pl):
     dev = copy.deepcopy(lost['hota.factory:hotaDreadnought'])
     dev['abilities'] = {k: v for k, v in dev['abilities'].items() if v is not None}
     dev['abilities']['devouring']['val'] = 30
+    dev['abilities']['devouring']['description'] = ('{Pożarcie} (30%)\nPożeracz połyka dowolny\njednopolowy oddział wroga\n'
+                                                  'i wypluwa go po dwóch turach.')
     dev.update(stats.eighth(dev))
     dev.update({'faction': 'factory', 'cost': level8_cost('mercury'), 'upgrades': [], 'doubleWide': True,
                 'advMapAmount': {'min': 1, 'max': 2}})

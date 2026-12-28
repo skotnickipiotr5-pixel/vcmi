@@ -1267,7 +1267,7 @@
 				"subtype": "vcmi-lost-factory:devouring",
 				"val": 30,
 				"icon": "devourer/MawBase.png",
-				"description": "@devourer.status.devourer"
+				"description": "{Pożarcie} (30%)\nPożeracz połyka dowolny\njednopolowy oddział wroga\ni wypluwa go po dwóch turach."
 			},
 			"KING_3": {
 				"type": "KING",
