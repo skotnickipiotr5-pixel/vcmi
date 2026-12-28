@@ -231,12 +231,22 @@ cr[h('bjaveliner')] = {'upgrades': lines[2][1:4]}
 cr[h('bharpooner')] = {'abilities': {
     'lotsImmuneDisruptingRay': DR, 'lotsImmuneH5Ray': DR5[0], 'lotsImmuneH5AbRay': DR5[1],
     'lotsSlayer': {'type': 'SLAYER', 'val': 8, 'addInfo': 0,
-                   'description': '{Pogromca}\nStała podstawowa Zguba Królów\n(+8 ataku przeciw smokom, behemotom, hydrom...)'}}}
+                   'description': '{Pogromca}\nStała podstawowa Zguba Królów\n(+8 ataku przeciw jednostkom 7. i 8. poziomu)'}}}
 stats(m5('h5Dwarf3rdHarpooner'), 2, 8, 6, (2, 5), 14, 5, {'gold': 150}, 9, shots=10)
 stats(m5('h5DwarfAxeThrower'), 2, 8, 6, (3, 4), 15, 5, {'gold': 150}, 9, shots=10)
 # level 3: the Brute keeps the berserk damage of LotS, the double attack stays with the Berserker
 cr[h('bbrute')] = {'upgrades': lines[3][1:4], 'abilities': {'twice': None}}
 stats(m5('h5DwarfBerserker'), 3, 8, 4, (2, 5), 25, 6, {'gold': 250}, 8)
+# the user, 28.12: the Dwarven Berserker is the defender of the line: +1 retaliation, retaliations +50%; once per battle
+# (without losing the turn) it falls into Defender's Rage for 3 turns - out of control, attacks a random enemy in reach
+# (never an ally), else runs to the nearest one; during the rage it strikes back first
+cr[m5('h5DwarfBerserker')]['abilities'] = {
+    'cast_h5AbBerserkerRage': None,
+    'lotsExtraRetaliation': {'type': 'ADDITIONAL_RETALIATION', 'val': 1},
+    'lotsRetaliationDamage': {'type': 'LOTS_RETALIATION_DAMAGE', 'val': 50,
+                              'description': '{Topornik obrońca}\nKontratakuje 2 razy na rundę, kontrataki +50% obrażeń'},
+    'lotsDefenderRage': {'type': 'SPELLCASTER', 'subtype': 'spell.lotsDefenderRage', 'val': 0},
+    'casts': {'type': 'CASTS', 'val': 1}}
 stats(m5('h5Dwarf3rdBattleRager'), 3, 8, 4, (2, 5), 27, 6, {'gold': 250}, 8)
 # level 4
 stats(m5('h5DwarfBearRaider'), 4, 9, 12, (6, 9), 35, 7, {'gold': 360}, 4)
@@ -313,6 +323,23 @@ spells = {
 }
 for sid in spells:
     pl[f'spell.{SCOPE}.{sid}.name'] = 'Lawa'
+RAGE_DESC = ('{Defender\'s Rage}\n\nFor 3 turns the unit is out of control: it attacks a random enemy it can reach '
+             '(never an ally), else runs to the nearest one, and it strikes back before being hit. Does not cost the turn.')
+spells['lotsDefenderRage'] = {
+    'type': 'ability', 'name': "Defender's Rage", 'targetType': 'NO_TARGET', 'level': 0, 'power': 1,
+    'school': {'air': False, 'earth': False, 'fire': False, 'water': False},
+    'defaultGainChance': 0, 'gainChance': {}, 'animation': {'affect': ['C01SPF']}, 'sounds': {'cast': 'BERSERK'},
+    'graphics': {}, 'flags': {'positive': True}, 'targetCondition': {}, 'canCastWithoutSkip': True,
+    'levels': {'base': {'range': '0', 'power': 0, 'cost': 0, 'description': RAGE_DESC,
+                        'battleEffects': {'rage': {'type': 'core:timed', 'self': True, 'bonus': {
+                            'rage': {'type': 'LOTS_ENEMY_RAGE', 'duration': 'N_TURNS', 'turns': 3},
+                            'firstStrike': {'type': 'FIRST_STRIKE', 'duration': 'N_TURNS', 'turns': 3}}}}},
+               'none': {}, 'basic': {}, 'advanced': {}, 'expert': {}}}
+pl[f'spell.{SCOPE}.lotsDefenderRage.name'] = 'Szał obrońcy'
+for lv in ('none', 'basic', 'advanced', 'expert'):
+    pl[f'spell.{SCOPE}.lotsDefenderRage.description.{lv}'] = (
+        '{Szał obrońcy}\n\nPrzez 3 tury jednostka jest poza kontrolą: atakuje losowego wroga w zasięgu (nigdy sojusznika), '
+        'a gdy żadnego nie ma, biegnie do najbliższego; kontratakuje, zanim zostanie trafiona. Nie zabiera tury.')
 
 names = {
     m5('h5Dwarf3rdStoneDefender'): ('Kamienny Strażnik', 'Kamienni Strażnicy'),

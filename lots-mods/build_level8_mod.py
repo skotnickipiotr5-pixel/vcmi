@@ -1147,6 +1147,8 @@ SPELLS["lotsSelfBerserk"] = _ability_spell(
     {"berserk": {"type": "core:timed", "self": True, "bonus": {"berserk": {
         "type": "ATTACKS_NEAREST_CREATURE", "duration": "N_TURNS", "turns": 2}}}},
     {"affect": ["C01SPF"]}, "BERSERK", flags={"positive": True})
+# the user, 28.12: putting itself into berserk does not cost the turn - it attacks at once
+SPELLS["lotsSelfBerserk"]["canCastWithoutSkip"] = True
 SPELLS["lotsShieldTransfer"] = _ability_spell(
     "Give Shield", "CREATURE", "Gives all the Thetis' shield to the chosen allied unit (does not end the turn).",
     {"transfer": {"type": "core:lotsShieldTransfer"}}, {"affect": ["C13SPE0"]}, "PROTECTA", flags={"positive": True})

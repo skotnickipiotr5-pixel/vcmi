@@ -143,7 +143,7 @@
 				"type": "SLAYER",
 				"val": 8,
 				"addInfo": 0,
-				"description": "{Pogromca}\nStała podstawowa Zguba Królów\n(+8 ataku przeciw smokom, behemotom, hydrom...)"
+				"description": "{Pogromca}\nStała podstawowa Zguba Królów\n(+8 ataku przeciw jednostkom 7. i 8. poziomu)"
 			}
 		}
 	},
@@ -202,7 +202,28 @@
 		"cost": {
 			"gold": 250
 		},
-		"growth": 8
+		"growth": 8,
+		"abilities": {
+			"cast_h5AbBerserkerRage": null,
+			"lotsExtraRetaliation": {
+				"type": "ADDITIONAL_RETALIATION",
+				"val": 1
+			},
+			"lotsRetaliationDamage": {
+				"type": "LOTS_RETALIATION_DAMAGE",
+				"val": 50,
+				"description": "{Topornik obrońca}\nKontratakuje 2 razy na rundę, kontrataki +50% obrażeń"
+			},
+			"lotsDefenderRage": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsDefenderRage",
+				"val": 0
+			},
+			"casts": {
+				"type": "CASTS",
+				"val": 1
+			}
+		}
 	},
 	"heroes-memorial.h5:h5Dwarf3rdBattleRager": {
 		"level": 3,

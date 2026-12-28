@@ -439,3 +439,6 @@ Used by the LotS Seashell Pile of the Abyss.
 - Fix: `LOTS_ATTACK_SPELL_RANDOM_ENEMY` subtype was not parsed as a spell (Wasp Queen swarm did nothing); broken `\n` in its description.
 - Crownwork: Nidhogg loses the fire shield (keeps breath, Liquid Flame, disintegration); Magma Dragon +1 retaliation, -25% ranged damage; Lava Dragon gets breath, attacks all around, Lava Ring and Burning Trail (20 fire damage per dragon, enemies only), loses H5 Liquid Flame. Base Thane uses the Heroes V Thane model; gladiators speed 5/7.
 - Later the same day: the Lava Dragon loses the Lava Ring (only the Burning Trail stays) and gets Magma Blood - new bonus `LOTS_MAGMA_BLOOD`: whenever an attack wounds the unit, enemies within 2 hexes take val (10) damage per creature of it.
+- Berserker's Own Berserk (`lotsSelfBerserk`, also Gynosphinx) no longer costs the turn: `canCastWithoutSkip`, and a unit that put itself into berserk/rage this way acts at once automatically.
+- New bonus `LOTS_ENEMY_RAGE` (out of control: attacks a random enemy it can reach, else walks to the nearest enemy). Dwarven Berserker (Crownwork): +1 retaliation, retaliations +50%, once per battle Defender's Rage (3 turns: LOTS_ENEMY_RAGE + FIRST_STRIKE), does not cost the turn.
+- Slayer (ability and spell) now reaches every unit of level 7 and 8, whatever its KING rank (scripts/damage/damageCalculator.lua).
