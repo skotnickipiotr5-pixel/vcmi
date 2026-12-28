@@ -781,7 +781,7 @@ void CGameState::initHeroes(IGameRandomizer & gameRandomizer)
 			heroInPool = newHeroPtr.get();
 		}
 		map->generateUniqueInstanceName(heroInPool);
-		heroInPool->initHero(gameRandomizer);
+		heroInPool->initHeroForPool(gameRandomizer);
 		heroesPool->addHeroToPool(htype);
 	}
 

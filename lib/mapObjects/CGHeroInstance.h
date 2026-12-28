@@ -288,6 +288,10 @@ public:
 	void initObj(IGameRandomizer & gameRandomizer) override;
 	void initHero(IGameRandomizer & gameRandomizer, bool isFake = false);
 	void initHero(IGameRandomizer & gameRandomizer, const HeroTypeID & SUBID, bool isFake = false);
+	/// initHero for a hero of the tavern pool: per-hero bonuses with limiters wait for lotsAddDeferredHeroBonuses
+	void initHeroForPool(IGameRandomizer & gameRandomizer);
+	/// adds the per-hero bonuses with limiters if the hero does not have them yet
+	void lotsAddDeferredHeroBonuses();
 
 	ArtPlacementMap putArtifact(const ArtifactPosition & pos, const CArtifactInstance * art) override;
 	void removeArtifact(const ArtifactPosition & pos) override;
@@ -381,6 +385,7 @@ protected:
 	void serializeJsonOptions(JsonSerializeFormat & handler) override;
 
 private:
+	bool lotsInitForPool = false; ///< set only during initHeroForPool
 	bool canLearnSkillIgnoringBans(const SecondarySkill & which) const;
 	void levelUpAutomaticallyOnce(IGameRandomizer & gameRandomizer);
 	void levelUpAutomatically(IGameRandomizer & gameRandomizer);

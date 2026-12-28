@@ -428,10 +428,13 @@ void CGHeroInstance::updateAppearance()
 // Every hero gets the same bonus objects (only Primary Skill bonuses, which setPrimarySkill changes in place, are
 // copied): shared bonuses are written once into a save, a replay snapshot or the game sent to the client, where a
 // copy for each of the ~1000 heroes of the pool made the game state 130 MB
+// Bonuses with limiters (the class bonuses) are left out for the heroes of the tavern pool until they come to the map:
+// evaluating their limiters for each of ~1300 pool heroes took 15 s at game start
 struct LotsHeroBonuses
 {
 	std::vector<std::shared_ptr<const Bonus>> copied;
 	std::vector<std::shared_ptr<Bonus>> shared;
+	std::vector<std::shared_ptr<Bonus>> limited;
 };
 
 static LotsHeroBonuses lotsParsedHeroBonuses(const JsonNode & baseBonuses)
@@ -469,12 +472,45 @@ static LotsHeroBonuses lotsParsedHeroBonuses(const JsonNode & baseBonuses)
 				bonus->source = BonusSource::HERO_BASE_SKILL;
 				bonus->sid = BonusSourceID();
 				bonus->duration = BonusDuration::PERMANENT;
-				result.shared.push_back(bonus);
+				if(bonus->limiter)
+					result.limited.push_back(bonus);
+				else
+					result.shared.push_back(bonus);
 			}
 		}
 		cachedNode = &baseBonuses;
 	}
 	return result;
+}
+
+void CGHeroInstance::initHeroForPool(IGameRandomizer & gameRandomizer)
+{
+	lotsInitForPool = true;
+	initHero(gameRandomizer);
+	lotsInitForPool = false;
+}
+
+void CGHeroInstance::lotsAddDeferredHeroBonuses()
+{
+	const auto heroBonuses = lotsParsedHeroBonuses(cb->getSettings().getValue(EGameSettings::BONUSES_PER_HERO));
+	if(heroBonuses.limited.empty())
+		return;
+
+	// a hero from initHero, or from a save made before the deferral, has them already
+	const auto & first = heroBonuses.limited.front();
+	const std::string firstLimiter = first->limiter->toJsonNode().toCompactString();
+	for(const auto & b : getExportedBonusList())
+	{
+		if(b == first)
+			return;
+		if(b->source == BonusSource::HERO_BASE_SKILL && b->type == first->type && b->subtype == first->subtype
+			&& b->val == first->val && b->limiter && b->limiter->toJsonNode().toCompactString() == firstLimiter)
+			return;
+	}
+
+	for(const auto & bonus : heroBonuses.limited)
+		addNewBonus(bonus);
+	vstd::amax(mana, manaLimit());
 }
 
 void CGHeroInstance::initHero(IGameRandomizer & gameRandomizer, bool isFake)
@@ -586,6 +622,9 @@ void CGHeroInstance::initHero(IGameRandomizer & gameRandomizer, bool isFake)
 	}
 	for(const auto & bonus : heroBonuses.shared)
 		addNewBonus(bonus);
+	if(!lotsInitForPool)
+		for(const auto & bonus : heroBonuses.limited)
+			addNewBonus(bonus);
 
 	if (cb->getSettings().getBoolean(EGameSettings::MODULE_COMMANDERS) && !commander && getHeroClass()->commander.hasValue())
 	{
@@ -1620,6 +1659,7 @@ void CGHeroInstance::restoreBonusSystem(CGameState & gs)
 
 void CGHeroInstance::attachToBonusSystem(CGameState & gs)
 {
+	lotsAddDeferredHeroBonuses();
 	CArmedInstance::attachToBonusSystem(gs);
 	updateSpecialTerrain(gs);
 }
