@@ -489,9 +489,6 @@
 				],
 				"description": "{Ogniste zionięcie}\nTrafia też oddział za celem"
 			},
-			"lotsAllAround": {
-				"type": "ATTACKS_ALL_ADJACENT"
-			},
 			"lotsMagmaBlood": {
 				"type": "LOTS_MAGMA_BLOOD",
 				"val": 10
