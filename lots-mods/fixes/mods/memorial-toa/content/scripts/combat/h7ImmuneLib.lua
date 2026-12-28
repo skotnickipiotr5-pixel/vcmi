@@ -39,7 +39,7 @@ M.PRIME = { "h7TimeControl", "h7Fortune", "h7Teleport", "h7DispelMagic", "h7Impl
 M.SLOWS = { "slow", "h7Entangle", "h7Blizzard", "the-great-expansion:anchor", "tarnum.tarnumdriter:tBlizzard",
 	"tidesofwar:mdtBind", "ruins-town:rn_seaweedGrapple" }
 
-local SCHOOL_ALIAS = { light = "lightSchool", dark = "darkSchool", darkness = "darkSchool", ["01lightSchool"] = "lightSchool", ["02darkSchool"] = "darkSchool" }
+local SCHOOL_ALIAS = { light = "lightSchool", dark = "darkSchool", darkness = "darkSchool", ["lightSchool"] = "lightSchool", ["darkSchool"] = "darkSchool" }
 
 local cache = {}
 
@@ -166,6 +166,12 @@ function M.clear(server, battle, unit, key)
 end
 
 --- Remove all effects a given spell left on a stack; returns how many were removed
+function M.erased(unit)
+	local ok, r = pcall(function() return unit:hasBonuses({ type = "H7_CFX_ERASED_H7C" }) end)
+	return ok and r == true
+end
+
+--- Removes all effects a spell left on the unit, returns how many were removed
 function M.stripSpell(server, battle, unit, spell)
 	local list = unit:getBonuses({ sourceType = ENUM.BonusSource.spellEffect }):filter(function(b)
 		return M.sameSpell(b:getSourceID(), spell)

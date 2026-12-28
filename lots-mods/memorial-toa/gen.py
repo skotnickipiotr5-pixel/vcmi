@@ -32,6 +32,19 @@ HERO_SPELLS = {'h4': 'config/h4/spells.json', 'h5': 'config/h5/spells/heroSpells
 ORDER = ['h4', 'h5', 'h6', 'h7']
 
 
+def read_mem(sub, rel):
+    """a file of the memorial (sub: '' or 'Mods/h5' ...): unpacked Content folder first (version 2026-12-28), else its zip"""
+    base = MEM + (sub + '/' if sub else '')
+    path = base + 'Content/' + rel
+    if os.path.exists(path):
+        return open(path, encoding='utf-8-sig').read()
+    zips = glob.glob(base + 'Content*.zip')
+    if not zips:
+        return None
+    z = zipfile.ZipFile(zips[0])
+    return z.read(rel).decode('utf-8-sig') if rel in z.namelist() else None
+
+
 def rescope(text):
     return text.replace('"tears-of-ashan:', f'"{TOA}:')
 
@@ -66,7 +79,7 @@ def memorial_spells():
     """id -> (generation, key, name, school, level) of the memorial's Light and Dark hero spells"""
     out = {}
     for g in ORDER:
-        d = loads(zipfile.ZipFile(MEM + f'Mods/{g}/{GEN[g]}').read(HERO_SPELLS[g]).decode('utf-8-sig'))
+        d = loads(read_mem(f'Mods/{g}', HERO_SPELLS[g]))
         for k, s in d.items():
             if not isinstance(s, dict):
                 continue
@@ -119,7 +132,7 @@ def academies(spells, removed, names_of):
     patches = {}
     dropped = 0
     for g in ORDER:
-        d = loads(zipfile.ZipFile(MEM + f'Mods/{g}/{GEN[g]}').read(f'config/{g}memorial/magic.json').decode('utf-8-sig'))
+        d = loads(read_mem(f'Mods/{g}', f'config/{g}memorial/magic.json'))
         for obj, o in d.items():
             for tname, t in o['types'].items():
                 rewards = []
@@ -144,19 +157,17 @@ def academies(spells, removed, names_of):
 def compat_files():
     """school parts of the memorial's own compat submods, rescoped"""
     parts = {'creatures': [], 'spells': [], 'artifacts': [], 'objects': [], 'skills': []}
-    srcs = [('', 'Mods/compat-tears-of-ashan/Content.zip')] + \
-           [(g, f'Mods/{g}/Mods/compat-tears-of-ashan/Content.zip') for g in ORDER] + \
-           [('dynasty', 'Mods/dynasty-weapons/Mods/compat-tears-of-ashan/Content.zip')]
+    srcs = [('', 'Mods/compat-tears-of-ashan')] + [(g, f'Mods/{g}/Mods/compat-tears-of-ashan') for g in ORDER] + \
+           [('dynasty', 'Mods/dynasty-weapons/Mods/compat-tears-of-ashan')]
     wanted = {'config/toa/creatures.json': 'creatures', 'config/toa/spells.json': 'spells',
               'config/toa/artifacts.json': 'artifacts', 'config/toa/objects.json': 'objects',
               'config/toa/skills.json': 'skills'}
-    for g, path in srcs:
-        z = zipfile.ZipFile(MEM + path)
-        for n in z.namelist():
-            kind = wanted.get(n)
-            if not kind:
+    for g, sub in srcs:
+        for n, kind in wanted.items():
+            text = read_mem(sub, n)
+            if text is None:
                 continue
-            data = loads(rescope(z.read(n).decode('utf-8-sig')))
+            data = loads(rescope(text))
             if kind == 'skills' and g:  # the h5 one is Blood Rage, not schools
                 continue
             if kind == 'objects':  # the academies are written whole below
@@ -169,10 +180,9 @@ def compat_files():
 
 def scripts(out):
     """memorial scripts that name tears-of-ashan, with the scope of this game"""
-    files = [('Content.zip', 'scripts/lib/memorialSchools.lua'),
-             (f'Mods/h7/{GEN["h7"]}', 'scripts/combat/h7ImmuneLib.lua')]
-    for zf, n in files:
-        text = zipfile.ZipFile(MEM + zf).read(n).decode('utf-8')
+    files = [('', 'scripts/lib/memorialSchools.lua'), ('Mods/h7', 'scripts/combat/h7ImmuneLib.lua')]
+    for sub, n in files:
+        text = read_mem(sub, n)
         text = text.replace('"tears-of-ashan:', f'"{TOA}:').replace("'tears-of-ashan:", f"'{TOA}:")
         p = os.path.join(out, 'content', n)
         os.makedirs(os.path.dirname(p), exist_ok=True)

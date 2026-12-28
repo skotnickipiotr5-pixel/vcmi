@@ -112,5 +112,17 @@
 			"darkSchool": false,
 			"tears-of-ashan2:02darkSchool": true
 		}
+	},
+	"heroes-memorial.h7:h7Vampirism": {
+		"school": {
+			"darkSchool": false,
+			"tears-of-ashan2:02darkSchool": true
+		}
+	},
+	"heroes-memorial.h7:h7ElrathMiracle": {
+		"school": {
+			"lightSchool": false,
+			"tears-of-ashan2:01lightSchool": true
+		}
 	}
 }

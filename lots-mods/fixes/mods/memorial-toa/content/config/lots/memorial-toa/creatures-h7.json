@@ -111,6 +111,34 @@
 			}
 		}
 	},
+	"heroes-memorial.h7:h7NecropolisBonePriestess": {
+		"abilities": {
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h7:h7NecropolisGraveOracle": {
+		"abilities": {
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h7:h7NeutralWight": {
+		"abilities": {
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h7:h7NeutralVampirePrince": {
+		"abilities": {
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
 	"heroes-memorial.h7:h7DungeonShadowDragon": {
 		"abilities": {
 			"immDarkness": {
@@ -335,6 +363,46 @@
 			}
 		}
 	},
+	"heroes-memorial.h7:h7ConfluxLightElemental": {
+		"abilities": {
+			"immLight": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			},
+			"vulnDarkness": {
+				"subtype": "tears-of-ashan2:02darkSchool"
+			}
+		}
+	},
+	"heroes-memorial.h7:h7ConfluxGreaterLight": {
+		"abilities": {
+			"immLight": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			},
+			"vulnDarkness": {
+				"subtype": "tears-of-ashan2:02darkSchool"
+			}
+		}
+	},
+	"heroes-memorial.h7:h7ConfluxDarkElemental": {
+		"abilities": {
+			"immDarkness": {
+				"subtype": "tears-of-ashan2:02darkSchool"
+			},
+			"vulnLight": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
+	"heroes-memorial.h7:h7ConfluxGreaterDark": {
+		"abilities": {
+			"immDarkness": {
+				"subtype": "tears-of-ashan2:02darkSchool"
+			},
+			"vulnLight": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			}
+		}
+	},
 	"heroes-memorial.h7:h7NeutralDarknessElemental": {
 		"abilities": {
 			"immDarkness": {
@@ -399,6 +467,33 @@
 		"abilities": {
 			"resDarkness": {
 				"subtype": "tears-of-ashan2:02darkSchool"
+			}
+		}
+	},
+	"heroes-memorial.h7:h7NeutralShadowPantherElite": {
+		"abilities": {
+			"resDarkness": {
+				"subtype": "tears-of-ashan2:02darkSchool"
+			}
+		}
+	},
+	"heroes-memorial.h7:h7NeutralGoldenDragonet": {
+		"abilities": {
+			"immLight": {
+				"subtype": "tears-of-ashan2:01lightSchool"
+			},
+			"vulnDarkness": {
+				"subtype": "tears-of-ashan2:02darkSchool"
+			}
+		}
+	},
+	"heroes-memorial.h7:h7NeutralHellCentaur": {
+		"abilities": {
+			"demonic": {
+				"type": "tears-of-ashan2:DEMONIC"
+			},
+			"lightVulnerability": {
+				"subtype": "tears-of-ashan2:01lightSchool"
 			}
 		}
 	},
