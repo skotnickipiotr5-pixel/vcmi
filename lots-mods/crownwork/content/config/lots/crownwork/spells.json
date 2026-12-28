@@ -330,7 +330,7 @@
 				"range": "0",
 				"power": 0,
 				"cost": 0,
-				"description": "{Defender's Rage}\n\nFor 3 turns the unit is out of control: it attacks a random enemy it can reach (never an ally), else runs to the nearest one, and it strikes back before being hit. Does not cost the turn.",
+				"description": "{Defender's Rage}\n\nFor 2 turns the unit is out of control: it attacks a random enemy it can reach (never an ally), else runs to the nearest one; it strikes back first and its retaliations deal 50% more damage. Does not cost the turn.",
 				"battleEffects": {
 					"rage": {
 						"type": "core:timed",
@@ -339,12 +339,18 @@
 							"rage": {
 								"type": "LOTS_ENEMY_RAGE",
 								"duration": "N_TURNS",
-								"turns": 3
+								"turns": 2
 							},
 							"firstStrike": {
 								"type": "FIRST_STRIKE",
 								"duration": "N_TURNS",
-								"turns": 3
+								"turns": 2
+							},
+							"retaliation": {
+								"type": "LOTS_RETALIATION_DAMAGE",
+								"val": 50,
+								"duration": "N_TURNS",
+								"turns": 2
 							}
 						}
 					}

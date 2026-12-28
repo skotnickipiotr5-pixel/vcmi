@@ -115,6 +115,15 @@ auto_upgrades(7, [4, 5], 'dwellingUpLvl7',
                'Kipiący krater', 'Pozwala rekrutować: Smoki Magmowe, Smoki Lawowe.'))
 
 
+# the user, 28.12: alternative dwellings cost a bit differently, also in rare resources
+ALT_COST = {
+    'lotsDwellingLvl1B': {'gold': 400, 'wood': 10}, 'lotsDwellingUpLvl1B': {'gold': 800, 'wood': 5},
+    'lotsDwellingLvl4B': {'gold': 2200, 'wood': 15, 'gems': 5}, 'lotsDwellingUpLvl4B': {'gold': 2200, 'wood': 5, 'gems': 5},
+    'lotsDwellingLvl5B': {'gold': 3200, 'ore': 10, 'crystal': 5},
+    'lotsDwellingUpLvl5B': {'gold': 3000, 'ore': 5, 'mercury': 5},
+}
+
+
 # alternative dwellings excluding the original one
 def alternative(level, base_index, up_indexes, texts, start_choice=False):
     original, original_up = f'dwellingLvl{level}', f'dwellingUpLvl{level}'
@@ -126,13 +135,13 @@ def alternative(level, base_index, up_indexes, texts, start_choice=False):
     new_buildings[original] = {'requires': base_req + [['noneOf', [alt]]] if base_req[0] == 'allOf'
                                else ['allOf', base_req, ['noneOf', [alt]]]}
     new_buildings[alt] = {'id': dwelling_id(level, base_index), 'name': texts[0], 'description': texts[1],
-                          'cost': orig['cost'], 'requires': base_req + [['noneOf', [original]]] if base_req[0] == 'allOf'
+                          'cost': ALT_COST.get(alt, orig['cost']), 'requires': base_req + [['noneOf', [original]]] if base_req[0] == 'allOf'
                           else ['allOf', base_req, ['noneOf', [original]]]}
     if start_choice:
         new_buildings[alt]['lotsStartAlternativeTo'] = original
     up = buildings[original_up]
     new_buildings[alt_up] = {'id': dwelling_id(level, up_indexes[0]), 'name': texts[2], 'description': texts[3],
-                             'cost': up['cost'], 'upgrades': alt}
+                             'cost': ALT_COST.get(alt_up, up['cost']), 'upgrades': alt}
     if up.get('requires'):
         new_buildings[alt_up]['requires'] = up['requires']
     structures[alt] = struct_of(original)
@@ -236,15 +245,22 @@ stats(m5('h5Dwarf3rdHarpooner'), 2, 8, 6, (2, 5), 14, 5, {'gold': 150}, 9, shots
 stats(m5('h5DwarfAxeThrower'), 2, 8, 6, (3, 4), 15, 5, {'gold': 150}, 9, shots=10)
 # level 3: the Brute keeps the berserk damage of LotS, the double attack stays with the Berserker
 cr[h('bbrute')] = {'upgrades': lines[3][1:4], 'abilities': {'twice': None}}
+# the user, 28.12: the Berserker attacks twice only in berserk, without the +100% damage
+cr[h('bberserker')] = {'abilities': {
+    'twice': None, 'berserkFury': None, 'extraAttack': None, 'barbarity': None, 'castsCount': None,
+    'selfBerserk': {'type': 'SPELLCASTER', 'subtype': 'legacy-of-the-silence.level8:spell.lotsSelfBerserk', 'val': 0},
+    'selfBerserkCasts': {'type': 'CASTS', 'val': 99},
+    'lotsTwiceInBerserk': {'type': 'ADDITIONAL_ATTACK', 'val': 1,
+                           'limiters': [{'type': 'HAS_ANOTHER_BONUS_LIMITER', 'parameters': ['ATTACKS_NEAREST_CREATURE']}],
+                           'description': '{Szał}\nW szale atakuje dwa razy'}}}
 stats(m5('h5DwarfBerserker'), 3, 8, 4, (2, 5), 25, 6, {'gold': 250}, 8)
 # the user, 28.12: the Dwarven Berserker is the defender of the line: +1 retaliation, retaliations +50%; once per battle
-# (without losing the turn) it falls into Defender's Rage for 3 turns - out of control, attacks a random enemy in reach
+# (without losing the turn) it falls into Defender's Rage for 2 turns - out of control, attacks a random enemy in reach
 # (never an ally), else runs to the nearest one; during the rage it strikes back first
 cr[m5('h5DwarfBerserker')]['abilities'] = {
     'cast_h5AbBerserkerRage': None,
-    'lotsExtraRetaliation': {'type': 'ADDITIONAL_RETALIATION', 'val': 1},
-    'lotsRetaliationDamage': {'type': 'LOTS_RETALIATION_DAMAGE', 'val': 50,
-                              'description': '{Topornik obrońca}\nKontratakuje 2 razy na rundę, kontrataki +50% obrażeń'},
+    'lotsExtraRetaliation': {'type': 'ADDITIONAL_RETALIATION', 'val': 1,
+                             'description': '{Topornik obrońca}\nKontratakuje 2 razy na rundę'},
     'lotsDefenderRage': {'type': 'SPELLCASTER', 'subtype': 'spell.lotsDefenderRage', 'val': 0},
     'casts': {'type': 'CASTS', 'val': 1}}
 stats(m5('h5Dwarf3rdBattleRager'), 3, 8, 4, (2, 5), 27, 6, {'gold': 250}, 8)
@@ -323,8 +339,9 @@ spells = {
 }
 for sid in spells:
     pl[f'spell.{SCOPE}.{sid}.name'] = 'Lawa'
-RAGE_DESC = ('{Defender\'s Rage}\n\nFor 3 turns the unit is out of control: it attacks a random enemy it can reach '
-             '(never an ally), else runs to the nearest one, and it strikes back before being hit. Does not cost the turn.')
+RAGE_DESC = ('{Defender\'s Rage}\n\nFor 2 turns the unit is out of control: it attacks a random enemy it can reach '
+             '(never an ally), else runs to the nearest one; it strikes back first and its retaliations deal 50% more '
+             'damage. Does not cost the turn.')
 spells['lotsDefenderRage'] = {
     'type': 'ability', 'name': "Defender's Rage", 'targetType': 'NO_TARGET', 'level': 0, 'power': 1,
     'school': {'air': False, 'earth': False, 'fire': False, 'water': False},
@@ -332,14 +349,17 @@ spells['lotsDefenderRage'] = {
     'graphics': {}, 'flags': {'positive': True}, 'targetCondition': {}, 'canCastWithoutSkip': True,
     'levels': {'base': {'range': '0', 'power': 0, 'cost': 0, 'description': RAGE_DESC,
                         'battleEffects': {'rage': {'type': 'core:timed', 'self': True, 'bonus': {
-                            'rage': {'type': 'LOTS_ENEMY_RAGE', 'duration': 'N_TURNS', 'turns': 3},
-                            'firstStrike': {'type': 'FIRST_STRIKE', 'duration': 'N_TURNS', 'turns': 3}}}}},
+                            'rage': {'type': 'LOTS_ENEMY_RAGE', 'duration': 'N_TURNS', 'turns': 2},
+                            'firstStrike': {'type': 'FIRST_STRIKE', 'duration': 'N_TURNS', 'turns': 2},
+                            'retaliation': {'type': 'LOTS_RETALIATION_DAMAGE', 'val': 50, 'duration': 'N_TURNS',
+                                            'turns': 2}}}}},
                'none': {}, 'basic': {}, 'advanced': {}, 'expert': {}}}
 pl[f'spell.{SCOPE}.lotsDefenderRage.name'] = 'Szał obrońcy'
 for lv in ('none', 'basic', 'advanced', 'expert'):
     pl[f'spell.{SCOPE}.lotsDefenderRage.description.{lv}'] = (
-        '{Szał obrońcy}\n\nPrzez 3 tury jednostka jest poza kontrolą: atakuje losowego wroga w zasięgu (nigdy sojusznika), '
-        'a gdy żadnego nie ma, biegnie do najbliższego; kontratakuje, zanim zostanie trafiona. Nie zabiera tury.')
+        '{Szał obrońcy}\n\nPrzez 2 tury jednostka jest poza kontrolą: atakuje losowego wroga w zasięgu (nigdy sojusznika), '
+        'a gdy żadnego nie ma, biegnie do najbliższego; kontratakuje, zanim zostanie trafiona, a jej kontrataki '
+        'zadają 50% więcej obrażeń. Nie zabiera tury.')
 
 names = {
     m5('h5Dwarf3rdStoneDefender'): ('Kamienny Strażnik', 'Kamienni Strażnicy'),

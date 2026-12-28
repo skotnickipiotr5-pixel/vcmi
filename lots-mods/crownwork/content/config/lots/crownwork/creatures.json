@@ -189,6 +189,37 @@
 			"twice": null
 		}
 	},
+	"highlands-town.04modern:bberserker": {
+		"abilities": {
+			"twice": null,
+			"berserkFury": null,
+			"extraAttack": null,
+			"barbarity": null,
+			"castsCount": null,
+			"selfBerserk": {
+				"type": "SPELLCASTER",
+				"subtype": "legacy-of-the-silence.level8:spell.lotsSelfBerserk",
+				"val": 0
+			},
+			"selfBerserkCasts": {
+				"type": "CASTS",
+				"val": 99
+			},
+			"lotsTwiceInBerserk": {
+				"type": "ADDITIONAL_ATTACK",
+				"val": 1,
+				"limiters": [
+					{
+						"type": "HAS_ANOTHER_BONUS_LIMITER",
+						"parameters": [
+							"ATTACKS_NEAREST_CREATURE"
+						]
+					}
+				],
+				"description": "{Szał}\nW szale atakuje dwa razy"
+			}
+		}
+	},
 	"heroes-memorial.h5:h5DwarfBerserker": {
 		"level": 3,
 		"attack": 8,
@@ -207,12 +238,8 @@
 			"cast_h5AbBerserkerRage": null,
 			"lotsExtraRetaliation": {
 				"type": "ADDITIONAL_RETALIATION",
-				"val": 1
-			},
-			"lotsRetaliationDamage": {
-				"type": "LOTS_RETALIATION_DAMAGE",
-				"val": 50,
-				"description": "{Topornik obrońca}\nKontratakuje 2 razy na rundę, kontrataki +50% obrażeń"
+				"val": 1,
+				"description": "{Topornik obrońca}\nKontratakuje 2 razy na rundę"
 			},
 			"lotsDefenderRage": {
 				"type": "SPELLCASTER",

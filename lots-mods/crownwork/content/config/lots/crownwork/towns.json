@@ -207,8 +207,8 @@
 					"name": "Kobold Burrows",
 					"description": "Allows you to recruit Kobold Scouts. Cannot be built in a town with the Dwarven Mines.",
 					"cost": {
-						"gold": 500,
-						"ore": 10
+						"gold": 400,
+						"wood": 10
 					},
 					"requires": [
 						"allOf",
@@ -229,7 +229,8 @@
 					"name": "Upg. Kobold Burrows",
 					"description": "Allows you to recruit Kobold Pathfinders.",
 					"cost": {
-						"gold": 1000
+						"gold": 800,
+						"wood": 5
 					},
 					"upgrades": "lotsDwellingLvl1B",
 					"requires": [
@@ -292,9 +293,9 @@
 					"name": "Bear Den",
 					"description": "Allows you to recruit Bear Riders. Cannot be built in a town with the Iceberg Nest.",
 					"cost": {
-						"gold": 2000,
-						"crystal": 5,
-						"wood": 10
+						"gold": 2200,
+						"wood": 15,
+						"gems": 5
 					},
 					"requires": [
 						"allOf",
@@ -317,9 +318,9 @@
 					"name": "Upg. Bear Den",
 					"description": "Allows you to recruit Blackbear Riders and Whitebear Riders.",
 					"cost": {
-						"gold": 2000,
+						"gold": 2200,
 						"wood": 5,
-						"crystal": 5
+						"gems": 5
 					},
 					"upgrades": "lotsDwellingLvl4B"
 				},
@@ -397,8 +398,9 @@
 					"name": "Hall of Runes",
 					"description": "Allows you to recruit Rune Priests. Cannot be built in a town with the Battle Fortress.",
 					"cost": {
-						"gold": 3000,
-						"ore": 15
+						"gold": 3200,
+						"ore": 10,
+						"crystal": 5
 					},
 					"requires": [
 						"allOf",
@@ -423,7 +425,7 @@
 					"cost": {
 						"gold": 3000,
 						"ore": 5,
-						"sulfur": 5
+						"mercury": 5
 					},
 					"upgrades": "lotsDwellingLvl5B",
 					"requires": [
