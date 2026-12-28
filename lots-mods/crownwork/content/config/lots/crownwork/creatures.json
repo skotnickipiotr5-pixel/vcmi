@@ -110,12 +110,6 @@
 				"type": "CHARGE_IMMUNITY",
 				"description": "{Niewzruszony}\nOdporny na premię szarży"
 			},
-			"lotsMeleeShield": {
-				"type": "GENERAL_DAMAGE_REDUCTION",
-				"subtype": "damageTypeMelee",
-				"val": 25,
-				"description": "{Twarda garda}\n-25% obrażeń w walce wręcz"
-			},
 			"lotsSpellShield": {
 				"type": "SPELL_DAMAGE_REDUCTION",
 				"subtype": "any",

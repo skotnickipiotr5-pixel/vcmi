@@ -234,9 +234,7 @@ stats(m5('h5DwarfStoutDefender'), 1, 4, 7, (2, 3), 12, 4, {'gold': 70}, 12, extr
 stats(m5('h5DwarfDefender'), 1, 4, 6, (2, 3), 13, 4, {'gold': 70}, 12, extra={'upgrades': [], 'abilities': {
     'h5Enraged': None, 'h5Armored': None, 'immune_acidBreath': None,
     'lotsChargeImmunity': {'type': 'CHARGE_IMMUNITY', 'description': '{Niewzruszony}\nOdporny na premię szarży'},
-    'lotsMeleeShield': {'type': 'GENERAL_DAMAGE_REDUCTION', 'subtype': 'damageTypeMelee', 'val': 25,
-                        'description': '{Twarda garda}\n-25% obrażeń w walce wręcz'},
-    # the user, 28.12: -25% damage from spells
+    # the user, 28.12: -25% damage from spells instead of -25% melee damage
     'lotsSpellShield': {'type': 'SPELL_DAMAGE_REDUCTION', 'subtype': 'any', 'val': 25},
 }})
 # level 2
