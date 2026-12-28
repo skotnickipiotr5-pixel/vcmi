@@ -447,3 +447,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - Lava Dragon no longer attacks all around (breath, Burning Trail, Magma Blood stay).
 - Fix: Crownwork depends on legacy-of-the-silence.level8 (lotsSelfBerserk was not resolved); Thane sounds use empty strings instead of null.
 - Crownwork: Dwarven Harpooner has no melee penalty (the Skirmisher had it already).
+- Heroes-o-pedia (wiki) town page: under the town's creatures a second table lists the other creatures of the faction that the town cannot recruit (vcmi.wiki.town.factionCreatures).

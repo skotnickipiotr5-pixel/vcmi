@@ -1336,5 +1336,6 @@
 	"vcmi.wiki.town.cost": "Koszt",
 	"vcmi.wiki.town.creatureName": "Stworzenie",
 	"vcmi.wiki.town.creatures": "Stworzenia",
+	"vcmi.wiki.town.factionCreatures": "Pozostałe stworzenia frakcji",
 	"vcmi.wiki.town.heroes": "Bohaterowie"
 }

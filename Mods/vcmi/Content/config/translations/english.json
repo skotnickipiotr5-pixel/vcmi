@@ -1316,6 +1316,7 @@
 	"vcmi.wiki.town.buildingName": "Building",
 	"vcmi.wiki.town.cost": "Cost",
 	"vcmi.wiki.town.creatures": "Creatures",
+	"vcmi.wiki.town.factionCreatures": "Other creatures of the faction",
 	"vcmi.wiki.town.creatureName": "Creature",
 	"vcmi.wiki.town.heroes": "Heroes",
 	"vcmi.wiki.creature.cost": "Cost",

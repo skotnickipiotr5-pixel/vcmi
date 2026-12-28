@@ -288,9 +288,13 @@ static void addBuildingsTable(
 	}
 }
 
+struct WikiCreatureRow { const CCreature * creature; int tier; bool isUpgrade; };
+
 static void addCreaturesTable(
 	std::vector<std::shared_ptr<CIntObject>> & widgets,
-	const CTown * town, int W, bool blueStyle,
+	const std::string & titleKey,
+	const std::vector<WikiCreatureRow> & crRows,
+	int W, bool blueStyle,
 	const Rect & clipRect,
 	const WikiNavigateCallback & navigateCallback,
 	int & curY)
@@ -299,7 +303,7 @@ static void addCreaturesTable(
 	widgets.push_back(std::make_shared<CLabel>(
 		W / 2, curY,
 		FONT_MEDIUM, ETextAlignment::CENTER, Colors::YELLOW,
-		LIBRARY->generaltexth->translate("vcmi.wiki.town.creatures")));
+		LIBRARY->generaltexth->translate(titleKey)));
 	curY += 20;
 
 	const Point iconSz = iconDimensions(AnimationPath::builtin("CPRSMALL"));
@@ -315,17 +319,6 @@ static void addCreaturesTable(
 		colIcon, nameW, costW,
 		statW, statW, statW, statW, statW, statW, statW, statW
 	};
-
-	struct CreatureRow { const CCreature * creature; int tier; bool isUpgrade; };
-	std::vector<CreatureRow> crRows;
-	for(int tier = 0; tier < (int)town->creatures.size(); ++tier)
-		for(int ci = 0; ci < (int)town->creatures[tier].size(); ++ci)
-		{
-			const CCreature * cr =
-				(*LIBRARY->creh)[town->creatures[tier][ci]];
-			if(cr)
-				crRows.push_back({cr, tier + 1, ci > 0});
-		}
 
 	widgets.push_back(std::make_shared<WikiTableGrid>(
 		TABLE_MARGIN, curY, tableW, cols,
@@ -601,8 +594,42 @@ std::vector<std::shared_ptr<CIntObject>> buildTownContent(
 	curY += SECTION_GAP;
 	addBuildingsTable(widgets, faction->getTown(), W, blueStyle, clipRect, curY);
 
+	// creatures recruitable in the town
+	const CTown * town = faction->getTown();
+	std::vector<WikiCreatureRow> townRows;
+	std::set<CreatureID> inTown;
+	for(int tier = 0; tier < (int)town->creatures.size(); ++tier)
+		for(int ci = 0; ci < (int)town->creatures[tier].size(); ++ci)
+		{
+			const CCreature * cr = (*LIBRARY->creh)[town->creatures[tier][ci]];
+			if(cr)
+			{
+				townRows.push_back({cr, tier + 1, ci > 0});
+				inTown.insert(cr->getId());
+			}
+		}
 	curY += SECTION_GAP;
-	addCreaturesTable(widgets, faction->getTown(), W, blueStyle, clipRect, navigateCallback, curY);
+	addCreaturesTable(widgets, "vcmi.wiki.town.creatures", townRows, W, blueStyle, clipRect, navigateCallback, curY);
+
+	// LotS: the other creatures of the faction, not recruitable in the town (neutral variants, alternative lineups...)
+	std::vector<WikiCreatureRow> factionRows;
+	for(const auto & cr : LIBRARY->creh->getObjects())
+	{
+		if(!cr || cr->special || cr->getFactionID() != faction->getId() || inTown.count(cr->getId()))
+			continue;
+		factionRows.push_back({cr, cr->getLevel(), false});
+	}
+	std::sort(factionRows.begin(), factionRows.end(), [](const WikiCreatureRow & a, const WikiCreatureRow & b)
+	{
+		if(a.creature->getLevel() != b.creature->getLevel())
+			return a.creature->getLevel() < b.creature->getLevel();
+		return a.creature->getNameSingularTranslated() < b.creature->getNameSingularTranslated();
+	});
+	if(!factionRows.empty())
+	{
+		curY += SECTION_GAP;
+		addCreaturesTable(widgets, "vcmi.wiki.town.factionCreatures", factionRows, W, blueStyle, clipRect, navigateCallback, curY);
+	}
 
 	curY += SECTION_GAP;
 	addHeroesTable(widgets, faction, W, blueStyle, clipRect, navigateCallback, curY);
