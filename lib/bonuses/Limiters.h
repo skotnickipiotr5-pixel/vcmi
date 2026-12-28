@@ -28,6 +28,9 @@ struct BonusLimitationContext
 	const CBonusSystemNode & node;
 	const BonusList & alreadyAccepted;
 	const BonusList & stillUndecided;
+	/// optional: number of bonuses of each type (index = BonusType) in alreadyAccepted and stillUndecided
+	const std::vector<int> * acceptedTypeCounts = nullptr;
+	const std::vector<int> * undecidedTypeCounts = nullptr;
 };
 
 class DLL_LINKAGE ILimiter : public Serializeable
@@ -144,6 +147,8 @@ public:
 
 	/// Selects bonuses this limiter looks for, ignoring the value range
 	CSelector getSelector() const;
+	/// Same test as getSelector, without building a selector
+	bool matches(const Bonus & bonus) const;
 	bool hasValueRange() const;
 
 	EDecision limit(const BonusLimitationContext &context) const override;

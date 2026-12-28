@@ -704,7 +704,7 @@
 				},
 				"loggers" : {
 					"type" : "array",
-					"default" : [ { "domain" : "global", "level" : "trace" }, { "domain" : "rng", "level" : "info" }, { "domain" : "rmg", "level" : "info" } ],
+					"default" : [ { "domain" : "global", "level" : "info" }, { "domain" : "rng", "level" : "info" }, { "domain" : "rmg", "level" : "info" } ],
 					"items" : {
 						"type" : "object",
 						"additionalProperties" : false,

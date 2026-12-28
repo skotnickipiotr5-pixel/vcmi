@@ -175,21 +175,50 @@ bool HasAnotherBonusLimiter::hasValueRange() const
 	return minValue != std::numeric_limits<int32_t>::min() || maxValue != std::numeric_limits<int32_t>::max();
 }
 
+bool HasAnotherBonusLimiter::matches(const Bonus & bonus) const
+{
+	if(type == BonusType::NONE && !isSubtypeRelevant && !isSourceRelevant)
+		return false;
+	if(type != BonusType::NONE && bonus.type != type)
+		return false;
+	if(isSubtypeRelevant && bonus.subtype != subtype)
+		return false;
+	if(isSourceRelevant && bonus.source != source)
+		return false;
+	if(isSourceRelevant && isSourceIDRelevant && bonus.sid != sid)
+		return false;
+	return true;
+}
+
 ILimiter::EDecision HasAnotherBonusLimiter::limit(const BonusLimitationContext &context) const
 {
-	auto mySelector = getSelector();
+	// called for every limited bonus in every getAllBonuses: plain loops instead of a composed selector,
+	// and the per-type counts skip lists without a bonus of the wanted type
+	auto anyMatch = [this](const BonusList & list, const std::vector<int> * counts) -> bool
+	{
+		if(counts && type != BonusType::NONE)
+		{
+			auto index = static_cast<size_t>(type);
+			if(index >= counts->size() || (*counts)[index] == 0)
+				return false;
+		}
+		for(const auto & b : list)
+			if(matches(*b))
+				return true;
+		return false;
+	};
 
 	//if we have a bonus of required type accepted, limiter should accept also this bonus
-	if(context.alreadyAccepted.getFirst(mySelector))
+	if(anyMatch(context.alreadyAccepted, context.acceptedTypeCounts))
 	{
 		if(!hasValueRange())
 			return ILimiter::EDecision::ACCEPT;
 
 		// can't determine final bonus value yet
-		if(context.stillUndecided.getFirst(mySelector))
+		if(anyMatch(context.stillUndecided, context.undecidedTypeCounts))
 			return ILimiter::EDecision::NOT_SURE;
 
-		int bonusValue = context.alreadyAccepted.valOfBonuses(mySelector);
+		int bonusValue = context.alreadyAccepted.valOfBonuses(getSelector());
 
 		if (bonusValue >= minValue && bonusValue <= maxValue)
 			return ILimiter::EDecision::ACCEPT;
@@ -198,7 +227,7 @@ ILimiter::EDecision HasAnotherBonusLimiter::limit(const BonusLimitationContext &
 	}
 
 	//if there are no matching bonuses pending, we can (and must) reject right away
-	if(!context.stillUndecided.getFirst(mySelector))
+	if(!anyMatch(context.stillUndecided, context.undecidedTypeCounts))
 		return ILimiter::EDecision::DISCARD;
 
 	//do not accept for now but it may change if more bonuses gets included

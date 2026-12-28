@@ -577,21 +577,39 @@ void CBonusSystemNode::limitBonuses(const BonusList &allBonuses, BonusList &out)
 	BonusList undecided = allBonuses;
 	BonusList & accepted = out;
 
+	// bonus counts per type, for limiters that look for another bonus
+	std::vector<int> acceptedTypeCounts;
+	std::vector<int> undecidedTypeCounts;
+	auto countType = [](std::vector<int> & counts, const Bonus & bonus, int delta)
+	{
+		auto index = static_cast<size_t>(bonus.type);
+		if(index >= counts.size())
+			counts.resize(index + 1, 0);
+		counts[index] += delta;
+	};
+	for(const auto & b : accepted)
+		countType(acceptedTypeCounts, *b, 1);
+	for(const auto & b : undecided)
+		countType(undecidedTypeCounts, *b, 1);
+
 	while(true)
 	{
 		int undecidedCount = static_cast<int>(undecided.size());
 		for(int i = 0; i < undecided.size(); i++)
 		{
 			auto b = undecided[i];
-			BonusLimitationContext context = {*b, *this, out, undecided};
+			BonusLimitationContext context = {*b, *this, out, undecided, &acceptedTypeCounts, &undecidedTypeCounts};
 			auto decision = b->limiter ? b->limiter->limit(context) : ILimiter::EDecision::ACCEPT; //bonuses without limiters will be accepted by default
 			if(decision == ILimiter::EDecision::DISCARD || decision == ILimiter::EDecision::NOT_APPLICABLE)
 			{
+				countType(undecidedTypeCounts, *b, -1);
 				undecided.erase(i);
 				i--; continue;
 			}
 			else if(decision == ILimiter::EDecision::ACCEPT)
 			{
+				countType(undecidedTypeCounts, *b, -1);
+				countType(acceptedTypeCounts, *b, 1);
 				accepted.push_back(b);
 				if (b->source == BonusSource::SPELL_EFFECT && b->type != BonusType::SPELL_CAST_COUNTER)
 				{
