@@ -1792,8 +1792,30 @@ void BattleActionProcessor::lotsStarAbsorb(const CBattleInfoCallback & battle, B
 // LotS: LOTS_SPELL_EMPOWER - after any hero spell, the unit regenerates (top creature back to full health)
 // and its next own attack deals val% more damage (not cumulative)
 
-void BattleActionProcessor::lotsSpellEmpower(const CBattleInfoCallback & battle)
+void BattleActionProcessor::lotsSpellEmpower(const CBattleInfoCallback & battle, BattleSide casterSide)
 {
+	// LotS: LOTS_ENEMY_SPELL_REGEN (Great Hydraulic Dragon) - an enemy hero spell heals val HP per creature, raising the fallen
+	auto regenerating = battle.battleGetUnitsIf([casterSide](const battle::Unit * unit)
+	{
+		return unit->alive() && !unit->isGhost() && unit->unitSide() != casterSide && unit->hasBonusOfType(BonusType::LOTS_ENEMY_SPELL_REGEN);
+	});
+	for(const auto * unit : regenerating)
+	{
+		auto state = unit->acquireState();
+		int64_t toHeal = static_cast<int64_t>(unit->valOfBonuses(BonusType::LOTS_ENEMY_SPELL_REGEN)) * unit->getCount();
+		auto healed = state->heal(toHeal, EHealLevel::RESURRECT, EHealPower::PERMANENT);
+		if(healed.healedHealthPoints > 0)
+		{
+			BattleUnitsChanged pack;
+			pack.battleID = battle.getBattle()->getBattleID();
+			UnitChanges info(state->unitId(), UnitChanges::EOperation::UPDATE);
+			info.healthDelta = healed.healedHealthPoints;
+			info.data = state->save();
+			pack.changedStacks.push_back(info);
+			gameHandler->sendAndApply(pack);
+		}
+	}
+
 	auto units = battle.battleGetUnitsIf([](const battle::Unit * unit)
 	{
 		return unit->alive() && !unit->isGhost() && unit->hasBonusOfType(BonusType::LOTS_SPELL_EMPOWER);
@@ -1801,7 +1823,8 @@ void BattleActionProcessor::lotsSpellEmpower(const CBattleInfoCallback & battle)
 	for(const auto * unit : units)
 	{
 		const int32_t lostHealth = static_cast<int32_t>(unit->getMaxHealth()) - unit->getFirstHPleft();
-		if(lostHealth > 0)
+		// a unit with LOTS_ENEMY_SPELL_REGEN heals by its own rule above
+		if(lostHealth > 0 && !unit->hasBonusOfType(BonusType::LOTS_ENEMY_SPELL_REGEN))
 		{
 			BattleTriggerEffect bte;
 			bte.battleID = battle.getBattle()->getBattleID();
@@ -4371,7 +4394,7 @@ void BattleActionProcessor::lotsRangedAction(const CBattleInfoCallback & battle,
 
 void BattleActionProcessor::lotsAfterHeroSpell(const CBattleInfoCallback & battle, const BattleAction & ba, const CSpell * s, const CGHeroInstance * h)
 {
-	lotsSpellEmpower(battle);
+	lotsSpellEmpower(battle, ba.side);
 	lotsStarAbsorb(battle, ba.side);
 	lotsEchoHeroSpell(battle, ba, s);
 	lotsAwaken(battle, ba);

@@ -450,3 +450,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - Heroes-o-pedia (wiki) town page: under the town's creatures a second table lists the other creatures of the faction that the town cannot recruit (vcmi.wiki.town.factionCreatures).
 - Fix: the Factory level 8 Devourer never devoured - the Lost Factory strike.lua accepts only the Dreadnought and the Juggernaut by key; newtowns-level8 registers its own copy (scripts/lotsDevourer/strike.lua, knowing lotsDevourer too) as the core:meleeAttackAction patch, because patch layers are read from the patching mod itself.
 - Level 8 Devourer: its own ability text shows the real 30% chance.
+- (28.12) New bonus LOTS_ENEMY_SPELL_REGEN: an enemy hero spell heals val HP per creature with resurrection; lotsSpellEmpower gets the caster side and units with the new bonus skip its own regeneration. Great Hydraulic Dragon (Farriery level 8): LOTS_ENEMY_SPELL_REGEN 50, no breath, +50% damage after any hero spell unchanged.

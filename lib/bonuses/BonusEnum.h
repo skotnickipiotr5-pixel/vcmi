@@ -482,6 +482,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_FIELD_TRAIL) /* LotS: after moving casts the spell (subtype) on the free hexes it walked through; val: spell level */ \
 	BONUS_NAME(LOTS_MAGMA_BLOOD) /* LotS: whenever an attack wounds the unit, enemies within 2 hexes take val damage per creature of it */ \
 	BONUS_NAME(LOTS_ENEMY_RAGE) /* LotS: the unit is out of control: attacks a random enemy it can reach this turn, else walks toward the nearest enemy */ \
+	BONUS_NAME(LOTS_ENEMY_SPELL_REGEN) /* LotS: whenever an enemy hero casts a spell in battle, the unit heals val HP per creature, raising its fallen */ \
 	BONUS_NAME(LOTS_MIGHTY_BLOW) /* LotS: its melee attack also hits enemies next to the target for val% of its damage and enemies 2 hexes from it for val/2% */ \
 
 	/* end of list */

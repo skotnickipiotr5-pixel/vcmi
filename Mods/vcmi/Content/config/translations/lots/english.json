@@ -290,5 +290,6 @@
 	"core.bonus.LOTS_FIELD_TRAIL.description": "{Burning Trail}\nAfter moving it leaves burning ground behind that burns only enemies.",
 	"core.bonus.LOTS_MAGMA_BLOOD.description": "{Magma Blood}\nWhenever it is wounded, its blood splashes enemies within 2 hexes for ${val} damage per dragon.",
 	"vcmi.lotsBattle.magmaBlood": "The magma blood of %s splashes the enemies around.",
-	"core.bonus.LOTS_ENEMY_RAGE.description": "{Defender's Rage}\nOut of control: attacks a random enemy it can reach, else charges the nearest one."
+	"core.bonus.LOTS_ENEMY_RAGE.description": "{Defender's Rage}\nOut of control: attacks a random enemy it can reach, else charges the nearest one.",
+	"core.bonus.LOTS_ENEMY_SPELL_REGEN.description": "{Hydraulic Recovery}\nWhenever an enemy hero casts a spell, every creature of the stack regenerates ${val} HP; the fallen get back up."
 }

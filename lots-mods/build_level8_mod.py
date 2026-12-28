@@ -1084,7 +1084,10 @@ OTHER_CREATURE_ABILITIES = {
               "lotsDeathStare": {"type": "DEATH_STARE", "subtype": "deathStareGorgon", "val": 10}},
     # Hydraulic Dragon: the abilities of the LotS Naga Tank (without jousting); 2 retaliations (it already has
     # first strike, regeneration and is non-living)
+    # the user, 28.12: an enemy hero spell heals 50 HP per dragon and raises the fallen (like the Trolls); no breath
     "farriery": {"lotsSpellSurge": {"type": "LOTS_SPELL_EMPOWER", "val": 50},
+                 "lotsHydraulicRecovery": {"type": "LOTS_ENEMY_SPELL_REGEN", "val": 50},
+                 "fireBreath": None,
                  "lotsRetaliations": {"type": "ADDITIONAL_RETALIATION", "val": 1},
                  "lotsFirstStrike": {"type": "FIRST_STRIKE"}},
 }
