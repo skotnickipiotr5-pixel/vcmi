@@ -1,0 +1,655 @@
+{
+	"highlands-town.04modern:highlands": {
+		"name": "Crownwork",
+		"town": {
+			"creatures": {
+				"modify@1": [
+					"highlands-town.04modern:bdefender",
+					"highlands-town.04modern:bmountainguard",
+					"heroes-memorial.h5:h5Dwarf3rdStoneDefender",
+					"heroes-memorial.h5:h5DwarfStoutDefender",
+					"heroes-memorial.h5:h5DwarfDefender",
+					"heroes-memorial.h7:h7FortressKoboldScout",
+					"heroes-memorial.h7:h7FortressKoboldPathfinder"
+				],
+				"modify@2": [
+					"highlands-town.04modern:bjaveliner",
+					"highlands-town.04modern:bharpooner",
+					"heroes-memorial.h5:h5Dwarf3rdHarpooner",
+					"heroes-memorial.h5:h5DwarfAxeThrower"
+				],
+				"modify@3": [
+					"highlands-town.04modern:bbrute",
+					"highlands-town.04modern:bberserker",
+					"heroes-memorial.h5:h5DwarfBerserker",
+					"heroes-memorial.h5:h5Dwarf3rdBattleRager"
+				],
+				"modify@4": [
+					"highlands-town.04modern:bsnowbird",
+					"highlands-town.04modern:bblizzardbird",
+					"heroes-memorial.h5:h5DwarfBearRaider",
+					"heroes-memorial.h5:h5DwarfBlackbearRaider",
+					"heroes-memorial.h5:h5Dwarf3rdWhiteBearRider"
+				],
+				"modify@5": [
+					"highlands-town.04modern:bgladiator",
+					"highlands-town.04modern:bflameglad",
+					"heroes-memorial.h5:h5DwarfRuneMage",
+					"heroes-memorial.h5:h5DwarfFlameMage",
+					"heroes-memorial.h5:h5Dwarf3rdFlameKeeper"
+				],
+				"modify@6": [
+					"highlands-town.04modern:bmammoth",
+					"highlands-town.04modern:bmammothlord",
+					"legacy-of-the-silence.level8.highlands:lotsRunePriest",
+					"legacy-of-the-silence.level8.highlands:lotsRunePatriarch",
+					"heroes-memorial.h5:h5Dwarf3rdThunderThane",
+					"heroes-memorial.h5:h5DwarfWarlord"
+				],
+				"modify@7": [
+					"highlands-town.04modern:bsfafnir",
+					"highlands-town.04modern:demonicfafnir",
+					"highlands-town.04modern:amazonHigh",
+					"highlands-town.04modern:valkyrieHigh",
+					"heroes-memorial.h5:h5DwarfMagmaDragon",
+					"heroes-memorial.h5:h5Dwarf3rdLavaDragon"
+				]
+			},
+			"buildings": {
+				"lotsDwellingUp2Lvl1": {
+					"id": 44,
+					"name": "Upg. Dwarven Mines",
+					"description": "Allows you to recruit Stone Defenders, Shieldguards and Defender Veterans.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl1"
+						]
+					]
+				},
+				"lotsDwellingUp3Lvl1": {
+					"id": 51,
+					"name": "Upg. Dwarven Mines",
+					"description": "Allows you to recruit Stone Defenders, Shieldguards and Defender Veterans.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl1"
+						]
+					]
+				},
+				"lotsDwellingUp4Lvl1": {
+					"id": 58,
+					"name": "Upg. Dwarven Mines",
+					"description": "Allows you to recruit Stone Defenders, Shieldguards and Defender Veterans.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl1"
+						]
+					]
+				},
+				"lotsDwellingUp2Lvl2": {
+					"id": 45,
+					"name": "Upg. Hunter Camp",
+					"description": "Allows you to recruit Dwarven Harpooners and Skirmishers.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl2"
+						]
+					]
+				},
+				"lotsDwellingUp3Lvl2": {
+					"id": 52,
+					"name": "Upg. Hunter Camp",
+					"description": "Allows you to recruit Dwarven Harpooners and Skirmishers.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl2"
+						]
+					]
+				},
+				"lotsDwellingUp2Lvl3": {
+					"id": 46,
+					"name": "Berserker Lodge",
+					"description": "Allows you to recruit Dwarven Berserkers and Battleragers.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl3"
+						]
+					]
+				},
+				"lotsDwellingUp3Lvl3": {
+					"id": 53,
+					"name": "Berserker Lodge",
+					"description": "Allows you to recruit Dwarven Berserkers and Battleragers.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl3"
+						]
+					]
+				},
+				"lotsDwellingUp4Lvl6": {
+					"id": 63,
+					"name": "Upg. Hall of Clan",
+					"description": "Allows you to recruit Thunder Thanes and Warlords.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl6"
+						]
+					]
+				},
+				"lotsDwellingUp5Lvl6": {
+					"id": 70,
+					"name": "Upg. Hall of Clan",
+					"description": "Allows you to recruit Thunder Thanes and Warlords.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl6"
+						]
+					]
+				},
+				"lotsDwellingUp4Lvl7": {
+					"id": 64,
+					"name": "Seething Crater",
+					"description": "Allows you to recruit Magma Dragons and Lava Dragons.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl7"
+						]
+					]
+				},
+				"lotsDwellingUp5Lvl7": {
+					"id": 71,
+					"name": "Seething Crater",
+					"description": "Allows you to recruit Magma Dragons and Lava Dragons.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl7"
+						]
+					]
+				},
+				"dwellingLvl1": {
+					"requires": [
+						"allOf",
+						[
+							"fort"
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl1B"
+							]
+						]
+					]
+				},
+				"lotsDwellingLvl1B": {
+					"id": 65,
+					"name": "Kobold Burrows",
+					"description": "Allows you to recruit Kobold Scouts. Cannot be built in a town with the Dwarven Mines.",
+					"cost": {
+						"gold": 500,
+						"ore": 10
+					},
+					"requires": [
+						"allOf",
+						[
+							"fort"
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl1"
+							]
+						]
+					],
+					"lotsStartAlternativeTo": "dwellingLvl1"
+				},
+				"lotsDwellingUpLvl1B": {
+					"id": 1000,
+					"name": "Upg. Kobold Burrows",
+					"description": "Allows you to recruit Kobold Pathfinders.",
+					"cost": {
+						"gold": 1000
+					},
+					"upgrades": "lotsDwellingLvl1B",
+					"requires": [
+						"tavern"
+					]
+				},
+				"special1": {
+					"requires": [
+						"allOf",
+						[
+							"anyOf",
+							[
+								"dwellingLvl1"
+							],
+							[
+								"lotsDwellingLvl1B"
+							]
+						],
+						[
+							"marketplace"
+						]
+					]
+				},
+				"dwellingLvl3": {
+					"requires": [
+						"allOf",
+						[
+							"blacksmith"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl1"
+							],
+							[
+								"lotsDwellingLvl1B"
+							]
+						]
+					]
+				},
+				"dwellingLvl4": {
+					"requires": [
+						"allOf",
+						[
+							"mageGuild1"
+						],
+						[
+							"dwellingLvl2"
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl4B"
+							]
+						]
+					]
+				},
+				"lotsDwellingLvl4B": {
+					"id": 47,
+					"name": "Bear Den",
+					"description": "Allows you to recruit Bear Riders. Cannot be built in a town with the Iceberg Nest.",
+					"cost": {
+						"gold": 2000,
+						"crystal": 5,
+						"wood": 10
+					},
+					"requires": [
+						"allOf",
+						[
+							"mageGuild1"
+						],
+						[
+							"dwellingLvl2"
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl4"
+							]
+						]
+					]
+				},
+				"lotsDwellingUpLvl4B": {
+					"id": 54,
+					"name": "Upg. Bear Den",
+					"description": "Allows you to recruit Blackbear Riders and Whitebear Riders.",
+					"cost": {
+						"gold": 2000,
+						"wood": 5,
+						"crystal": 5
+					},
+					"upgrades": "lotsDwellingLvl4B"
+				},
+				"lotsDwellingUp4Lvl4B": {
+					"id": 61,
+					"name": "Upg. Bear Den",
+					"description": "Allows you to recruit Blackbear Riders and Whitebear Riders.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"lotsDwellingUpLvl4B"
+						]
+					]
+				},
+				"dwellingLvl6": {
+					"requires": [
+						"allOf",
+						[
+							"anyOf",
+							[
+								"dwellingLvl4"
+							],
+							[
+								"lotsDwellingLvl4B"
+							]
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl6R"
+							]
+						]
+					]
+				},
+				"lotsDwellingLvl6R": {
+					"requires": [
+						"allOf",
+						[
+							"anyOf",
+							[
+								"dwellingLvl4"
+							],
+							[
+								"lotsDwellingLvl4B"
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl6"
+							]
+						]
+					]
+				},
+				"dwellingLvl5": {
+					"requires": [
+						"allOf",
+						[
+							"mageGuild1"
+						],
+						[
+							"dwellingLvl3"
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl5B"
+							]
+						]
+					]
+				},
+				"lotsDwellingLvl5B": {
+					"id": 48,
+					"name": "Hall of Runes",
+					"description": "Allows you to recruit Rune Priests. Cannot be built in a town with the Battle Fortress.",
+					"cost": {
+						"gold": 3000,
+						"ore": 15
+					},
+					"requires": [
+						"allOf",
+						[
+							"mageGuild1"
+						],
+						[
+							"dwellingLvl3"
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl5"
+							]
+						]
+					]
+				},
+				"lotsDwellingUpLvl5B": {
+					"id": 55,
+					"name": "Upg. Hall of Runes",
+					"description": "Allows you to recruit Rune Patriarchs and Rune Keepers.",
+					"cost": {
+						"gold": 3000,
+						"ore": 5,
+						"sulfur": 5
+					},
+					"upgrades": "lotsDwellingLvl5B",
+					"requires": [
+						"special3"
+					]
+				},
+				"lotsDwellingUp4Lvl5B": {
+					"id": 62,
+					"name": "Upg. Hall of Runes",
+					"description": "Allows you to recruit Rune Patriarchs and Rune Keepers.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"lotsDwellingUpLvl5B"
+						]
+					]
+				},
+				"dwellingLvl7": {
+					"requires": [
+						"allOf",
+						[
+							"mageGuild1"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl5"
+							],
+							[
+								"lotsDwellingLvl5B"
+							]
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl7B"
+							]
+						]
+					]
+				}
+			},
+			"structures": {
+				"lotsDwellingUp2Lvl1": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"border": "highlands/town-screen/buildings-border/TOFGup_0",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUp3Lvl1": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"border": "highlands/town-screen/buildings-border/TOFGup_0",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUp4Lvl1": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"border": "highlands/town-screen/buildings-border/TOFGup_0",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUp2Lvl2": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"border": "highlands/town-screen/buildings-border/TOFGup_1",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUp3Lvl2": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"border": "highlands/town-screen/buildings-border/TOFGup_1",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUp2Lvl3": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"border": "highlands/town-screen/buildings-border/TOFGup_2",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUp3Lvl3": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"border": "highlands/town-screen/buildings-border/TOFGup_2",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUp4Lvl6": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"border": "highlands/town-screen/buildings-border/TOFGup_5",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUp5Lvl6": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"border": "highlands/town-screen/buildings-border/TOFGup_5",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUp4Lvl7": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"border": "highlands/town-screen/buildings-border/TOFGup_6",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUp5Lvl7": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"border": "highlands/town-screen/buildings-border/TOFGup_6",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingLvl1B": {
+					"animation": "highlands/town-screen/buildings/TBFGdw_0",
+					"area": "highlands/town-screen/buildings-area/TZFGdw_0",
+					"border": "highlands/town-screen/buildings-border/TOFGdw_0",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUpLvl1B": {
+					"animation": "highlands/town-screen/buildings/TBFGup_0",
+					"area": "highlands/town-screen/buildings-area/TZFGup_0",
+					"border": "highlands/town-screen/buildings-border/TOFGup_0",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingLvl4B": {
+					"animation": "highlands/town-screen/buildings/TBFGdw_3",
+					"area": "highlands/town-screen/buildings-area/TZFGdw_3",
+					"border": "highlands/town-screen/buildings-border/TOFGdw_3",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUpLvl4B": {
+					"animation": "highlands/town-screen/buildings/TBFGup_3",
+					"area": "highlands/town-screen/buildings-area/TZFGup_3",
+					"border": "highlands/town-screen/buildings-border/TOFGup_3",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUp4Lvl4B": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"border": "highlands/town-screen/buildings-border/TOFGup_3",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingLvl5B": {
+					"animation": "highlands/town-screen/buildings/TBFGdw_4",
+					"area": "highlands/town-screen/buildings-area/TZFGdw_4",
+					"border": "highlands/town-screen/buildings-border/TOFGdw_4",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUpLvl5B": {
+					"animation": "highlands/town-screen/buildings/TBFGup_4",
+					"area": "highlands/town-screen/buildings-area/TZFGup_4",
+					"border": "highlands/town-screen/buildings-border/TOFGup_4",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUp4Lvl5B": {
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan",
+					"border": "highlands/town-screen/buildings-border/TOFGup_4",
+					"x": 0,
+					"y": 0
+				}
+			},
+			"hallSlots": {
+				"modify@4": [
+					[
+						"dwellingLvl1",
+						"dwellingUpLvl1",
+						"lotsDwellingLvl1B",
+						"lotsDwellingUpLvl1B"
+					],
+					[
+						"dwellingLvl2",
+						"dwellingUpLvl2"
+					],
+					[
+						"dwellingLvl3",
+						"dwellingUpLvl3"
+					],
+					[
+						"dwellingLvl4",
+						"dwellingUpLvl4",
+						"lotsDwellingLvl4B",
+						"lotsDwellingUpLvl4B"
+					]
+				],
+				"modify@5": [
+					[
+						"dwellingLvl5",
+						"dwellingUpLvl5",
+						"lotsDwellingLvl5B",
+						"lotsDwellingUpLvl5B"
+					],
+					[
+						"dwellingLvl6",
+						"dwellingUpLvl6"
+					],
+					[
+						"dwellingLvl7",
+						"dwellingUpLvl7"
+					],
+					[
+						"lotsDwellingLvl7B",
+						"lotsDwellingUpLvl7B"
+					]
+				]
+			},
+			"lotsHallAlternatives": [
+				"lotsDwellingLvl1B",
+				"lotsDwellingLvl4B",
+				"lotsDwellingLvl5B"
+			]
+		}
+	}
+}

@@ -1,0 +1,28 @@
+{
+	"name": "Crownwork: dwarves of Heroes V",
+	"description": "Highlands Modern is renamed Crownwork and gets the Heroes V dwarves of Heroes Memorial: alternative upgrades on levels 1-3, 6 and 7 and alternative dwellings on levels 1 (Kobold Burrows, chosen on the first day), 4 (Bear Den) and 5 (Hall of Runes). The Brute loses its double attack, the Mountain Guard and the Harpooner get new abilities. Needs the LotS fork of VCMI.",
+	"polish": {
+		"name": "Crownwork: krasnoludy z Heroes V",
+		"description": "Highlands Modern zmienia nazwę na Crownwork i dostaje krasnoludy z Heroes V z Heroes Memorial: alternatywne ulepszenia na poziomach 1-3, 6 i 7 oraz alternatywne siedliska na poziomach 1 (Nory koboldów, wybór pierwszego dnia), 4 (Niedźwiedzie leże) i 5 (Sala Run). Silnoręki traci podwójny atak, Strażnik Gór i Harpunnik dostają nowe zdolności. Wymaga wersji VCMI z LotS.",
+		"translations": [
+			"config/lots/crownwork/polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Town",
+	"depends": [
+		"highlands-town",
+		"highlands-town.04modern",
+		"heroes-memorial.h5",
+		"heroes-memorial.h7",
+		"tears-of-ashan2",
+		"legacy-of-the-silence.level8.highlands"
+	],
+	"factions": [
+		"config/lots/crownwork/towns.json"
+	],
+	"creatures": [
+		"config/lots/crownwork/creatures.json"
+	]
+}

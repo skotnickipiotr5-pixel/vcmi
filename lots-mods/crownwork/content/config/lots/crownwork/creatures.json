@@ -1,0 +1,378 @@
+{
+	"highlands-town.04modern:bdefender": {
+		"upgrades": [
+			"highlands-town.04modern:bmountainguard",
+			"heroes-memorial.h5:h5Dwarf3rdStoneDefender",
+			"heroes-memorial.h5:h5DwarfStoutDefender",
+			"heroes-memorial.h5:h5DwarfDefender"
+		]
+	},
+	"highlands-town.04modern:bmountainguard": {
+		"abilities": {
+			"lotsChargeImmunity": {
+				"type": "CHARGE_IMMUNITY",
+				"description": "{Niewzruszony}\nOdporny na premię szarży"
+			},
+			"lotsImmuneDisruptingRay": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "disruptingRay"
+			},
+			"lotsImmuneH5Ray": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "heroes-memorial.h5:h5DisruptingRay",
+				"hidden": true
+			},
+			"lotsImmuneH5AbRay": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "heroes-memorial.h5:h5AbDisruptingRay",
+				"hidden": true
+			},
+			"lotsLargeShield": {
+				"type": "GENERAL_DAMAGE_REDUCTION",
+				"subtype": "damageTypeRanged",
+				"val": 50,
+				"description": "{Duża tarcza}\n-50% obrażeń od strzałów"
+			},
+			"lotsShieldWall": {
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "heroes-memorial.h5:h5ShieldWall",
+				"val": 10,
+				"addInfo": {
+					"max": 90
+				},
+				"icon": "h5/abilities/h5ShieldWall",
+				"description": "{Ściana tarcz}\n-10% obrażeń za każde pole,\nktóre przeszedł atakujący (maks. 90%)"
+			},
+			"lotsAreaZone": {
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "heroes-memorial.h5:h5AreaZone",
+				"val": 0,
+				"stacking": "h5AreaZone",
+				"propagator": "BATTLE_WIDE",
+				"hidden": true
+			}
+		}
+	},
+	"heroes-memorial.h5:h5Dwarf3rdStoneDefender": {
+		"level": 1,
+		"attack": 4,
+		"defense": 7,
+		"damage": {
+			"min": 2,
+			"max": 3
+		},
+		"hitPoints": 12,
+		"speed": 4,
+		"cost": {
+			"gold": 70
+		},
+		"growth": 12,
+		"upgrades": []
+	},
+	"heroes-memorial.h5:h5DwarfStoutDefender": {
+		"level": 1,
+		"attack": 4,
+		"defense": 7,
+		"damage": {
+			"min": 2,
+			"max": 3
+		},
+		"hitPoints": 12,
+		"speed": 4,
+		"cost": {
+			"gold": 70
+		},
+		"growth": 12,
+		"upgrades": []
+	},
+	"heroes-memorial.h5:h5DwarfDefender": {
+		"level": 1,
+		"attack": 4,
+		"defense": 6,
+		"damage": {
+			"min": 2,
+			"max": 3
+		},
+		"hitPoints": 13,
+		"speed": 4,
+		"cost": {
+			"gold": 70
+		},
+		"growth": 12,
+		"upgrades": [],
+		"abilities": {
+			"h5Enraged": null,
+			"h5Armored": null,
+			"immune_acidBreath": null,
+			"lotsChargeImmunity": {
+				"type": "CHARGE_IMMUNITY",
+				"description": "{Niewzruszony}\nOdporny na premię szarży"
+			},
+			"lotsMeleeShield": {
+				"type": "GENERAL_DAMAGE_REDUCTION",
+				"subtype": "damageTypeMelee",
+				"val": 25,
+				"description": "{Twarda gardę}\n-25% obrażeń w walce wręcz"
+			}
+		}
+	},
+	"highlands-town.04modern:bjaveliner": {
+		"upgrades": [
+			"highlands-town.04modern:bharpooner",
+			"heroes-memorial.h5:h5Dwarf3rdHarpooner",
+			"heroes-memorial.h5:h5DwarfAxeThrower"
+		]
+	},
+	"highlands-town.04modern:bharpooner": {
+		"abilities": {
+			"lotsArmorPiercing": {
+				"type": "ENEMY_DEFENCE_REDUCTION",
+				"val": 25,
+				"description": "{Przebicie pancerza}\nIgnoruje 25% obrony celu"
+			}
+		}
+	},
+	"heroes-memorial.h5:h5Dwarf3rdHarpooner": {
+		"level": 2,
+		"attack": 8,
+		"defense": 6,
+		"damage": {
+			"min": 2,
+			"max": 5
+		},
+		"hitPoints": 14,
+		"speed": 5,
+		"cost": {
+			"gold": 150
+		},
+		"growth": 9,
+		"shots": 10
+	},
+	"heroes-memorial.h5:h5DwarfAxeThrower": {
+		"level": 2,
+		"attack": 8,
+		"defense": 6,
+		"damage": {
+			"min": 3,
+			"max": 4
+		},
+		"hitPoints": 15,
+		"speed": 5,
+		"cost": {
+			"gold": 150
+		},
+		"growth": 9,
+		"shots": 10
+	},
+	"highlands-town.04modern:bbrute": {
+		"upgrades": [
+			"highlands-town.04modern:bberserker",
+			"heroes-memorial.h5:h5DwarfBerserker",
+			"heroes-memorial.h5:h5Dwarf3rdBattleRager"
+		],
+		"abilities": {
+			"twice": null
+		}
+	},
+	"heroes-memorial.h5:h5DwarfBerserker": {
+		"level": 3,
+		"attack": 8,
+		"defense": 4,
+		"damage": {
+			"min": 2,
+			"max": 5
+		},
+		"hitPoints": 25,
+		"speed": 6,
+		"cost": {
+			"gold": 250
+		},
+		"growth": 8
+	},
+	"heroes-memorial.h5:h5Dwarf3rdBattleRager": {
+		"level": 3,
+		"attack": 8,
+		"defense": 4,
+		"damage": {
+			"min": 2,
+			"max": 5
+		},
+		"hitPoints": 27,
+		"speed": 6,
+		"cost": {
+			"gold": 250
+		},
+		"growth": 8
+	},
+	"heroes-memorial.h5:h5DwarfBearRaider": {
+		"level": 4,
+		"attack": 9,
+		"defense": 12,
+		"damage": {
+			"min": 6,
+			"max": 9
+		},
+		"hitPoints": 35,
+		"speed": 7,
+		"cost": {
+			"gold": 360
+		},
+		"growth": 4
+	},
+	"heroes-memorial.h5:h5DwarfBlackbearRaider": {
+		"level": 4,
+		"attack": 10,
+		"defense": 15,
+		"damage": {
+			"min": 7,
+			"max": 10
+		},
+		"hitPoints": 45,
+		"speed": 8,
+		"cost": {
+			"gold": 475
+		},
+		"growth": 4
+	},
+	"heroes-memorial.h5:h5Dwarf3rdWhiteBearRider": {
+		"level": 4,
+		"attack": 12,
+		"defense": 12,
+		"damage": {
+			"min": 8,
+			"max": 10
+		},
+		"hitPoints": 42,
+		"speed": 8,
+		"cost": {
+			"gold": 475
+		},
+		"growth": 4
+	},
+	"heroes-memorial.h5:h5DwarfRuneMage": {
+		"level": 5,
+		"attack": 10,
+		"defense": 9,
+		"damage": {
+			"min": 11,
+			"max": 14
+		},
+		"hitPoints": 50,
+		"speed": 4,
+		"cost": {
+			"gold": 525
+		},
+		"growth": 3,
+		"shots": 12
+	},
+	"heroes-memorial.h5:h5DwarfFlameMage": {
+		"level": 5,
+		"attack": 11,
+		"defense": 11,
+		"damage": {
+			"min": 12,
+			"max": 15
+		},
+		"hitPoints": 55,
+		"speed": 5,
+		"cost": {
+			"gold": 600
+		},
+		"growth": 3,
+		"shots": 14
+	},
+	"heroes-memorial.h5:h5Dwarf3rdFlameKeeper": {
+		"level": 5,
+		"attack": 11,
+		"defense": 11,
+		"damage": {
+			"min": 13,
+			"max": 16
+		},
+		"hitPoints": 55,
+		"speed": 5,
+		"cost": {
+			"gold": 600
+		},
+		"growth": 3,
+		"shots": 14
+	},
+	"highlands-town.04modern:bmammoth": {
+		"upgrades": [
+			"highlands-town.04modern:bmammothlord",
+			"heroes-memorial.h5:h5Dwarf3rdThunderThane",
+			"heroes-memorial.h5:h5DwarfWarlord"
+		]
+	},
+	"heroes-memorial.h5:h5Dwarf3rdThunderThane": {
+		"level": 6,
+		"attack": 14,
+		"defense": 14,
+		"damage": {
+			"min": 14,
+			"max": 18
+		},
+		"hitPoints": 95,
+		"speed": 10,
+		"cost": {
+			"gold": 1200
+		},
+		"growth": 2
+	},
+	"heroes-memorial.h5:h5DwarfWarlord": {
+		"level": 6,
+		"attack": 15,
+		"defense": 15,
+		"damage": {
+			"min": 18,
+			"max": 22
+		},
+		"hitPoints": 100,
+		"speed": 10,
+		"cost": {
+			"gold": 1200
+		},
+		"growth": 2
+	},
+	"highlands-town.04modern:bsfafnir": {
+		"upgrades": [
+			"highlands-town.04modern:demonicfafnir",
+			"heroes-memorial.h5:h5DwarfMagmaDragon",
+			"heroes-memorial.h5:h5Dwarf3rdLavaDragon"
+		]
+	},
+	"heroes-memorial.h5:h5DwarfMagmaDragon": {
+		"level": 7,
+		"attack": 18,
+		"defense": 24,
+		"damage": {
+			"min": 30,
+			"max": 40
+		},
+		"hitPoints": 260,
+		"speed": 7,
+		"cost": {
+			"gold": 3500,
+			"ore": 2,
+			"crystal": null
+		},
+		"growth": 1
+	},
+	"heroes-memorial.h5:h5Dwarf3rdLavaDragon": {
+		"level": 7,
+		"attack": 20,
+		"defense": 20,
+		"damage": {
+			"min": 32,
+			"max": 44
+		},
+		"hitPoints": 250,
+		"speed": 7,
+		"cost": {
+			"gold": 3500,
+			"ore": 2,
+			"crystal": null
+		},
+		"growth": 1
+	}
+}
