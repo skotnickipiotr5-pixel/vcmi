@@ -43,5 +43,8 @@
 	],
 	"spells": [
 		"config/lots/newtowns-level8/spells.json"
+	],
+	"scripts": [
+		"config/lots/newtowns-level8/scripts.json"
 	]
 }

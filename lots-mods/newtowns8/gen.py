@@ -232,6 +232,7 @@ def main():
                     'heroes-memorial.h4', WASPS],
         'creatures': [f'config/lots/{SUB}/creatures.json'], 'factions': [f'config/lots/{SUB}/towns.json'],
         'spells': [f'config/lots/{SUB}/spells.json'],
+        'scripts': [f'config/lots/{SUB}/scripts.json'],
     }, open(os.path.join(OUT, 'mod.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
     print(len(creatures), 'creatures,', len(towns), 'towns')
 
@@ -411,9 +412,15 @@ def write_factory(creatures, towns, pl):
     assert old_check in lua
     lua = lua.replace(old_check, "if key ~= 'hota.factory:hotaDreadnought' and key ~= 'hota.factory:hotaJuggernaut'\n"
                       f"        and key ~= '{SCOPE}:lotsDevourer' then return false end -- LotS: the level 8 Devourer")
-    sdir = os.path.join(OUT, 'content', 'scripts', 'devourer')
+    # script patch layers are read from the patching mod itself, so our copy is registered as the melee action patch
+    # (it replaces the Lost Factory one and handles the Dreadnought and the Juggernaut too)
+    sdir = os.path.join(OUT, 'content', 'scripts', 'lotsDevourer')
     os.makedirs(sdir, exist_ok=True)
     open(os.path.join(sdir, 'strike.lua'), 'w', encoding='utf-8').write(lua)
+    cfg = os.path.join(OUT, 'content', 'config', 'lots', SUB)
+    os.makedirs(cfg, exist_ok=True)
+    json.dump({'core:meleeAttackAction': {'patches': ['lotsDevourer/strike']}},
+              open(os.path.join(cfg, 'scripts.json'), 'w', encoding='utf-8'), indent='\t')
     pl[f"creatures.{SCOPE}.lotsDevourer.name.singular"] = 'Pożeracz'
     pl[f"creatures.{SCOPE}.lotsDevourer.name.plural"] = 'Pożeracze'
     # level 6: the Watchtower again, the Induction Works (Technomages) as its exclusive alternative
