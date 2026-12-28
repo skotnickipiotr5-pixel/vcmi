@@ -245,6 +245,8 @@ cr[h('bharpooner')] = {'abilities': {
     'lotsSlayer': {'type': 'SLAYER', 'val': 8, 'addInfo': 0,
                    'description': '{Pogromca}\nStała podstawowa Zguba Królów\n(+8 ataku przeciw jednostkom 7. i 8. poziomu)'}}}
 stats(m5('h5Dwarf3rdHarpooner'), 2, 8, 6, (2, 5), 14, 5, {'gold': 150}, 9, shots=10)
+# the user, 28.12: no melee penalty
+cr[m5('h5Dwarf3rdHarpooner')]['abilities'] = {'lotsNoMeleePenalty': {'type': 'NO_MELEE_PENALTY'}}
 stats(m5('h5DwarfAxeThrower'), 2, 8, 6, (3, 4), 15, 5, {'gold': 150}, 9, shots=10)
 # level 3: the Brute keeps the berserk damage of LotS, the double attack stays with the Berserker
 cr[h('bbrute')] = {'upgrades': lines[3][1:4], 'abilities': {'twice': None}}

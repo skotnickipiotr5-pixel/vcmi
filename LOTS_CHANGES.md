@@ -446,3 +446,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - Crownwork level 1: Mountain Guard loses Shield Wall and the guard stance, gets LOTS_HIT_SHIELD 1 (the first hit in a battle does nothing) and -15% melee damage; Stone Defender +3 Defense when defending (DEFENSIVE_STANCE 3); Defender Veteran -25% spell damage instead of -25% melee damage (keeps charge immunity).
 - Lava Dragon no longer attacks all around (breath, Burning Trail, Magma Blood stay).
 - Fix: Crownwork depends on legacy-of-the-silence.level8 (lotsSelfBerserk was not resolved); Thane sounds use empty strings instead of null.
+- Crownwork: Dwarven Harpooner has no melee penalty (the Skirmisher had it already).

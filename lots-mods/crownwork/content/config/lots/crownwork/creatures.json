@@ -162,7 +162,12 @@
 			"gold": 150
 		},
 		"growth": 9,
-		"shots": 10
+		"shots": 10,
+		"abilities": {
+			"lotsNoMeleePenalty": {
+				"type": "NO_MELEE_PENALTY"
+			}
+		}
 	},
 	"heroes-memorial.h5:h5DwarfAxeThrower": {
 		"level": 2,
