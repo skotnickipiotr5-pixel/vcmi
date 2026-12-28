@@ -289,5 +289,6 @@
 	"core.bonus.LOTS_FIELD_AROUND_ROUND_END.description": "{Krąg lawy}\nNa koniec każdej rundy ziemia wokół niego staje w ogniu, który pali tylko wrogów.",
 	"core.bonus.LOTS_FIELD_TRAIL.description": "{Płonący ślad}\nPo ruchu zostawia za sobą płonącą ziemię, która pali tylko wrogów.",
 	"core.bonus.LOTS_MAGMA_BLOOD.description": "{Magmowa krew}\nGdy zostanie zraniony, jego krew pryska na wrogów w promieniu 2 pól, zadając ${val} obrażeń za każdego smoka.",
-	"vcmi.lotsBattle.magmaBlood": "Magmowa krew: %s opryskuje wrogów wokół."
+	"vcmi.lotsBattle.magmaBlood": "Magmowa krew: %s opryskuje wrogów wokół.",
+	"core.bonus.LOTS_ENEMY_RAGE.description": "{Szał obrońcy}\nPoza kontrolą: atakuje losowego wroga w zasięgu, a gdy żadnego nie ma, biegnie do najbliższego."
 }

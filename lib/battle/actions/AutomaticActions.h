@@ -15,6 +15,11 @@ class CBattleInfoCallback;
 class CStack;
 class GameRandomizer;
 
+namespace vstd
+{
+class RNG;
+}
+
 namespace battle
 {
 class Unit;
@@ -29,4 +34,7 @@ DLL_LINKAGE std::optional<BattleAction> chooseAction(const CBattleInfoCallback &
 /// Action of a unit with ATTACKS_NEAREST_CREATURE: shoots the nearest unit, else attacks the nearest reachable one, else walks toward it.
 /// NO_ACTION if it can do none of these
 DLL_LINKAGE BattleAction chooseBerserkAction(const CBattleInfoCallback & battle, const battle::Unit & unit);
+
+/// LotS: action of a unit with LOTS_ENEMY_RAGE: attacks a random enemy it can reach this turn, else walks toward the nearest one
+DLL_LINKAGE BattleAction chooseEnemyRageAction(const CBattleInfoCallback & battle, const battle::Unit & unit, vstd::RNG & rng);
 }

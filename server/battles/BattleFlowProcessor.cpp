@@ -1287,6 +1287,13 @@ bool BattleFlowProcessor::tryMakeAutomaticAction(const CBattleInfoCallback & bat
 
 bool BattleFlowProcessor::tryActivateBerserkPenalty(const CBattleInfoCallback & battle, const CStack * next)
 {
+	// LotS: LOTS_ENEMY_RAGE - out of control, attacks a random reachable enemy
+	if (next->hasBonusOfType(BonusType::LOTS_ENEMY_RAGE) && !next->hasBonusOfType(BonusType::ATTACKS_NEAREST_CREATURE))
+	{
+		makeAutomaticAction(battle, next, AutomaticActions::chooseEnemyRageAction(battle, *next, gameHandler->getRandomGenerator()));
+		return true;
+	}
+
 	if (!next->hasBonusOfType(BonusType::ATTACKS_NEAREST_CREATURE))
 		return false;
 
@@ -1441,6 +1448,9 @@ void BattleFlowProcessor::onActionMade(const CBattleInfoCallback & battle, const
 		if(ba.spell.toSpell()->canCastWithoutSkip())
 		{
 			setActiveStack(battle, actedStack, BattleUnitTurnReason::UNIT_SPELLCAST);
+			// LotS: a unit that put itself into berserk or rage this way acts at once on its own
+			if(actedStack->alive() && (actedStack->hasBonusOfType(BonusType::ATTACKS_NEAREST_CREATURE) || actedStack->hasBonusOfType(BonusType::LOTS_ENEMY_RAGE)))
+				tryActivateBerserkPenalty(battle, actedStack);
 			return;
 		}
 	}

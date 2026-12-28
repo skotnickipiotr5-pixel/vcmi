@@ -204,13 +204,17 @@ end
 
 --- Slayer only reaches a king it is strong enough for.
 function Script:getAttackFromSlayer(info)
-	if not hasBonusOfType(info.defenderBonuses, "KING") then return 0 end
-
 	local slayer = info.attacker:getBonuses({type = "SLAYER"})
 
 	if slayer:size() == 0 then return 0 end
 
 	local effect = slayer:getBonus(1)
+
+	-- LotS: every slayer reaches units of levels 7 and 8, whatever their KING rank
+	if info.defender:getLevel() >= 7 then return effect:getVal() end
+
+	if not hasBonusOfType(info.defenderBonuses, "KING") then return 0 end
+
 	local mastery = effect:getParametersAsNumber()
 
 	if mastery >= getBonusValueOfType(info.defender, info.defenderBonuses, "KING") then return effect:getVal() end

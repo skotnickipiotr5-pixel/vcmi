@@ -312,6 +312,9 @@ std::optional<BattleAction> AutomaticActions::chooseAction(const CBattleInfoCall
 	if(unit.hasBonusOfType(BonusType::ATTACKS_NEAREST_CREATURE))
 		return chooseBerserkAction(battle, unit);
 
+	if(unit.hasBonusOfType(BonusType::LOTS_ENEMY_RAGE))
+		return chooseEnemyRageAction(battle, unit, randomizer.getDefault());
+
 	for(const auto & choose : {chooseRangedUnitAction, chooseMeleeUnitAction, chooseCatapultAction, chooseFirstAidTentAction})
 		if(auto action = choose(battle, unit, randomizer))
 			return action;
@@ -390,5 +393,62 @@ BattleAction AutomaticActions::chooseBerserkAction(const CBattleInfoCallback & b
 	}
 
 	logGlobal->trace("No target found or unit cannot move");
+	return noAction;
+}
+
+BattleAction AutomaticActions::chooseEnemyRageAction(const CBattleInfoCallback & battle, const battle::Unit & unit, vstd::RNG & rng)
+{
+	const battle::Unit * raging = &unit;
+	const BattleAction noAction = BattleAction::makeSkipTurn(raging);
+
+	auto targets = battle.battleGetUnitsIf([raging](const battle::Unit * u)
+	{
+		return u->isValidTarget(false) && !u->isInvincible() && u->unitSide() != raging->unitSide();
+	});
+	if(targets.empty())
+		return noAction;
+
+	auto cache = battle.getReachability(raging);
+	struct TargetData
+	{
+		const battle::Unit * target;
+		BattleHex closestAttackableHex;
+		uint32_t distance;
+	};
+	std::vector<TargetData> targetData;
+	for(const battle::Unit * uTarget : targets)
+	{
+		BattleHexArray attackableHexes = uTarget->getAttackableHexes(raging);
+		if(attackableHexes.empty())
+			continue;
+		auto closest = std::ranges::min_element(attackableHexes, [&cache](const BattleHex & lhs, const BattleHex & rhs)
+		{
+			return cache.distances[lhs.toInt()] < cache.distances[rhs.toInt()];
+		})[0];
+		targetData.push_back({uTarget, closest, cache.distances[closest.toInt()]});
+	}
+	if(targetData.empty())
+		return noAction;
+
+	std::vector<TargetData> inReach;
+	for(const auto & t : targetData)
+		if(t.distance <= raging->getMovementRange())
+			inReach.push_back(t);
+
+	if(!inReach.empty())
+	{
+		const auto & chosen = inReach[rng.nextInt(0, static_cast<int>(inReach.size()) - 1)];
+		return BattleActionType::buildAutomaticAttack(battle, *raging, chosen.target->getPosition(), chosen.closestAttackableHex).value_or(noAction);
+	}
+
+	auto nearest = std::ranges::min_element(targetData, [](const TargetData & lhs, const TargetData & rhs)
+	{
+		return lhs.distance < rhs.distance;
+	})[0];
+	if(nearest.distance != ReachabilityInfo::INFINITE_DIST && raging->getMovementRange() > 0)
+	{
+		const BattleHex hex = battle.getClosestHexToTargetInRange(cache, *raging, nearest.closestAttackableHex);
+		return hex.isValid() ? BattleAction::makeMove(raging, hex) : noAction;
+	}
 	return noAction;
 }
