@@ -2985,6 +2985,21 @@ TOWN_LINEUPS = {
                       "building.abyss-town.abyss.special2.description": "Raz dziennie pozwala stworzyć losowy artefakt."},
     },
 }
+
+# the user, 28.12: natures. Farriery tiers 2, 5, 6, 7 and 8 are mechanical; Forge tiers 2, 3 (alternative line),
+# 4, 5, 6 and 7 are living, the alternative tier 3 (Biomutants, Cyborgs) and the upgraded tier 7 also mechanical
+_mech = {"type": "MECHANICAL"}
+for _cid in ("farriery-town:falv2", "farriery-town:falv2up", "new-monsters-pack.extra-creature-pack:expDalek",
+             "new-monsters-pack.extra-creature-pack:expGroundDalek", "farriery-town:falv6", "farriery-town:falv6up",
+             "farriery-town:falv7", "farriery-town:falv7up"):
+    TOWN_LINEUPS["farriery"]["patch"].setdefault(_cid, {}).setdefault("abilities", {})["lotsMechanical"] = dict(_mech)
+for _cid in ("thug", "mercenary", "bionicTrooper", "mdtCyborg", "brainSucker", "soulSucker", "stinger", "bruiser",
+             "jumpSoldier", "jumpTrooper", "juggernaut", "dreadnought"):
+    _ab = TOWN_LINEUPS["forge"]["patch"].setdefault("forge:" + _cid, {}).setdefault("abilities", {})
+    _ab["nonLiving"] = None
+    if _cid in ("bionicTrooper", "mdtCyborg", "dreadnought"):
+        _ab["lotsMechanical"] = dict(_mech)
+        _ab["lotsLiving"] = {"type": "LIVING"}  # a mechanical unit that still counts as living
 TOWN_LINEUP_NEW = {}
 TOWN_LINEUP_PL = {}
 
