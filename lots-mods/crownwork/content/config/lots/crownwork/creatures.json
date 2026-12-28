@@ -393,8 +393,8 @@
 			"killed": "h5/h5_t6_dwarfthane_death.ogg",
 			"startMoving": "h5/h5_t6_dwarfthane_movestart.ogg",
 			"endMoving": "h5/h5_t6_dwarfthane_moveend.ogg",
-			"shoot": null,
-			"move": null
+			"shoot": "",
+			"move": ""
 		}
 	},
 	"heroes-memorial.h5:h5Dwarf3rdThunderThane": {

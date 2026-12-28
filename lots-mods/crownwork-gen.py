@@ -289,7 +289,7 @@ cr[h('bmammoth')]['sound'] = {
     'attack': 'h5/h5_t6_dwarfthane_attack00.ogg', 'wince': 'h5/h5_t6_dwarfthane_hit.ogg',
     'defend': 'h5/h5_t6_dwarfthane_hit.ogg', 'killed': 'h5/h5_t6_dwarfthane_death.ogg',
     'startMoving': 'h5/h5_t6_dwarfthane_movestart.ogg', 'endMoving': 'h5/h5_t6_dwarfthane_moveend.ogg',
-    'shoot': None, 'move': None}
+    'shoot': '', 'move': ''}
 stats(m5('h5Dwarf3rdThunderThane'), 6, 14, 14, (14, 18), 95, 10, {'gold': 1200}, 2)
 stats(m5('h5DwarfWarlord'), 6, 15, 15, (18, 22), 100, 10, {'gold': 1200}, 2)
 # level 7
@@ -409,7 +409,7 @@ mod = {
                                'podwójny atak, Strażnik Gór i Harpunnik dostają nowe zdolności. Wymaga wersji VCMI z LotS.'),
                'translations': ['config/lots/crownwork/polish.json']},
     'version': '0.1.0', 'author': 'Legacy of the Silence port', 'modType': 'Town',
-    'depends': ['highlands-town', HL, 'heroes-memorial.h5', 'heroes-memorial.h7', 'tears-of-ashan2', L8],
+    'depends': ['legacy-of-the-silence.level8', 'highlands-town', HL, 'heroes-memorial.h5', 'heroes-memorial.h7', 'tears-of-ashan2', L8],
     'factions': ['config/lots/crownwork/towns.json'],
     'creatures': ['config/lots/crownwork/creatures.json'],
     'spells': ['config/lots/crownwork/spells.json'],

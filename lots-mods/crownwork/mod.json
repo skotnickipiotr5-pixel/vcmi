@@ -12,6 +12,7 @@
 	"author": "Legacy of the Silence port",
 	"modType": "Town",
 	"depends": [
+		"legacy-of-the-silence.level8",
 		"highlands-town",
 		"highlands-town.04modern",
 		"heroes-memorial.h5",
