@@ -287,5 +287,7 @@
 	"vcmi.lotsBattle.mightyBlow": "%s zadaje potężny cios.",
 	"core.bonus.LOTS_ATTACK_SPELL_RANDOM_ENEMY.description": "{Wezwanie roju}\nPo każdym ataku posyła rój os na losowego wroga.",
 	"core.bonus.LOTS_FIELD_AROUND_ROUND_END.description": "{Krąg lawy}\nNa koniec każdej rundy ziemia wokół niego staje w ogniu, który pali tylko wrogów.",
-	"core.bonus.LOTS_FIELD_TRAIL.description": "{Płonący ślad}\nPo ruchu zostawia za sobą płonącą ziemię, która pali tylko wrogów."
+	"core.bonus.LOTS_FIELD_TRAIL.description": "{Płonący ślad}\nPo ruchu zostawia za sobą płonącą ziemię, która pali tylko wrogów.",
+	"core.bonus.LOTS_MAGMA_BLOOD.description": "{Magmowa krew}\nGdy zostanie zraniony, jego krew pryska na wrogów w promieniu 2 pól, zadając ${val} obrażeń za każdego smoka.",
+	"vcmi.lotsBattle.magmaBlood": "Magmowa krew: %s opryskuje wrogów wokół."
 }

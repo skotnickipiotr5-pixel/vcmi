@@ -287,5 +287,7 @@
 	"vcmi.lotsBattle.mightyBlow": "%s strikes a mighty blow.",
 	"core.bonus.LOTS_ATTACK_SPELL_RANDOM_ENEMY.description": "{Swarm Call}\nAfter every attack it sends a wasp swarm at a random enemy.",
 	"core.bonus.LOTS_FIELD_AROUND_ROUND_END.description": "{Lava Ring}\nAt the end of every round the ground around it bursts into flames that burn only enemies.",
-	"core.bonus.LOTS_FIELD_TRAIL.description": "{Burning Trail}\nAfter moving it leaves burning ground behind that burns only enemies."
+	"core.bonus.LOTS_FIELD_TRAIL.description": "{Burning Trail}\nAfter moving it leaves burning ground behind that burns only enemies.",
+	"core.bonus.LOTS_MAGMA_BLOOD.description": "{Magma Blood}\nWhenever it is wounded, its blood splashes enemies within 2 hexes for ${val} damage per dragon.",
+	"vcmi.lotsBattle.magmaBlood": "The magma blood of %s splashes the enemies around."
 }

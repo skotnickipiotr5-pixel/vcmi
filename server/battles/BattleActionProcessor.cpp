@@ -1000,6 +1000,34 @@ void BattleActionProcessor::makeAttack(const CBattleInfoCallback & battle, const
 	// sent before the triggers below so that anything they log lands after the attack description
 	gameHandler->sendAndApply(blm);
 
+	// LotS: LOTS_MAGMA_BLOOD (Lava Dragon) - a wounded unit splashes enemies within 2 hexes for val damage per creature
+	for(const BattleStackAttacked & bsa : bat.bsa)
+	{
+		const CStack * bleeding = battle.battleGetStackByID(bsa.stackAttacked, true);
+		if(!bleeding || !bleeding->alive() || bsa.damageAmount <= 0 || !bleeding->hasBonusOfType(BonusType::LOTS_MAGMA_BLOOD))
+			continue;
+		const int64_t splash = static_cast<int64_t>(bleeding->valOfBonuses(BonusType::LOTS_MAGMA_BLOOD)) * bleeding->getCount();
+		if(splash <= 0)
+			continue;
+		std::vector<std::pair<const CStack *, int64_t>> victims;
+		for(const auto * unit : battle.battleGetAllStacks())
+		{
+			if(!unit->alive() || unit->unitSide() == bleeding->unitSide() || unit->isTurret())
+				continue;
+			int distance = 3;
+			for(const auto & a : bleeding->getHexes())
+				for(const auto & b : unit->getHexes())
+					distance = std::min(distance, static_cast<int>(BattleHex::getDistance(a, b)));
+			if(distance <= 2)
+				victims.emplace_back(unit, splash);
+		}
+		if(!victims.empty())
+		{
+			lotsInjure(battle, bleeding, victims);
+			lotsLog(battle, bleeding, "vcmi.lotsBattle.magmaBlood");
+		}
+	}
+
 	if(defender)
 		handleAfterAttackCasting(battle, attacker, defender, payload);
 
