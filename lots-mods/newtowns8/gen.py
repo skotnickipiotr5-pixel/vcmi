@@ -293,9 +293,9 @@ def whirlpool_spell():
         'sounds': {'cast': 'FORCEFLD'},
         'graphics': {f'icon{n}': f'lots/whirlpool-icon{n}' for n in ('Book', 'Scroll', 'Effect', 'Immune')}
         | {'iconScenarioBonus': 'lots/whirlpool-iconImmune'},
-        'levels': {lv: ({'range': '0', 'cost': 0, 'power': 0, 'description': desc,
-                         'targetModifier': {'clearAffected': True}, 'battleEffects': {'obstacle': obstacle}}
-                        if lv == 'none' else {'cost': 0, 'description': desc})
+        'power': 0,
+        'levels': {lv: {'range': '0', 'cost': 0, 'power': 0, 'description': desc,
+                        'targetModifier': {'clearAffected': True}, 'battleEffects': {'obstacle': obstacle}}
                    for lv in ('none', 'basic', 'advanced', 'expert')},
     }}
 
@@ -345,14 +345,14 @@ def new_towns_sea_wasp(creatures, towns, pl, spells):
     q = loads(wz.read('config/wasps/waspqueen.json').decode('utf-8-sig'))['waspqueen']
     e = stats.eighth(q)
     keep = {k: q['abilities'][k] for k in ('venom', 'mindimmunity', 'flying', 'stings', 'poisonImmunity')}
-    keep['lotsSwarmCall'] = {'type': 'LOTS_ATTACK_SPELL_RANDOM_ENEMY', 'subtype': f'spell.{WASPS}:waspswarmability', 'val': 1}
+    keep['lotsSwarmCall'] = {'type': 'LOTS_ATTACK_SPELL_RANDOM_ENEMY', 'subtype': f'{WASPS}:spell.waspswarmability', 'val': 1}
     # the user, 27.12: the swarm deals 50 damage per queen (SPECIFIC_SPELL_POWER: count x val replaces the formula)
-    keep['lotsSwarmPower'] = {'type': 'SPECIFIC_SPELL_POWER', 'subtype': f'spell.{WASPS}:waspswarmability', 'val': 50,
+    keep['lotsSwarmPower'] = {'type': 'SPECIFIC_SPELL_POWER', 'subtype': f'{WASPS}:spell.waspswarmability', 'val': 50,
                               'hidden': True}
     e.update({'name': {'singular': 'Wasp Queen', 'plural': 'Wasp Queens'}, 'faction': 'hive-armada',
               'cost': level8_cost('sulfur'), 'upgrades': [], 'doubleWide': q['doubleWide'],
               'graphics': q['graphics'], 'sound': q['sound'], 'abilities': keep,
-              'advMapAmount': {'min': 1, 'max': 2}, 'stackExperience': q.get('stackExperience', []),
+              'advMapAmount': {'min': 1, 'max': 2}, 'aiValue': 3900, 'fightValue': 3000, 'stackExperience': q.get('stackExperience', []),
               'description': ("{green|Wasp Queen}\n\nThe heart and mind of the colony. After every attack she sends a "
                               "wasp swarm at a random enemy; her sting poisons and pierces armour.")})
     e['graphics'] = {k: v for k, v in q['graphics'].items()}

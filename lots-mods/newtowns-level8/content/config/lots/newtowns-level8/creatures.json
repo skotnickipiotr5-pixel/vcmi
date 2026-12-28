@@ -954,12 +954,12 @@
 			},
 			"lotsSwarmCall": {
 				"type": "LOTS_ATTACK_SPELL_RANDOM_ENEMY",
-				"subtype": "spell.new-monsters-pack.kurek-creatures.new-content-for-neutral.wasps:waspswarmability",
+				"subtype": "new-monsters-pack.kurek-creatures.new-content-for-neutral.wasps:spell.waspswarmability",
 				"val": 1
 			},
 			"lotsSwarmPower": {
 				"type": "SPECIFIC_SPELL_POWER",
-				"subtype": "spell.new-monsters-pack.kurek-creatures.new-content-for-neutral.wasps:waspswarmability",
+				"subtype": "new-monsters-pack.kurek-creatures.new-content-for-neutral.wasps:spell.waspswarmability",
 				"val": 50,
 				"hidden": true
 			}
@@ -968,6 +968,8 @@
 			"min": 1,
 			"max": 2
 		},
+		"aiValue": 3900,
+		"fightValue": 3000,
 		"stackExperience": [
 			{
 				"bonus": {
