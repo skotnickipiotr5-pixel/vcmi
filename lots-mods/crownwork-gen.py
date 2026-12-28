@@ -268,6 +268,51 @@ cr[h('bsfafnir')] = {'upgrades': [lines[7][1], lines[7][4], lines[7][5]]}
 stats(m5('h5DwarfMagmaDragon'), 7, 18, 24, (30, 40), 260, 7, {'gold': 3500, 'ore': 2, 'crystal': None}, 1)
 stats(m5('h5Dwarf3rdLavaDragon'), 7, 20, 20, (32, 44), 250, 7, {'gold': 3500, 'ore': 2, 'crystal': None}, 1)
 
+# the user, 28.12: every dragon of level 7 gets its own role, all of them keep a breath attack
+BREATH = {'type': 'MULTIHEX_UNIT_ATTACK', 'icon': 'h5/abilities/h5FireBreath', 'addInfo': ['FF'],
+          'description': '{Ogniste zionięcie}\nTrafia też oddział za celem'}
+# Nidhogg - burning: breath, Liquid Flame after attacks, disintegration; the fire shield goes to the Magma Dragon
+cr.setdefault(h('demonicfafnir'), {})['abilities'] = {'fireShield': None}
+# Magma Dragon - defence: breath, 40% magma shield, one more retaliation, -25% ranged damage
+cr[m5('h5DwarfMagmaDragon')].setdefault('abilities', {}).update({
+    'lotsExtraRetaliation': {'type': 'ADDITIONAL_RETALIATION', 'val': 1},
+    'lotsRangedShield': {'type': 'GENERAL_DAMAGE_REDUCTION', 'subtype': 'damageTypeRanged', 'val': 25,
+                         'description': '{Magmowy pancerz}\nObrażenia od strzałów mniejsze o 25%'}})
+# Lava Dragon - area: breath, hits all around, a ring of lava at the end of every round and a burning trail behind it;
+# the lava burns only enemies, LAVA_DAMAGE per dragon
+LAVA_DAMAGE = 20
+cr[m5('h5Dwarf3rdLavaDragon')].setdefault('abilities', {}).update({
+    'h5LiquidFlame': None,
+    'lotsBreath': BREATH,
+    'lotsAllAround': {'type': 'ATTACKS_ALL_ADJACENT'},
+    'lotsLavaRing': {'type': 'LOTS_FIELD_AROUND_ROUND_END', 'subtype': 'spell.lotsLavaField', 'val': 3},
+    'lotsLavaTrail': {'type': 'LOTS_FIELD_TRAIL', 'subtype': 'spell.lotsLavaField', 'val': 3},
+    'lotsLavaPower': {'type': 'CREATURE_SPELL_POWER', 'val': LAVA_DAMAGE * 100, 'hidden': True}})
+LEVELS = ('none', 'basic', 'advanced', 'expert')
+side = {'shape': [['']], 'range': [['']], 'animation': 'C07SPF61', 'appearAnimation': 'C07SPF60',
+        'removalAnimation': 'C07SPF62'}
+spells = {
+    'lotsLavaField': {
+        'name': 'Lava', 'type': 'combat', 'targetType': 'LOCATION', 'level': 3,
+        'school': {'air': False, 'earth': False, 'fire': True, 'water': False},
+        'defaultGainChance': 0, 'gainChance': {}, 'flags': {'indifferent': True, 'special': True},
+        'sounds': {'cast': ''}, 'power': 0,
+        'levels': {lv: {'range': '0', 'cost': 0, 'power': 0, 'description': '', 'targetModifier': {'clearAffected': True},
+                        'battleEffects': {'obstacle': {'type': 'obstacle', 'hidden': False, 'passable': True, 'trap': False,
+                                                       'triggerAbility': 'lotsLavaFieldTrigger', 'turnsRemaining': 1,
+                                                       'attacker': side, 'defender': side}}}
+                   for lv in LEVELS}},
+    'lotsLavaFieldTrigger': {
+        'name': 'Lava', 'type': 'combat', 'targetType': 'CREATURE', 'level': 3,
+        'school': {'air': False, 'earth': False, 'fire': True, 'water': False},
+        'defaultGainChance': 0, 'gainChance': {}, 'flags': {'damage': True, 'negative': True, 'special': True},
+        'power': 1,
+        'levels': {lv: {'range': '0', 'cost': 0, 'power': 0, 'description': '', 'targetModifier': {'smart': True},
+                        'battleEffects': {'directDamage': {'type': 'damage'}}} for lv in LEVELS}},
+}
+for sid in spells:
+    pl[f'spell.{SCOPE}.{sid}.name'] = 'Lawa'
+
 names = {
     m5('h5Dwarf3rdStoneDefender'): ('Kamienny Strażnik', 'Kamienni Strażnicy'),
     m5('h5DwarfStoutDefender'): ('Tarczownik', 'Tarczownicy'),
@@ -298,7 +343,7 @@ if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 cfg = os.path.join(OUT, 'content', 'config', 'lots', 'crownwork')
 os.makedirs(cfg)
-for fn, data in (('towns.json', towns), ('creatures.json', cr), ('polish.json', pl)):
+for fn, data in (('towns.json', towns), ('creatures.json', cr), ('spells.json', spells), ('polish.json', pl)):
     json.dump(data, open(os.path.join(cfg, fn), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
 mod = {
     'name': 'Crownwork: dwarves of Heroes V',
@@ -316,6 +361,7 @@ mod = {
     'depends': ['highlands-town', HL, 'heroes-memorial.h5', 'heroes-memorial.h7', 'tears-of-ashan2', L8],
     'factions': ['config/lots/crownwork/towns.json'],
     'creatures': ['config/lots/crownwork/creatures.json'],
+    'spells': ['config/lots/crownwork/spells.json'],
 }
 json.dump(mod, open(os.path.join(OUT, 'mod.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
 print('buildings:', sorted(new_buildings))

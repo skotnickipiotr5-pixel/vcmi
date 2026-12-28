@@ -400,7 +400,19 @@
 			"ore": 2,
 			"crystal": null
 		},
-		"growth": 1
+		"growth": 1,
+		"abilities": {
+			"lotsExtraRetaliation": {
+				"type": "ADDITIONAL_RETALIATION",
+				"val": 1
+			},
+			"lotsRangedShield": {
+				"type": "GENERAL_DAMAGE_REDUCTION",
+				"subtype": "damageTypeRanged",
+				"val": 25,
+				"description": "{Magmowy pancerz}\nObrażenia od strzałów mniejsze o 25%"
+			}
+		}
 	},
 	"heroes-memorial.h5:h5Dwarf3rdLavaDragon": {
 		"level": 7,
@@ -417,6 +429,40 @@
 			"ore": 2,
 			"crystal": null
 		},
-		"growth": 1
+		"growth": 1,
+		"abilities": {
+			"h5LiquidFlame": null,
+			"lotsBreath": {
+				"type": "MULTIHEX_UNIT_ATTACK",
+				"icon": "h5/abilities/h5FireBreath",
+				"addInfo": [
+					"FF"
+				],
+				"description": "{Ogniste zionięcie}\nTrafia też oddział za celem"
+			},
+			"lotsAllAround": {
+				"type": "ATTACKS_ALL_ADJACENT"
+			},
+			"lotsLavaRing": {
+				"type": "LOTS_FIELD_AROUND_ROUND_END",
+				"subtype": "spell.lotsLavaField",
+				"val": 3
+			},
+			"lotsLavaTrail": {
+				"type": "LOTS_FIELD_TRAIL",
+				"subtype": "spell.lotsLavaField",
+				"val": 3
+			},
+			"lotsLavaPower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 2000,
+				"hidden": true
+			}
+		}
+	},
+	"highlands-town.04modern:demonicfafnir": {
+		"abilities": {
+			"fireShield": null
+		}
 	}
 }

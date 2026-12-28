@@ -24,5 +24,8 @@
 	],
 	"creatures": [
 		"config/lots/crownwork/creatures.json"
+	],
+	"spells": [
+		"config/lots/crownwork/spells.json"
 	]
 }

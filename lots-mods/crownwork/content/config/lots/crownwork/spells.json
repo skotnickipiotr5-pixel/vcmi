@@ -1,0 +1,300 @@
+{
+	"lotsLavaField": {
+		"name": "Lava",
+		"type": "combat",
+		"targetType": "LOCATION",
+		"level": 3,
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": true,
+			"water": false
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"flags": {
+			"indifferent": true,
+			"special": true
+		},
+		"sounds": {
+			"cast": ""
+		},
+		"power": 0,
+		"levels": {
+			"none": {
+				"range": "0",
+				"cost": 0,
+				"power": 0,
+				"description": "",
+				"targetModifier": {
+					"clearAffected": true
+				},
+				"battleEffects": {
+					"obstacle": {
+						"type": "obstacle",
+						"hidden": false,
+						"passable": true,
+						"trap": false,
+						"triggerAbility": "lotsLavaFieldTrigger",
+						"turnsRemaining": 1,
+						"attacker": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "C07SPF61",
+							"appearAnimation": "C07SPF60",
+							"removalAnimation": "C07SPF62"
+						},
+						"defender": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "C07SPF61",
+							"appearAnimation": "C07SPF60",
+							"removalAnimation": "C07SPF62"
+						}
+					}
+				}
+			},
+			"basic": {
+				"range": "0",
+				"cost": 0,
+				"power": 0,
+				"description": "",
+				"targetModifier": {
+					"clearAffected": true
+				},
+				"battleEffects": {
+					"obstacle": {
+						"type": "obstacle",
+						"hidden": false,
+						"passable": true,
+						"trap": false,
+						"triggerAbility": "lotsLavaFieldTrigger",
+						"turnsRemaining": 1,
+						"attacker": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "C07SPF61",
+							"appearAnimation": "C07SPF60",
+							"removalAnimation": "C07SPF62"
+						},
+						"defender": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "C07SPF61",
+							"appearAnimation": "C07SPF60",
+							"removalAnimation": "C07SPF62"
+						}
+					}
+				}
+			},
+			"advanced": {
+				"range": "0",
+				"cost": 0,
+				"power": 0,
+				"description": "",
+				"targetModifier": {
+					"clearAffected": true
+				},
+				"battleEffects": {
+					"obstacle": {
+						"type": "obstacle",
+						"hidden": false,
+						"passable": true,
+						"trap": false,
+						"triggerAbility": "lotsLavaFieldTrigger",
+						"turnsRemaining": 1,
+						"attacker": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "C07SPF61",
+							"appearAnimation": "C07SPF60",
+							"removalAnimation": "C07SPF62"
+						},
+						"defender": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "C07SPF61",
+							"appearAnimation": "C07SPF60",
+							"removalAnimation": "C07SPF62"
+						}
+					}
+				}
+			},
+			"expert": {
+				"range": "0",
+				"cost": 0,
+				"power": 0,
+				"description": "",
+				"targetModifier": {
+					"clearAffected": true
+				},
+				"battleEffects": {
+					"obstacle": {
+						"type": "obstacle",
+						"hidden": false,
+						"passable": true,
+						"trap": false,
+						"triggerAbility": "lotsLavaFieldTrigger",
+						"turnsRemaining": 1,
+						"attacker": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "C07SPF61",
+							"appearAnimation": "C07SPF60",
+							"removalAnimation": "C07SPF62"
+						},
+						"defender": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "C07SPF61",
+							"appearAnimation": "C07SPF60",
+							"removalAnimation": "C07SPF62"
+						}
+					}
+				}
+			}
+		}
+	},
+	"lotsLavaFieldTrigger": {
+		"name": "Lava",
+		"type": "combat",
+		"targetType": "CREATURE",
+		"level": 3,
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": true,
+			"water": false
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"flags": {
+			"damage": true,
+			"negative": true,
+			"special": true
+		},
+		"power": 1,
+		"levels": {
+			"none": {
+				"range": "0",
+				"cost": 0,
+				"power": 0,
+				"description": "",
+				"targetModifier": {
+					"smart": true
+				},
+				"battleEffects": {
+					"directDamage": {
+						"type": "damage"
+					}
+				}
+			},
+			"basic": {
+				"range": "0",
+				"cost": 0,
+				"power": 0,
+				"description": "",
+				"targetModifier": {
+					"smart": true
+				},
+				"battleEffects": {
+					"directDamage": {
+						"type": "damage"
+					}
+				}
+			},
+			"advanced": {
+				"range": "0",
+				"cost": 0,
+				"power": 0,
+				"description": "",
+				"targetModifier": {
+					"smart": true
+				},
+				"battleEffects": {
+					"directDamage": {
+						"type": "damage"
+					}
+				}
+			},
+			"expert": {
+				"range": "0",
+				"cost": 0,
+				"power": 0,
+				"description": "",
+				"targetModifier": {
+					"smart": true
+				},
+				"battleEffects": {
+					"directDamage": {
+						"type": "damage"
+					}
+				}
+			}
+		}
+	}
+}

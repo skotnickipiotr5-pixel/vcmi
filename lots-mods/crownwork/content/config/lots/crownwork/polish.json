@@ -38,6 +38,8 @@
 	"building.legacy-of-the-silence.town-tweaks.crownwork.highlands.lotsDwellingUpLvl5B.description": "Pozwala rekrutować: Runiczni Patriarchowie, Strażnicy Run.",
 	"building.legacy-of-the-silence.town-tweaks.crownwork.highlands.lotsDwellingUp4Lvl5B.name": "Ul. Sala Run",
 	"building.legacy-of-the-silence.town-tweaks.crownwork.highlands.lotsDwellingUp4Lvl5B.description": "Pozwala rekrutować: Runiczni Patriarchowie, Strażnicy Run.",
+	"spell.legacy-of-the-silence.town-tweaks.crownwork.lotsLavaField.name": "Lawa",
+	"spell.legacy-of-the-silence.town-tweaks.crownwork.lotsLavaFieldTrigger.name": "Lawa",
 	"creatures.heroes-memorial.h5.h5Dwarf3rdStoneDefender.name.singular": "Kamienny Strażnik",
 	"creatures.heroes-memorial.h5.h5Dwarf3rdStoneDefender.name.plural": "Kamienni Strażnicy",
 	"creatures.heroes-memorial.h5.h5DwarfStoutDefender.name.singular": "Tarczownik",
