@@ -278,14 +278,15 @@ cr[m5('h5DwarfMagmaDragon')].setdefault('abilities', {}).update({
     'lotsExtraRetaliation': {'type': 'ADDITIONAL_RETALIATION', 'val': 1},
     'lotsRangedShield': {'type': 'GENERAL_DAMAGE_REDUCTION', 'subtype': 'damageTypeRanged', 'val': 25,
                          'description': '{Magmowy pancerz}\nObrażenia od strzałów mniejsze o 25%'}})
-# Lava Dragon - area: breath, hits all around, a ring of lava at the end of every round and a burning trail behind it;
+# Lava Dragon - area: breath, hits all around, a burning trail behind it and Magma Blood;
 # the lava burns only enemies, LAVA_DAMAGE per dragon
 LAVA_DAMAGE = 20
 cr[m5('h5Dwarf3rdLavaDragon')].setdefault('abilities', {}).update({
     'h5LiquidFlame': None,
     'lotsBreath': BREATH,
     'lotsAllAround': {'type': 'ATTACKS_ALL_ADJACENT'},
-    'lotsLavaRing': {'type': 'LOTS_FIELD_AROUND_ROUND_END', 'subtype': 'spell.lotsLavaField', 'val': 3},
+    # the user, 28.12: no ring around it, the lava only where it walks; Magma Blood instead
+    'lotsMagmaBlood': {'type': 'LOTS_MAGMA_BLOOD', 'val': 10},
     'lotsLavaTrail': {'type': 'LOTS_FIELD_TRAIL', 'subtype': 'spell.lotsLavaField', 'val': 3},
     'lotsLavaPower': {'type': 'CREATURE_SPELL_POWER', 'val': LAVA_DAMAGE * 100, 'hidden': True}})
 LEVELS = ('none', 'basic', 'advanced', 'expert')

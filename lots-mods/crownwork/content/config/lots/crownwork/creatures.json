@@ -443,10 +443,9 @@
 			"lotsAllAround": {
 				"type": "ATTACKS_ALL_ADJACENT"
 			},
-			"lotsLavaRing": {
-				"type": "LOTS_FIELD_AROUND_ROUND_END",
-				"subtype": "spell.lotsLavaField",
-				"val": 3
+			"lotsMagmaBlood": {
+				"type": "LOTS_MAGMA_BLOOD",
+				"val": 10
 			},
 			"lotsLavaTrail": {
 				"type": "LOTS_FIELD_TRAIL",
