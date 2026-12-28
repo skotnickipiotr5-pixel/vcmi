@@ -220,19 +220,24 @@ cr[h('bmountainguard')] = {'abilities': {
     'lotsImmuneDisruptingRay': DR, 'lotsImmuneH5Ray': DR5[0], 'lotsImmuneH5AbRay': DR5[1],
     'lotsLargeShield': {'type': 'GENERAL_DAMAGE_REDUCTION', 'subtype': 'damageTypeRanged', 'val': 50,
                         'description': '{Duża tarcza}\n-50% obrażeń od strzałów'},
-    'lotsShieldWall': {'type': 'BATTLE_EVENT_TRIGGER', 'subtype': f'{H5}:h5ShieldWall', 'val': 10, 'addInfo': {'max': 90},
-                       'icon': 'h5/abilities/h5ShieldWall',
-                       'description': '{Ściana tarcz}\n-10% obrażeń za każde pole,\nktóre przeszedł atakujący (maks. 90%)'},
-    'lotsAreaZone': {'type': 'BATTLE_EVENT_TRIGGER', 'subtype': f'{H5}:h5AreaZone', 'val': 0, 'stacking': 'h5AreaZone',
-                     'propagator': 'BATTLE_WIDE', 'hidden': True},
+    # the user, 28.12: no Shield Wall and no guard stance; the first hit in a battle does nothing, -15% melee damage
+    'guardStance': None, 'defenseStance': None, 'damageReduction': None,
+    'lotsFirstHitShield': {'type': 'LOTS_HIT_SHIELD', 'val': 1,
+                           'description': '{Pierwszy cios}\nPierwsze trafienie w bitwie nie zadaje mu obrażeń'},
+    'lotsMeleeShield': {'type': 'GENERAL_DAMAGE_REDUCTION', 'subtype': 'damageTypeMelee', 'val': 15,
+                        'description': '{Twarda garda}\n-15% obrażeń w walce wręcz'},
 }}
-stats(m5('h5Dwarf3rdStoneDefender'), 1, 4, 7, (2, 3), 12, 4, {'gold': 70}, 12, extra={'upgrades': []})
+stats(m5('h5Dwarf3rdStoneDefender'), 1, 4, 7, (2, 3), 12, 4, {'gold': 70}, 12, extra={'upgrades': [], 'abilities': {
+    # the user, 28.12: +3 Defense when defending
+    'lotsDefensiveStance': {'type': 'DEFENSIVE_STANCE', 'val': 3}}})
 stats(m5('h5DwarfStoutDefender'), 1, 4, 7, (2, 3), 12, 4, {'gold': 70}, 12, extra={'upgrades': []})
 stats(m5('h5DwarfDefender'), 1, 4, 6, (2, 3), 13, 4, {'gold': 70}, 12, extra={'upgrades': [], 'abilities': {
     'h5Enraged': None, 'h5Armored': None, 'immune_acidBreath': None,
     'lotsChargeImmunity': {'type': 'CHARGE_IMMUNITY', 'description': '{Niewzruszony}\nOdporny na premię szarży'},
     'lotsMeleeShield': {'type': 'GENERAL_DAMAGE_REDUCTION', 'subtype': 'damageTypeMelee', 'val': 25,
-                        'description': '{Twarda gardę}\n-25% obrażeń w walce wręcz'},
+                        'description': '{Twarda garda}\n-25% obrażeń w walce wręcz'},
+    # the user, 28.12: -25% damage from spells
+    'lotsSpellShield': {'type': 'SPELL_DAMAGE_REDUCTION', 'subtype': 'any', 'val': 25},
 }})
 # level 2
 cr[h('bjaveliner')] = {'upgrades': lines[2][1:4]}

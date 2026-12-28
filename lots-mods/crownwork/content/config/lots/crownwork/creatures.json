@@ -33,23 +33,19 @@
 				"val": 50,
 				"description": "{Duża tarcza}\n-50% obrażeń od strzałów"
 			},
-			"lotsShieldWall": {
-				"type": "BATTLE_EVENT_TRIGGER",
-				"subtype": "heroes-memorial.h5:h5ShieldWall",
-				"val": 10,
-				"addInfo": {
-					"max": 90
-				},
-				"icon": "h5/abilities/h5ShieldWall",
-				"description": "{Ściana tarcz}\n-10% obrażeń za każde pole,\nktóre przeszedł atakujący (maks. 90%)"
+			"guardStance": null,
+			"defenseStance": null,
+			"damageReduction": null,
+			"lotsFirstHitShield": {
+				"type": "LOTS_HIT_SHIELD",
+				"val": 1,
+				"description": "{Pierwszy cios}\nPierwsze trafienie w bitwie nie zadaje mu obrażeń"
 			},
-			"lotsAreaZone": {
-				"type": "BATTLE_EVENT_TRIGGER",
-				"subtype": "heroes-memorial.h5:h5AreaZone",
-				"val": 0,
-				"stacking": "h5AreaZone",
-				"propagator": "BATTLE_WIDE",
-				"hidden": true
+			"lotsMeleeShield": {
+				"type": "GENERAL_DAMAGE_REDUCTION",
+				"subtype": "damageTypeMelee",
+				"val": 15,
+				"description": "{Twarda garda}\n-15% obrażeń w walce wręcz"
 			}
 		}
 	},
@@ -67,7 +63,13 @@
 			"gold": 70
 		},
 		"growth": 12,
-		"upgrades": []
+		"upgrades": [],
+		"abilities": {
+			"lotsDefensiveStance": {
+				"type": "DEFENSIVE_STANCE",
+				"val": 3
+			}
+		}
 	},
 	"heroes-memorial.h5:h5DwarfStoutDefender": {
 		"level": 1,
@@ -112,7 +114,12 @@
 				"type": "GENERAL_DAMAGE_REDUCTION",
 				"subtype": "damageTypeMelee",
 				"val": 25,
-				"description": "{Twarda gardę}\n-25% obrażeń w walce wręcz"
+				"description": "{Twarda garda}\n-25% obrażeń w walce wręcz"
+			},
+			"lotsSpellShield": {
+				"type": "SPELL_DAMAGE_REDUCTION",
+				"subtype": "any",
+				"val": 25
 			}
 		}
 	},
