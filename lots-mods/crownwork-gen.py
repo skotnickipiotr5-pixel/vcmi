@@ -246,8 +246,21 @@ stats(m5('h5Dwarf3rdWhiteBearRider'), 4, 12, 12, (8, 10), 42, 8, {'gold': 475}, 
 stats(m5('h5DwarfRuneMage'), 5, 10, 9, (11, 14), 50, 4, {'gold': 525}, 3, shots=12)
 stats(m5('h5DwarfFlameMage'), 5, 11, 11, (12, 15), 55, 5, {'gold': 600}, 3, shots=14)
 stats(m5('h5Dwarf3rdFlameKeeper'), 5, 11, 11, (13, 16), 55, 5, {'gold': 600}, 3, shots=14)
+# the user, 28.12: gladiator speed 5, upgrade 7
+cr.setdefault(h('bgladiator'), {})['speed'] = 5
+cr.setdefault(h('bflameglad'), {})['speed'] = 7
 # level 6
 cr[h('bmammoth')] = {'upgrades': [lines[6][1], lines[6][4], lines[6][5]]}
+# the user, 28.12: base Thane uses the Heroes V Thane model
+cr[h('bmammoth')]['graphics'] = {
+    'animation': 'h5/Dwarf_Thane/battle.json', 'map': 'h5/Dwarf_Thane/map.json', 'mapMask': ['VV', 'VA'],
+    'mapAttackFromLeft': 'h5/Dwarf_Thane/map/atkL.png', 'mapAttackFromRight': 'h5/Dwarf_Thane/map/atkR.png',
+    'iconLarge': 'h5/Dwarf_Thane/iconLarge.png', 'iconSmall': 'h5/Dwarf_Thane/iconSmall.png', 'missile': None}
+cr[h('bmammoth')]['sound'] = {
+    'attack': 'h5/h5_t6_dwarfthane_attack00.ogg', 'wince': 'h5/h5_t6_dwarfthane_hit.ogg',
+    'defend': 'h5/h5_t6_dwarfthane_hit.ogg', 'killed': 'h5/h5_t6_dwarfthane_death.ogg',
+    'startMoving': 'h5/h5_t6_dwarfthane_movestart.ogg', 'endMoving': 'h5/h5_t6_dwarfthane_moveend.ogg',
+    'shoot': None, 'move': None}
 stats(m5('h5Dwarf3rdThunderThane'), 6, 14, 14, (14, 18), 95, 10, {'gold': 1200}, 2)
 stats(m5('h5DwarfWarlord'), 6, 15, 15, (18, 22), 100, 10, {'gold': 1200}, 2)
 # level 7

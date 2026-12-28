@@ -312,12 +312,41 @@
 		"growth": 3,
 		"shots": 14
 	},
+	"highlands-town.04modern:bgladiator": {
+		"speed": 5
+	},
+	"highlands-town.04modern:bflameglad": {
+		"speed": 7
+	},
 	"highlands-town.04modern:bmammoth": {
 		"upgrades": [
 			"highlands-town.04modern:bmammothlord",
 			"heroes-memorial.h5:h5Dwarf3rdThunderThane",
 			"heroes-memorial.h5:h5DwarfWarlord"
-		]
+		],
+		"graphics": {
+			"animation": "h5/Dwarf_Thane/battle.json",
+			"map": "h5/Dwarf_Thane/map.json",
+			"mapMask": [
+				"VV",
+				"VA"
+			],
+			"mapAttackFromLeft": "h5/Dwarf_Thane/map/atkL.png",
+			"mapAttackFromRight": "h5/Dwarf_Thane/map/atkR.png",
+			"iconLarge": "h5/Dwarf_Thane/iconLarge.png",
+			"iconSmall": "h5/Dwarf_Thane/iconSmall.png",
+			"missile": null
+		},
+		"sound": {
+			"attack": "h5/h5_t6_dwarfthane_attack00.ogg",
+			"wince": "h5/h5_t6_dwarfthane_hit.ogg",
+			"defend": "h5/h5_t6_dwarfthane_hit.ogg",
+			"killed": "h5/h5_t6_dwarfthane_death.ogg",
+			"startMoving": "h5/h5_t6_dwarfthane_movestart.ogg",
+			"endMoving": "h5/h5_t6_dwarfthane_moveend.ogg",
+			"shoot": null,
+			"move": null
+		}
 	},
 	"heroes-memorial.h5:h5Dwarf3rdThunderThane": {
 		"level": 6,
