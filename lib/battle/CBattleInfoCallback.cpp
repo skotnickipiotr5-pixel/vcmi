@@ -1339,7 +1339,10 @@ bool CBattleInfoCallback::handleObstacleTriggersForUnit(SpellCastEnvironment & s
 				auto cast = spells::BattleCast(this, &caster, spells::Mode::PASSIVE, sp);
 				spells::detail::ProblemImpl ignored;
 				auto target = spells::Target(1, spells::Destination(&unit));
-				if(sp->battleMechanics(&cast)->canBeCastAt(target, ignored)) // Obstacles should not be revealed by immune creatures
+				auto triggerMechanics = sp->battleMechanics(&cast);
+				// LotS: a smart negative trigger (Lava Ring) burns only the enemies of the obstacle's caster
+				const bool friendlyToUnit = !neutralObstacle && side == spellObstacle->casterSide && triggerMechanics->isSmart() && sp->isNegative();
+				if(!friendlyToUnit && triggerMechanics->canBeCastAt(target, ignored)) // Obstacles should not be revealed by immune creatures
 				{
 					if(shouldReveal) { //hidden obstacle triggers effects after revealed
 						revealObstacles(*spellObstacle);

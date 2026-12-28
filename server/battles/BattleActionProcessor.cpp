@@ -477,6 +477,7 @@ BattleActionProcessor::MovementResult BattleActionProcessor::moveStack(const CBa
 	//initing necessary tables
 	auto accessibility = battle.getAccessibility(currentUnit);
 	BattleHexArray passed;
+	BattleHexArray lotsTrail; // LotS: hexes the unit walked through (LOTS_FIELD_TRAIL)
 	//Ignore obstacles on starting position
 	passed.insert(currentUnit->getPosition());
 	if(currentUnit->doubleWide())
@@ -707,6 +708,9 @@ BattleActionProcessor::MovementResult BattleActionProcessor::moveStack(const CBa
 					passed.insert(currentUnit->getPosition());
 					if(currentUnit->doubleWide())
 						passed.insert(currentUnit->occupiedHex());
+					lotsTrail.insert(currentUnit->getPosition());
+					if(currentUnit->doubleWide())
+						lotsTrail.insert(currentUnit->occupiedHex());
 				}
 				if (gateStateChanging)
 				{
@@ -747,6 +751,30 @@ BattleActionProcessor::MovementResult BattleActionProcessor::moveStack(const CBa
 		passed.clear();	//Just empty passed, obstacles will handled automatically
 	//handling obstacle on the final field (separate, because it affects both flying and walking stacks)
 	movementSuccess &= battle.handleObstacleTriggersForUnit(*gameHandler->spellEnv, *currentUnit, passed);
+
+	// LotS: LOTS_FIELD_TRAIL (Lava Dragon) - after moving, the unit casts its spell on the free hexes it left behind
+	if(currentUnit->alive() && currentUnit->hasBonusOfType(BonusType::LOTS_FIELD_TRAIL) && currentUnit->getPosition() != start
+		&& !battle.battleTacticDist())
+	{
+		const auto trailBonus = currentUnit->getBonus(Selector::type()(BonusType::LOTS_FIELD_TRAIL));
+		const SpellID trailSpell = trailBonus->subtype.as<SpellID>();
+		if(trailSpell.hasValue() && trailSpell.toSpell())
+		{
+			lotsTrail.insert(start);
+			if(currentUnit->doubleWide())
+				lotsTrail.insert(battle::Unit::occupiedHex(start, true, currentUnit->unitSide()));
+			for(const auto & hex : lotsTrail)
+			{
+				if(!hex.isAvailable() || battle.battleGetUnitByPos(hex, true) || !battle.battleGetAllObstaclesOnPos(hex, false).empty())
+					continue;
+				spells::AbilityCaster caster(currentUnit, std::max(1, trailBonus->val));
+				spells::Target spellTarget;
+				spellTarget.emplace_back(hex);
+				spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, trailSpell.toSpell());
+				parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
+			}
+		}
+	}
 
 	return moveEnded({ static_cast<int16_t>(pathDistance), !movementSuccess, false });
 }

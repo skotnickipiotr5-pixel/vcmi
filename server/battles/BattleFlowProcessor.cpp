@@ -365,6 +365,33 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 			removeObstacle(battle, *obstPtr);
 	}
 
+	// LotS: LOTS_FIELD_AROUND_ROUND_END (Lava Dragon) - at the end of every round (start of the next one, after expired
+	// obstacles are removed) the unit casts its spell on the free hexes around itself
+	if(!isFirstRound)
+	{
+		for(const auto * stack : battle.battleGetAllStacks(false))
+		{
+			if(!stack->alive() || !stack->hasBonusOfType(BonusType::LOTS_FIELD_AROUND_ROUND_END))
+				continue;
+			const auto fieldBonus = stack->getBonus(Selector::type()(BonusType::LOTS_FIELD_AROUND_ROUND_END));
+			const SpellID fieldSpell = fieldBonus->subtype.as<SpellID>();
+			if(!fieldSpell.hasValue() || !fieldSpell.toSpell())
+				continue;
+			for(const auto & hex : stack->getSurroundingHexes())
+			{
+				if(!stack->alive())
+					break;
+				if(!hex.isAvailable() || battle.battleGetUnitByPos(hex, true) || !battle.battleGetAllObstaclesOnPos(hex, false).empty())
+					continue;
+				spells::AbilityCaster caster(stack, std::max(1, fieldBonus->val));
+				spells::Target spellTarget;
+				spellTarget.emplace_back(hex);
+				spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, fieldSpell.toSpell());
+				parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
+			}
+		}
+	}
+
 	// LotS: LOTS_MARTYR (spell Martyr) - the martyr heals and revives val x the Power of its side's hero every round
 	for(const auto * stack : battle.battleGetAllStacks(true))
 	{

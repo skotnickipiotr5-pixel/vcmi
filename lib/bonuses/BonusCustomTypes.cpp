@@ -175,6 +175,9 @@ EntityTypeEnum bonusSubtypeEntityType(BonusType type)
 		case BonusType::LOTS_STORM_ON_ACTION:
 		case BonusType::LOTS_SWAMP_AROUND_MOVE:
 		case BonusType::LOTS_SWAMP_AROUND_START:
+		case BonusType::LOTS_FIELD_AROUND_ROUND_END:
+		case BonusType::LOTS_FIELD_TRAIL:
+		case BonusType::LOTS_ATTACK_SPELL_RANDOM_ENEMY:
 		case BonusType::LOTS_SWAMP_ON_HIT:
 		case BonusType::LOTS_RANDOM_SPELL_AFTER_SHOT:
 		case BonusType::LOTS_ALLY_SPELL_ON_SHOT:

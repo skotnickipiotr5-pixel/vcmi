@@ -285,5 +285,7 @@
 	"core.bonus.LOTS_STEADFAST.description": "{Niezłomność}\nNie otrzymuje dodatkowych obrażeń od ataków krytycznych (szczęście, śmiertelny cios) ani od zdolności specjalnych atakującego.",
 	"core.bonus.LOTS_MIGHTY_BLOW.description": "{Potężny cios}\nJego atak wręcz trafia też wrogów obok celu, zadając im ${val}% obrażeń, a wrogów 2 pola od celu - połowę tego.",
 	"vcmi.lotsBattle.mightyBlow": "%s zadaje potężny cios.",
-	"core.bonus.LOTS_ATTACK_SPELL_RANDOM_ENEMY.description": "{Wezwanie roju}\\nPo każdym ataku posyła rój os na losowego wroga."
+	"core.bonus.LOTS_ATTACK_SPELL_RANDOM_ENEMY.description": "{Wezwanie roju}\nPo każdym ataku posyła rój os na losowego wroga.",
+	"core.bonus.LOTS_FIELD_AROUND_ROUND_END.description": "{Krąg lawy}\nNa koniec każdej rundy ziemia wokół niego staje w ogniu, który pali tylko wrogów.",
+	"core.bonus.LOTS_FIELD_TRAIL.description": "{Płonący ślad}\nPo ruchu zostawia za sobą płonącą ziemię, która pali tylko wrogów."
 }
