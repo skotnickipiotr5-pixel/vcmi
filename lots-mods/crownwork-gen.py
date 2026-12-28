@@ -227,8 +227,11 @@ stats(m5('h5DwarfDefender'), 1, 4, 6, (2, 3), 13, 4, {'gold': 70}, 12, extra={'u
 }})
 # level 2
 cr[h('bjaveliner')] = {'upgrades': lines[2][1:4]}
-cr[h('bharpooner')] = {'abilities': {'lotsArmorPiercing': {
-    'type': 'ENEMY_DEFENCE_REDUCTION', 'val': 25, 'description': '{Przebicie pancerza}\nIgnoruje 25% obrony celu'}}}
+# the user, 28.12: instead of armour piercing (no melee penalty it has already)
+cr[h('bharpooner')] = {'abilities': {
+    'lotsImmuneDisruptingRay': DR, 'lotsImmuneH5Ray': DR5[0], 'lotsImmuneH5AbRay': DR5[1],
+    'lotsSlayer': {'type': 'SLAYER', 'val': 8, 'addInfo': 0,
+                   'description': '{Pogromca}\nStała podstawowa Zguba Królów\n(+8 ataku przeciw smokom, behemotom, hydrom...)'}}}
 stats(m5('h5Dwarf3rdHarpooner'), 2, 8, 6, (2, 5), 14, 5, {'gold': 150}, 9, shots=10)
 stats(m5('h5DwarfAxeThrower'), 2, 8, 6, (3, 4), 15, 5, {'gold': 150}, 9, shots=10)
 # level 3: the Brute keeps the berserk damage of LotS, the double attack stays with the Berserker

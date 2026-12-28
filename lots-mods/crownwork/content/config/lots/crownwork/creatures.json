@@ -125,10 +125,25 @@
 	},
 	"highlands-town.04modern:bharpooner": {
 		"abilities": {
-			"lotsArmorPiercing": {
-				"type": "ENEMY_DEFENCE_REDUCTION",
-				"val": 25,
-				"description": "{Przebicie pancerza}\nIgnoruje 25% obrony celu"
+			"lotsImmuneDisruptingRay": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "disruptingRay"
+			},
+			"lotsImmuneH5Ray": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "heroes-memorial.h5:h5DisruptingRay",
+				"hidden": true
+			},
+			"lotsImmuneH5AbRay": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "heroes-memorial.h5:h5AbDisruptingRay",
+				"hidden": true
+			},
+			"lotsSlayer": {
+				"type": "SLAYER",
+				"val": 8,
+				"addInfo": 0,
+				"description": "{Pogromca}\nStała podstawowa Zguba Królów\n(+8 ataku przeciw smokom, behemotom, hydrom...)"
 			}
 		}
 	},
