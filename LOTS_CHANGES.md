@@ -448,3 +448,4 @@ Used by the LotS Seashell Pile of the Abyss.
 - Fix: Crownwork depends on legacy-of-the-silence.level8 (lotsSelfBerserk was not resolved); Thane sounds use empty strings instead of null.
 - Crownwork: Dwarven Harpooner has no melee penalty (the Skirmisher had it already).
 - Heroes-o-pedia (wiki) town page: under the town's creatures a second table lists the other creatures of the faction that the town cannot recruit (vcmi.wiki.town.factionCreatures).
+- Fix: the Factory level 8 Devourer never devoured - the Lost Factory strike.lua accepts only the Dreadnought and the Juggernaut by key; newtowns-level8 overrides scripts/devourer/strike.lua adding lotsDevourer.

@@ -12,6 +12,7 @@ import stats  # noqa: E402
 
 U = '/mnt/user-data/uploads/vcmi-lots/Mods/'
 OUT = sys.argv[1]
+LOST_DIR = os.environ.get('LOST_DIR', '/mnt/user-data/uploads/vcmi-lots/Mods/vcmi-lost-factory')
 SUB = 'newtowns-level8'
 SCOPE = 'legacy-of-the-silence.town-tweaks.' + SUB
 RARE = ["mercury", "sulfur", "crystal", "gems"]
@@ -402,6 +403,17 @@ def write_factory(creatures, towns, pl):
     dev['name'] = {'singular': 'Devourer', 'plural': 'Devourers'}
     dev['graphics']['mapMask'] = ['VVV', 'VAV']
     creatures['lotsDevourer'] = dev
+    # the Lost Factory devour script knows only the Dreadnought and the Juggernaut by name: our Devourer is added
+    # (override of scripts/devourer/strike.lua, loaded after vcmi-lost-factory)
+    src = os.path.join(LOST_DIR, 'Content', 'scripts', 'devourer', 'strike.lua')
+    lua = open(src, encoding='utf-8').read()
+    old_check = "if key ~= 'hota.factory:hotaDreadnought' and key ~= 'hota.factory:hotaJuggernaut' then return false end"
+    assert old_check in lua
+    lua = lua.replace(old_check, "if key ~= 'hota.factory:hotaDreadnought' and key ~= 'hota.factory:hotaJuggernaut'\n"
+                      f"        and key ~= '{SCOPE}:lotsDevourer' then return false end -- LotS: the level 8 Devourer")
+    sdir = os.path.join(OUT, 'content', 'scripts', 'devourer')
+    os.makedirs(sdir, exist_ok=True)
+    open(os.path.join(sdir, 'strike.lua'), 'w', encoding='utf-8').write(lua)
     pl[f"creatures.{SCOPE}.lotsDevourer.name.singular"] = 'Pożeracz'
     pl[f"creatures.{SCOPE}.lotsDevourer.name.plural"] = 'Pożeracze'
     # level 6: the Watchtower again, the Induction Works (Technomages) as its exclusive alternative
