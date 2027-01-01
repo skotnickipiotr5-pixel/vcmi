@@ -41,42 +41,6 @@
 			"gold": 5000
 		}
 	},
-	"aom-norse:aomNorTitanYmir": {
-		"level": 8,
-		"attack": 34,
-		"defense": 28,
-		"damage": {
-			"min": 53,
-			"max": 67
-		},
-		"hitPoints": 650,
-		"speed": 10,
-		"growth": 1,
-		"cost": {
-			"wood": 0,
-			"ore": 0,
-			"mercury": 0,
-			"sulfur": 0,
-			"crystal": 0,
-			"gems": 4,
-			"gold": 12000
-		},
-		"upgrades": [],
-		"abilities": {
-			"b2_combat_event_trigger_2": {
-				"type": "BATTLE_EVENT_TRIGGER",
-				"subtype": "aomNorBurn",
-				"val": 4,
-				"addInfo": {
-					"schools": [
-						"fire",
-						"water"
-					]
-				},
-				"icon": "aom/nor/abicons/burn.png"
-			}
-		}
-	},
 	"aom-aztec:aomAztButterfly": {
 		"level": 6,
 		"attack": 16,
@@ -85,10 +49,10 @@
 			"min": 21,
 			"max": 28
 		},
-		"hitPoints": 145,
+		"hitPoints": 95,
 		"growth": 2,
 		"cost": {
-			"gold": 1200
+			"gold": 1000
 		}
 	},
 	"aom-aztec:aomAztButterflyBlade": {
@@ -99,10 +63,10 @@
 			"min": 21,
 			"max": 30
 		},
-		"hitPoints": 155,
+		"hitPoints": 120,
 		"growth": 2,
 		"cost": {
-			"gold": 1400
+			"gold": 1300
 		}
 	},
 	"aom-aztec:aomAztButterflyStar": {
@@ -113,10 +77,10 @@
 			"min": 21,
 			"max": 28
 		},
-		"hitPoints": 145,
+		"hitPoints": 110,
 		"growth": 2,
 		"cost": {
-			"gold": 1400
+			"gold": 1300
 		}
 	},
 	"aom-aztec:aomAztSoulGuide": {
@@ -161,41 +125,6 @@
 			"gold": 4650
 		}
 	},
-	"aom-aztec:aomAztTitanEarth": {
-		"level": 8,
-		"attack": 30,
-		"defense": 30,
-		"damage": {
-			"min": 51,
-			"max": 69
-		},
-		"hitPoints": 650,
-		"speed": 10,
-		"growth": 1,
-		"cost": {
-			"wood": 0,
-			"ore": 0,
-			"mercury": 0,
-			"sulfur": 4,
-			"crystal": 0,
-			"gems": 0,
-			"gold": 12000
-		},
-		"upgrades": [],
-		"abilities": {
-			"b1_combat_event_trigger_2": {
-				"type": "BATTLE_EVENT_TRIGGER",
-				"subtype": "aomAztExtra",
-				"val": 20,
-				"description": "{Blazing Sun}\nAttacks add 20% fire damage",
-				"icon": "aom/azt/abicons/sun.png",
-				"addInfo": {
-					"school": "fire",
-					"log": 1
-				}
-			}
-		}
-	},
 	"aom-egyptian:aomEgyScarab": {
 		"level": 6,
 		"attack": 16,
@@ -204,10 +133,10 @@
 			"min": 14,
 			"max": 19
 		},
-		"hitPoints": 110,
+		"hitPoints": 95,
 		"growth": 2,
 		"cost": {
-			"gold": 1250
+			"gold": 1000
 		}
 	},
 	"aom-egyptian:aomEgyScarabGold": {
@@ -218,10 +147,10 @@
 			"min": 16,
 			"max": 21
 		},
-		"hitPoints": 135,
+		"hitPoints": 125,
 		"growth": 2,
 		"cost": {
-			"gold": 1500
+			"gold": 1300
 		}
 	},
 	"aom-egyptian:aomEgyScarabCrusher": {
@@ -232,10 +161,10 @@
 			"min": 19,
 			"max": 27
 		},
-		"hitPoints": 110,
+		"hitPoints": 105,
 		"growth": 2,
 		"cost": {
-			"gold": 1500
+			"gold": 1300
 		}
 	},
 	"aom-egyptian:aomEgyAvenger": {
@@ -280,39 +209,6 @@
 			"gold": 3750
 		}
 	},
-	"aom-egyptian:aomEgyRaHorusNoon": {
-		"level": 8,
-		"attack": 34,
-		"defense": 27,
-		"damage": {
-			"min": 51,
-			"max": 69
-		},
-		"hitPoints": 650,
-		"speed": 10,
-		"growth": 1,
-		"cost": {
-			"wood": 0,
-			"ore": 0,
-			"mercury": 0,
-			"sulfur": 4,
-			"crystal": 0,
-			"gems": 0,
-			"gold": 12000
-		},
-		"upgrades": [],
-		"abilities": {
-			"b1_spell_school_immunity": {
-				"type": "SPELL_SCHOOL_IMMUNITY",
-				"val": 0,
-				"subtype": "fire"
-			},
-			"b2_unlimited_retaliations": {
-				"type": "UNLIMITED_RETALIATIONS",
-				"val": 0
-			}
-		}
-	},
 	"aom-greek:aomGreSiren": {
 		"level": 6,
 		"attack": 16,
@@ -321,10 +217,10 @@
 			"min": 18,
 			"max": 23
 		},
-		"hitPoints": 120,
+		"hitPoints": 95,
 		"growth": 2,
 		"cost": {
-			"gold": 1250
+			"gold": 1000
 		}
 	},
 	"aom-greek:aomGreSirenSong": {
@@ -335,10 +231,10 @@
 			"min": 20,
 			"max": 26
 		},
-		"hitPoints": 155,
+		"hitPoints": 125,
 		"growth": 2,
 		"cost": {
-			"gold": 1500
+			"gold": 1300
 		}
 	},
 	"aom-greek:aomGreSirenFang": {
@@ -349,10 +245,10 @@
 			"min": 22,
 			"max": 30
 		},
-		"hitPoints": 135,
+		"hitPoints": 105,
 		"growth": 2,
 		"cost": {
-			"gold": 1500
+			"gold": 1300
 		}
 	},
 	"aom-greek:aomGreScylla": {
@@ -397,34 +293,6 @@
 			"gold": 5000
 		}
 	},
-	"aom-greek:aomGreCerberusFire": {
-		"level": 8,
-		"attack": 34,
-		"defense": 26,
-		"damage": {
-			"min": 51,
-			"max": 69
-		},
-		"hitPoints": 650,
-		"speed": 10,
-		"growth": 1,
-		"cost": {
-			"wood": 0,
-			"ore": 0,
-			"mercury": 4,
-			"sulfur": 0,
-			"crystal": 0,
-			"gems": 0,
-			"gold": 12000
-		},
-		"upgrades": [],
-		"abilities": {
-			"b2_unlimited_retaliations": {
-				"type": "UNLIMITED_RETALIATIONS",
-				"val": 0
-			}
-		}
-	},
 	"aom-shenzhou:aomChiQilin": {
 		"level": 6,
 		"attack": 16,
@@ -433,10 +301,10 @@
 			"min": 15,
 			"max": 22
 		},
-		"hitPoints": 115,
+		"hitPoints": 95,
 		"growth": 2,
 		"cost": {
-			"gold": 1250
+			"gold": 1000
 		}
 	},
 	"aom-shenzhou:aomChiQilinAuspice": {
@@ -447,10 +315,10 @@
 			"min": 20,
 			"max": 28
 		},
-		"hitPoints": 160,
+		"hitPoints": 130,
 		"growth": 2,
 		"cost": {
-			"gold": 1500
+			"gold": 1300
 		}
 	},
 	"aom-shenzhou:aomChiQilinFlame": {
@@ -461,10 +329,10 @@
 			"min": 20,
 			"max": 28
 		},
-		"hitPoints": 125,
+		"hitPoints": 100,
 		"growth": 2,
 		"cost": {
-			"gold": 1500
+			"gold": 1300
 		}
 	},
 	"aom-shenzhou:aomChiYazi": {
@@ -509,42 +377,6 @@
 			"gold": 3900
 		}
 	},
-	"aom-shenzhou:aomChiYinglongThunder": {
-		"level": 8,
-		"attack": 35,
-		"defense": 26,
-		"damage": {
-			"min": 50,
-			"max": 70
-		},
-		"hitPoints": 650,
-		"speed": 15,
-		"growth": 1,
-		"cost": {
-			"wood": 0,
-			"ore": 0,
-			"mercury": 0,
-			"sulfur": 0,
-			"crystal": 4,
-			"gems": 0,
-			"gold": 12000
-		},
-		"upgrades": [],
-		"abilities": {
-			"b1_spell_school_immunity_2": {
-				"type": "SPELL_SCHOOL_IMMUNITY",
-				"val": 0,
-				"subtype": "water"
-			},
-			"b2_battle_event_trigger": {
-				"type": "BATTLE_EVENT_TRIGGER",
-				"subtype": "aomChiRain",
-				"val": 60,
-				"description": "{Sweet Rain}\nRound start: living allies\nheal 60 per dragon, no fire",
-				"icon": "aom/chi/abicons/rain.png"
-			}
-		}
-	},
 	"aom-takamagahara:aomJapShinigami": {
 		"level": 6,
 		"attack": 15,
@@ -553,10 +385,10 @@
 			"min": 16,
 			"max": 22
 		},
-		"hitPoints": 110,
+		"hitPoints": 95,
 		"growth": 2,
 		"cost": {
-			"gold": 1050
+			"gold": 1000
 		}
 	},
 	"aom-takamagahara:aomJapShinigamiRevenant": {
@@ -567,10 +399,10 @@
 			"min": 22,
 			"max": 28
 		},
-		"hitPoints": 155,
+		"hitPoints": 120,
 		"growth": 2,
 		"cost": {
-			"gold": 1250
+			"gold": 1300
 		}
 	},
 	"aom-takamagahara:aomJapShinigamiVengeful": {
@@ -581,10 +413,10 @@
 			"min": 22,
 			"max": 28
 		},
-		"hitPoints": 145,
+		"hitPoints": 110,
 		"growth": 2,
 		"cost": {
-			"gold": 1250
+			"gold": 1300
 		}
 	},
 	"aom-takamagahara:aomJapAsura": {
@@ -629,40 +461,130 @@
 			"gold": 5000
 		}
 	},
-	"aom-takamagahara:aomJapOrochiKoshi": {
-		"level": 8,
-		"attack": 32,
-		"defense": 30,
-		"damage": {
-			"min": 51,
-			"max": 69
-		},
-		"hitPoints": 650,
-		"speed": 10,
-		"growth": 1,
+	"aom-norse:aomNorValkyrie": {
+		"hitPoints": 45,
 		"cost": {
-			"wood": 0,
-			"ore": 0,
-			"mercury": 4,
-			"sulfur": 0,
-			"crystal": 0,
-			"gems": 0,
-			"gold": 12000
-		},
-		"upgrades": [],
-		"abilities": {
-			"b1_spell_school_immunity": {
-				"type": "SPELL_SCHOOL_IMMUNITY",
-				"val": 0,
-				"subtype": "spellSchool.air"
-			},
-			"b3_battle_event_trigger": {
-				"type": "BATTLE_EVENT_TRIGGER",
-				"subtype": "aomJapStorm",
-				"val": 30,
-				"description": "{Murakumo}\nMelee hits deal 30% of the blow as storm damage to enemies around the target",
-				"icon": "aom/jap/abicons/storm.png"
-			}
+			"gold": 500
+		}
+	},
+	"aom-norse:aomNorValkyrieShield": {
+		"hitPoints": 55,
+		"cost": {
+			"gold": 650
+		}
+	},
+	"aom-norse:aomNorValkyrieChooser": {
+		"hitPoints": 55,
+		"cost": {
+			"gold": 650
+		}
+	},
+	"aom-norse:aomNorKraken": {
+		"hitPoints": 95,
+		"cost": {
+			"gold": 1000
+		}
+	},
+	"aom-norse:aomNorKrakenAbyss": {
+		"hitPoints": 130,
+		"cost": {
+			"gold": 1300
+		}
+	},
+	"aom-norse:aomNorKrakenStorm": {
+		"hitPoints": 100,
+		"cost": {
+			"gold": 1300
+		}
+	},
+	"aom-aztec:aomAztAhuizotl": {
+		"hitPoints": 45,
+		"cost": {
+			"gold": 500
+		}
+	},
+	"aom-aztec:aomAztAhuizDeep": {
+		"hitPoints": 60,
+		"cost": {
+			"gold": 650
+		}
+	},
+	"aom-aztec:aomAztAhuizThorn": {
+		"hitPoints": 50,
+		"cost": {
+			"gold": 650
+		}
+	},
+	"aom-egyptian:aomEgyRoc": {
+		"hitPoints": 45,
+		"cost": {
+			"gold": 500
+		}
+	},
+	"aom-egyptian:aomEgyRocStorm": {
+		"hitPoints": 50,
+		"cost": {
+			"gold": 650
+		}
+	},
+	"aom-egyptian:aomEgyRocOracle": {
+		"hitPoints": 60,
+		"cost": {
+			"gold": 650
+		}
+	},
+	"aom-greek:aomGreLion": {
+		"hitPoints": 45,
+		"cost": {
+			"gold": 500
+		}
+	},
+	"aom-greek:aomGreLionGold": {
+		"hitPoints": 60,
+		"cost": {
+			"gold": 650
+		}
+	},
+	"aom-greek:aomGreLionRoar": {
+		"hitPoints": 50,
+		"cost": {
+			"gold": 650
+		}
+	},
+	"aom-shenzhou:aomChiChiwen": {
+		"hitPoints": 55,
+		"cost": {
+			"gold": 500
+		}
+	},
+	"aom-shenzhou:aomChiChiwenRidge": {
+		"hitPoints": 65,
+		"cost": {
+			"gold": 650
+		}
+	},
+	"aom-shenzhou:aomChiChiwenFire": {
+		"hitPoints": 65,
+		"cost": {
+			"gold": 650
+		}
+	},
+	"aom-takamagahara:aomJapUmibozu": {
+		"hitPoints": 55,
+		"cost": {
+			"gold": 500
+		}
+	},
+	"aom-takamagahara:aomJapUmiNyudo": {
+		"hitPoints": 60,
+		"cost": {
+			"gold": 650
+		}
+	},
+	"aom-takamagahara:aomJapKuroBozu": {
+		"hitPoints": 70,
+		"cost": {
+			"gold": 650
 		}
 	},
 	"aom-greek:aomGreColossus": {

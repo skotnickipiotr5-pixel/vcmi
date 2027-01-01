@@ -1,10 +1,108 @@
 {
 	"aom-norse:aomNorse": {
 		"town": {
-			"creatures": {
-				"modify@8": [
-					"aom-norse:aomNorTitanYmir"
-				]
+			"buildings": {
+				"dwellingLvl7": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"citadel"
+							],
+							[
+								"dwellingLvl5"
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				},
+				"dwellingLvl8": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"citadel"
+							],
+							[
+								"dwellingLvl5"
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl7"
+							]
+						]
+					]
+				},
+				"extraTownHall": {
+					"requires": [
+						"allOf",
+						[
+							"cityHall"
+						],
+						[
+							"mageGuild3"
+						],
+						[
+							"castle"
+						],
+						[
+							"special1"
+						],
+						[
+							"dwellingLvl5"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl6"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl7"
+								],
+								[
+									"dwellingLvl8"
+								]
+							]
+						]
+					]
+				},
+				"extraCityHall": {
+					"requires": [
+						"allOf",
+						[
+							"capitol"
+						],
+						[
+							"mageGuild5"
+						],
+						[
+							"special2"
+						],
+						[
+							"resourceSilo"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl7"
+							],
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				}
 			},
 			"hallSlots": [
 				[
@@ -102,51 +200,134 @@
 					[
 						"dwellingLvl7",
 						"dwellingUpLvl7",
-						"dwellingUp2Lvl7"
-					],
-					[
-						"dwellingLvl8"
+						"dwellingUp2Lvl7",
+						"dwellingLvl8",
+						"dwellingUpLvl8",
+						"dwellingUp2Lvl8"
 					]
 				]
 			],
-			"buildings": {
-				"dwellingLvl8": {
-					"cost": {
-						"gold": 30000,
-						"wood": 40,
-						"ore": 40,
-						"mercury": 25,
-						"sulfur": 25,
-						"crystal": 25,
-						"gems": 25
-					},
-					"requires": null,
-					"lotsRequiresAllDwellings": true,
-					"description": "The Ginnungagap Gate allows you to recruit Ymir Frost Giants."
-				},
-				"dwellingUpLvl8": null,
-				"dwellingUp2Lvl8": null
-			},
-			"structures": {
-				"dwellingLvl8": {
-					"animation": "aom/nor/town/dwellingUpLvl8.json",
-					"area": "aom/nor/town/area/dwellingUpLvl8.png",
-					"border": "aom/nor/town/border/dwellingUpLvl8.png",
-					"x": 21,
-					"y": 37,
-					"z": 122
-				},
-				"dwellingUpLvl8": null,
-				"dwellingUp2Lvl8": null
-			}
+			"lotsHallAlternatives": [
+				"dwellingLvl8"
+			]
 		}
 	},
 	"aom-aztec:aomAztec": {
 		"town": {
-			"creatures": {
-				"modify@8": [
-					"aom-aztec:aomAztTitanEarth"
-				]
+			"buildings": {
+				"dwellingLvl7": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"citadel"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl5"
+								],
+								[
+									"dwellingLvl6"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				},
+				"dwellingLvl8": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"citadel"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl5"
+								],
+								[
+									"dwellingLvl6"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl7"
+							]
+						]
+					]
+				},
+				"extraTownHall": {
+					"requires": [
+						"allOf",
+						[
+							"cityHall"
+						],
+						[
+							"mageGuild3"
+						],
+						[
+							"castle"
+						],
+						[
+							"special1"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl5"
+							],
+							[
+								"dwellingLvl6"
+							]
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl7"
+							],
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				},
+				"extraCityHall": {
+					"requires": [
+						"allOf",
+						[
+							"capitol"
+						],
+						[
+							"mageGuild5"
+						],
+						[
+							"special2"
+						],
+						[
+							"resourceSilo"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl7"
+							],
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				}
 			},
 			"hallSlots": [
 				[
@@ -243,51 +424,73 @@
 					[
 						"dwellingLvl7",
 						"dwellingUpLvl7",
-						"dwellingUp2Lvl7"
-					],
-					[
-						"dwellingLvl8"
+						"dwellingUp2Lvl7",
+						"dwellingLvl8",
+						"dwellingUpLvl8",
+						"dwellingUp2Lvl8"
 					]
 				]
 			],
-			"buildings": {
-				"dwellingLvl8": {
-					"cost": {
-						"gold": 30000,
-						"wood": 40,
-						"ore": 40,
-						"mercury": 25,
-						"sulfur": 25,
-						"crystal": 25,
-						"gems": 25
-					},
-					"requires": null,
-					"lotsRequiresAllDwellings": true,
-					"description": "The Cipactli Gate allows you to recruit Earth Cipactli."
-				},
-				"dwellingUpLvl8": null,
-				"dwellingUp2Lvl8": null
-			},
-			"structures": {
-				"dwellingLvl8": {
-					"animation": "aom/azt/town/dwellingUpLvl8.json",
-					"area": "aom/azt/town/area/dwellingUpLvl8.png",
-					"border": "aom/azt/town/border/dwellingUpLvl8.png",
-					"x": 6,
-					"y": 213,
-					"z": 279
-				},
-				"dwellingUpLvl8": null,
-				"dwellingUp2Lvl8": null
-			}
+			"lotsHallAlternatives": [
+				"dwellingLvl8"
+			]
 		}
 	},
 	"aom-egyptian:aomEgyptian": {
 		"town": {
-			"creatures": {
-				"modify@8": [
-					"aom-egyptian:aomEgyRaHorusNoon"
-				]
+			"buildings": {
+				"dwellingLvl7": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"citadel"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl5"
+								],
+								[
+									"dwellingLvl6"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				},
+				"dwellingLvl8": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"citadel"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl5"
+								],
+								[
+									"dwellingLvl6"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl7"
+							]
+						]
+					]
+				}
 			},
 			"hallSlots": [
 				[
@@ -384,51 +587,134 @@
 					[
 						"dwellingLvl7",
 						"dwellingUpLvl7",
-						"dwellingUp2Lvl7"
-					],
-					[
-						"dwellingLvl8"
+						"dwellingUp2Lvl7",
+						"dwellingLvl8",
+						"dwellingUpLvl8",
+						"dwellingUp2Lvl8"
 					]
 				]
 			],
-			"buildings": {
-				"dwellingLvl8": {
-					"cost": {
-						"gold": 30000,
-						"wood": 40,
-						"ore": 40,
-						"mercury": 25,
-						"sulfur": 25,
-						"crystal": 25,
-						"gems": 25
-					},
-					"requires": null,
-					"lotsRequiresAllDwellings": true,
-					"description": "The Solar Altar allows you to recruit Noon Ra-Horus."
-				},
-				"dwellingUpLvl8": null,
-				"dwellingUp2Lvl8": null
-			},
-			"structures": {
-				"dwellingLvl8": {
-					"animation": "aom/egy/town/dwellingUpLvl8.json",
-					"area": "aom/egy/town/area/dwellingUpLvl8.png",
-					"border": "aom/egy/town/border/dwellingUpLvl8.png",
-					"x": 473,
-					"y": 265,
-					"z": 367
-				},
-				"dwellingUpLvl8": null,
-				"dwellingUp2Lvl8": null
-			}
+			"lotsHallAlternatives": [
+				"dwellingLvl8"
+			]
 		}
 	},
 	"aom-greek:aomGreek": {
 		"town": {
-			"creatures": {
-				"modify@8": [
-					"aom-greek:aomGreCerberusFire"
-				]
+			"buildings": {
+				"dwellingLvl7": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"citadel"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl5"
+								],
+								[
+									"dwellingLvl6"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				},
+				"dwellingLvl8": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"citadel"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl5"
+								],
+								[
+									"dwellingLvl6"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl7"
+							]
+						]
+					]
+				},
+				"extraTownHall": {
+					"requires": [
+						"allOf",
+						[
+							"cityHall"
+						],
+						[
+							"mageGuild3"
+						],
+						[
+							"castle"
+						],
+						[
+							"special1"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl5"
+							],
+							[
+								"dwellingLvl6"
+							]
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl7"
+							],
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				},
+				"extraCityHall": {
+					"requires": [
+						"allOf",
+						[
+							"capitol"
+						],
+						[
+							"mageGuild5"
+						],
+						[
+							"special2"
+						],
+						[
+							"resourceSilo"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl7"
+							],
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				}
 			},
 			"hallSlots": [
 				[
@@ -524,51 +810,134 @@
 					[
 						"dwellingLvl7",
 						"dwellingUpLvl7",
-						"dwellingUp2Lvl7"
-					],
-					[
-						"dwellingLvl8"
+						"dwellingUp2Lvl7",
+						"dwellingLvl8",
+						"dwellingUpLvl8",
+						"dwellingUp2Lvl8"
 					]
 				]
 			],
-			"buildings": {
-				"dwellingLvl8": {
-					"cost": {
-						"gold": 30000,
-						"wood": 40,
-						"ore": 40,
-						"mercury": 25,
-						"sulfur": 25,
-						"crystal": 25,
-						"gems": 25
-					},
-					"requires": null,
-					"lotsRequiresAllDwellings": true,
-					"description": "The Gate of Hades allows you to recruit Hellfire Cerberi."
-				},
-				"dwellingUpLvl8": null,
-				"dwellingUp2Lvl8": null
-			},
-			"structures": {
-				"dwellingLvl8": {
-					"animation": "aom/gre/town/dwellingUpLvl8.json",
-					"area": "aom/gre/town/area/dwellingUpLvl8.png",
-					"border": "aom/gre/town/border/dwellingUpLvl8.png",
-					"x": 667,
-					"y": 222,
-					"z": 374
-				},
-				"dwellingUpLvl8": null,
-				"dwellingUp2Lvl8": null
-			}
+			"lotsHallAlternatives": [
+				"dwellingLvl8"
+			]
 		}
 	},
 	"aom-shenzhou:aomChinese": {
 		"town": {
-			"creatures": {
-				"modify@8": [
-					"aom-shenzhou:aomChiYinglongThunder"
-				]
+			"buildings": {
+				"dwellingLvl7": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"citadel"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl5"
+								],
+								[
+									"dwellingLvl6"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				},
+				"dwellingLvl8": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"citadel"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl5"
+								],
+								[
+									"dwellingLvl6"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl7"
+							]
+						]
+					]
+				},
+				"extraTownHall": {
+					"requires": [
+						"allOf",
+						[
+							"cityHall"
+						],
+						[
+							"mageGuild3"
+						],
+						[
+							"castle"
+						],
+						[
+							"special1"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl5"
+							],
+							[
+								"dwellingLvl6"
+							]
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl7"
+							],
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				},
+				"extraCityHall": {
+					"requires": [
+						"allOf",
+						[
+							"capitol"
+						],
+						[
+							"mageGuild5"
+						],
+						[
+							"special2"
+						],
+						[
+							"resourceSilo"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl7"
+							],
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				}
 			},
 			"hallSlots": [
 				[
@@ -665,51 +1034,134 @@
 					[
 						"dwellingLvl7",
 						"dwellingUpLvl7",
-						"dwellingUp2Lvl7"
-					],
-					[
-						"dwellingLvl8"
+						"dwellingUp2Lvl7",
+						"dwellingLvl8",
+						"dwellingUpLvl8",
+						"dwellingUp2Lvl8"
 					]
 				]
 			],
-			"buildings": {
-				"dwellingLvl8": {
-					"cost": {
-						"gold": 30000,
-						"wood": 40,
-						"ore": 40,
-						"mercury": 25,
-						"sulfur": 25,
-						"crystal": 25,
-						"gems": 25
-					},
-					"requires": null,
-					"lotsRequiresAllDwellings": true,
-					"description": "The Yinglong Pool allows you to recruit Thunder Yinglong."
-				},
-				"dwellingUpLvl8": null,
-				"dwellingUp2Lvl8": null
-			},
-			"structures": {
-				"dwellingLvl8": {
-					"animation": "aom/chi/town/dwellingUpLvl8.json",
-					"area": "aom/chi/town/area/dwellingUpLvl8.png",
-					"border": "aom/chi/town/border/dwellingUpLvl8.png",
-					"x": 4,
-					"y": 78,
-					"z": 151
-				},
-				"dwellingUpLvl8": null,
-				"dwellingUp2Lvl8": null
-			}
+			"lotsHallAlternatives": [
+				"dwellingLvl8"
+			]
 		}
 	},
 	"aom-takamagahara:aomJapanese": {
 		"town": {
-			"creatures": {
-				"modify@8": [
-					"aom-takamagahara:aomJapOrochiKoshi"
-				]
+			"buildings": {
+				"dwellingLvl7": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"citadel"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl5"
+								],
+								[
+									"dwellingLvl6"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				},
+				"dwellingLvl8": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"citadel"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl5"
+								],
+								[
+									"dwellingLvl6"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl7"
+							]
+						]
+					]
+				},
+				"extraTownHall": {
+					"requires": [
+						"allOf",
+						[
+							"cityHall"
+						],
+						[
+							"mageGuild3"
+						],
+						[
+							"castle"
+						],
+						[
+							"special1"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl5"
+							],
+							[
+								"dwellingLvl6"
+							]
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl7"
+							],
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				},
+				"extraCityHall": {
+					"requires": [
+						"allOf",
+						[
+							"capitol"
+						],
+						[
+							"mageGuild5"
+						],
+						[
+							"special2"
+						],
+						[
+							"resourceSilo"
+						],
+						[
+							"anyOf",
+							[
+								"dwellingLvl7"
+							],
+							[
+								"dwellingLvl8"
+							]
+						]
+					]
+				}
 			},
 			"hallSlots": [
 				[
@@ -805,43 +1257,16 @@
 					[
 						"dwellingLvl7",
 						"dwellingUpLvl7",
-						"dwellingUp2Lvl7"
-					],
-					[
-						"dwellingLvl8"
+						"dwellingUp2Lvl7",
+						"dwellingLvl8",
+						"dwellingUpLvl8",
+						"dwellingUp2Lvl8"
 					]
 				]
 			],
-			"buildings": {
-				"dwellingLvl8": {
-					"cost": {
-						"gold": 30000,
-						"wood": 40,
-						"ore": 40,
-						"mercury": 25,
-						"sulfur": 25,
-						"crystal": 25,
-						"gems": 25
-					},
-					"requires": null,
-					"lotsRequiresAllDwellings": true,
-					"description": "The Yashiori Cellar allows you to recruit Koshi Orochi."
-				},
-				"dwellingUpLvl8": null,
-				"dwellingUp2Lvl8": null
-			},
-			"structures": {
-				"dwellingLvl8": {
-					"animation": "aom/jap/town/dwellingUpLvl8.json",
-					"area": "aom/jap/town/area/dwellingUpLvl8.png",
-					"border": "aom/jap/town/border/dwellingUpLvl8.png",
-					"x": 150,
-					"y": 201,
-					"z": 256
-				},
-				"dwellingUpLvl8": null,
-				"dwellingUp2Lvl8": null
-			}
+			"lotsHallAlternatives": [
+				"dwellingLvl8"
+			]
 		}
 	},
 	"aom-atlantean:aomAtlantean": {

@@ -15,6 +15,22 @@ OUT = sys.argv[1]
 LOST_DIR = os.environ.get('LOST_DIR', '/mnt/user-data/uploads/vcmi-lots/Mods/vcmi-lost-factory')
 SUB = 'newtowns-level8'
 SCOPE = 'legacy-of-the-silence.town-tweaks.' + SUB
+# the user, 1.01: levels 5 and 6 of the AoM towns with H3 health and prices (the shield bearers a bit more health)
+T56 = {}
+for _line in """aom-norse:aomNorValkyrie 45 500|aom-norse:aomNorValkyrieShield 55 650|aom-norse:aomNorValkyrieChooser 55 650
+aom-norse:aomNorKraken 95 1000|aom-norse:aomNorKrakenAbyss 130 1300|aom-norse:aomNorKrakenStorm 100 1300
+aom-aztec:aomAztAhuizotl 45 500|aom-aztec:aomAztAhuizDeep 60 650|aom-aztec:aomAztAhuizThorn 50 650
+aom-aztec:aomAztButterfly 95 1000|aom-aztec:aomAztButterflyBlade 120 1300|aom-aztec:aomAztButterflyStar 110 1300
+aom-egyptian:aomEgyRoc 45 500|aom-egyptian:aomEgyRocStorm 50 650|aom-egyptian:aomEgyRocOracle 60 650
+aom-egyptian:aomEgyScarab 95 1000|aom-egyptian:aomEgyScarabGold 125 1300|aom-egyptian:aomEgyScarabCrusher 105 1300
+aom-greek:aomGreLion 45 500|aom-greek:aomGreLionGold 60 650|aom-greek:aomGreLionRoar 50 650
+aom-greek:aomGreSiren 95 1000|aom-greek:aomGreSirenSong 125 1300|aom-greek:aomGreSirenFang 105 1300
+aom-shenzhou:aomChiChiwen 55 500|aom-shenzhou:aomChiChiwenRidge 65 650|aom-shenzhou:aomChiChiwenFire 65 650
+aom-shenzhou:aomChiQilin 95 1000|aom-shenzhou:aomChiQilinAuspice 130 1300|aom-shenzhou:aomChiQilinFlame 100 1300
+aom-takamagahara:aomJapUmibozu 55 500|aom-takamagahara:aomJapUmiNyudo 60 650|aom-takamagahara:aomJapKuroBozu 70 650
+aom-takamagahara:aomJapShinigami 95 1000|aom-takamagahara:aomJapShinigamiRevenant 120 1300|aom-takamagahara:aomJapShinigamiVengeful 110 1300""".replace("\n", "|").split("|"):
+    _cid, _hp, _gold = _line.split()
+    T56[_cid] = (int(_hp), int(_gold))
 RARE = ["mercury", "sulfur", "crystal", "gems"]
 DWELLING8_COST = {"gold": 30000, "wood": 40, "ore": 40, "mercury": 25, "sulfur": 25, "crystal": 25, "gems": 25}
 
@@ -106,6 +122,15 @@ def level8_cost(res):
     return {"wood": 0, "ore": 0, **{r: 4 if r == res else 0 for r in RARE}, "gold": 12000}
 
 
+def either_7_8(req):
+    """a requirement on the level-7 or the 8th-slot dwelling accepts either of them"""
+    if req in (['dwellingLvl7'], ['dwellingLvl8']):
+        return ['anyOf', ['dwellingLvl7'], ['dwellingLvl8']]
+    if isinstance(req, list) and req and req[0] in ('allOf', 'anyOf', 'noneOf'):
+        return [req[0]] + [either_7_8(x) for x in req[1:]]
+    return req
+
+
 def merged_abilities(first, second):
     abil = {}
     have = [(b.get('type'), b.get('subtype')) for b in first.get('abilities', {}).values() if isinstance(b, dict)]
@@ -136,6 +161,8 @@ def main():
     for i in new:
         new_max(i, new)
     cap_prices(new)
+    # the user, 1.01: the 8th slot (the native level-7 line) is a level-7 alternative to the 7th slot again (one hall
+    # box, building one blocks the other); the 8th level stays empty for now. Levels 5 and 6 get H3 health and prices.
     for mod, lines in stats.AOM.items():
         c = stats.ALLC[mod]
         for level, ids in lines.items():
@@ -143,29 +170,33 @@ def main():
             if level < 8:
                 for i in ids:
                     creatures[f'{mod}:{i}'] = new[i]
-                continue
-            first, second = c[ids[1]], c[ids[2]]
-            e = stats.eighth(first)
-            e['cost'] = level8_cost(RES8[mod])
-            e['upgrades'] = []
-            e['abilities'] = merged_abilities(first, second)
-            creatures[f'{mod}:{ids[1]}'] = e
-        # town: the 8th slot keeps the first upgrade, which the base dwelling recruits; the upgraded dwellings go
         f = load(U + mod + '/' + FACTION_FILE[mod])[TOWN_KEY[mod]]['town']
-        ids8 = lines[8].split()
-        hall = [[[b for b in box if b not in ('dwellingUpLvl8', 'dwellingUp2Lvl8')] for box in row] for row in f['hallSlots']]
-        b8 = f['buildings']['dwellingLvl8']
-        towns[f'{mod}:{TOWN_KEY[mod]}'] = {'town': {
-            'creatures': {'modify@8': [f'{mod}:{ids8[1]}']},
-            'hallSlots': hall,
-            'buildings': {
-                'dwellingLvl8': {'cost': DWELLING8_COST, 'requires': None, 'lotsRequiresAllDwellings': True,
-                                 'description': f"The {b8['name']} allows you to recruit {first_name(c, ids8[1])}."},
-                'dwellingUpLvl8': None, 'dwellingUp2Lvl8': None},
-            # the dwelling looks like its upgraded version, which the creature belongs to
-            'structures': {'dwellingLvl8': f['structures']['dwellingUpLvl8'], 'dwellingUpLvl8': None, 'dwellingUp2Lvl8': None},
-        }}
-        pl[f"building.{mod}.{TOWN_KEY[mod]}.dwellingLvl8.description"] = f"Pozwala rekrutować: {first_name(c, ids8[1], True)}."
+        b = f['buildings']
+        r7 = b['dwellingLvl7']['requires']
+        buildings = {
+            'dwellingLvl7': {'requires': ['allOf', r7, ['noneOf', ['dwellingLvl8']]]},
+            'dwellingLvl8': {'requires': ['allOf', r7, ['noneOf', ['dwellingLvl7']]]},
+        }
+        for bid, v in b.items():
+            if bid.startswith('dwelling') or not v.get('requires'):
+                continue
+            r = either_7_8(v['requires'])
+            if r != v['requires']:
+                buildings[bid] = {'requires': r}
+        hall = []
+        for row in f['hallSlots']:
+            boxes = []
+            for box in row:
+                if box and box[0] == 'dwellingLvl8':
+                    continue
+                if box and box[0] == 'dwellingLvl7':
+                    box = box + ['dwellingLvl8', 'dwellingUpLvl8', 'dwellingUp2Lvl8']
+                boxes.append(box)
+            hall.append(boxes)
+        towns[f'{mod}:{TOWN_KEY[mod]}'] = {'town': {'buildings': buildings, 'hallSlots': hall,
+                                                    'lotsHallAlternatives': ['dwellingLvl8']}}
+    for cid, (hp, gold) in T56.items():
+        creatures.setdefault(cid, {}).update({'hitPoints': hp, 'cost': {'gold': gold}})
 
     for town, (cid, key, res, (bn_en, bn_pl), names_pl) in APPEND.items():
         src = src_stats(key)
