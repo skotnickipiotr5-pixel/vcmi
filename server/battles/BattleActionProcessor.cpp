@@ -3913,6 +3913,16 @@ void BattleActionProcessor::lotsModifyHit(const CBattleInfoCallback & battle, Ba
 		if(weakened)
 			bsa.damageAmount -= bsa.damageAmount * 20 / 100;
 	}
+	// LotS: LOTS_DEFIANCE (Xingtian) - +1% damage per 1% of the health its stack is missing, up to val%
+	if(attackerState->hasBonusOfType(BonusType::LOTS_DEFIANCE))
+	{
+		const int64_t full = static_cast<int64_t>(attackerState->getMaxHealth()) * attackerState->unitBaseAmount();
+		if(full > 0)
+		{
+			const int64_t missing = std::max<int64_t>(0, 100 - attackerState->getAvailableHealth() * 100 / full);
+			bsa.damageAmount += bsa.damageAmount * std::min<int64_t>(missing, attackerState->valOfBonuses(BonusType::LOTS_DEFIANCE)) / 100;
+		}
+	}
 	// LotS: LOTS_WOUNDED_PREY (Nidhogg) - val% more damage to an enemy stack that is not at full health
 	if(attackerState->hasBonusOfType(BonusType::LOTS_WOUNDED_PREY) && attackerState->unitSide() != def->unitSide()
 		&& def->getAvailableHealth() < static_cast<int64_t>(def->getMaxHealth()) * def->unitBaseAmount())

@@ -614,6 +614,8 @@ def strengthen_eighth(creatures, pl, spells):
         # Xingtian: Dance of Shield and Axe (+2 Attack per blow, up to +10), headless (mind and blind immunity)
         'aom-shenzhou:aomChiXingtian': {
             'lotsDance': {'type': 'LOTS_HIT_GROWTH', 'val': 2, 'addInfo': 10},
+            # the user, 2.01: Eternal Defiance, +1% damage per 1% of missing health, up to +50%
+            'lotsDefiance': {'type': 'LOTS_DEFIANCE', 'val': 50},
             'lotsHeadless': {'type': 'MIND_IMMUNITY', 'description': '{Bez głowy}\nOdporny na zaklęcia umysłu'},
             'lotsHeadlessBlind': {'type': 'SPELL_IMMUNITY', 'subtype': 'spell.blind', 'hidden': True}},
         # Xel Colossus: Void Resonance (+2 Attack, Defense and Speed per spell, up to +10); keeps its shot and shield

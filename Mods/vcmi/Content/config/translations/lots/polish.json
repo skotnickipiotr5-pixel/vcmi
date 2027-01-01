@@ -310,5 +310,6 @@
 	"core.bonus.LOTS_HIT_GROWTH_STACKS.description": "{Taniec tarczy i topora}\n+${val} do ataku.",
 	"core.bonus.LOTS_SPELL_RESONANCE.description": "{Rezonans pustki}\nKażde zaklęcie rzucone w bitwie daje +${val} do ataku, obrony i szybkości do końca bitwy (najwyżej +10).",
 	"core.bonus.LOTS_SPELL_RESONANCE_STACKS.description": "{Rezonans pustki}\n+${val} do ataku, obrony i szybkości.",
-	"core.bonus.LOTS_DREAD_HEALTH.description": "{Oddech Mictlanu}\nWrogowie w promieniu 2 pól mają o ${val}% mniej maksymalnego zdrowia."
+	"core.bonus.LOTS_DREAD_HEALTH.description": "{Oddech Mictlanu}\nWrogowie w promieniu 2 pól mają o ${val}% mniej maksymalnego zdrowia.",
+	"core.bonus.LOTS_DEFIANCE.description": "{Wieczny bunt}\nIm bardziej ranny oddział, tym mocniej bije: +1% obrażeń za każdy 1% brakującego zdrowia, najwyżej +${val}%."
 }

@@ -310,5 +310,6 @@
 	"core.bonus.LOTS_HIT_GROWTH_STACKS.description": "{Dance of Shield and Axe}\n+${val} Attack.",
 	"core.bonus.LOTS_SPELL_RESONANCE.description": "{Void Resonance}\nEvery spell cast in the battle gives +${val} Attack, Defense and Speed until the battle ends (up to +10).",
 	"core.bonus.LOTS_SPELL_RESONANCE_STACKS.description": "{Void Resonance}\n+${val} Attack, Defense and Speed.",
-	"core.bonus.LOTS_DREAD_HEALTH.description": "{Breath of Mictlan}\nEnemies within 2 hexes have ${val}% less maximum health."
+	"core.bonus.LOTS_DREAD_HEALTH.description": "{Breath of Mictlan}\nEnemies within 2 hexes have ${val}% less maximum health.",
+	"core.bonus.LOTS_DEFIANCE.description": "{Eternal Defiance}\nThe more wounded its stack, the harder it strikes: +1% damage per 1% of missing health, up to +${val}%."
 }

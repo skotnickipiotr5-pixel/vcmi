@@ -502,6 +502,7 @@ class JsonNode;
 	BONUS_NAME(LOTS_SPELL_RESONANCE) /* LotS: every spell cast in the battle, by either side, gives +val Attack, Defense and Speed until the battle ends (up to addInfo) */ \
 	BONUS_NAME(LOTS_SPELL_RESONANCE_STACKS) /* LotS, internal: Attack and Defense gained from LOTS_SPELL_RESONANCE */ \
 	BONUS_NAME(LOTS_DREAD_HEALTH) /* LotS: enemies within 2 hexes have val% less maximum health */ \
+	BONUS_NAME(LOTS_DEFIANCE) /* LotS: +1% damage per 1% of the health its stack is missing, up to val% */ \
 	BONUS_NAME(LOTS_DEATH_COUNTED) /* LotS, internal: the death of the unit was counted for LOTS_SOUL_HARVEST */ \
 	BONUS_NAME(LOTS_MIGHTY_BLOW) /* LotS: its melee attack also hits enemies next to the target for val% of its damage and enemies 2 hexes from it for val/2% */ \
 

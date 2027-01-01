@@ -898,6 +898,10 @@
 				"val": 2,
 				"addInfo": 10
 			},
+			"lotsDefiance": {
+				"type": "LOTS_DEFIANCE",
+				"val": 50
+			},
 			"lotsHeadless": {
 				"type": "MIND_IMMUNITY",
 				"description": "{Bez głowy}\nOdporny na zaklęcia umysłu"
