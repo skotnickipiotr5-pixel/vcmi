@@ -326,6 +326,7 @@ void BattleFlowProcessor::onTacticsEnded(const CBattleInfoCallback & battle)
 		const CSpell * spell = swampSpell.toSpell();
 		if(!spell)
 			continue;
+		int placed = 0;
 		for(const auto & hex : stack->getSurroundingHexes())
 		{
 			if(!hex.isAvailable() || battle.battleGetUnitByPos(hex, true) || !battle.battleGetAllObstaclesOnPos(hex, false).empty())
@@ -335,7 +336,10 @@ void BattleFlowProcessor::onTacticsEnded(const CBattleInfoCallback & battle)
 			spellTarget.emplace_back(hex);
 			spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
 			parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
+			++placed;
 		}
+		logGlobal->info("LotS: %s casts %s around itself at battle start on %d hexes, obstacles now %d", stack->getName(),
+			spell->getJsonKey(), placed, static_cast<int>(battle.battleGetAllObstacles().size()));
 	}
 
 	castOpeningSpells(battle);

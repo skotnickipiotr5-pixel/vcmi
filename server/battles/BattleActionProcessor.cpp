@@ -1971,6 +1971,8 @@ void BattleActionProcessor::lotsCastAround(const CBattleInfoCallback & battle, c
 		spells::BattleCast parameters(&battle, &abilityCaster, spells::Mode::PASSIVE, spell);
 		parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
 	}
+	logGlobal->info("LotS: %s casts %s around %s, obstacles now %d", caster->getName(), spell->getJsonKey(), center->getName(),
+		static_cast<int>(battle.battleGetAllObstacles().size()));
 }
 
 // LotS (Storm Aurelia): after a move without attack, shoots the enemy it designated, or a random one
