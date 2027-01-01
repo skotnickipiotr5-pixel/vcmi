@@ -29,6 +29,14 @@ using WikiNavigateCallback = std::function<void(WikiCategory, const std::string 
 ///   4. Table of creatures per tier (icon, name, recruit cost + stats)
 ///
 /// The returned vector holds shared_ptrs that keep viewport children alive.
+/// LotS: the pseudo town entry listing the creatures no town recruits or owns
+inline constexpr const char * WIKI_NEUTRAL_CREATURES_KEY = "lotsNeutralCreatures";
+std::vector<std::shared_ptr<CIntObject>> buildNeutralCreaturesContent(
+	CViewport & viewport,
+	int viewportWidth,
+	bool blueStyle = false,
+	WikiNavigateCallback navigateCallback = nullptr);
+
 std::vector<std::shared_ptr<CIntObject>> buildTownContent(
 	CViewport & viewport,
 	const CFaction * faction,

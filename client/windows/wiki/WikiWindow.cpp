@@ -511,6 +511,11 @@ WikiWindow::WikiWindow(WikiWindow::Style style_, std::optional<WikiEntryKey> ini
 		}
 		std::sort(categoryEntries[iTown].begin(), categoryEntries[iTown].end(),
 		          [](const WikiEntry & a, const WikiEntry & b){ return a.name < b.name; });
+		// LotS: creatures of no town, as a last entry of the towns
+		categoryEntries[iTown].push_back({
+			WIKI_NEUTRAL_CREATURES_KEY, LIBRARY->generaltexth->translate("vcmi.wiki.town.neutralCreatures"), "",
+			WikiIconInfo{ AnimationPath::builtin("ITPA"), 0, 0 }, "core", LIBRARY->generaltexth->translate("vcmi.wiki.alignment.neutral")
+		});
 	}
 
 	// Hero types – skip portrait only heroes
@@ -1255,7 +1260,8 @@ void WikiWindow::rebuildTownViewport(const std::string & factionIdentifier)
 		}
 	}
 
-	if(!faction || !townContentView)
+	const bool neutralCreatures = factionIdentifier == WIKI_NEUTRAL_CREATURES_KEY;
+	if((!faction && !neutralCreatures) || !townContentView)
 		return;
 
 	// Destroy and recreate the viewport so old children are properly removed.
@@ -1279,8 +1285,9 @@ void WikiWindow::rebuildTownViewport(const std::string & factionIdentifier)
 		navigateTo(WikiEntryKey{cat, name});
 	};
 	{
-		auto moreWidgets = buildTownContent(*townContentView, faction,
-			VP_W - CViewport::SLIDER_W, isBlue, navCb);
+		auto moreWidgets = neutralCreatures
+			? buildNeutralCreaturesContent(*townContentView, VP_W - CViewport::SLIDER_W, isBlue, navCb)
+			: buildTownContent(*townContentView, faction, VP_W - CViewport::SLIDER_W, isBlue, navCb);
 		townContentWidgets.insert(townContentWidgets.end(), moreWidgets.begin(), moreWidgets.end());
 	}
 	townContentView->fitContentSize();

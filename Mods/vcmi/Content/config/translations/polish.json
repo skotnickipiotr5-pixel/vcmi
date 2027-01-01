@@ -1337,5 +1337,7 @@
 	"vcmi.wiki.town.creatureName": "Stworzenie",
 	"vcmi.wiki.town.creatures": "Stworzenia",
 	"vcmi.wiki.town.factionCreatures": "Pozostałe stworzenia frakcji",
+	"vcmi.wiki.town.neutralCreatures": "Stwory neutralne",
+	"vcmi.wiki.town.neutralCreaturesTable": "Stwory niezwiązane z żadnym miastem",
 	"vcmi.wiki.town.heroes": "Bohaterowie"
 }

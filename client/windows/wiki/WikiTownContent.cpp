@@ -32,6 +32,7 @@
 #include "../../../lib/GameLibrary.h"
 #include "../../../lib/entities/faction/CFaction.h"
 #include "../../../lib/entities/faction/CTown.h"
+#include "../../../lib/entities/faction/CTownHandler.h"
 #include "../../../lib/entities/building/CBuilding.h"
 #include "../../../lib/CCreatureHandler.h"
 #include "../../../lib/ResourceSet.h"
@@ -567,6 +568,56 @@ static void addHeroesTable(
 // ─────────────────────────────────────────────────────────────────────────────
 // buildTownContent – public entry point
 // ─────────────────────────────────────────────────────────────────────────────
+
+// LotS: creatures no town recruits and no town faction owns (neutral units of the mods), by level
+std::vector<std::shared_ptr<CIntObject>> buildNeutralCreaturesContent(
+	CViewport & viewport,
+	int viewportWidth,
+	bool blueStyle,
+	WikiNavigateCallback navigateCallback)
+{
+	std::vector<std::shared_ptr<CIntObject>> widgets;
+
+	OBJECT_CONSTRUCTION_TARGETED(viewport.content());
+	const Rect clipRect = viewport.clipRect();
+	const int W = viewportWidth;
+	int curY = 12;
+
+	widgets.push_back(std::make_shared<CLabel>(W / 2, curY, FONT_BIG, ETextAlignment::CENTER, Colors::YELLOW,
+		LIBRARY->generaltexth->translate("vcmi.wiki.town.neutralCreatures")));
+	curY += 24;
+
+	std::set<CreatureID> recruitable;
+	for(const auto & f : LIBRARY->townh->getObjects())
+	{
+		if(!f || !f->hasTown())
+			continue;
+		for(const auto & tier : f->getTown()->creatures)
+			for(const auto & cid : tier)
+				recruitable.insert(cid);
+	}
+
+	std::vector<WikiCreatureRow> rows;
+	for(const auto & cr : LIBRARY->creh->getObjects())
+	{
+		if(!cr || cr->special || cr->getLevel() < 1 || recruitable.count(cr->getId()) || cr->warMachine != ArtifactID::NONE)
+			continue;
+		const CFaction * f = cr->getFactionID().hasValue() ? cr->getFactionID().toFaction() : nullptr;
+		if(f && f->hasTown() && !f->special)
+			continue; // shown on its town's page among the other creatures of the faction
+		rows.push_back({cr, cr->getLevel(), false});
+	}
+	std::sort(rows.begin(), rows.end(), [](const WikiCreatureRow & a, const WikiCreatureRow & b)
+	{
+		if(a.creature->getLevel() != b.creature->getLevel())
+			return a.creature->getLevel() < b.creature->getLevel();
+		return a.creature->getNameSingularTranslated() < b.creature->getNameSingularTranslated();
+	});
+
+	curY += SECTION_GAP;
+	addCreaturesTable(widgets, "vcmi.wiki.town.neutralCreaturesTable", rows, W, blueStyle, clipRect, navigateCallback, curY);
+	return widgets;
+}
 
 std::vector<std::shared_ptr<CIntObject>> buildTownContent(
 	CViewport & viewport,
