@@ -1,0 +1,23 @@
+{
+	"name": "Farriery: Juggernauts instead of Mechanical Dragons",
+	"description": "For the Farriery town. Level 7 recruits Juggernauts and Dreadnoughts (taken from the Forge 2k town, with their stats, abilities, graphics and sounds) instead of Mechanical and Hydraulic Dragons. They are Farriery units and have no Forge 2k morale penalty. Forge 2k does not need to be enabled. The dwelling buildings, their costs and requirements stay the same. Applies to towns in new games; adventure map dwellings of Mechanical Dragons are unchanged.",
+	"polish": {
+		"name": "Kuźnia (Farriery): Dżaganaty zamiast mechanicznych smoków",
+		"description": "Dla miasta Kuźnia (Farriery). Na 7. poziomie rekrutuje się Dżaganaty i Drednoty (wzięte z miasta Kuźnia 2k, z ich statystykami, umiejętnościami, grafiką i dźwiękami) zamiast Mechanicznych i Hydraulicznych smoków. Należą do tej Kuźni i nie mają kary do morale z Kuźni 2k. Kuźnia 2k nie musi być włączona. Budynki siedlisk, ich koszty i wymagania bez zmian. Dotyczy miast w nowych grach; siedliska mechanicznych smoków na mapie przygody bez zmian.",
+		"translations": [
+			"config/lots/translation/polish.json"
+		]
+	},
+	"version": "0.3.1",
+	"author": "Legacy of the Silence port",
+	"modType": "Compatibility",
+	"depends": [
+		"farriery-town"
+	],
+	"factions": [
+		"config/lots/towns/farriery-tier7.json"
+	],
+	"creatures": [
+		"config/lots/creatures/farriery-juggernauts.json"
+	]
+}

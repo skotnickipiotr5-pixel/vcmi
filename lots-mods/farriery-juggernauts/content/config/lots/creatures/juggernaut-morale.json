@@ -1,0 +1,40 @@
+{
+	"forge2k:juggernaut2k": {
+		"abilities": {
+			"forgeMorale": {
+				"limiters": [
+					"noneOf",
+					{
+						"type": "CREATURE_FACTION_LIMITER",
+						"faction": "forge2k"
+					},
+					{
+						"type": "CREATURE_FACTION_LIMITER",
+						"faction": "farriery-town:farriery"
+					}
+				],
+				"description": "{Cyber Abomination}\nAny unit in hero army that is not from the Farriery or Forge 2k town has Morale lowered by one"
+			}
+		},
+		"faction": "farriery-town:farriery"
+	},
+	"forge2k:dreadnought2k": {
+		"abilities": {
+			"forgeMorale": {
+				"limiters": [
+					"noneOf",
+					{
+						"type": "CREATURE_FACTION_LIMITER",
+						"faction": "forge2k"
+					},
+					{
+						"type": "CREATURE_FACTION_LIMITER",
+						"faction": "farriery-town:farriery"
+					}
+				],
+				"description": "{Cyber Abomination}\nAny unit in hero army that is not from the Farriery or Forge 2k town has Morale lowered by one"
+			}
+		},
+		"faction": "farriery-town:farriery"
+	}
+}

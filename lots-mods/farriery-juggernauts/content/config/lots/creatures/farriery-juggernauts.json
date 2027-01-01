@@ -1,0 +1,401 @@
+{
+	"farrieryJuggernaut": {
+		"name": {
+			"singular": "Juggernaut",
+			"plural": "Juggernauts"
+		},
+		"advMapAmount": {
+			"max": 6,
+			"min": 3
+		},
+		"faction": "farriery-town:farriery",
+		"aiValue": 8577,
+		"fightValue": 6684,
+		"attack": 25,
+		"defense": 25,
+		"hitPoints": 250,
+		"speed": 8,
+		"cost": {
+			"gold": 5500,
+			"crystal": 3
+		},
+		"damage": {
+			"max": 70,
+			"min": 45
+		},
+		"graphics": {
+			"animation": "farriery/lots/juggernautBattle.def",
+			"animationTime": {
+				"attack": 1,
+				"idle": 10,
+				"walk": 1
+			},
+			"map": "farriery/lots/juggernautMap.def",
+			"iconSmall": "farriery/lots/juggernautSmall.png",
+			"iconLarge": "farriery/lots/juggernautBig.png",
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": true,
+		"growth": 1,
+		"horde": -1,
+		"level": 7,
+		"upgrades": [
+			"farrieryDreadnought"
+		],
+		"sound": {
+			"attack": "farriery/lots/juggerATTK.wav",
+			"defend": "farriery/lots/juggerDFND.wav",
+			"killed": "farriery/lots/juggerKILL.wav",
+			"move": "farriery/lots/juggerMOVE.wav",
+			"wince": "farriery/lots/juggerWNCE.wav"
+		},
+		"abilities": {
+			"expSlayer": {
+				"type": "KING",
+				"val": 3,
+				"valueType": "ADDITIVE_VALUE"
+			},
+			"mechanical": {
+				"type": "MECHANICAL"
+			},
+			"unlimited": {
+				"type": "UNLIMITED_RETALIATIONS"
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "attack"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "defence"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageBoth"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			},
+			{
+				"bonus": {
+					"type": "STACKS_SPEED"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					2
+				]
+			},
+			{
+				"bonus": {
+					"type": "BLOCKS_RETALIATION"
+				},
+				"values": [
+					false,
+					false,
+					false,
+					true,
+					true,
+					true,
+					true,
+					true,
+					true,
+					true
+				]
+			},
+			{
+				"bonus": {
+					"type": "DOUBLE_DAMAGE_CHANCE"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					0,
+					0,
+					0,
+					0,
+					20,
+					20,
+					20
+				]
+			}
+		]
+	},
+	"farrieryDreadnought": {
+		"name": {
+			"singular": "Dreadnought",
+			"plural": "Dreadnoughts"
+		},
+		"advMapAmount": {
+			"max": 4,
+			"min": 2
+		},
+		"faction": "farriery-town:farriery",
+		"aiValue": 9000,
+		"fightValue": 7635,
+		"attack": 40,
+		"defense": 40,
+		"hitPoints": 400,
+		"speed": 13,
+		"cost": {
+			"gold": 10000,
+			"crystal": 5
+		},
+		"damage": {
+			"max": 70,
+			"min": 45
+		},
+		"graphics": {
+			"animation": "farriery/lots/dreadnoughtBattle.def",
+			"animationTime": {
+				"attack": 1,
+				"idle": 10,
+				"walk": 1
+			},
+			"map": "farriery/lots/dreadnoughtMap.def",
+			"iconSmall": "farriery/lots/dreadnoughtSmall.png",
+			"iconLarge": "farriery/lots/dreadnoughtBig.png",
+			"timeBetweenFidgets": 1
+		},
+		"doubleWide": true,
+		"growth": 1,
+		"horde": -1,
+		"level": 7,
+		"sound": {
+			"attack": "farriery/lots/juggerATTK.wav",
+			"defend": "farriery/lots/juggerDFND.wav",
+			"killed": "farriery/lots/juggerKILL.wav",
+			"move": "farriery/lots/juggerMOVE.wav",
+			"wince": "farriery/lots/juggerWNCE.wav"
+		},
+		"abilities": {
+			"expSlayer": {
+				"type": "KING",
+				"val": 3,
+				"valueType": "ADDITIVE_VALUE"
+			},
+			"mechanical": {
+				"type": "MECHANICAL"
+			},
+			"unlimited": {
+				"type": "UNLIMITED_RETALIATIONS"
+			},
+			"onePunch": {
+				"type": "DESTRUCTION",
+				"subtype": "destructionKillAmount",
+				"val": 50,
+				"addInfo": 1
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "attack"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "defence"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageBoth"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			},
+			{
+				"bonus": {
+					"type": "STACKS_SPEED"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1,
+					2
+				]
+			},
+			{
+				"bonus": {
+					"type": "BLOCKS_RETALIATION"
+				},
+				"values": [
+					false,
+					false,
+					false,
+					true,
+					true,
+					true,
+					true,
+					true,
+					true,
+					true
+				]
+			},
+			{
+				"bonus": {
+					"type": "DOUBLE_DAMAGE_CHANCE"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					0,
+					0,
+					20,
+					20,
+					20,
+					20,
+					20
+				]
+			},
+			{
+				"bonus": {
+					"type": "DEATH_STARE",
+					"subtype": "deathStareGorgon"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					0,
+					0,
+					0,
+					0,
+					10,
+					10,
+					10
+				]
+			}
+		]
+	}
+}
