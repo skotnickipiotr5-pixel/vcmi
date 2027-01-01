@@ -166,6 +166,7 @@
 				"turnsRemaining" : { "type" : "number" },
 				"triggerAbility" : { "type" : "string" },
 				"lotsBehindTarget" : { "type" : "boolean" },
+				"lotsPartial" : { "type" : "boolean", "description" : "LotS: the obstacle covers only the free hexes of its area; cast is possible while at least one is free" },
 				"attacker" : {
 					"type" : "object",
 					"additionalProperties" : false,

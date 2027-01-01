@@ -366,10 +366,11 @@ def whirlpool_spell():
             'shape': [[""], ["R"], ["TR"], ["TL"], ["TR", "TL"], ["TR", "TR"], ["TR", "R"]],
             'animation': 'lots/whirlpool', 'appearAnimation': 'lots/whirlpoolAppear',
             'removalAnimation': 'lots/whirlpoolRemove'}
+    # the user, 1.01: the whirlpool did not open when a unit stood in the area - it now covers only the free hexes
     obstacle = {'type': 'obstacle', 'hidden': False, 'passable': False, 'trap': False, 'turnsRemaining': -1,
-                'attacker': side, 'defender': side}
+                'lotsPartial': True, 'attacker': side, 'defender': side}
     desc = ("{Whirlpool}\n\nOnce per battle the Sea Monster opens a whirlpool the size of a Fireball: "
-            "nobody can enter it until the end of the battle.")
+            "nobody can enter it until the end of the battle. Hexes with units or obstacles are left out.")
     return {'lotsWhirlpool': {
         'name': 'Whirlpool', 'type': 'combat', 'targetType': 'LOCATION', 'level': 3,
         'school': {'air': False, 'earth': False, 'fire': False, 'water': True},
@@ -395,7 +396,7 @@ def new_towns_sea_wasp(creatures, towns, pl, spells):
     for lv in ('none', 'basic', 'advanced', 'expert'):
         pl[f"spell.{SCOPE}.lotsWhirlpool.description.{lv}"] = (
             "{Wir}\n\nRaz na bitwę Potwór Morski otwiera wir wielkości Kuli Ognia: "
-            "nikt nie może na niego wejść do końca bitwy.")
+            "nikt nie może na niego wejść do końca bitwy. Pola zajęte przez jednostki lub przeszkody zostają wolne.")
 
     sea = 'heroes-memorial.h4:h4SeaMonster'
     src = stats.MEM[sea]

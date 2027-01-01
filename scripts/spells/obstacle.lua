@@ -97,11 +97,18 @@ function Script:applicableTarget(mechanics, problem, target)
 	local shapes = shapesFor(opts)
 
 	for _, dest in ipairs(target) do
+		local anyFree = false
 		for _, shape in ipairs(shapes) do
 			local hex = applyShape(dest.hex, shape)
-			if not isHexAvailable(battle, hex, true) then
+			if isHexAvailable(battle, hex, true) then
+				anyFree = true
+			elseif not self.lotsPartial then
 				return noRoomToPlace(mechanics, problem)
 			end
+		end
+		-- LotS: an area obstacle with lotsPartial (Sea Monster whirlpool) covers only the free hexes of its area
+		if not anyFree then
+			return noRoomToPlace(mechanics, problem)
 		end
 	end
 	return true
@@ -271,10 +278,17 @@ function Script:apply(mechanics, server, target)
 		local customSize = {}
 		for _, shape in ipairs(shapes) do
 			local shaped = applyShape(hex, shape)
-			customSize[#customSize+1] = shaped
+			if not self.lotsPartial or isHexAvailable(battle, shaped, true) then
+				customSize[#customSize+1] = shaped
+			end
 		end
-		local descriptor = buildDescriptor(self, mechanics, side, hex, customSize)
-		server:addObstacle(battle, descriptor)
+		if #customSize > 0 then
+			-- the picture is anchored at the aimed hex; past the battlefield edge at the first covered hex
+			local anchor = hex
+			if not anchor:isValid() then anchor = customSize[1] end
+			local descriptor = buildDescriptor(self, mechanics, side, anchor, customSize)
+			server:addObstacle(battle, descriptor)
+		end
 	end
 end
 
