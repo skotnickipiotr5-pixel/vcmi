@@ -2887,7 +2887,7 @@ TOWN_LINEUPS = {
                 "cost": {"gold": 2700, "mercury": 1}, "growth": 1,
                 "abilities": {"basicSlayer": None, "waterImmunity": None,
                               "flying": {"type": "FLYING", "subtype": "movementTeleporting"},
-                              "returnAfterStrike": {"type": "RETURN_AFTER_STRIKE"},
+                              # the user, 1.01: no attack and return
                               "swampLair": {"type": "LOTS_SWAMP_AROUND_START", "subtype": "spell.lotsSandSwampShort"}}},
             "abyss-town:abyssOceanWorm": {
                 "hitPoints": 240, "speed": 16, "attack": 27, "defense": 24, "damage": {"min": 45, "max": 55},
@@ -2895,8 +2895,7 @@ TOWN_LINEUPS = {
                 "abilities": {"basicSlayer": None, "waterImmunity": None, "binds": None, "iceLanceAfterAttack": None,
                               "iceLanceSpellPower": None,
                               "flying": {"type": "FLYING", "subtype": "movementTeleporting"},
-                              "returnAfterStrike": {"type": "RETURN_AFTER_STRIKE"},
-                              "noRetaliation": None,
+                              "noRetaliation": None,  # the user, 1.01: no attack and return
                               "swampLair": {"type": "LOTS_SWAMP_AROUND_START", "subtype": "spell.lotsSandSwampShort"},
                               "swampTrail": {"type": "LOTS_SWAMP_AROUND_MOVE", "subtype": "spell.lotsSandSwampShort"}}},
         },
@@ -2993,11 +2992,14 @@ for _cid in ("farriery-town:falv2", "farriery-town:falv2up", "new-monsters-pack.
              "new-monsters-pack.extra-creature-pack:expGroundDalek", "farriery-town:falv6", "farriery-town:falv6up",
              "farriery-town:falv7", "farriery-town:falv7up"):
     TOWN_LINEUPS["farriery"]["patch"].setdefault(_cid, {}).setdefault("abilities", {})["lotsMechanical"] = dict(_mech)
-for _cid in ("thug", "mercenary", "bionicTrooper", "mdtCyborg", "brainSucker", "soulSucker", "stinger", "bruiser",
+# the user, 1.01: the Forge Pyromaniacs are living too, both tier 7 mechanical; Farriery Robo Griffins mechanical
+for _cid in ("farriery-town:expRoboGriffon", "farriery-town:expRoboGriffAssu"):
+    TOWN_LINEUPS["farriery"]["patch"].setdefault(_cid, {}).setdefault("abilities", {})["lotsMechanical"] = dict(_mech)
+for _cid in ("pyro", "pyromaniac", "thug", "mercenary", "bionicTrooper", "mdtCyborg", "brainSucker", "soulSucker", "stinger", "bruiser",
              "jumpSoldier", "jumpTrooper", "juggernaut", "dreadnought"):
     _ab = TOWN_LINEUPS["forge"]["patch"].setdefault("forge:" + _cid, {}).setdefault("abilities", {})
     _ab["nonLiving"] = None
-    if _cid in ("bionicTrooper", "mdtCyborg", "dreadnought"):
+    if _cid in ("bionicTrooper", "mdtCyborg", "juggernaut", "dreadnought"):
         _ab["lotsMechanical"] = dict(_mech)
         _ab["lotsLiving"] = {"type": "LIVING"}  # a mechanical unit that still counts as living
 TOWN_LINEUP_NEW = {}
