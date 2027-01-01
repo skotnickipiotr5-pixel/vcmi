@@ -447,6 +447,74 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 		}
 	}
 
+	// LotS: LOTS_SUMMON_PACK (Rat King) - every round val/100 creatures (subtype) per own creature join its summoned stack
+	for(const auto * stack : battle.battleGetAllStacks(false))
+	{
+		if(!stack->alive() || stack->isClone() || !stack->hasBonusOfType(BonusType::LOTS_SUMMON_PACK))
+			continue;
+		auto pack = stack->getBonus(Selector::type()(BonusType::LOTS_SUMMON_PACK));
+		const CreatureID creature = pack->subtype.as<CreatureID>();
+		if(!creature.hasValue())
+			continue;
+		const int count = std::max(1, stack->getCount() * pack->val / 100);
+		const CStack * existing = nullptr;
+		for(const auto * other : battle.battleGetAllStacks(false))
+			if(other->alive() && other->unitSide() == stack->unitSide() && other->summoned && other->creatureId() == creature)
+				existing = other;
+		if(existing)
+		{
+			lotsHealUnit(battle, existing, static_cast<int64_t>(count) * existing->getMaxHealth());
+			continue;
+		}
+		const bool big = creature.toCreature()->isDoubleWide();
+		auto accessibility = battle.getAccessibility();
+		for(const auto & hex : stack->getSurroundingHexes())
+		{
+			if(!accessibility.accessible(hex, big, stack->unitSide(), stack->unitSide() == BattleSide::DEFENDER))
+				continue;
+			battle::UnitInfo info;
+			info.id = battle.battleNextUnitId();
+			info.count = count;
+			info.type = creature;
+			info.side = stack->unitSide();
+			info.position = hex;
+			info.summoned = true;
+			BattleUnitsChanged added;
+			added.battleID = battle.getBattle()->getBattleID();
+			added.changedStacks.emplace_back(info.id, UnitChanges::EOperation::ADD);
+			info.save(added.changedStacks.back().data);
+			gameHandler->sendAndApply(added);
+			StacksInjured fakeEvent; // forces the client to play the pending animations
+			fakeEvent.battleID = battle.getBattle()->getBattleID();
+			gameHandler->sendAndApply(fakeEvent);
+			break;
+		}
+	}
+
+	// LotS: LOTS_DRAGON_RAIN (Seiryu) - while it rains, own units heal addInfo% of their full health every round
+	for(const auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+	{
+		int heal = 0;
+		for(const auto * u : battle.battleGetUnitsIf([side](const battle::Unit * x)
+			{ return x->alive() && x->unitSide() == side && x->hasBonusOfType(BonusType::LOTS_DRAGON_RAIN); }))
+		{
+			auto rain = u->getBonus(Selector::type()(BonusType::LOTS_DRAGON_RAIN));
+			int pct = 10;
+			if(rain && rain->parameters)
+			{
+				try { pct = rain->parameters->toNumber(); } catch(...) {}
+			}
+			heal = std::max(heal, pct);
+		}
+		if(heal <= 0)
+			continue;
+		for(const auto * u : battle.battleGetUnitsIf([side](const battle::Unit * x)
+			{ return x->alive() && !x->isGhost() && x->unitSide() == side && !x->isTurret(); }))
+			lotsHealUnit(battle, u, static_cast<int64_t>(u->getMaxHealth()) * u->unitBaseAmount() * heal / 100);
+	}
+
+	lotsDreadAura(battle);
+
 	// LotS: LOTS_MARTYR (spell Martyr) - the martyr heals and revives val x the Power of its side's hero every round
 	for(const auto * stack : battle.battleGetAllStacks(true))
 	{
@@ -1391,6 +1459,9 @@ void BattleFlowProcessor::onActionMade(const CBattleInfoCallback & battle, const
 
 	//we're after action, all results applied
 
+	lotsSoulHarvest(battle); // LotS
+	lotsDreadAura(battle); // LotS
+
 	// LotS: LOTS_LAMENT (Dark Mourner) - every whole unit that died within 3 hexes of it: +val% damage for the battle
 	// (up to addInfo%), and the enemies next to it -1 morale for a turn
 	for(const auto * dead : battle.battleGetUnitsIf([](const battle::Unit * u)
@@ -1674,6 +1745,29 @@ void BattleFlowProcessor::stackTurnTrigger(const CBattleInfoCallback & battle, c
 	{
 		tryUnbindStack(battle, st);
 
+		// LotS: LOTS_REGROW (Hydra) - regains val% of the health lost since its previous turn
+		if(st->hasBonusOfType(BonusType::LOTS_REGROW))
+		{
+			const int64_t before = st->valOfBonuses(BonusType::LOTS_REGROW_MARK);
+			if(st->hasBonusOfType(BonusType::LOTS_REGROW_MARK) && st->getAvailableHealth() < before)
+				lotsHealUnit(battle, st, (before - st->getAvailableHealth()) * st->valOfBonuses(BonusType::LOTS_REGROW) / 100);
+			std::vector<Bonus> old;
+			for(const auto & b : *st->getBonusesOfType(BonusType::LOTS_REGROW_MARK))
+				old.push_back(*b);
+			if(!old.empty())
+			{
+				SetStackEffect removed;
+				removed.battleID = battle.getBattle()->getBattleID();
+				removed.toRemove.emplace_back(st->unitId(), old);
+				gameHandler->sendAndApply(removed);
+			}
+			SetStackEffect mark;
+			mark.battleID = battle.getBattle()->getBattleID();
+			mark.toAdd.emplace_back(st->unitId(), std::vector<Bonus>{Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_REGROW_MARK,
+				BonusSource::OTHER, static_cast<int32_t>(std::min<int64_t>(st->getAvailableHealth(), INT32_MAX)), BonusSourceID())});
+			gameHandler->sendAndApply(mark);
+		}
+
 		if (st->hasBonusOfType(BonusType::POISON) && !st->waited())
 		{
 			std::shared_ptr<const Bonus> b = st->getFirstBonus(Selector::source(BonusSource::SPELL_EFFECT, BonusSourceID(SpellID(SpellID::POISON))).And(Selector::type()(BonusType::STACK_HEALTH)));
@@ -1784,3 +1878,119 @@ void BattleFlowProcessor::setActiveStack(const CBattleInfoCallback & battle, con
 	gameHandler->sendAndApply(sas);
 }
 
+
+// LotS: heals and resurrects a unit by amount
+void BattleFlowProcessor::lotsHealUnit(const CBattleInfoCallback & battle, const battle::Unit * unit, int64_t amount)
+{
+	if(!unit || !unit->alive() || amount <= 0)
+		return;
+	auto state = unit->acquireState();
+	auto healed = state->heal(amount, EHealLevel::RESURRECT, EHealPower::PERMANENT);
+	if(healed.healedHealthPoints <= 0)
+		return;
+	BattleUnitsChanged pack;
+	pack.battleID = battle.getBattle()->getBattleID();
+	UnitChanges info(state->unitId(), UnitChanges::EOperation::UPDATE);
+	info.healthDelta = healed.healedHealthPoints;
+	info.data = state->save();
+	pack.changedStacks.push_back(info);
+	gameHandler->sendAndApply(pack);
+}
+
+// LotS: LOTS_SOUL_HARVEST (Mictlantecuhtli) - every destroyed enemy stack: +val Attack and Defense (no limit unless addInfo)
+void BattleFlowProcessor::lotsSoulHarvest(const CBattleInfoCallback & battle)
+{
+	auto dead = battle.battleGetUnitsIf([](const battle::Unit * u)
+	{
+		return !u->alive() && !u->isGhost() && !u->hasBonusOfType(BonusType::LOTS_DEATH_COUNTED);
+	});
+	for(const auto * corpse : dead)
+	{
+		SetStackEffect mark;
+		mark.battleID = battle.getBattle()->getBattleID();
+		mark.toAdd.emplace_back(corpse->unitId(), std::vector<Bonus>{
+			Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_DEATH_COUNTED, BonusSource::OTHER, 1, BonusSourceID())});
+		gameHandler->sendAndApply(mark);
+		for(const auto * reaper : battle.battleGetUnitsIf([corpse](const battle::Unit * u)
+			{
+				return u->alive() && !u->isGhost() && u->unitSide() != corpse->unitSide() && u->hasBonusOfType(BonusType::LOTS_SOUL_HARVEST);
+			}))
+		{
+			auto harvest = reaper->getBonus(Selector::type()(BonusType::LOTS_SOUL_HARVEST));
+			int add = reaper->valOfBonuses(BonusType::LOTS_SOUL_HARVEST);
+			if(harvest && harvest->parameters)
+			{
+				try { add = std::min(add, harvest->parameters->toNumber() - reaper->valOfBonuses(BonusType::LOTS_SOUL_HARVEST_STACKS)); } catch(...) {}
+			}
+			if(add <= 0)
+				continue;
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			sse.toAdd.emplace_back(reaper->unitId(), std::vector<Bonus>{
+				Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_SOUL_HARVEST_STACKS, BonusSource::OTHER, add, BonusSourceID()),
+				Bonus(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, add, BonusSourceID(), BonusSubtypeID(PrimarySkill::ATTACK)),
+				Bonus(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, add, BonusSourceID(), BonusSubtypeID(PrimarySkill::DEFENSE))});
+			gameHandler->sendAndApply(sse);
+		}
+	}
+}
+
+// LotS: LOTS_DREAD_AURA (Mictlantecuhtli) - enemies within 2 hexes: -val morale and -addInfo luck until their turn ends
+void BattleFlowProcessor::lotsDreadAura(const CBattleInfoCallback & battle)
+{
+	auto holders = battle.battleGetUnitsIf([](const battle::Unit * u)
+	{
+		return u->alive() && !u->isGhost() && u->hasBonusOfType(BonusType::LOTS_DREAD_AURA);
+	});
+	if(holders.empty())
+		return;
+	SetStackEffect sse;
+	sse.battleID = battle.getBattle()->getBattleID();
+	for(const auto * enemy : battle.battleGetUnitsIf([](const battle::Unit * u) { return u->alive() && !u->isGhost(); }))
+	{
+		if(enemy->hasBonusOfType(BonusType::LOTS_DREADED))
+			continue;
+		int morale = 0;
+		int luck = 0;
+		for(const auto * holder : holders)
+		{
+			if(holder->unitSide() == enemy->unitSide())
+				continue;
+			int distance = 100;
+			for(const auto & a : holder->getHexes())
+				for(const auto & b : enemy->getHexes())
+					distance = std::min(distance, static_cast<int>(BattleHex::getDistance(a, b)));
+			if(distance > 2)
+				continue;
+			auto aura = holder->getBonus(Selector::type()(BonusType::LOTS_DREAD_AURA));
+			int auraLuck = 1;
+			if(aura && aura->parameters)
+			{
+				try { auraLuck = aura->parameters->toNumber(); } catch(...) {}
+			}
+			morale = std::max(morale, holder->valOfBonuses(BonusType::LOTS_DREAD_AURA));
+			luck = std::max(luck, auraLuck);
+		}
+		if(morale <= 0 && luck <= 0)
+			continue;
+		std::vector<Bonus> dread;
+		Bonus mark(BonusDuration::N_TURNS, BonusType::LOTS_DREADED, BonusSource::OTHER, 1, BonusSourceID());
+		mark.turnsRemain = 1;
+		dread.push_back(mark);
+		if(morale > 0)
+		{
+			Bonus m(BonusDuration::N_TURNS, BonusType::MORALE, BonusSource::OTHER, -morale, BonusSourceID());
+			m.turnsRemain = 1;
+			dread.push_back(m);
+		}
+		if(luck > 0)
+		{
+			Bonus l(BonusDuration::N_TURNS, BonusType::LUCK, BonusSource::OTHER, -luck, BonusSourceID());
+			l.turnsRemain = 1;
+			dread.push_back(l);
+		}
+		sse.toAdd.emplace_back(enemy->unitId(), dread);
+	}
+	if(!sse.toAdd.empty())
+		gameHandler->sendAndApply(sse);
+}

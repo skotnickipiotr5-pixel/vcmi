@@ -1947,13 +1947,13 @@
 		"town": {
 			"creatures": {
 				"append": [
-					"heroes-memorial.h7:h7NeutralBushi"
+					"heroes-memorial.h7:h7NeutralKraken"
 				]
 			},
 			"buildings": {
 				"dwellingLvl8": {
-					"name": "Bushi Shrine",
-					"description": "Allows you to recruit Bushi Jinja.",
+					"name": "Kraken Grotto",
+					"description": "Allows you to recruit Krakens.",
 					"cost": {
 						"gold": 30000,
 						"wood": 40,

@@ -47,6 +47,9 @@ class BattleFlowProcessor : boost::noncopyable
 
 	void removeObstacle(const CBattleInfoCallback & battle, const CObstacleInstance & obstacle);
 	void stackTurnTrigger(const CBattleInfoCallback & battle, const CStack * stack);
+	void lotsHealUnit(const CBattleInfoCallback & battle, const battle::Unit * unit, int64_t amount); // LotS: heal and resurrect
+	void lotsSoulHarvest(const CBattleInfoCallback & battle); // LotS: LOTS_SOUL_HARVEST
+	void lotsDreadAura(const CBattleInfoCallback & battle); // LotS: LOTS_DREAD_AURA
 	void tryUnbindStack(const CBattleInfoCallback & battle, const CStack * stack);
 	void removeBrokenBindings(const CBattleInfoCallback & battle);
 	void removeGhosts(const CBattleInfoCallback & battle);

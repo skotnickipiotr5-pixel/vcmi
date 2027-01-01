@@ -310,6 +310,8 @@ public:
 		spells::BattleCast parameters(&battle, &caster, mode, spell);
 		parameters.setSpellLevel(level);
 		parameters.cast(processor.gameHandler->spellcastEnvironment(), target);
+		if(mode == spells::Mode::CREATURE_ACTIVE)
+			processor.lotsSpellResonance(battle); // LotS
 	}
 
 	void castHeroSpell(BattleSide side, const CSpell * spell, const battle::Target & target) override
@@ -1792,6 +1794,33 @@ void BattleActionProcessor::lotsStarAbsorb(const CBattleInfoCallback & battle, B
 // LotS: LOTS_SPELL_EMPOWER - after any hero spell, the unit regenerates (top creature back to full health)
 // and its next own attack deals val% more damage (not cumulative)
 
+// LotS: LOTS_SPELL_RESONANCE (Xel Colossus) - every spell cast in the battle: +val Attack, Defense and Speed, up to addInfo
+void BattleActionProcessor::lotsSpellResonance(const CBattleInfoCallback & battle)
+{
+	for(const auto * unit : battle.battleGetAllStacks(false))
+	{
+		if(!unit->alive() || !unit->hasBonusOfType(BonusType::LOTS_SPELL_RESONANCE))
+			continue;
+		auto resonance = unit->getBonus(Selector::type()(BonusType::LOTS_SPELL_RESONANCE));
+		int cap = 10;
+		if(resonance && resonance->parameters)
+		{
+			try { cap = resonance->parameters->toNumber(); } catch(...) {}
+		}
+		const int add = std::min(unit->valOfBonuses(BonusType::LOTS_SPELL_RESONANCE), cap - unit->valOfBonuses(BonusType::LOTS_SPELL_RESONANCE_STACKS));
+		if(add <= 0)
+			continue;
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{
+			Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_SPELL_RESONANCE_STACKS, BonusSource::OTHER, add, BonusSourceID()),
+			Bonus(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, add, BonusSourceID(), BonusSubtypeID(PrimarySkill::ATTACK)),
+			Bonus(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, add, BonusSourceID(), BonusSubtypeID(PrimarySkill::DEFENSE)),
+			Bonus(BonusDuration::ONE_BATTLE, BonusType::STACKS_SPEED, BonusSource::OTHER, add, BonusSourceID())});
+		gameHandler->sendAndApply(sse);
+	}
+}
+
 void BattleActionProcessor::lotsSpellEmpower(const CBattleInfoCallback & battle, BattleSide casterSide)
 {
 	// LotS: LOTS_ENEMY_SPELL_REGEN (Great Hydraulic Dragon) - an enemy hero spell heals val HP per creature, raising the fallen
@@ -2424,6 +2453,59 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 		sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{bonus});
 		gameHandler->sendAndApply(sse);
 	};
+
+	// LotS: LOTS_TIDAL_WAVE (Leviathan) - the first melee attack of the battle rolls on through 3 more hexes in the line:
+	// enemies there take val damage per creature, every enemy hit is pushed one hex back
+	if(!ranged && stack->alive() && stack->hasBonusOfType(BonusType::LOTS_TIDAL_WAVE) && !stack->hasBonusOfType(BonusType::LOTS_TIDAL_WAVE_USED))
+	{
+		give(stack, Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_TIDAL_WAVE_USED, BonusSource::OTHER, 1, BonusSourceID()));
+		BattleHex from = BattleHex::INVALID;
+		BattleHex::EDir dir = BattleHex::NONE;
+		for(const auto & a : stack->getHexes())
+			for(const auto & b : target->getHexes())
+				if(dir == BattleHex::NONE && BattleHex::mutualPosition(a, b) != BattleHex::NONE)
+				{
+					dir = BattleHex::mutualPosition(a, b);
+					from = b;
+				}
+		if(dir != BattleHex::NONE)
+		{
+			std::vector<const CStack *> hit;
+			if(target->alive())
+				hit.push_back(target);
+			std::vector<std::pair<const CStack *, int64_t>> victims;
+			const int64_t damage = static_cast<int64_t>(stack->valOfBonuses(BonusType::LOTS_TIDAL_WAVE)) * stack->getCount();
+			BattleHex hex = from;
+			for(int i = 0; i < 3; ++i)
+			{
+				hex = hex.cloneInDirection(dir, false);
+				if(!hex.isValid())
+					break;
+				const CStack * victim = battle.battleGetStackByPos(hex, true);
+				if(!victim || victim->unitSide() == stack->unitSide() || vstd::contains(hit, victim))
+					continue;
+				hit.push_back(victim);
+				victims.emplace_back(victim, damage);
+			}
+			lotsInjure(battle, stack, victims);
+			for(const auto * victim : hit)
+			{
+				if(!victim->alive() || victim->doubleWide() || victim->hasBonusOfType(BonusType::LOTS_UNSTOPPABLE))
+					continue;
+				const BattleHex back = victim->getPosition().cloneInDirection(dir, false);
+				if(!back.isValid() || !back.isAvailable() || battle.battleGetUnitByPos(back, true)
+					|| !battle.getAccessibility(victim).accessible(back, victim))
+					continue;
+				BattleStackMoved move;
+				move.battleID = battleID;
+				move.stack = victim->unitId();
+				move.tilesToMove.insert(back);
+				move.teleporting = true;
+				gameHandler->sendAndApply(move);
+				lotsLog(battle, victim, "vcmi.lotsBattle.knockback");
+			}
+		}
+	}
 
 	// LOTS_ATTACKED_SIDE: who attacked a unit of which side (for LOTS_AVENGER)
 	if(stack->alive())
@@ -3831,6 +3913,51 @@ void BattleActionProcessor::lotsModifyHit(const CBattleInfoCallback & battle, Ba
 		if(weakened)
 			bsa.damageAmount -= bsa.damageAmount * 20 / 100;
 	}
+	// LotS: LOTS_WOUNDED_PREY (Nidhogg) - val% more damage to an enemy stack that is not at full health
+	if(attackerState->hasBonusOfType(BonusType::LOTS_WOUNDED_PREY) && attackerState->unitSide() != def->unitSide()
+		&& def->getAvailableHealth() < static_cast<int64_t>(def->getMaxHealth()) * def->unitBaseAmount())
+		bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_WOUNDED_PREY) / 100;
+	// LotS: LOTS_DRAGON_RAIN (Seiryu) - enemy shots at the side of the raining dragon deal val% less
+	if(bat.shot())
+	{
+		int rain = 0;
+		for(const auto * u : battle.battleGetUnitsIf([&attackerState](const battle::Unit * x)
+			{ return x->alive() && x->unitSide() != attackerState->unitSide() && x->hasBonusOfType(BonusType::LOTS_DRAGON_RAIN); }))
+			rain = std::max(rain, u->valOfBonuses(BonusType::LOTS_DRAGON_RAIN));
+		if(rain > 0)
+			bsa.damageAmount -= bsa.damageAmount * std::min(100, rain) / 100;
+	}
+	// LotS: LOTS_HEAL_BLOCK_ON_HIT (Nidhogg, Hydra) - the enemy hit cannot be healed or resurrected for val rounds
+	if(attackerState->hasBonusOfType(BonusType::LOTS_HEAL_BLOCK_ON_HIT) && attackerState->unitSide() != def->unitSide()
+		&& !def->hasBonusOfType(BonusType::LOTS_HEAL_BLOCKED))
+	{
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		Bonus blocked(BonusDuration::N_TURNS, BonusType::LOTS_HEAL_BLOCKED, BonusSource::OTHER, 1, BonusSourceID());
+		blocked.turnsRemain = std::max(1, attackerState->valOfBonuses(BonusType::LOTS_HEAL_BLOCK_ON_HIT));
+		sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{blocked});
+		gameHandler->sendAndApply(sse);
+	}
+	// LotS: LOTS_HIT_GROWTH (Xingtian) - every blow it takes gives +val Attack, up to addInfo
+	if(def->hasBonusOfType(BonusType::LOTS_HIT_GROWTH) && bsa.damageAmount > 0)
+	{
+		auto growth = def->getBonus(Selector::type()(BonusType::LOTS_HIT_GROWTH));
+		int cap = 10;
+		if(growth && growth->parameters)
+		{
+			try { cap = growth->parameters->toNumber(); } catch(...) {}
+		}
+		const int add = std::min(def->valOfBonuses(BonusType::LOTS_HIT_GROWTH), cap - def->valOfBonuses(BonusType::LOTS_HIT_GROWTH_STACKS));
+		if(add > 0)
+		{
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{
+				Bonus(BonusDuration::ONE_BATTLE, BonusType::LOTS_HIT_GROWTH_STACKS, BonusSource::OTHER, add, BonusSourceID()),
+				Bonus(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL, BonusSource::OTHER, add, BonusSourceID(), BonusSubtypeID(PrimarySkill::ATTACK))});
+			gameHandler->sendAndApply(sse);
+		}
+	}
 	// LotS: LOTS_ILL_OMEN - the target cannot have good morale or luck for val turns
 	if(!secondary && attackerState->hasBonusOfType(BonusType::LOTS_ILL_OMEN) && attackerState->unitSide() != def->unitSide())
 	{
@@ -4397,6 +4524,7 @@ void BattleActionProcessor::lotsRangedAction(const CBattleInfoCallback & battle,
 void BattleActionProcessor::lotsAfterHeroSpell(const CBattleInfoCallback & battle, const BattleAction & ba, const CSpell * s, const CGHeroInstance * h)
 {
 	lotsSpellEmpower(battle, ba.side);
+	lotsSpellResonance(battle);
 	lotsStarAbsorb(battle, ba.side);
 	lotsEchoHeroSpell(battle, ba, s);
 	lotsAwaken(battle, ba);

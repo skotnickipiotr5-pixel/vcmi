@@ -51,8 +51,9 @@ APPEND = {
                            ('Headless Shrine', 'Chram Bezgłowego'), None),
     'h75-xel:h75Xel': ('h75-xel:h75XelColossus', 'h75XelColossus', 'sulfur',
                        ('Colossus Assembly', 'Montownia Kolosa'), None),
-    'toa-sanctuary-town:sanctuary': ('heroes-memorial.h7:h7NeutralBushi', 'h7NeutralBushi', 'gems',
-                                     ('Bushi Shrine', 'Chram Bushi'), None),
+    # the user, 1.01: Bushi Jinja goes back to level 7 (Sanctuary rework); the H7 Kraken is the 8th level
+    'toa-sanctuary-town:sanctuary': ('heroes-memorial.h7:h7NeutralKraken', 'h7NeutralKraken', 'gems',
+                                     ('Kraken Grotto', 'Grota Krakena'), ('Kraken', 'Krakeny')),
     # the user, 1.01: no Kraken; the Rat King (new neutral of grod-town 0.44) takes the 8th level for now
     'grod-town:grod': ('grod-town:ratKing', 'ratKing', 'gems',
                        ("Popiel's Tower", 'Wieża Popiela'), None),
@@ -291,6 +292,7 @@ def main():
     pl[f"building.{SCOPE}.h75Citadel.dwellingLvl8.description"] = 'Pozwala rekrutować: T-Reksy.'
 
     new_towns_sea_wasp(creatures, towns, pl, spells)
+    strengthen_eighth(creatures, pl, spells)
 
     write_factory(creatures, towns, pl)
 
@@ -303,9 +305,9 @@ def main():
     whirlpool_sprites(os.path.join(OUT, 'content', 'sprites', 'lots', 'whirlpool'))
     json.dump({
         'name': 'New towns: 8th level',
-        'description': 'Age of Mythology towns: the levels 6-7 lines moved up to their levels, the 8th level is the first upgrade of the last line alone, with the abilities of the second upgrade too. 8th levels for Atlantis (Bronze Colossus), Summit (Xingtian), Xel (Xel Colossus), Sanctuary (Bushi Jinja), Grod (Kraken), Citadel (T-Rex from the Factory), Atlantis (Sea Monster) and Hive Armada (Wasp Queen). Factory: the Devourer of the Lost Factory as the 8th level, Dreadnoughts and Juggernauts back on level 7, Technomages as an alternative level-6 dwelling to the Watchtower.',
+        'description': 'Age of Mythology towns: the levels 6-7 lines moved up to their levels, the 8th level is the first upgrade of the last line alone, with the abilities of the second upgrade too. 8th levels for Atlantis (Bronze Colossus), Summit (Xingtian), Xel (Xel Colossus), Sanctuary (Kraken), Grod (Rat King), Citadel (T-Rex from the Factory), Atlantis (Sea Monster) and Hive Armada (Wasp Queen). Factory: the Devourer of the Lost Factory as the 8th level, Dreadnoughts and Juggernauts back on level 7, Technomages as an alternative level-6 dwelling to the Watchtower.',
         'polish': {'name': 'Nowe miasta: 8. poziom',
-                   'description': 'Miasta Age of Mythology: linie 6.-7. poziomu przeniesione na swoje poziomy, 8. poziom to samo pierwsze ulepszenie ostatniej linii ze zdolnościami także drugiego. 8. poziomy dla Atlantydy (Kolos z Brązu), Szczytu (Xingtian), Xel (Kolos Xel), Sanctuary (Bushi Jinja), Grodu (Kraken), Cytadeli (T-Reks z Fabryki), Atlantydy (Potwór Morski) i Armady Roju (Królowa Os). Fabryka: Pożeracz z Lost Factory jako 8. poziom, Pancerniki i Juggernauty z powrotem na 7. poziomie, Technomagowie jako alternatywne siedlisko 6. poziomu obok Wieży Strażniczej.',
+                   'description': 'Miasta Age of Mythology: linie 6.-7. poziomu przeniesione na swoje poziomy, 8. poziom to samo pierwsze ulepszenie ostatniej linii ze zdolnościami także drugiego. 8. poziomy dla Atlantydy (Kolos z Brązu), Szczytu (Xingtian), Xel (Kolos Xel), Sanctuary (Kraken), Bagna (Król Szczurów), Cytadeli (T-Reks z Fabryki), Atlantydy (Potwór Morski) i Armady Roju (Królowa Os). Fabryka: Pożeracz z Lost Factory jako 8. poziom, Pancerniki i Juggernauty z powrotem na 7. poziomie, Technomagowie jako alternatywne siedlisko 6. poziomu obok Wieży Strażniczej.',
                    'translations': [f'config/lots/{SUB}/polish.json']},
         'version': '0.1.0', 'author': 'Legacy of the Silence port', 'modType': 'Creatures',
         'depends': ['aom-norse', 'aom-aztec', 'aom-egyptian', 'aom-greek', 'aom-shenzhou', 'aom-takamagahara', 'aom-atlantean',
@@ -313,6 +315,7 @@ def main():
                     'hota.factory', 'vcmi-lost-factory', 'new-monsters-pack.extra-creature-pack', 'legacy-of-the-silence.level8',
                     'legacy-of-the-silence.town-tweaks.factory-black-hunter', 'atlantis-town-new', 'hive-armada-town',
                     'heroes-memorial.h4', WASPS],
+        'softDepends': [RATS],
         'creatures': [f'config/lots/{SUB}/creatures.json'], 'factions': [f'config/lots/{SUB}/towns.json'],
         'spells': [f'config/lots/{SUB}/spells.json'],
         'scripts': [f'config/lots/{SUB}/scripts.json'],
@@ -573,4 +576,84 @@ def write_factory(creatures, towns, pl):
     pl["building.hota.factory.factory.dwellingLvl8.description"] = 'Pozwala rekrutować: Pożeracze.'
 
 
+
+RATS = 'neutral rats demo'
+
+
+def strengthen_eighth(creatures, pl, spells):
+    """the user, 2.01: stronger abilities of the 8th levels (approved table); unchanged: Wasp Queen, Bronze Colossus,
+    Qiongqi, T-Rex, Devourer"""
+    add = {
+        # Nidhogg: Root Gnawing (dispels the good spells of the target, no healing for 2 rounds), Scent of Blood
+        'aom-norse:aomNorNidhogg': {
+            'lotsRootGnaw': {'type': 'SPELL_AFTER_ATTACK', 'subtype': 'spell.dispelHelpful', 'val': 100, 'addInfo': [0, 0],
+                             'description': '{Gryzienie korzeni}\nPo ataku zdejmuje z celu dobre czary'},
+            'lotsNoHeal': {'type': 'LOTS_HEAL_BLOCK_ON_HIT', 'val': 2},
+            'lotsWoundedPrey': {'type': 'LOTS_WOUNDED_PREY', 'val': 50}},
+        # Mictlantecuhtli: Shadow of Mictlan (-2 morale, -1 luck within 2 hexes), Harvest of Souls (+2/+2, no limit)
+        'aom-aztec:aomAztMictlan': {
+            'lotsDread': {'type': 'LOTS_DREAD_AURA', 'val': 2, 'addInfo': 1},
+            'lotsHarvest': {'type': 'LOTS_SOUL_HARVEST', 'val': 2}},
+        # Leviathan: scales (-30% from shots, water immunity), Wave of the Nile (40 per Leviathan, pushes back)
+        'aom-egyptian:aomEgyLeviathan': {
+            'lotsScales': {'type': 'GENERAL_DAMAGE_REDUCTION', 'subtype': 'damageTypeRanged', 'val': 30,
+                           'description': '{Łuska Lewiatana}\nStrzały zadają mu 30% mniej obrażeń'},
+            'lotsWaterImmunity': {'type': 'SPELL_SCHOOL_IMMUNITY', 'subtype': 'spellSchool.water'},
+            'lotsWave': {'type': 'LOTS_TIDAL_WAVE', 'val': 40}},
+        # Hydra: Regrowing Heads (25% of the health lost since its last turn), Venom of Lerna (no healing for 2 rounds)
+        'aom-greek:aomGreHydra': {
+            'lotsRegrow': {'type': 'LOTS_REGROW', 'val': 25},
+            'lotsVenom': {'type': 'LOTS_HEAL_BLOCK_ON_HIT', 'val': 2}},
+        # Seiryu: Dragon Rain once per battle
+        'aom-shenzhou:aomChiQinglong': {
+            'lotsRain': {'type': 'SPELLCASTER', 'subtype': 'spell.lotsDragonRain', 'val': 3},
+            'lotsRainOnce': {'type': 'LOTS_SPELL_CASTS_LIMIT', 'subtype': 'spell.lotsDragonRain', 'val': 1},
+            'lotsRainCasts': {'type': 'CASTS', 'val': 1}},
+        # Xingtian: Dance of Shield and Axe (+2 Attack per blow, up to +10), headless (mind and blind immunity)
+        'aom-shenzhou:aomChiXingtian': {
+            'lotsDance': {'type': 'LOTS_HIT_GROWTH', 'val': 2, 'addInfo': 10},
+            'lotsHeadless': {'type': 'MIND_IMMUNITY', 'description': '{Bez głowy}\nOdporny na zaklęcia umysłu'},
+            'lotsHeadlessBlind': {'type': 'SPELL_IMMUNITY', 'subtype': 'spell.blind', 'hidden': True}},
+        # Xel Colossus: Void Resonance (+2 Attack, Defense and Speed per spell, up to +10); keeps its shot and shield
+        'h75-xel:h75XelColossus': {
+            'lotsResonance': {'type': 'LOTS_SPELL_RESONANCE', 'val': 2, 'addInfo': 10}},
+        # Rat King: Plague of Rats, 3 Swamp Rats per Rat King every round
+        'grod-town:ratKing': {
+            'lotsRats': {'type': 'LOTS_SUMMON_PACK', 'subtype': f'creature.{SCOPE}:lotsSwampRat', 'val': 300}},
+    }
+    for cid, abil in add.items():
+        creatures.setdefault(cid, {}).setdefault('abilities', {}).update(abil)
+
+    # the Swamp Rats of the Rat King (the Battle Rat model of Neutral Rats), summoned only
+    rat = load(U + 'Neutral Rats Demo/content/neutralRats/lv1-NeutralBattleRat.json')['neutralBatRat']
+    creatures['lotsSwampRat'] = {
+        'name': {'singular': 'Swamp Rat', 'plural': 'Swamp Rats'}, 'faction': 'neutral', 'level': 1, 'special': True,
+        'cost': {'gold': 30}, 'growth': 10, 'advMapAmount': {'min': 20, 'max': 40}, 'aiValue': 60, 'fightValue': 50,
+        'hitPoints': 10, 'attack': 5, 'defense': 3, 'speed': 7, 'damage': {'min': 1, 'max': 3},
+        'graphics': rat['graphics'], 'sound': rat['sound'],
+        'abilities': {'lotsDisease': {'type': 'SPELL_AFTER_ATTACK', 'subtype': 'spell.disease', 'val': 20}},
+    }
+    pl[f'creatures.{SCOPE}.lotsSwampRat.name.singular'] = 'Szczur z Bagien'
+    pl[f'creatures.{SCOPE}.lotsSwampRat.name.plural'] = 'Szczury z Bagien'
+
+    # Dragon Rain: 2 rounds, enemy shots -50%, own units heal 10% of full health every round
+    desc = ('{Dragon Rain}\n\nFor 2 rounds enemy shots deal 50% less damage and at the start of every round the '
+            'units of Seiryu\'s side heal 10% of their full health (raising the fallen).')
+    spells['lotsDragonRain'] = {
+        'type': 'ability', 'name': 'Dragon Rain', 'targetType': 'NO_TARGET', 'level': 0, 'power': 0,
+        'school': {'air': False, 'earth': False, 'fire': False, 'water': False},
+        'defaultGainChance': 0, 'gainChance': {}, 'animation': {'affect': ['C09SPW0']}, 'sounds': {'cast': 'PROTECTW'},
+        'graphics': {}, 'flags': {'positive': True}, 'targetCondition': {},
+        'levels': {'base': {'range': '0', 'power': 0, 'cost': 0, 'description': desc,
+                            'battleEffects': {'rain': {'type': 'core:timed', 'self': True, 'bonus': {'rain': {
+                                'type': 'LOTS_DRAGON_RAIN', 'val': 50, 'addInfo': 10, 'duration': 'N_TURNS', 'turns': 2}}}}},
+                   'none': {}, 'basic': {}, 'advanced': {}, 'expert': {}}}
+    pl[f'spell.{SCOPE}.lotsDragonRain.name'] = 'Deszcz Smoka'
+    for lv in ('none', 'basic', 'advanced', 'expert'):
+        pl[f'spell.{SCOPE}.lotsDragonRain.description.{lv}'] = (
+            '{Deszcz Smoka}\n\nPrzez 2 rundy strzały wrogów zadają 50% mniej obrażeń, a na początku każdej rundy '
+            'jednostki strony Seiryū leczą się o 10% pełnego zdrowia (wskrzeszając poległych).')
+
+
 main()
+

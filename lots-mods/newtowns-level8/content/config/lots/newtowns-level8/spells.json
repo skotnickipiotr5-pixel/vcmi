@@ -43,6 +43,7 @@
 						"passable": false,
 						"trap": false,
 						"turnsRemaining": -1,
+						"lotsPartial": true,
 						"attacker": {
 							"range": [
 								[
@@ -114,8 +115,7 @@
 							"animation": "lots/whirlpool",
 							"appearAnimation": "lots/whirlpoolAppear",
 							"removalAnimation": "lots/whirlpoolRemove"
-						},
-						"lotsPartial": true
+						}
 					}
 				}
 			},
@@ -134,6 +134,7 @@
 						"passable": false,
 						"trap": false,
 						"turnsRemaining": -1,
+						"lotsPartial": true,
 						"attacker": {
 							"range": [
 								[
@@ -205,8 +206,7 @@
 							"animation": "lots/whirlpool",
 							"appearAnimation": "lots/whirlpoolAppear",
 							"removalAnimation": "lots/whirlpoolRemove"
-						},
-						"lotsPartial": true
+						}
 					}
 				}
 			},
@@ -225,6 +225,7 @@
 						"passable": false,
 						"trap": false,
 						"turnsRemaining": -1,
+						"lotsPartial": true,
 						"attacker": {
 							"range": [
 								[
@@ -296,8 +297,7 @@
 							"animation": "lots/whirlpool",
 							"appearAnimation": "lots/whirlpoolAppear",
 							"removalAnimation": "lots/whirlpoolRemove"
-						},
-						"lotsPartial": true
+						}
 					}
 				}
 			},
@@ -316,6 +316,7 @@
 						"passable": false,
 						"trap": false,
 						"turnsRemaining": -1,
+						"lotsPartial": true,
 						"attacker": {
 							"range": [
 								[
@@ -387,11 +388,65 @@
 							"animation": "lots/whirlpool",
 							"appearAnimation": "lots/whirlpoolAppear",
 							"removalAnimation": "lots/whirlpoolRemove"
-						},
-						"lotsPartial": true
+						}
 					}
 				}
 			}
+		}
+	},
+	"lotsDragonRain": {
+		"type": "ability",
+		"name": "Dragon Rain",
+		"targetType": "NO_TARGET",
+		"level": 0,
+		"power": 0,
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": false
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"animation": {
+			"affect": [
+				"C09SPW0"
+			]
+		},
+		"sounds": {
+			"cast": "PROTECTW"
+		},
+		"graphics": {},
+		"flags": {
+			"positive": true
+		},
+		"targetCondition": {},
+		"levels": {
+			"base": {
+				"range": "0",
+				"power": 0,
+				"cost": 0,
+				"description": "{Dragon Rain}\n\nFor 2 rounds enemy shots deal 50% less damage and at the start of every round the units of Seiryu's side heal 10% of their full health (raising the fallen).",
+				"battleEffects": {
+					"rain": {
+						"type": "core:timed",
+						"self": true,
+						"bonus": {
+							"rain": {
+								"type": "LOTS_DRAGON_RAIN",
+								"val": 50,
+								"addInfo": 10,
+								"duration": "N_TURNS",
+								"turns": 2
+							}
+						}
+					}
+				}
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
 		}
 	}
 }

@@ -139,6 +139,7 @@ EntityTypeEnum bonusSubtypeEntityType(BonusType type)
 		case BonusType::LOTS_ANUBIS_MARK:
 		case BonusType::LOTS_ANUBIS_MARKED:
 		case BonusType::LOTS_SUMMON_WHEN_HIT:
+		case BonusType::LOTS_SUMMON_PACK:
 			return EntityTypeEnum::CREATURE;
 
 		case BonusType::SPELL_IMMUNITY:

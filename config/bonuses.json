@@ -1011,6 +1011,85 @@
 	{
 	},
 
+	"LOTS_SUMMON_PACK":
+	{
+	},
+
+	"LOTS_HEAL_BLOCK_ON_HIT":
+	{
+	},
+
+	"LOTS_HEAL_BLOCKED":
+	{
+	},
+
+	"LOTS_WOUNDED_PREY":
+	{
+	},
+
+	"LOTS_SOUL_HARVEST":
+	{
+	},
+
+	"LOTS_SOUL_HARVEST_STACKS":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_DREAD_AURA":
+	{
+	},
+
+	"LOTS_DREADED":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_TIDAL_WAVE":
+	{
+	},
+
+	"LOTS_TIDAL_WAVE_USED":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_REGROW":
+	{
+	},
+
+	"LOTS_REGROW_MARK":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_DRAGON_RAIN":
+	{
+	},
+
+	"LOTS_HIT_GROWTH":
+	{
+	},
+
+	"LOTS_HIT_GROWTH_STACKS":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_SPELL_RESONANCE":
+	{
+	},
+
+	"LOTS_SPELL_RESONANCE_STACKS":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_DEATH_COUNTED":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_WHIRLPOOL_DRAIN":
 	{
 	},

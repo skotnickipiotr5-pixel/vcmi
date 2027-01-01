@@ -292,5 +292,22 @@
 	"vcmi.lotsBattle.magmaBlood": "The magma blood of %s splashes the enemies around.",
 	"core.bonus.LOTS_ENEMY_RAGE.description": "{Defender's Rage}\nOut of control: attacks a random enemy it can reach, else charges the nearest one.",
 	"core.bonus.LOTS_ENEMY_SPELL_REGEN.description": "{Hydraulic Recovery}\nWhenever an enemy hero casts a spell, every creature of the stack regenerates ${val} HP; the fallen get back up.",
-	"core.bonus.LOTS_WHIRLPOOL_DRAIN.description": "{Devouring Whirlpool}\nAt the end of every round its whirlpool drains ${val} HP per creature of the stack (counted when it opens) from every enemy stack next to it, even after the stack dies."
+	"core.bonus.LOTS_WHIRLPOOL_DRAIN.description": "{Devouring Whirlpool}\nAt the end of every round its whirlpool drains ${val} HP per creature of the stack (counted when it opens) from every enemy stack next to it, even after the stack dies.",
+	"core.bonus.LOTS_SUMMON_PACK.description": "{Plague of Rats}\nAt the start of every round rats swarm to it: ${val}% of its count join its rat stack.",
+	"core.bonus.LOTS_HEAL_BLOCK_ON_HIT.description": "{Root Gnawing}\nAn enemy it hits cannot be healed or resurrected for ${val} rounds.",
+	"core.bonus.LOTS_HEAL_BLOCKED.description": "{Gnawed}\nCannot be healed or resurrected.",
+	"core.bonus.LOTS_WOUNDED_PREY.description": "{Scent of Blood}\nDeals ${val}% more damage to wounded enemy stacks.",
+	"core.bonus.LOTS_SOUL_HARVEST.description": "{Harvest of Souls}\nEvery destroyed enemy stack gives +${val} Attack and Defense until the battle ends.",
+	"core.bonus.LOTS_SOUL_HARVEST_STACKS.description": "{Harvested Souls}\n+${val} Attack and Defense.",
+	"core.bonus.LOTS_DREAD_AURA.description": "{Shadow of Mictlan}\nEnemies within 2 hexes have -${val} morale and -1 luck.",
+	"core.bonus.LOTS_DREADED.description": "{Shadow of Mictlan}\nLower morale and luck.",
+	"core.bonus.LOTS_TIDAL_WAVE.description": "{Wave of the Nile}\nIts first melee attack rolls on through 3 more hexes in a line: enemies there take ${val} damage per creature, and every enemy hit is pushed back one hex.",
+	"core.bonus.LOTS_TIDAL_WAVE_USED.description": "{Wave of the Nile}\nUsed.",
+	"core.bonus.LOTS_REGROW.description": "{Regrowing Heads}\nAt the start of its turn it regains ${val}% of the health lost since its previous turn.",
+	"core.bonus.LOTS_REGROW_MARK.description": "{Regrowing Heads}\n",
+	"core.bonus.LOTS_DRAGON_RAIN.description": "{Dragon Rain}\nEnemy shots deal ${val}% less damage; allied units heal every round.",
+	"core.bonus.LOTS_HIT_GROWTH.description": "{Dance of Shield and Axe}\nEvery blow it takes gives +${val} Attack until the battle ends.",
+	"core.bonus.LOTS_HIT_GROWTH_STACKS.description": "{Dance of Shield and Axe}\n+${val} Attack.",
+	"core.bonus.LOTS_SPELL_RESONANCE.description": "{Void Resonance}\nEvery spell cast in the battle gives +${val} Attack, Defense and Speed until the battle ends (up to +10).",
+	"core.bonus.LOTS_SPELL_RESONANCE_STACKS.description": "{Void Resonance}\n+${val} Attack, Defense and Speed."
 }

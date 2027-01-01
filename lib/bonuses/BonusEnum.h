@@ -484,6 +484,24 @@ class JsonNode;
 	BONUS_NAME(LOTS_ENEMY_RAGE) /* LotS: the unit is out of control: attacks a random enemy it can reach this turn, else walks toward the nearest enemy */ \
 	BONUS_NAME(LOTS_ENEMY_SPELL_REGEN) /* LotS: whenever an enemy hero casts a spell in battle, the unit heals val HP per creature, raising its fallen */ \
 	BONUS_NAME(LOTS_WHIRLPOOL_DRAIN) /* LotS: at the end of every round each obstacle of the spell (subtype) cast by its side deals its effect power as damage to every enemy stack next to it, also after the unit dies; val: damage per creature, shown */ \
+	BONUS_NAME(LOTS_SUMMON_PACK) /* LotS: at the start of every round summons val/100 creatures (subtype) per own creature; they join the summoned stack of that creature already on its side */ \
+	BONUS_NAME(LOTS_HEAL_BLOCK_ON_HIT) /* LotS: an enemy it hits cannot be healed or resurrected for val rounds */ \
+	BONUS_NAME(LOTS_HEAL_BLOCKED) /* LotS, internal: the unit cannot be healed or resurrected */ \
+	BONUS_NAME(LOTS_WOUNDED_PREY) /* LotS: deals val% more damage to enemy stacks that are not at full health */ \
+	BONUS_NAME(LOTS_SOUL_HARVEST) /* LotS: every destroyed enemy stack gives +val Attack and Defense until the battle ends (no limit, or up to addInfo) */ \
+	BONUS_NAME(LOTS_SOUL_HARVEST_STACKS) /* LotS, internal: Attack and Defense gained from LOTS_SOUL_HARVEST */ \
+	BONUS_NAME(LOTS_DREAD_AURA) /* LotS: enemies within 2 hexes have -val morale and -addInfo luck (at least 1) */ \
+	BONUS_NAME(LOTS_DREADED) /* LotS, internal: in a Dread Aura this turn */ \
+	BONUS_NAME(LOTS_TIDAL_WAVE) /* LotS: its first melee attack in a battle rolls on through 3 more hexes in the line: enemies there take val damage per creature; every enemy hit is pushed one hex back */ \
+	BONUS_NAME(LOTS_TIDAL_WAVE_USED) /* LotS, internal: LOTS_TIDAL_WAVE was used */ \
+	BONUS_NAME(LOTS_REGROW) /* LotS: at the start of its turn it regains val% of the health it lost since its previous turn */ \
+	BONUS_NAME(LOTS_REGROW_MARK) /* LotS, internal: total health of the unit at the end of its previous turn */ \
+	BONUS_NAME(LOTS_DRAGON_RAIN) /* LotS: while the unit has it, enemy shots deal val% less damage and at every round start own units heal addInfo% of their full health */ \
+	BONUS_NAME(LOTS_HIT_GROWTH) /* LotS: every blow it takes gives +val Attack until the battle ends (up to addInfo) */ \
+	BONUS_NAME(LOTS_HIT_GROWTH_STACKS) /* LotS, internal: Attack gained from LOTS_HIT_GROWTH */ \
+	BONUS_NAME(LOTS_SPELL_RESONANCE) /* LotS: every spell cast in the battle, by either side, gives +val Attack, Defense and Speed until the battle ends (up to addInfo) */ \
+	BONUS_NAME(LOTS_SPELL_RESONANCE_STACKS) /* LotS, internal: Attack and Defense gained from LOTS_SPELL_RESONANCE */ \
+	BONUS_NAME(LOTS_DEATH_COUNTED) /* LotS, internal: the death of the unit was counted for LOTS_SOUL_HARVEST */ \
 	BONUS_NAME(LOTS_MIGHTY_BLOW) /* LotS: its melee attack also hits enemies next to the target for val% of its damage and enemies 2 hexes from it for val/2% */ \
 
 	/* end of list */

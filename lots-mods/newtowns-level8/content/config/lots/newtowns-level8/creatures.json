@@ -63,7 +63,27 @@
 		},
 		"upgrades": [],
 		"faction": "aomNorse",
-		"special": false
+		"special": false,
+		"abilities": {
+			"lotsRootGnaw": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "spell.dispelHelpful",
+				"val": 100,
+				"addInfo": [
+					0,
+					0
+				],
+				"description": "{Gryzienie korzeni}\nPo ataku zdejmuje z celu dobre czary"
+			},
+			"lotsNoHeal": {
+				"type": "LOTS_HEAL_BLOCK_ON_HIT",
+				"val": 2
+			},
+			"lotsWoundedPrey": {
+				"type": "LOTS_WOUNDED_PREY",
+				"val": 50
+			}
+		}
 	},
 	"aom-aztec:aomAztButterfly": {
 		"level": 6,
@@ -171,7 +191,18 @@
 		},
 		"upgrades": [],
 		"faction": "aomAztec",
-		"special": false
+		"special": false,
+		"abilities": {
+			"lotsDread": {
+				"type": "LOTS_DREAD_AURA",
+				"val": 2,
+				"addInfo": 1
+			},
+			"lotsHarvest": {
+				"type": "LOTS_SOUL_HARVEST",
+				"val": 2
+			}
+		}
 	},
 	"aom-egyptian:aomEgyScarab": {
 		"level": 6,
@@ -279,7 +310,23 @@
 		},
 		"upgrades": [],
 		"faction": "aomEgyptian",
-		"special": false
+		"special": false,
+		"abilities": {
+			"lotsScales": {
+				"type": "GENERAL_DAMAGE_REDUCTION",
+				"subtype": "damageTypeRanged",
+				"val": 30,
+				"description": "{Łuska Lewiatana}\nStrzały zadają mu 30% mniej obrażeń"
+			},
+			"lotsWaterImmunity": {
+				"type": "SPELL_SCHOOL_IMMUNITY",
+				"subtype": "spellSchool.water"
+			},
+			"lotsWave": {
+				"type": "LOTS_TIDAL_WAVE",
+				"val": 40
+			}
+		}
 	},
 	"aom-greek:aomGreSiren": {
 		"level": 6,
@@ -387,7 +434,17 @@
 		},
 		"upgrades": [],
 		"faction": "aomGreek",
-		"special": false
+		"special": false,
+		"abilities": {
+			"lotsRegrow": {
+				"type": "LOTS_REGROW",
+				"val": 25
+			},
+			"lotsVenom": {
+				"type": "LOTS_HEAL_BLOCK_ON_HIT",
+				"val": 2
+			}
+		}
 	},
 	"aom-shenzhou:aomChiQilin": {
 		"level": 6,
@@ -608,7 +665,21 @@
 		"faction": "aomJapanese",
 		"special": false,
 		"abilities": {
-			"bT_titanize": null
+			"bT_titanize": null,
+			"lotsRain": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsDragonRain",
+				"val": 3
+			},
+			"lotsRainOnce": {
+				"type": "LOTS_SPELL_CASTS_LIMIT",
+				"subtype": "spell.lotsDragonRain",
+				"val": 1
+			},
+			"lotsRainCasts": {
+				"type": "CASTS",
+				"val": 1
+			}
 		}
 	},
 	"aom-norse:aomNorValkyrie": {
@@ -816,6 +887,22 @@
 		"advMapAmount": {
 			"min": 1,
 			"max": 2
+		},
+		"abilities": {
+			"lotsDance": {
+				"type": "LOTS_HIT_GROWTH",
+				"val": 2,
+				"addInfo": 10
+			},
+			"lotsHeadless": {
+				"type": "MIND_IMMUNITY",
+				"description": "{Bez głowy}\nOdporny na zaklęcia umysłu"
+			},
+			"lotsHeadlessBlind": {
+				"type": "SPELL_IMMUNITY",
+				"subtype": "spell.blind",
+				"hidden": true
+			}
 		}
 	},
 	"h75-xel:h75XelColossus": {
@@ -839,15 +926,22 @@
 			"gold": 12000
 		},
 		"upgrades": [],
-		"faction": "h75Xel"
+		"faction": "h75Xel",
+		"abilities": {
+			"lotsResonance": {
+				"type": "LOTS_SPELL_RESONANCE",
+				"val": 2,
+				"addInfo": 10
+			}
+		}
 	},
-	"heroes-memorial.h7:h7NeutralBushi": {
+	"heroes-memorial.h7:h7NeutralKraken": {
 		"level": 8,
-		"attack": 34,
-		"defense": 27,
+		"attack": 31,
+		"defense": 30,
 		"damage": {
-			"min": 54,
-			"max": 66
+			"min": 52,
+			"max": 68
 		},
 		"hitPoints": 650,
 		"speed": 10,
@@ -885,7 +979,14 @@
 			"gold": 12000
 		},
 		"upgrades": [],
-		"faction": "grod"
+		"faction": "grod",
+		"abilities": {
+			"lotsRats": {
+				"type": "LOTS_SUMMON_PACK",
+				"subtype": "creature.legacy-of-the-silence.town-tweaks.newtowns-level8:lotsSwampRat",
+				"val": 300
+			}
+		}
 	},
 	"new-monsters-pack.extra-creature-pack:expTRex": {
 		"faction": "h75Citadel"
@@ -1162,6 +1263,63 @@
 			}
 		],
 		"description": "{green|Wasp Queen}\n\nThe heart and mind of the colony. After every attack she sends a wasp swarm at a random enemy; her sting poisons and pierces armour."
+	},
+	"lotsSwampRat": {
+		"name": {
+			"singular": "Swamp Rat",
+			"plural": "Swamp Rats"
+		},
+		"faction": "neutral",
+		"level": 1,
+		"special": true,
+		"cost": {
+			"gold": 30
+		},
+		"growth": 10,
+		"advMapAmount": {
+			"min": 20,
+			"max": 40
+		},
+		"aiValue": 60,
+		"fightValue": 50,
+		"hitPoints": 10,
+		"attack": 5,
+		"defense": 3,
+		"speed": 7,
+		"damage": {
+			"min": 1,
+			"max": 3
+		},
+		"graphics": {
+			"mapAttackFromRight": "Neutral Rat2/BRATXR",
+			"mapAttackFromLeft": "Neutral Rat2/BRATXL",
+			"animation": "Neutral Rat2/NBRat-B.def",
+			"map": "Neutral Rat2/NBRat-M.def",
+			"iconSmall": "Neutral Rat2/NBRat-S.bmp",
+			"iconLarge": "Neutral Rat2/NBRat-B.bmp",
+			"timeBetweenFidgets": 4,
+			"animationTime": {
+				"walk": 1,
+				"idle": 10,
+				"attack": 1
+			}
+		},
+		"sound": {
+			"attack": "Nrat Attack.wav",
+			"defend": "Nrat Defend.wav",
+			"killed": "Nrat Death.wav",
+			"move": "Nrat Move.wav",
+			"wince": "Nrat Wince.wav",
+			"startMoving": "Nrat In.wav",
+			"endMoving": "Nrat Out.wav"
+		},
+		"abilities": {
+			"lotsDisease": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "spell.disease",
+				"val": 20
+			}
+		}
 	},
 	"hota.factory:hotaDreadnought": {
 		"name": {

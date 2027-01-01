@@ -941,6 +941,8 @@ HealInfo CUnitState::heal(int64_t & amount, EHealLevel level, EHealPower power)
 		logGlobal->error("Heal for one battle does not make sense");
 	else if(cloned)
 		logGlobal->error("Attempt to heal clone");
+	else if(hasBonusOfType(BonusType::LOTS_HEAL_BLOCKED)) // LotS: Root Gnawing / Venom of Lerna
+		return {};
 	else
 		return health.heal(amount, level, power);
 

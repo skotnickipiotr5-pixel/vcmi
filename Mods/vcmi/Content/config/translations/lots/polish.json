@@ -292,5 +292,22 @@
 	"vcmi.lotsBattle.magmaBlood": "Magmowa krew: %s opryskuje wrogów wokół.",
 	"core.bonus.LOTS_ENEMY_RAGE.description": "{Szał obrońcy}\nPoza kontrolą: atakuje losowego wroga w zasięgu, a gdy żadnego nie ma, biegnie do najbliższego.",
 	"core.bonus.LOTS_ENEMY_SPELL_REGEN.description": "{Hydrauliczna odnowa}\nGdy wrogi bohater rzuci zaklęcie, każda jednostka w oddziale regeneruje ${val} PŻ; polegli wstają.",
-	"core.bonus.LOTS_WHIRLPOOL_DRAIN.description": "{Pochłaniający wir}\nNa koniec każdej rundy jego wir wysysa ${val} PŻ za każdą jednostkę w oddziale (liczoną przy otwarciu wiru) z każdego wrogiego oddziału, który do niego przylega, także po śmierci oddziału."
+	"core.bonus.LOTS_WHIRLPOOL_DRAIN.description": "{Pochłaniający wir}\nNa koniec każdej rundy jego wir wysysa ${val} PŻ za każdą jednostkę w oddziale (liczoną przy otwarciu wiru) z każdego wrogiego oddziału, który do niego przylega, także po śmierci oddziału.",
+	"core.bonus.LOTS_SUMMON_PACK.description": "{Plaga szczurów}\nNa początku każdej rundy zbiegają się do niego szczury: ${val}% jego liczebności dołącza do jego oddziału szczurów.",
+	"core.bonus.LOTS_HEAL_BLOCK_ON_HIT.description": "{Gryzienie korzeni}\nTrafiony wróg nie może być leczony ani wskrzeszany przez ${val} rundy.",
+	"core.bonus.LOTS_HEAL_BLOCKED.description": "{Nadgryziony}\nNie może być leczony ani wskrzeszany.",
+	"core.bonus.LOTS_WOUNDED_PREY.description": "{Zapach krwi}\nZadaje ${val}% więcej obrażeń rannym oddziałom wroga.",
+	"core.bonus.LOTS_SOUL_HARVEST.description": "{Żniwo dusz}\nKażdy zniszczony oddział wroga daje +${val} do ataku i obrony do końca bitwy.",
+	"core.bonus.LOTS_SOUL_HARVEST_STACKS.description": "{Zebrane dusze}\n+${val} do ataku i obrony.",
+	"core.bonus.LOTS_DREAD_AURA.description": "{Cień Mictlanu}\nWrogowie w promieniu 2 pól mają -${val} morale i -1 szczęścia.",
+	"core.bonus.LOTS_DREADED.description": "{Cień Mictlanu}\nNiższe morale i szczęście.",
+	"core.bonus.LOTS_TIDAL_WAVE.description": "{Fala Nilu}\nJego pierwszy atak wręcz toczy się dalej przez 3 pola w linii: wrogowie tam dostają ${val} obrażeń za każdego Lewiatana, a każdy trafiony wróg zostaje odepchnięty o 1 pole.",
+	"core.bonus.LOTS_TIDAL_WAVE_USED.description": "{Fala Nilu}\nUżyta.",
+	"core.bonus.LOTS_REGROW.description": "{Odrastające głowy}\nNa początku swojej tury odzyskuje ${val}% zdrowia straconego od poprzedniej tury.",
+	"core.bonus.LOTS_REGROW_MARK.description": "{Odrastające głowy}\n",
+	"core.bonus.LOTS_DRAGON_RAIN.description": "{Deszcz Smoka}\nStrzały wrogów zadają ${val}% mniej obrażeń; sojusznicy leczą się co rundę.",
+	"core.bonus.LOTS_HIT_GROWTH.description": "{Taniec tarczy i topora}\nKażdy otrzymany cios daje +${val} do ataku do końca bitwy.",
+	"core.bonus.LOTS_HIT_GROWTH_STACKS.description": "{Taniec tarczy i topora}\n+${val} do ataku.",
+	"core.bonus.LOTS_SPELL_RESONANCE.description": "{Rezonans pustki}\nKażde zaklęcie rzucone w bitwie daje +${val} do ataku, obrony i szybkości do końca bitwy (najwyżej +10).",
+	"core.bonus.LOTS_SPELL_RESONANCE_STACKS.description": "{Rezonans pustki}\n+${val} do ataku, obrony i szybkości."
 }
