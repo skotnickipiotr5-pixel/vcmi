@@ -943,9 +943,14 @@
 			"lotsWhirlpoolCasts": {
 				"type": "CASTS",
 				"val": 1
+			},
+			"lotsWhirlpoolDrain": {
+				"type": "LOTS_WHIRLPOOL_DRAIN",
+				"subtype": "spell.lotsWhirlpool",
+				"val": 50
 			}
 		},
-		"description": "Beware these legendary beasts of the deep: their blows blind and strike everything around them, and once per battle they open a whirlpool nobody can cross."
+		"description": "Beware these legendary beasts of the deep: their blows blind and strike everything around them, and once per battle they open a whirlpool nobody can cross, which drains every enemy next to it at the end of each round."
 	},
 	"lotsWaspQueen": {
 		"level": 8,
