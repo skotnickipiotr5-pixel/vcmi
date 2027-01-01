@@ -1,0 +1,199 @@
+{
+	"dai-viet:daiviet": {
+		"town": {
+			"creatures": {
+				"modify@6": [
+					"legacy-of-the-silence.town-tweaks.daiviet:lotsDvSage",
+					"dai-viet:dv_creature_lvl6",
+					"dai-viet:dv_creature_lvl6b"
+				],
+				"modify@7": [
+					"dai-viet:dv_creature_lvl7",
+					"dai-viet:dv_creature_lvl7_up"
+				],
+				"modify@8": [
+					"aom-shenzhou:aomChiXuanwu"
+				]
+			},
+			"buildings": {
+				"dwellingLvl6": {
+					"name": "Temple of Spirits",
+					"description": "Allows you to recruit Sages."
+				},
+				"dwellingUpLvl6": {
+					"name": "Mountain Temple",
+					"description": "Allows you to upgrade Sages to Water or Mountain Spirits.",
+					"cost": {
+						"gold": 5000,
+						"ore": 10,
+						"mercury": 15
+					},
+					"upgrades": "dwellingLvl6"
+				},
+				"dwellingUp2Lvl6": {
+					"name": "Mountain Temple",
+					"description": "Allows you to recruit Mountain Spirits.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl6"
+						]
+					]
+				},
+				"dwellingLvl7": {
+					"cost": {
+						"gold": 10000,
+						"wood": 10,
+						"ore": 10,
+						"gems": 10
+					},
+					"description": "The Heavenly Palace allows you to recruit Sky Dragons.",
+					"name": "Heavenly Palace",
+					"requires": [
+						"allOf",
+						[
+							"dwellingLvl6"
+						]
+					]
+				},
+				"dwellingUpLvl7": {
+					"cost": {
+						"gold": 15000,
+						"wood": 10,
+						"ore": 10,
+						"gems": 15
+					},
+					"description": "The Upg. Heavenly Palace allows you to recruit Celestial Dragons.",
+					"name": "Upg. Heavenly Palace",
+					"upgrades": "dwellingLvl7"
+				},
+				"dwellingLvl8": {
+					"name": "Kim Quy Shrine",
+					"description": "Allows you to recruit Kim Quy.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"requires": null,
+					"lotsRequiresAllDwellings": true
+				},
+				"dwellingUpLvl8": null
+			},
+			"structures": {
+				"dwellingUpLvl6": {
+					"animation": "daiviet/buildings/dwellinglvl6b",
+					"area": "daiviet/area/dwellinglvl6b",
+					"border": "daiviet/border/dwellinglvl6b",
+					"x": 11,
+					"y": 25,
+					"z": 1
+				},
+				"dwellingLvl7": {
+					"animation": "daiviet/buildings/dwellinglvl8",
+					"area": "daiviet/area/dwellinglvl8",
+					"border": "daiviet/border/dwellinglvl8",
+					"x": 217,
+					"y": -7,
+					"z": 1
+				},
+				"dwellingUpLvl7": {
+					"animation": "daiviet/buildings/dwellinguplvl8",
+					"area": "daiviet/area/dwellinguplvl8",
+					"border": "daiviet/border/dwellinguplvl8",
+					"x": 219,
+					"y": -5,
+					"z": 2
+				},
+				"dwellingLvl8": null,
+				"dwellingUpLvl8": null
+			},
+			"hallSlots": [
+				[
+					[
+						"villageHall",
+						"townHall",
+						"cityHall",
+						"capitol"
+					],
+					[
+						"fort",
+						"citadel",
+						"castle"
+					],
+					[
+						"tavern"
+					],
+					[
+						"blacksmith"
+					]
+				],
+				[
+					[
+						"marketplace",
+						"resourceSilo"
+					],
+					[
+						"mageGuild1",
+						"mageGuild2",
+						"mageGuild3"
+					],
+					[
+						"special4"
+					],
+					[
+						"special1"
+					]
+				],
+				[
+					[
+						"hordeLvl1"
+					],
+					[
+						"hordeLvl6"
+					]
+				],
+				[
+					[
+						"dwellingLvl1",
+						"dwellingUpLvl1"
+					],
+					[
+						"dwellingLvl2",
+						"dwellingUpLvl2"
+					],
+					[
+						"dwellingLvl3",
+						"dwellingUpLvl3"
+					],
+					[
+						"dwellingLvl4",
+						"dwellingUpLvl4"
+					]
+				],
+				[
+					[
+						"dwellingLvl5",
+						"dwellingUpLvl5"
+					],
+					[
+						"dwellingLvl6",
+						"dwellingUpLvl6"
+					],
+					[
+						"dwellingLvl7",
+						"dwellingUpLvl7"
+					],
+					[
+						"dwellingLvl8"
+					]
+				]
+			]
+		}
+	}
+}

@@ -41,6 +41,30 @@
 			"gold": 5000
 		}
 	},
+	"aom-norse:aomNorNidhogg": {
+		"level": 8,
+		"attack": 32,
+		"defense": 29,
+		"damage": {
+			"min": 51,
+			"max": 69
+		},
+		"hitPoints": 650,
+		"speed": 14,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 0,
+			"sulfur": 0,
+			"crystal": 0,
+			"gems": 4,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"faction": "aomNorse",
+		"special": false
+	},
 	"aom-aztec:aomAztButterfly": {
 		"level": 6,
 		"attack": 16,
@@ -124,6 +148,30 @@
 		"cost": {
 			"gold": 4650
 		}
+	},
+	"aom-aztec:aomAztMictlan": {
+		"level": 8,
+		"attack": 31,
+		"defense": 30,
+		"damage": {
+			"min": 51,
+			"max": 69
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 0,
+			"sulfur": 4,
+			"crystal": 0,
+			"gems": 0,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"faction": "aomAztec",
+		"special": false
 	},
 	"aom-egyptian:aomEgyScarab": {
 		"level": 6,
@@ -209,6 +257,30 @@
 			"gold": 3750
 		}
 	},
+	"aom-egyptian:aomEgyLeviathan": {
+		"level": 8,
+		"attack": 32,
+		"defense": 29,
+		"damage": {
+			"min": 51,
+			"max": 69
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 0,
+			"sulfur": 4,
+			"crystal": 0,
+			"gems": 0,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"faction": "aomEgyptian",
+		"special": false
+	},
 	"aom-greek:aomGreSiren": {
 		"level": 6,
 		"attack": 16,
@@ -292,6 +364,30 @@
 		"cost": {
 			"gold": 5000
 		}
+	},
+	"aom-greek:aomGreHydra": {
+		"level": 8,
+		"attack": 32,
+		"defense": 30,
+		"damage": {
+			"min": 51,
+			"max": 69
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 4,
+			"sulfur": 0,
+			"crystal": 0,
+			"gems": 0,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"faction": "aomGreek",
+		"special": false
 	},
 	"aom-shenzhou:aomChiQilin": {
 		"level": 6,
@@ -377,6 +473,33 @@
 			"gold": 3900
 		}
 	},
+	"aom-shenzhou:aomChiQiongqi": {
+		"level": 8,
+		"attack": 34,
+		"defense": 27,
+		"damage": {
+			"min": 51,
+			"max": 69
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 0,
+			"sulfur": 0,
+			"crystal": 4,
+			"gems": 0,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"faction": "aomChinese",
+		"special": false,
+		"abilities": {
+			"bT_titanize": null
+		}
+	},
 	"aom-takamagahara:aomJapShinigami": {
 		"level": 6,
 		"attack": 15,
@@ -459,6 +582,33 @@
 		"growth": 1,
 		"cost": {
 			"gold": 5000
+		}
+	},
+	"aom-shenzhou:aomChiQinglong": {
+		"level": 8,
+		"attack": 34,
+		"defense": 27,
+		"damage": {
+			"min": 51,
+			"max": 69
+		},
+		"hitPoints": 650,
+		"speed": 11,
+		"growth": 1,
+		"cost": {
+			"wood": 0,
+			"ore": 0,
+			"mercury": 4,
+			"sulfur": 0,
+			"crystal": 0,
+			"gems": 0,
+			"gold": 12000
+		},
+		"upgrades": [],
+		"faction": "aomJapanese",
+		"special": false,
+		"abilities": {
+			"bT_titanize": null
 		}
 	},
 	"aom-norse:aomNorValkyrie": {

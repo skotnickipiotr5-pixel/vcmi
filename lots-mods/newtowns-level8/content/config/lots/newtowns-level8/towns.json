@@ -1,6 +1,19 @@
 {
 	"aom-norse:aomNorse": {
 		"town": {
+			"creatures": {
+				"modify@7": [
+					"aom-norse:aomNorFafnir",
+					"aom-norse:aomNorFafnirVenom",
+					"aom-norse:aomNorFafnirFlame",
+					"aom-norse:aomNorTitan",
+					"aom-norse:aomNorTitanYmir",
+					"aom-norse:aomNorTitanGap"
+				],
+				"modify@8": [
+					"aom-norse:aomNorNidhogg"
+				]
+			},
 			"buildings": {
 				"dwellingLvl7": {
 					"requires": [
@@ -17,12 +30,21 @@
 						[
 							"noneOf",
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
 				},
-				"dwellingLvl8": {
+				"lotsDwellingLvl7B": {
+					"name": "Ginnungagap Gate",
+					"description": "The Ginnungagap Gate allows you to recruit Tundra Titans.",
+					"cost": {
+						"gold": 20000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
 					"requires": [
 						"allOf",
 						[
@@ -40,7 +62,35 @@
 								"dwellingLvl7"
 							]
 						]
-					]
+					],
+					"id": 57
+				},
+				"lotsDwellingUpLvl7B": {
+					"name": "Upgraded Ginnungagap Gate",
+					"description": "The Upgraded Ginnungagap Gate allows you to recruit Ymir Frost Giants and Ginnungagap Titans, and to convert between them in town.",
+					"cost": {
+						"gold": 25000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
+					"upgrades": "lotsDwellingLvl7B",
+					"id": 64
+				},
+				"lotsDwellingUp2Lvl7B": {
+					"name": "Upgraded Ginnungagap Gate",
+					"description": "The Upgraded Ginnungagap Gate allows you to recruit Ymir Frost Giants and Ginnungagap Titans, and to convert between them in town.",
+					"cost": {
+						"gold": 20000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
+					"upgrades": "lotsDwellingUpLvl7B",
+					"mode": "auto",
+					"id": 71
 				},
 				"extraTownHall": {
 					"requires": [
@@ -71,7 +121,7 @@
 									"dwellingLvl7"
 								],
 								[
-									"dwellingLvl8"
+									"lotsDwellingLvl7B"
 								]
 							]
 						]
@@ -98,11 +148,57 @@
 								"dwellingLvl7"
 							],
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
-				}
+				},
+				"dwellingLvl8": {
+					"name": "Root of Yggdrasil",
+					"description": "Allows you to recruit Nidhogg.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"requires": null,
+					"lotsRequiresAllDwellings": true
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			},
+			"structures": {
+				"lotsDwellingLvl7B": {
+					"animation": "aom/nor/town/dwellingLvl8.json",
+					"area": "aom/nor/town/area/dwellingLvl8.png",
+					"border": "aom/nor/town/border/dwellingLvl8.png",
+					"x": 26,
+					"y": 39,
+					"z": 122
+				},
+				"lotsDwellingUpLvl7B": {
+					"animation": "aom/nor/town/dwellingUpLvl8.json",
+					"area": "aom/nor/town/area/dwellingUpLvl8.png",
+					"border": "aom/nor/town/border/dwellingUpLvl8.png",
+					"x": 21,
+					"y": 37,
+					"z": 122
+				},
+				"lotsDwellingUp2Lvl7B": {
+					"animation": "aom/nor/town/dwellingUp2Lvl8.json",
+					"area": "aom/nor/town/area/dwellingUp2Lvl8.png",
+					"border": "aom/nor/town/border/dwellingUp2Lvl8.png",
+					"x": 17,
+					"y": 21,
+					"z": 122
+				},
+				"dwellingLvl8": null,
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
 			},
 			"hallSlots": [
 				[
@@ -201,19 +297,35 @@
 						"dwellingLvl7",
 						"dwellingUpLvl7",
 						"dwellingUp2Lvl7",
-						"dwellingLvl8",
-						"dwellingUpLvl8",
-						"dwellingUp2Lvl8"
+						"lotsDwellingLvl7B",
+						"lotsDwellingUpLvl7B",
+						"lotsDwellingUp2Lvl7B"
+					],
+					[
+						"dwellingLvl8"
 					]
 				]
 			],
 			"lotsHallAlternatives": [
-				"dwellingLvl8"
+				"lotsDwellingLvl7B"
 			]
 		}
 	},
 	"aom-aztec:aomAztec": {
 		"town": {
+			"creatures": {
+				"modify@7": [
+					"aom-aztec:aomAztSoulGuide",
+					"aom-aztec:aomAztSoulFire",
+					"aom-aztec:aomAztSoulChain",
+					"aom-aztec:aomAztTitan",
+					"aom-aztec:aomAztTitanEarth",
+					"aom-aztec:aomAztTitanSun"
+				],
+				"modify@8": [
+					"aom-aztec:aomAztMictlan"
+				]
+			},
 			"buildings": {
 				"dwellingLvl7": {
 					"requires": [
@@ -236,12 +348,21 @@
 						[
 							"noneOf",
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
 				},
-				"dwellingLvl8": {
+				"lotsDwellingLvl7B": {
+					"name": "Cipactli Gate",
+					"description": "The Cipactli Gate allows you to recruit Primal Cipactli.",
+					"cost": {
+						"gold": 20000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
 					"requires": [
 						"allOf",
 						[
@@ -265,7 +386,35 @@
 								"dwellingLvl7"
 							]
 						]
-					]
+					],
+					"id": 57
+				},
+				"lotsDwellingUpLvl7B": {
+					"name": "Upg. Cipactli Gate",
+					"description": "The Upg. Cipactli Gate allows you to recruit Earth Cipactli and Sunblaze Cipactli, and to convert one into the other in town.",
+					"cost": {
+						"gold": 25000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
+					"upgrades": "lotsDwellingLvl7B",
+					"id": 64
+				},
+				"lotsDwellingUp2Lvl7B": {
+					"name": "Upg. Cipactli Gate",
+					"description": "The Upg. Cipactli Gate allows you to recruit Earth Cipactli and Sunblaze Cipactli, and to convert one into the other in town.",
+					"cost": {
+						"gold": 25000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
+					"upgrades": "lotsDwellingUpLvl7B",
+					"mode": "auto",
+					"id": 71
 				},
 				"extraTownHall": {
 					"requires": [
@@ -297,7 +446,7 @@
 								"dwellingLvl7"
 							],
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
@@ -323,11 +472,58 @@
 								"dwellingLvl7"
 							],
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
-				}
+				},
+				"dwellingLvl8": {
+					"name": "Gate of Mictlan",
+					"description": "Allows you to recruit Lord of Mictlan.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"requires": null,
+					"lotsRequiresAllDwellings": true
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			},
+			"structures": {
+				"lotsDwellingLvl7B": {
+					"animation": "aom/azt/town/dwellingLvl8.json",
+					"area": "aom/azt/town/area/dwellingLvl8.png",
+					"border": "aom/azt/town/border/dwellingLvl8.png",
+					"x": 26,
+					"y": 223,
+					"z": 271
+				},
+				"lotsDwellingUpLvl7B": {
+					"animation": "aom/azt/town/dwellingUpLvl8.json",
+					"area": "aom/azt/town/area/dwellingUpLvl8.png",
+					"border": "aom/azt/town/border/dwellingUpLvl8.png",
+					"x": 6,
+					"y": 213,
+					"z": 279
+				},
+				"lotsDwellingUp2Lvl7B": {
+					"animation": "aom/azt/town/dwellingUp2Lvl8.json",
+					"area": "aom/azt/town/area/dwellingUp2Lvl8.png",
+					"border": "aom/azt/town/border/dwellingUp2Lvl8.png",
+					"x": 6,
+					"y": 213,
+					"z": 279,
+					"hidden": true
+				},
+				"dwellingLvl8": null,
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
 			},
 			"hallSlots": [
 				[
@@ -425,19 +621,35 @@
 						"dwellingLvl7",
 						"dwellingUpLvl7",
 						"dwellingUp2Lvl7",
-						"dwellingLvl8",
-						"dwellingUpLvl8",
-						"dwellingUp2Lvl8"
+						"lotsDwellingLvl7B",
+						"lotsDwellingUpLvl7B",
+						"lotsDwellingUp2Lvl7B"
+					],
+					[
+						"dwellingLvl8"
 					]
 				]
 			],
 			"lotsHallAlternatives": [
-				"dwellingLvl8"
+				"lotsDwellingLvl7B"
 			]
 		}
 	},
 	"aom-egyptian:aomEgyptian": {
 		"town": {
+			"creatures": {
+				"modify@7": [
+					"aom-egyptian:aomEgyAvenger",
+					"aom-egyptian:aomEgyAvengerBlade",
+					"aom-egyptian:aomEgyAvengerFalcon",
+					"aom-egyptian:aomEgyRaHorus",
+					"aom-egyptian:aomEgyRaHorusNoon",
+					"aom-egyptian:aomEgyRaHorusDusk"
+				],
+				"modify@8": [
+					"aom-egyptian:aomEgyLeviathan"
+				]
+			},
 			"buildings": {
 				"dwellingLvl7": {
 					"requires": [
@@ -460,12 +672,21 @@
 						[
 							"noneOf",
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
 				},
-				"dwellingLvl8": {
+				"lotsDwellingLvl7B": {
+					"name": "Solar Altar",
+					"description": "The Solar Altar lets you recruit Ra-Horus.",
+					"cost": {
+						"gold": 20000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
 					"requires": [
 						"allOf",
 						[
@@ -489,8 +710,83 @@
 								"dwellingLvl7"
 							]
 						]
-					]
-				}
+					],
+					"id": 57
+				},
+				"lotsDwellingUpLvl7B": {
+					"name": "Upg. Solar Altar",
+					"description": "The Upg. Solar Altar lets you recruit Noon and Dusk Ra-Horus, and switch between them in town.",
+					"cost": {
+						"gold": 25000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
+					"upgrades": "lotsDwellingLvl7B",
+					"id": 64
+				},
+				"lotsDwellingUp2Lvl7B": {
+					"name": "Upg. Solar Altar",
+					"description": "The Upg. Solar Altar lets you recruit Noon and Dusk Ra-Horus, and switch between them in town.",
+					"cost": {
+						"gold": 25000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
+					"upgrades": "lotsDwellingUpLvl7B",
+					"mode": "auto",
+					"id": 71
+				},
+				"dwellingLvl8": {
+					"name": "Leviathan Pool",
+					"description": "Allows you to recruit Leviathans.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"requires": null,
+					"lotsRequiresAllDwellings": true
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			},
+			"structures": {
+				"lotsDwellingLvl7B": {
+					"animation": "aom/egy/town/dwellingLvl8.json",
+					"area": "aom/egy/town/area/dwellingLvl8.png",
+					"border": "aom/egy/town/border/dwellingLvl8.png",
+					"x": 516,
+					"y": 317,
+					"z": 348
+				},
+				"lotsDwellingUpLvl7B": {
+					"animation": "aom/egy/town/dwellingUpLvl8.json",
+					"area": "aom/egy/town/area/dwellingUpLvl8.png",
+					"border": "aom/egy/town/border/dwellingUpLvl8.png",
+					"x": 473,
+					"y": 265,
+					"z": 367
+				},
+				"lotsDwellingUp2Lvl7B": {
+					"animation": "aom/egy/town/dwellingUp2Lvl8.json",
+					"area": "aom/egy/town/area/dwellingUp2Lvl8.png",
+					"border": "aom/egy/town/border/dwellingUp2Lvl8.png",
+					"x": 473,
+					"y": 265,
+					"z": 367,
+					"hidden": true
+				},
+				"dwellingLvl8": null,
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
 			},
 			"hallSlots": [
 				[
@@ -588,19 +884,35 @@
 						"dwellingLvl7",
 						"dwellingUpLvl7",
 						"dwellingUp2Lvl7",
-						"dwellingLvl8",
-						"dwellingUpLvl8",
-						"dwellingUp2Lvl8"
+						"lotsDwellingLvl7B",
+						"lotsDwellingUpLvl7B",
+						"lotsDwellingUp2Lvl7B"
+					],
+					[
+						"dwellingLvl8"
 					]
 				]
 			],
 			"lotsHallAlternatives": [
-				"dwellingLvl8"
+				"lotsDwellingLvl7B"
 			]
 		}
 	},
 	"aom-greek:aomGreek": {
 		"town": {
+			"creatures": {
+				"modify@7": [
+					"aom-greek:aomGreScylla",
+					"aom-greek:aomGreScyllaSix",
+					"aom-greek:aomGreScyllaReef",
+					"aom-greek:aomGreCerberus",
+					"aom-greek:aomGreCerberusFire",
+					"aom-greek:aomGreCerberusGate"
+				],
+				"modify@8": [
+					"aom-greek:aomGreHydra"
+				]
+			},
 			"buildings": {
 				"dwellingLvl7": {
 					"requires": [
@@ -623,12 +935,21 @@
 						[
 							"noneOf",
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
 				},
-				"dwellingLvl8": {
+				"lotsDwellingLvl7B": {
+					"name": "Gate of Hades",
+					"description": "The Gate of Hades lets you recruit Kerberoi.",
+					"cost": {
+						"gold": 20000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
 					"requires": [
 						"allOf",
 						[
@@ -652,7 +973,35 @@
 								"dwellingLvl7"
 							]
 						]
-					]
+					],
+					"id": 57
+				},
+				"lotsDwellingUpLvl7B": {
+					"name": "Upg. Gate of Hades",
+					"description": "The Upg. Gate of Hades lets you recruit Hellfire and Gatekeeper Cerberi, and switch between them in town.",
+					"cost": {
+						"gold": 25000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
+					"upgrades": "lotsDwellingLvl7B",
+					"id": 64
+				},
+				"lotsDwellingUp2Lvl7B": {
+					"name": "Upg. Gate of Hades",
+					"description": "The Upg. Gate of Hades lets you recruit Hellfire and Gatekeeper Cerberi, and switch between them in town.",
+					"cost": {
+						"gold": 25000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
+					"upgrades": "lotsDwellingUpLvl7B",
+					"mode": "auto",
+					"id": 71
 				},
 				"extraTownHall": {
 					"requires": [
@@ -684,7 +1033,7 @@
 								"dwellingLvl7"
 							],
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
@@ -710,11 +1059,58 @@
 								"dwellingLvl7"
 							],
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
-				}
+				},
+				"dwellingLvl8": {
+					"name": "Lernaean Marsh",
+					"description": "Allows you to recruit Hydras.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"requires": null,
+					"lotsRequiresAllDwellings": true
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			},
+			"structures": {
+				"lotsDwellingLvl7B": {
+					"animation": "aom/gre/town/dwellingLvl8.json",
+					"area": "aom/gre/town/area/dwellingLvl8.png",
+					"border": "aom/gre/town/border/dwellingLvl8.png",
+					"x": 667,
+					"y": 212,
+					"z": 364
+				},
+				"lotsDwellingUpLvl7B": {
+					"animation": "aom/gre/town/dwellingUpLvl8.json",
+					"area": "aom/gre/town/area/dwellingUpLvl8.png",
+					"border": "aom/gre/town/border/dwellingUpLvl8.png",
+					"x": 667,
+					"y": 222,
+					"z": 374
+				},
+				"lotsDwellingUp2Lvl7B": {
+					"animation": "aom/gre/town/dwellingUp2Lvl8.json",
+					"area": "aom/gre/town/area/dwellingUp2Lvl8.png",
+					"border": "aom/gre/town/border/dwellingUp2Lvl8.png",
+					"x": 667,
+					"y": 222,
+					"z": 374,
+					"hidden": true
+				},
+				"dwellingLvl8": null,
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
 			},
 			"hallSlots": [
 				[
@@ -811,19 +1207,35 @@
 						"dwellingLvl7",
 						"dwellingUpLvl7",
 						"dwellingUp2Lvl7",
-						"dwellingLvl8",
-						"dwellingUpLvl8",
-						"dwellingUp2Lvl8"
+						"lotsDwellingLvl7B",
+						"lotsDwellingUpLvl7B",
+						"lotsDwellingUp2Lvl7B"
+					],
+					[
+						"dwellingLvl8"
 					]
 				]
 			],
 			"lotsHallAlternatives": [
-				"dwellingLvl8"
+				"lotsDwellingLvl7B"
 			]
 		}
 	},
 	"aom-shenzhou:aomChinese": {
 		"town": {
+			"creatures": {
+				"modify@7": [
+					"aom-shenzhou:aomChiYazi",
+					"aom-shenzhou:aomChiYaziGlare",
+					"aom-shenzhou:aomChiYaziBlade",
+					"aom-shenzhou:aomChiYinglong",
+					"aom-shenzhou:aomChiYinglongThunder",
+					"aom-shenzhou:aomChiYinglongRain"
+				],
+				"modify@8": [
+					"aom-shenzhou:aomChiQiongqi"
+				]
+			},
 			"buildings": {
 				"dwellingLvl7": {
 					"requires": [
@@ -846,12 +1258,21 @@
 						[
 							"noneOf",
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
 				},
-				"dwellingLvl8": {
+				"lotsDwellingLvl7B": {
+					"name": "Yinglong Pool",
+					"description": "The Yinglong Pool lets you recruit Yinglong.",
+					"cost": {
+						"gold": 20000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
 					"requires": [
 						"allOf",
 						[
@@ -875,7 +1296,35 @@
 								"dwellingLvl7"
 							]
 						]
-					]
+					],
+					"id": 57
+				},
+				"lotsDwellingUpLvl7B": {
+					"name": "Upg. Yinglong Pool",
+					"description": "The upgraded Yinglong Pool lets you recruit Thunder Yinglong and Rain Yinglong, and convert between them in town.",
+					"cost": {
+						"gold": 20000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
+					"upgrades": "lotsDwellingLvl7B",
+					"id": 64
+				},
+				"lotsDwellingUp2Lvl7B": {
+					"name": "Upg. Yinglong Pool",
+					"description": "The upgraded Yinglong Pool lets you recruit Thunder Yinglong and Rain Yinglong, and convert between them in town.",
+					"cost": {
+						"gold": 20000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
+					"upgrades": "lotsDwellingUpLvl7B",
+					"mode": "auto",
+					"id": 71
 				},
 				"extraTownHall": {
 					"requires": [
@@ -907,7 +1356,7 @@
 								"dwellingLvl7"
 							],
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
@@ -933,11 +1382,58 @@
 								"dwellingLvl7"
 							],
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
-				}
+				},
+				"dwellingLvl8": {
+					"name": "Qiongqi Den",
+					"description": "Allows you to recruit Qiongqi.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"requires": null,
+					"lotsRequiresAllDwellings": true
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			},
+			"structures": {
+				"lotsDwellingLvl7B": {
+					"animation": "aom/chi/town/dwellingLvl8.json",
+					"area": "aom/chi/town/area/dwellingLvl8.png",
+					"border": "aom/chi/town/border/dwellingLvl8.png",
+					"x": 14,
+					"y": 90,
+					"z": 151
+				},
+				"lotsDwellingUpLvl7B": {
+					"animation": "aom/chi/town/dwellingUpLvl8.json",
+					"area": "aom/chi/town/area/dwellingUpLvl8.png",
+					"border": "aom/chi/town/border/dwellingUpLvl8.png",
+					"x": 4,
+					"y": 78,
+					"z": 151
+				},
+				"lotsDwellingUp2Lvl7B": {
+					"animation": "aom/chi/town/dwellingUp2Lvl8.json",
+					"area": "aom/chi/town/area/dwellingUp2Lvl8.png",
+					"border": "aom/chi/town/border/dwellingUp2Lvl8.png",
+					"x": 4,
+					"y": 78,
+					"z": 151,
+					"hidden": true
+				},
+				"dwellingLvl8": null,
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
 			},
 			"hallSlots": [
 				[
@@ -1035,19 +1531,35 @@
 						"dwellingLvl7",
 						"dwellingUpLvl7",
 						"dwellingUp2Lvl7",
-						"dwellingLvl8",
-						"dwellingUpLvl8",
-						"dwellingUp2Lvl8"
+						"lotsDwellingLvl7B",
+						"lotsDwellingUpLvl7B",
+						"lotsDwellingUp2Lvl7B"
+					],
+					[
+						"dwellingLvl8"
 					]
 				]
 			],
 			"lotsHallAlternatives": [
-				"dwellingLvl8"
+				"lotsDwellingLvl7B"
 			]
 		}
 	},
 	"aom-takamagahara:aomJapanese": {
 		"town": {
+			"creatures": {
+				"modify@7": [
+					"aom-takamagahara:aomJapAsura",
+					"aom-takamagahara:aomJapAsuraThree",
+					"aom-takamagahara:aomJapAsuraBlaze",
+					"aom-takamagahara:aomJapOrochi",
+					"aom-takamagahara:aomJapOrochiKoshi",
+					"aom-takamagahara:aomJapOrochiMurakumo"
+				],
+				"modify@8": [
+					"aom-shenzhou:aomChiQinglong"
+				]
+			},
 			"buildings": {
 				"dwellingLvl7": {
 					"requires": [
@@ -1070,12 +1582,21 @@
 						[
 							"noneOf",
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
 				},
-				"dwellingLvl8": {
+				"lotsDwellingLvl7B": {
+					"name": "Yashiori Cellar",
+					"description": "The Yashiori Cellar allows you to recruit Orochi.",
+					"cost": {
+						"gold": 20000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
 					"requires": [
 						"allOf",
 						[
@@ -1099,7 +1620,35 @@
 								"dwellingLvl7"
 							]
 						]
-					]
+					],
+					"id": 57
+				},
+				"lotsDwellingUpLvl7B": {
+					"name": "Upg. Yashiori Cellar",
+					"description": "The Upg. Yashiori Cellar allows you to recruit Koshi Orochi and Murakumo Orochi, and to convert between them in town.",
+					"cost": {
+						"gold": 20000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
+					"upgrades": "lotsDwellingLvl7B",
+					"id": 64
+				},
+				"lotsDwellingUp2Lvl7B": {
+					"name": "Upg. Yashiori Cellar",
+					"description": "The Upg. Yashiori Cellar allows you to recruit Koshi Orochi and Murakumo Orochi, and to convert between them in town.",
+					"cost": {
+						"gold": 20000,
+						"mercury": 10,
+						"sulfur": 10,
+						"crystal": 10,
+						"gems": 10
+					},
+					"upgrades": "lotsDwellingUpLvl7B",
+					"mode": "auto",
+					"id": 71
 				},
 				"extraTownHall": {
 					"requires": [
@@ -1131,7 +1680,7 @@
 								"dwellingLvl7"
 							],
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
@@ -1157,11 +1706,58 @@
 								"dwellingLvl7"
 							],
 							[
-								"dwellingLvl8"
+								"lotsDwellingLvl7B"
 							]
 						]
 					]
-				}
+				},
+				"dwellingLvl8": {
+					"name": "Seiryu Shrine",
+					"description": "Allows you to recruit Azure Dragons.",
+					"cost": {
+						"gold": 30000,
+						"wood": 40,
+						"ore": 40,
+						"mercury": 25,
+						"sulfur": 25,
+						"crystal": 25,
+						"gems": 25
+					},
+					"requires": null,
+					"lotsRequiresAllDwellings": true
+				},
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
+			},
+			"structures": {
+				"lotsDwellingLvl7B": {
+					"animation": "aom/jap/town/dwellingLvl8.json",
+					"area": "aom/jap/town/area/dwellingLvl8.png",
+					"border": "aom/jap/town/border/dwellingLvl8.png",
+					"x": 167,
+					"y": 202,
+					"z": 252
+				},
+				"lotsDwellingUpLvl7B": {
+					"animation": "aom/jap/town/dwellingUpLvl8.json",
+					"area": "aom/jap/town/area/dwellingUpLvl8.png",
+					"border": "aom/jap/town/border/dwellingUpLvl8.png",
+					"x": 150,
+					"y": 201,
+					"z": 256
+				},
+				"lotsDwellingUp2Lvl7B": {
+					"animation": "aom/jap/town/dwellingUp2Lvl8.json",
+					"area": "aom/jap/town/area/dwellingUp2Lvl8.png",
+					"border": "aom/jap/town/border/dwellingUp2Lvl8.png",
+					"x": 150,
+					"y": 201,
+					"z": 256,
+					"hidden": true
+				},
+				"dwellingLvl8": null,
+				"dwellingUpLvl8": null,
+				"dwellingUp2Lvl8": null
 			},
 			"hallSlots": [
 				[
@@ -1258,14 +1854,17 @@
 						"dwellingLvl7",
 						"dwellingUpLvl7",
 						"dwellingUp2Lvl7",
-						"dwellingLvl8",
-						"dwellingUpLvl8",
-						"dwellingUp2Lvl8"
+						"lotsDwellingLvl7B",
+						"lotsDwellingUpLvl7B",
+						"lotsDwellingUp2Lvl7B"
+					],
+					[
+						"dwellingLvl8"
 					]
 				]
 			],
 			"lotsHallAlternatives": [
-				"dwellingLvl8"
+				"lotsDwellingLvl7B"
 			]
 		}
 	},

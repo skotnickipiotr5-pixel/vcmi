@@ -61,8 +61,51 @@
 			"castsMagicArrow": null,
 			"immunityWater": null,
 			"moreEarth": null,
-			"learnWaterWalk": null
-		}
+			"learnWaterWalk": null,
+			"lotsCurrent": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "spell.lotsDvCurrent",
+				"val": 100,
+				"addInfo": [
+					0,
+					0
+				],
+				"description": "{Rwący nurt}\nZaatakowany wróg ma -2 do szybkości do końca swojej następnej tury"
+			},
+			"lotsFlood": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsDvFlood",
+				"val": 3
+			},
+			"lotsFloodOnce": {
+				"type": "LOTS_SPELL_CASTS_LIMIT",
+				"subtype": "spell.lotsDvFlood",
+				"val": 1
+			},
+			"lotsIceBolt": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.iceBolt",
+				"val": 2
+			},
+			"lotsIceBoltPower": {
+				"type": "SPECIFIC_SPELL_POWER",
+				"subtype": "spell.iceBolt",
+				"val": 15
+			},
+			"lotsCasts": {
+				"type": "CASTS",
+				"val": 3
+			},
+			"lotsWaterImmunity": {
+				"type": "SPELL_SCHOOL_IMMUNITY",
+				"subtype": "spellSchool.water"
+			}
+		},
+		"hitPoints": 115,
+		"cost": {
+			"gold": 1300
+		},
+		"growth": 2
 	},
 	"dai-viet:dv_creature_lvl6b": {
 		"abilities": {
@@ -72,8 +115,47 @@
 			"castsMagicArrow": null,
 			"immunityEarth": null,
 			"moreWater": null,
-			"learnTownPortal": null
-		}
+			"learnTownPortal": null,
+			"lotsMountains": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsDvMountains",
+				"val": 3
+			},
+			"lotsMountainsOnce": {
+				"type": "LOTS_SPELL_CASTS_LIMIT",
+				"subtype": "spell.lotsDvMountains",
+				"val": 1
+			},
+			"lotsImplosion": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.implosion",
+				"val": 2
+			},
+			"lotsImplosionPower": {
+				"type": "SPECIFIC_SPELL_POWER",
+				"subtype": "spell.implosion",
+				"val": 15
+			},
+			"lotsCasts": {
+				"type": "CASTS",
+				"val": 3
+			},
+			"lotsRoot": {
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "heroes-memorial.h5:h5PreparedPosition",
+				"val": 4,
+				"description": "{Korzeń ziemi}\n+4 do obrony, dopóki stoi na polu, na którym zaczął bitwę"
+			},
+			"lotsEarthImmunity": {
+				"type": "SPELL_SCHOOL_IMMUNITY",
+				"subtype": "spellSchool.earth"
+			}
+		},
+		"hitPoints": 115,
+		"cost": {
+			"gold": 1300
+		},
+		"growth": 2
 	},
 	"dai-viet:dv_creature_lvl7": {
 		"abilities": {
@@ -87,6 +169,115 @@
 			"KING_1": null,
 			"spellImmunity": null,
 			"lifeLeech": null
+		}
+	},
+	"lotsDvSage": {
+		"level": 6,
+		"faction": "daiviet",
+		"attack": 14,
+		"defense": 14,
+		"damage": {
+			"min": 14,
+			"max": 19
+		},
+		"hitPoints": 95,
+		"speed": 7,
+		"shots": 12,
+		"growth": 2,
+		"aiValue": 1400,
+		"fightValue": 1100,
+		"cost": {
+			"gold": 1000
+		},
+		"upgrades": [
+			"dai-viet:dv_creature_lvl6",
+			"dai-viet:dv_creature_lvl6b"
+		],
+		"name": {
+			"singular": "Sage",
+			"plural": "Sages"
+		},
+		"graphics": {
+			"animation": "aom/chi/aomChiCommander/battle.json",
+			"iconLarge": "aom/chi/aomChiCommander/iconLarge.png",
+			"iconSmall": "aom/chi/aomChiCommander/iconSmall.png",
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"timeBetweenFidgets": 1,
+			"missile": {
+				"frameAngles": [
+					90,
+					67.5,
+					45,
+					22.5,
+					0,
+					-22.5,
+					-45,
+					-67.5,
+					-90
+				],
+				"attackClimaxFrame": 9,
+				"projectile": "aom/chi/missile/cnsage.json",
+				"offset": {
+					"upperX": 1,
+					"upperY": -50,
+					"middleX": 27,
+					"middleY": -42,
+					"lowerX": 8,
+					"lowerY": -32
+				}
+			}
+		},
+		"sound": {
+			"move": "MONKMOVE.wav",
+			"attack": "aom/chi/aomChiSage_attack.wav",
+			"shoot": "aom/chi/aomChiSage_shoot.wav",
+			"defend": "aom/chi/aomChiSage_defend.wav",
+			"wince": "aom/chi/aomChiSage_wince.wav",
+			"killed": "aom/chi/aomChiSage_killed.wav"
+		},
+		"abilities": {
+			"shooter": {
+				"type": "SHOOTER"
+			},
+			"magicResistance": {
+				"type": "MAGIC_RESISTANCE",
+				"val": 20
+			},
+			"shield": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.shield",
+				"val": 2
+			},
+			"casts": {
+				"type": "CASTS",
+				"val": 3
+			}
+		}
+	},
+	"aom-shenzhou:aomChiXuanwu": {
+		"level": 8,
+		"attack": 26,
+		"defense": 35,
+		"damage": {
+			"min": 50,
+			"max": 70
+		},
+		"hitPoints": 650,
+		"speed": 10,
+		"growth": 1,
+		"cost": {
+			"gold": 12000,
+			"crystal": 4
+		},
+		"upgrades": [],
+		"faction": "daiviet",
+		"special": false,
+		"abilities": {
+			"bT_titanize": null
 		}
 	}
 }

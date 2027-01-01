@@ -125,13 +125,29 @@ def level8_cost(res):
     return {"wood": 0, "ore": 0, **{r: 4 if r == res else 0 for r in RARE}, "gold": 12000}
 
 
-def either_7_8(req):
-    """a requirement on the level-7 or the 8th-slot dwelling accepts either of them"""
+def either_7(req, alt):
+    """a requirement on the level-7 or the (former) 8th-slot dwelling accepts either level-7 dwelling"""
     if req in (['dwellingLvl7'], ['dwellingLvl8']):
-        return ['anyOf', ['dwellingLvl7'], ['dwellingLvl8']]
+        return ['anyOf', ['dwellingLvl7'], [alt]]
     if isinstance(req, list) and req and req[0] in ('allOf', 'anyOf', 'noneOf'):
-        return [req[0]] + [either_7_8(x) for x in req[1:]]
+        return [req[0]] + [either_7(x, alt) for x in req[1:]]
     return req
+
+
+def dwelling_id(level, index):
+    return 1000 + level - 1 if index == 6 else 30 + 7 * index + level - 1
+
+
+# the 8th levels of the AoM towns (the user, 1.01): (creature, key, (building en, building pl, plural pl[, names pl]))
+AOM8 = {
+    'aom-norse': ('aom-norse:aomNorNidhogg', 'aomNorNidhogg', ('Root of Yggdrasil', 'Korzeń Yggdrasila', 'Nidhoggi')),
+    'aom-aztec': ('aom-aztec:aomAztMictlan', 'aomAztMictlan', ('Gate of Mictlan', 'Brama Mictlanu', 'Mictlantecuhtli')),
+    'aom-egyptian': ('aom-egyptian:aomEgyLeviathan', 'aomEgyLeviathan', ('Leviathan Pool', 'Sadzawka Lewiatana', 'Lewiatany')),
+    'aom-greek': ('aom-greek:aomGreHydra', 'aomGreHydra', ('Lernaean Marsh', 'Bagna Lerny', 'Hydry')),
+    'aom-shenzhou': ('aom-shenzhou:aomChiQiongqi', 'aomChiQiongqi', ('Qiongqi Den', 'Legowisko Qiongqi', 'Qiongqi')),
+    'aom-takamagahara': ('aom-shenzhou:aomChiQinglong', 'aomChiQinglong',
+                         ('Seiryu Shrine', 'Chram Seiryū', 'Seiryū', ('Seiryū', 'Seiryū'))),
+}
 
 
 def merged_abilities(first, second):
@@ -164,8 +180,8 @@ def main():
     for i in new:
         new_max(i, new)
     cap_prices(new)
-    # the user, 1.01: the 8th slot (the native level-7 line) is a level-7 alternative to the 7th slot again (one hall
-    # box, building one blocks the other); the 8th level stays empty for now. Levels 5 and 6 get H3 health and prices.
+    # the user, 1.01: the native level-7 line (8th slot) is a level-7 alternative to the 7th slot (one hall box,
+    # building one blocks the other); the 8th level is a neutral of the pantheon. Levels 5 and 6: H3 health and prices.
     for mod, lines in stats.AOM.items():
         c = stats.ALLC[mod]
         for level, ids in lines.items():
@@ -174,30 +190,59 @@ def main():
                 for i in ids:
                     creatures[f'{mod}:{i}'] = new[i]
         f = load(U + mod + '/' + FACTION_FILE[mod])[TOWN_KEY[mod]]['town']
-        b = f['buildings']
+        b, st = f['buildings'], f['structures']
         r7 = b['dwellingLvl7']['requires']
+        alt, alt_up, alt_up2 = 'lotsDwellingLvl7B', 'lotsDwellingUpLvl7B', 'lotsDwellingUp2Lvl7B'
+        # the native level-7 line (8th slot) goes to the 7th slot as an alternative dwelling (upgrade numbers 3-5)
         buildings = {
-            'dwellingLvl7': {'requires': ['allOf', r7, ['noneOf', ['dwellingLvl8']]]},
-            'dwellingLvl8': {'requires': ['allOf', r7, ['noneOf', ['dwellingLvl7']]]},
+            'dwellingLvl7': {'requires': ['allOf', r7, ['noneOf', [alt]]]},
+            alt: dict(b['dwellingLvl8'], id=dwelling_id(7, 3), requires=['allOf', r7, ['noneOf', ['dwellingLvl7']]]),
+            alt_up: dict(b['dwellingUpLvl8'], id=dwelling_id(7, 4), upgrades=alt),
+            alt_up2: dict(b['dwellingUp2Lvl8'], id=dwelling_id(7, 5), upgrades=alt_up),
         }
+        for bid in (alt_up, alt_up2):
+            buildings[bid].pop('requires', None)
         for bid, v in b.items():
             if bid.startswith('dwelling') or not v.get('requires'):
                 continue
-            r = either_7_8(v['requires'])
+            r = either_7(v['requires'], alt)
             if r != v['requires']:
                 buildings[bid] = {'requires': r}
+        # the 8th level: the neutral of the town's pantheon (the user, 1.01), the dwelling without a picture of its own
+        cid8, key8, names8 = AOM8[mod]
+        src = load(U + cid8.split(':')[0] + '/' + 'Content/config/creatures.json')[key8]
+        e = stats.eighth(src)
+        e.update({'cost': level8_cost(RES8[mod]), 'upgrades': [], 'faction': TOWN_KEY[mod], 'special': False})
+        if 'bT_titanize' in src.get('abilities', {}):
+            e['abilities'] = {'bT_titanize': None}
+        creatures[cid8] = e
+        buildings['dwellingLvl8'] = {'name': names8[0], 'description': f"Allows you to recruit {src['name']['plural']}.",
+                                     'cost': DWELLING8_COST, 'requires': None, 'lotsRequiresAllDwellings': True}
+        buildings['dwellingUpLvl8'] = None
+        buildings['dwellingUp2Lvl8'] = None
+        structures = {alt: st['dwellingLvl8'], alt_up: st['dwellingUpLvl8'], alt_up2: st.get('dwellingUp2Lvl8'),
+                      'dwellingLvl8': None, 'dwellingUpLvl8': None, 'dwellingUp2Lvl8': None}
+        pl[f"building.{SCOPE}.{TOWN_KEY[mod]}.dwellingLvl8.name"] = names8[1]
+        pl[f"building.{mod}.{TOWN_KEY[mod]}.dwellingLvl8.name"] = names8[1]
+        pl[f"building.{mod}.{TOWN_KEY[mod]}.dwellingLvl8.description"] = f"Pozwala rekrutować: {names8[2]}."
+        if len(names8) > 3:
+            sc, cn = cid8.split(':')
+            pl[f"creatures.{sc}.{cn}.name.singular"], pl[f"creatures.{sc}.{cn}.name.plural"] = names8[3]
         hall = []
         for row in f['hallSlots']:
             boxes = []
             for box in row:
                 if box and box[0] == 'dwellingLvl8':
-                    continue
-                if box and box[0] == 'dwellingLvl7':
-                    box = box + ['dwellingLvl8', 'dwellingUpLvl8', 'dwellingUp2Lvl8']
+                    box = ['dwellingLvl8']
+                elif box and box[0] == 'dwellingLvl7':
+                    box = box + [alt, alt_up, alt_up2]
                 boxes.append(box)
             hall.append(boxes)
-        towns[f'{mod}:{TOWN_KEY[mod]}'] = {'town': {'buildings': buildings, 'hallSlots': hall,
-                                                    'lotsHallAlternatives': ['dwellingLvl8']}}
+        line7, line8 = lines[7].split(), lines[8].split()
+        towns[f'{mod}:{TOWN_KEY[mod]}'] = {'town': {
+            'creatures': {'modify@7': [f'{mod}:{x}' for x in line7 + line8], 'modify@8': [cid8]},
+            'buildings': buildings, 'structures': structures, 'hallSlots': hall, 'lotsHallAlternatives': [alt]}}
+
     for cid, (hp, gold) in T56.items():
         creatures.setdefault(cid, {}).update({'hitPoints': hp, 'cost': {'gold': gold}})
 

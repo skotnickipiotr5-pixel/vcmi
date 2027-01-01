@@ -3,15 +3,27 @@
 	"description": "Dai Viet creatures without their own abilities (shooting, flying and the dragon nature stay); the LotS abilities of the town. Needs the LotS fork of VCMI.",
 	"polish": {
 		"name": "Dai Viet: zdolności LotS",
-		"description": "Jednostki Dai Viet bez własnych zdolności (zostają strzelanie, latanie i natura smoka); zdolności LotS miasta. Wymaga wersji VCMI z LotS."
+		"description": "Jednostki Dai Viet bez własnych zdolności (zostają strzelanie, latanie i natura smoka); zdolności LotS miasta. Wymaga wersji VCMI z LotS.",
+		"translations": [
+			"config/lots/daiviet/polish.json"
+		]
 	},
 	"version": "0.1.0",
 	"author": "Legacy of the Silence port",
 	"modType": "Town",
 	"depends": [
-		"dai-viet"
+		"dai-viet",
+		"aom-shenzhou",
+		"heroes-memorial.h5",
+		"legacy-of-the-silence.level8"
 	],
 	"creatures": [
 		"config/lots/daiviet/creatures.json"
+	],
+	"factions": [
+		"config/lots/daiviet/towns.json"
+	],
+	"spells": [
+		"config/lots/daiviet/spells.json"
 	]
 }

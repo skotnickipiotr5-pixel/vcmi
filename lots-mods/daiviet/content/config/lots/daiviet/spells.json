@@ -1,0 +1,227 @@
+{
+	"lotsDvFlood": {
+		"type": "ability",
+		"name": "Flood",
+		"targetType": "LOCATION",
+		"level": 0,
+		"power": 0,
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": false
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"animation": {},
+		"sounds": {
+			"cast": "QUIKSAND"
+		},
+		"graphics": {},
+		"flags": {
+			"indifferent": true
+		},
+		"targetCondition": {},
+		"levels": {
+			"base": {
+				"range": "X",
+				"power": 0,
+				"cost": 0,
+				"description": "Floods 3 hexes in a row for 2 rounds: a unit entering them must stop.",
+				"battleEffects": {
+					"flood": {
+						"type": "core:obstacle",
+						"attacker": {
+							"shape": [
+								[
+									""
+								],
+								[
+									"R"
+								],
+								[
+									"L"
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "C17SPE1",
+							"appearAnimation": "C17SPE0"
+						},
+						"defender": {
+							"shape": [
+								[
+									""
+								],
+								[
+									"R"
+								],
+								[
+									"L"
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "C17SPE1",
+							"appearAnimation": "C17SPE0"
+						},
+						"hidden": false,
+						"passable": true,
+						"trap": true,
+						"turnsRemaining": 2
+					}
+				}
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
+		}
+	},
+	"lotsDvMountains": {
+		"type": "ability",
+		"name": "Raise Mountains",
+		"targetType": "LOCATION",
+		"level": 0,
+		"power": 0,
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": false
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"animation": {},
+		"sounds": {
+			"cast": "QUIKSAND"
+		},
+		"graphics": {},
+		"flags": {
+			"indifferent": true
+		},
+		"targetCondition": {},
+		"levels": {
+			"base": {
+				"range": "X",
+				"power": 0,
+				"cost": 0,
+				"description": "Raises rocks on 3 hexes in a row for 3 rounds: nobody can walk through them.",
+				"battleEffects": {
+					"rocks": {
+						"type": "core:obstacle",
+						"attacker": {
+							"shape": [
+								[
+									""
+								],
+								[
+									"R"
+								],
+								[
+									"L"
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "C15SPE1",
+							"appearAnimation": "C15SPE0",
+							"removalAnimation": "C15SPE2"
+						},
+						"defender": {
+							"shape": [
+								[
+									""
+								],
+								[
+									"R"
+								],
+								[
+									"L"
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "C15SPE1",
+							"appearAnimation": "C15SPE0",
+							"removalAnimation": "C15SPE2"
+						},
+						"hidden": false,
+						"passable": false,
+						"trap": false,
+						"turnsRemaining": 3
+					}
+				}
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
+		}
+	},
+	"lotsDvCurrent": {
+		"type": "ability",
+		"name": "Rushing Current",
+		"targetType": "CREATURE",
+		"level": 0,
+		"power": 0,
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": false
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"animation": {
+			"affect": [
+				"C09SPW0"
+			]
+		},
+		"sounds": {
+			"cast": "SLOW"
+		},
+		"graphics": {},
+		"flags": {
+			"negative": true
+		},
+		"targetCondition": {},
+		"levels": {
+			"base": {
+				"range": "0",
+				"power": 0,
+				"cost": 0,
+				"description": "-2 Speed until its next turn.",
+				"battleEffects": {
+					"slow": {
+						"type": "core:timed",
+						"bonus": {
+							"slow": {
+								"type": "STACKS_SPEED",
+								"val": -2,
+								"duration": "N_TURNS",
+								"turns": 1
+							}
+						}
+					}
+				}
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
+		}
+	}
+}
