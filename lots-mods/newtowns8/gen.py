@@ -293,6 +293,7 @@ def main():
 
     new_towns_sea_wasp(creatures, towns, pl, spells)
     strengthen_eighth(creatures, pl, spells)
+    sanctuary_rework(creatures, towns, pl)
 
     write_factory(creatures, towns, pl)
 
@@ -657,6 +658,186 @@ def strengthen_eighth(creatures, pl, spells):
         pl[f'spell.{SCOPE}.lotsDragonRain.description.{lv}'] = (
             '{Deszcz Smoka}\n\nPrzez 2 rundy strzały wrogów zadają 50% mniej obrażeń, a na początku każdej rundy '
             'jednostki strony Seiryū leczą się o 10% pełnego zdrowia (wskrzeszając poległych).')
+
+
+
+SANCT = 'toa-sanctuary-town'
+H7 = 'heroes-memorial.h7:'
+
+
+def sanctuary_rework(creatures, towns, pl):
+    """the user, 1.01-2.01 (approved tables): level 5 Ocean Guard / Prophet Yoseikan lines (H7) instead of the Snow
+    Maidens, level 7 three choices (Kirin, Bushi Jinja -> Umi no Kami, Unagi -> Denki Unagi), the H7 Wanizame and a
+    recoloured H7 Kappa Shoya as alternative upgrades; every Sanctuary unit is an Ashan Naga"""
+    z = zipfile.ZipFile(U + SANCT + '/content.zip')
+    t = loads(z.read('config/town-screen/sanctuary.json').decode('utf-8-sig'))['sanctuary']['town']
+    shark = loads(z.read('config/creatures/sanctuary/lvl1.json').decode('utf-8-sig'))['sharkGuardAU']
+    naga = {k: copy.deepcopy(v) for k, v in shark['abilities'].items()
+            if k in ('sanctuary', 'waterReduction', 'lightningVulnerablity', 'chainLightningVulnerablity', 'titanBoltVulnerablity')}
+    naga['sanctuary']['type'] = f'{SANCT}:SANCTUARY'
+    fac = f'{SANCT}:sanctuary'
+
+    def naga_of(cid, drop=()):
+        ab = {k: None for k in drop}
+        ab.update(copy.deepcopy(naga))
+        return ab
+
+    stats_of = {
+        # level 5
+        H7 + 'h7SanctuaryOceanGuard': (50, 10, 14, (9, 12), 7, {'gold': 575}),
+        H7 + 'h7SanctuaryDepthGuard': (60, 12, 18, (11, 14), 8, {'gold': 700}),
+        H7 + 'h7SanctuarySpiritMonkey': (45, 16, 10, (11, 14), 7, {'gold': 575}),
+        H7 + 'h7SanctuaryMonkeyKing': (55, 19, 12, (12, 15), 8, {'gold': 700}),
+        # level 7
+        H7 + 'h7NeutralBushi': (180, 22, 18, (30, 40), 9, {'gold': 2300, 'gems': 1}),
+        H7 + 'h7NeutralSeaGod': (260, 26, 22, (38, 50), 12, {'gold': 4000, 'gems': 2}),
+        H7 + 'h7SanctuaryUnagi': (200, 18, 22, (30, 45), 10, {'gold': 2300, 'mercury': 1}),
+        H7 + 'h7SanctuaryDenkiUnagi': (250, 22, 25, (35, 50), 12, {'gold': 4000, 'mercury': 2}),
+        # level 1
+        H7 + 'h7SanctuaryWanizame': (10, 7, 4, (1, 4), 6, {'gold': 80}),
+    }
+    levels = {H7 + 'h7SanctuaryOceanGuard': 5, H7 + 'h7SanctuaryDepthGuard': 5, H7 + 'h7SanctuarySpiritMonkey': 5,
+              H7 + 'h7SanctuaryMonkeyKing': 5, H7 + 'h7NeutralBushi': 7, H7 + 'h7NeutralSeaGod': 7,
+              H7 + 'h7SanctuaryUnagi': 7, H7 + 'h7SanctuaryDenkiUnagi': 7, H7 + 'h7SanctuaryWanizame': 1}
+    growth = {5: 3, 7: 1, 1: 14}
+    for cid, (hp, a, d, (dmin, dmax), sp, cost) in stats_of.items():
+        src = stats.MEM[cid]
+        drop = [k for k, v in src.get('abilities', {}).items() if isinstance(v, dict) and v.get('subtype') in ('water', 'earth')
+                and v.get('type') in ('SPELL_DAMAGE_REDUCTION', 'MORE_DAMAGE_FROM_SPELL')] + \
+               [k for k in src.get('abilities', {}) if k in ('resWater', 'vulnEarth')]
+        creatures[cid] = {'faction': fac, 'level': levels[cid], 'hitPoints': hp, 'attack': a, 'defense': d,
+                          'damage': {'min': dmin, 'max': dmax}, 'speed': sp, 'cost': cost, 'growth': growth[levels[cid]],
+                          'special': False, 'abilities': naga_of(cid, drop)}
+    creatures[H7 + 'h7NeutralBushi']['upgrades'] = [H7 + 'h7NeutralSeaGod']
+    # the Kraken on the 8th level is an Ashan Naga too (the user, 2.01)
+    kr = creatures.setdefault(H7 + 'h7NeutralKraken', {})
+    kr.setdefault('abilities', {}).update(naga_of(H7 + 'h7NeutralKraken'))
+    kr['faction'] = fac
+
+    # the recoloured H7 Kappa Shoya: an alternative upgrade of the Kappa
+    ks = copy.deepcopy(stats.MEM[H7 + 'h7SanctuaryKappaShoya'])
+    ks.update({'faction': fac, 'level': 2, 'hitPoints': 18, 'attack': 6, 'defense': 10, 'damage': {'min': 2, 'max': 4},
+               'speed': 6, 'cost': {'gold': 140}, 'growth': 8, 'upgrades': [], 'special': False,
+               'name': {'singular': 'Leaping Kappa Shoya', 'plural': 'Leaping Kappa Shoyas'}})
+    for k in ('resWater', 'vulnEarth'):
+        ks['abilities'].pop(k, None)
+    # the copy lives in this mod: the memorial's own spells and scripts keep their scope
+    for v in ks['abilities'].values():
+        if isinstance(v, dict) and isinstance(v.get('subtype'), str) and ':' not in v['subtype'] and '.' not in v['subtype']:
+            v['subtype'] = H7 + v['subtype']
+    ks['abilities'].update(copy.deepcopy(naga))
+    ks['graphics'] = dict(ks['graphics'], animation='lots/sanctuary/KappaShoyaLeaper/battle.json',
+                          map='lots/sanctuary/KappaShoyaLeaper/map.json',
+                          mapAttackFromLeft='lots/sanctuary/KappaShoyaLeaper/map/atkL.png',
+                          mapAttackFromRight='lots/sanctuary/KappaShoyaLeaper/map/atkR.png',
+                          iconLarge='lots/sanctuary/icons/kappaShoyaLeaper_large.png',
+                          iconSmall='lots/sanctuary/icons/kappaShoyaLeaper_small.png')
+    creatures['lotsKappaShoyaLeaper'] = ks
+    pl[f'creatures.{SCOPE}.lotsKappaShoyaLeaper.name.singular'] = 'Kappa Shoya Skoczek'
+    pl[f'creatures.{SCOPE}.lotsKappaShoyaLeaper.name.plural'] = 'Kappa Shoya Skoczkowie'
+    pl['creatures.heroes-memorial.h7.h7SanctuaryWanizame.name.singular'] = 'Wanizame Krwiopijca'
+    pl['creatures.heroes-memorial.h7.h7SanctuaryWanizame.name.plural'] = 'Wanizame Krwiopijcy'
+    creatures[f'{SANCT}:sharkGuardAU'] = {'upgrades': [f'{SANCT}:wanizameAU', H7 + 'h7SanctuaryWanizame']}
+    creatures[f'{SANCT}:kappaAU'] = {'upgrades': [f'{SANCT}:kappaShoyaAU', f'{SCOPE}:lotsKappaShoyaLeaper']}
+    # hidden: the Snow Maidens and the H7 bases of the duplicates
+    for cid in (f'{SANCT}:snowMaidenAU', f'{SANCT}:yukiOnnaAU', H7 + 'h7SanctuarySharkWarrior', H7 + 'h7NeutralKappa',
+                H7 + 'h7SanctuaryKappaShoya'):
+        creatures.setdefault(cid, {})['special'] = True
+
+    b = t['buildings']
+    alt5, alt5up = 'lotsDwellingLvl5B', 'lotsDwellingUpLvl5B'
+    alt7b, alt7bup, alt7c, alt7cup = 'lotsDwellingLvl7B', 'lotsDwellingUpLvl7B', 'lotsDwellingLvl7C', 'lotsDwellingUpLvl7C'
+
+    def either(req):
+        if req == ['dwellingLvl5']:
+            return ['anyOf', ['dwellingLvl5'], [alt5]]
+        if req == ['dwellingLvl7']:
+            return ['anyOf', ['dwellingLvl7'], [alt7b], [alt7c]]
+        if isinstance(req, list) and req and req[0] in ('allOf', 'anyOf', 'noneOf'):
+            return [req[0]] + [either(x) for x in req[1:]]
+        return req
+
+    r5 = b['dwellingLvl5']['requires']
+    r7 = either(b['dwellingLvl7']['requires'])
+    buildings = {
+        'dwellingUp2Lvl1': {'name': 'Upg. Reef Rampart', 'description': 'Allows you to recruit Wanizame Bloodsuckers.',
+                            'mode': 'auto', 'requires': ['allOf', ['dwellingUpLvl1']]},
+        'dwellingUp2Lvl2': {'name': 'Upg. Blessed Pond', 'description': 'Allows you to recruit Leaping Kappa Shoyas.',
+                            'mode': 'auto', 'requires': ['allOf', ['dwellingUpLvl2']]},
+        'dwellingLvl5': {'name': 'Ocean Shrine', 'description': 'Allows you to recruit Ocean Guards.',
+                         'requires': ['allOf', r5, ['noneOf', [alt5]]]},
+        'dwellingUpLvl5': {'name': 'Upg. Ocean Shrine', 'description': 'Allows you to recruit Depth Guards.'},
+        alt5: {'id': dwelling_id(5, 2), 'name': 'Monkey Temple', 'description': 'Allows you to recruit Prophets Yoseikan.',
+               'cost': {'gold': 3000, 'wood': 5, 'mercury': 5}, 'requires': ['allOf', r5, ['noneOf', ['dwellingLvl5']]]},
+        alt5up: {'id': dwelling_id(5, 3), 'name': 'Upg. Monkey Temple', 'description': 'Allows you to recruit Saru No.',
+                 'cost': {'gold': 2000, 'mercury': 5, 'gems': 5}, 'upgrades': alt5, 'requires': ['mageGuild1']},
+        'dwellingLvl7': {'requires': ['allOf', r7, ['noneOf', [alt7b], [alt7c]]]},
+        alt7b: {'id': dwelling_id(7, 3), 'name': 'Bushi Shrine', 'description': 'Allows you to recruit Bushi Jinja.',
+                'cost': {'gold': 10000, 'wood': 10, 'gems': 5}, 'requires': ['allOf', r7, ['noneOf', ['dwellingLvl7'], [alt7c]]]},
+        alt7bup: {'id': dwelling_id(7, 4), 'name': 'Upg. Bushi Shrine', 'description': 'Allows you to recruit Umi no Kami.',
+                  'cost': {'gold': 15000, 'wood': 10, 'gems': 15}, 'upgrades': alt7b, 'requires': ['mageGuild2']},
+        alt7c: {'id': dwelling_id(7, 5), 'name': 'Unagi Depths', 'description': 'Allows you to recruit Unagi.',
+                'cost': {'gold': 10000, 'ore': 10, 'mercury': 5}, 'requires': ['allOf', r7, ['noneOf', ['dwellingLvl7'], [alt7b]]]},
+        alt7cup: {'id': dwelling_id(7, 6), 'name': 'Upg. Unagi Depths', 'description': 'Allows you to recruit Denki Unagi.',
+                  'cost': {'gold': 14000, 'ore': 10, 'mercury': 15}, 'upgrades': alt7c, 'requires': ['mageGuild2']},
+        'horde2': {'name': 'Tide Pools', 'description': 'The Tide Pools increase Ocean Guard production by 2 per week.'},
+        'horde2Upgr': {'name': 'Tide Pools', 'description': 'The Tide Pools increase Depth Guard production by 2 per week.'},
+    }
+    for bid, v in b.items():
+        if bid.startswith('dwelling') or not isinstance(v, dict) or not v.get('requires'):
+            continue
+        r = either(v['requires'])
+        if r != v['requires']:
+            buildings[bid] = {'requires': r}
+    st = t['structures']
+
+    def hidden_up(level):
+        up = st[f'dwellingUpLvl{level}']
+        return {'animation': 'town-screen/cyan', 'x': up['x'], 'y': up['y'], 'z': up['z'], 'border': up['border'],
+                'area': up['area'], 'hidden': True, 'builds': f'dwellingUpLvl{level}'}
+    structures = {'dwellingUp2Lvl1': hidden_up(1), 'dwellingUp2Lvl2': hidden_up(2),
+                  alt5: st['dwellingLvl5'], alt5up: st['dwellingUpLvl5'],
+                  alt7b: st['dwellingLvl7'], alt7bup: st['dwellingUpLvl7'],
+                  alt7c: st['dwellingLvl7'], alt7cup: st['dwellingUpLvl7']}
+    hall = []
+    for row in t['hallSlots']:
+        boxes = []
+        for box in row:
+            if box and box[0] == 'dwellingLvl5':
+                box = box + [alt5, alt5up]
+            elif box and box[0] == 'dwellingLvl7':
+                box = box + [alt7b, alt7bup, alt7c, alt7cup]
+            boxes.append(box)
+        hall.append(boxes)
+    S = lambda x: f'{SANCT}:{x}'
+    town = towns.setdefault(f'{SANCT}:sanctuary', {}).setdefault('town', {})
+    town.setdefault('creatures', {}).update({
+        'modify@1': [S('sharkGuardAU'), S('wanizameAU'), H7 + 'h7SanctuaryWanizame'],
+        'modify@2': [S('kappaAU'), S('kappaShoyaAU'), f'{SCOPE}:lotsKappaShoyaLeaper'],
+        'modify@5': [H7 + 'h7SanctuaryOceanGuard', H7 + 'h7SanctuaryDepthGuard', H7 + 'h7SanctuarySpiritMonkey',
+                     H7 + 'h7SanctuaryMonkeyKing'],
+        'modify@7': [S('kirinAU'), S('sacredKirinAU'), S('enragedKirinAU'), H7 + 'h7NeutralBushi', H7 + 'h7NeutralSeaGod',
+                     H7 + 'h7SanctuaryUnagi', H7 + 'h7SanctuaryDenkiUnagi']})
+    town.setdefault('buildings', {}).update(buildings)
+    town['structures'] = structures
+    town['hallSlots'] = hall
+    town['lotsHallAlternatives'] = [alt5, alt7b, alt7c]
+    PLB = {'dwellingUp2Lvl1': 'Ulepszony Wał Rafy', 'dwellingUp2Lvl2': 'Ulepszony Błogosławiony Staw',
+           'dwellingLvl5': 'Świątynia Oceanu', 'dwellingUpLvl5': 'Ulepszona Świątynia Oceanu',
+           alt5: 'Chram Małp', alt5up: 'Ulepszony Chram Małp', alt7b: 'Chram Bushi', alt7bup: 'Ulepszony Chram Bushi',
+           alt7c: 'Głębiny Unagi', alt7cup: 'Ulepszone Głębiny Unagi', 'horde2': 'Pływowe Sadzawki', 'horde2Upgr': 'Pływowe Sadzawki'}
+    PLD = {'dwellingUp2Lvl1': 'Wanizame Krwiopijcy', 'dwellingUp2Lvl2': 'Kappa Shoya Skoczkowie',
+           'dwellingLvl5': 'Strażnicy Oceanu', 'dwellingUpLvl5': 'Strażnicy Głębin', alt5: 'Prorocy Yoseikan',
+           alt5up: 'Saru No', alt7b: 'Bushi Jinja', alt7bup: 'Umi no Kami', alt7c: 'Unagi', alt7cup: 'Denki Unagi'}
+    for bid, n in PLB.items():
+        for sc in (SCOPE, SANCT):
+            pl[f'building.{sc}.sanctuary.{bid}.name'] = n
+    for bid, n in PLD.items():
+        for sc in (SCOPE, SANCT):
+            pl[f'building.{sc}.sanctuary.{bid}.description'] = f'Pozwala rekrutować: {n}.'
+    for sc in (SCOPE, SANCT):
+        pl[f'building.{sc}.sanctuary.horde2.description'] = 'Pływowe Sadzawki zwiększają przyrost Strażników Oceanu o 2 na tydzień.'
+        pl[f'building.{sc}.sanctuary.horde2Upgr.description'] = 'Pływowe Sadzawki zwiększają przyrost Strażników Głębin o 2 na tydzień.'
 
 
 main()

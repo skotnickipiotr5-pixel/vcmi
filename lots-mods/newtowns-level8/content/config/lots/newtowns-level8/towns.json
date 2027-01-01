@@ -1948,6 +1948,31 @@
 			"creatures": {
 				"append": [
 					"heroes-memorial.h7:h7NeutralKraken"
+				],
+				"modify@1": [
+					"toa-sanctuary-town:sharkGuardAU",
+					"toa-sanctuary-town:wanizameAU",
+					"heroes-memorial.h7:h7SanctuaryWanizame"
+				],
+				"modify@2": [
+					"toa-sanctuary-town:kappaAU",
+					"toa-sanctuary-town:kappaShoyaAU",
+					"legacy-of-the-silence.town-tweaks.newtowns-level8:lotsKappaShoyaLeaper"
+				],
+				"modify@5": [
+					"heroes-memorial.h7:h7SanctuaryOceanGuard",
+					"heroes-memorial.h7:h7SanctuaryDepthGuard",
+					"heroes-memorial.h7:h7SanctuarySpiritMonkey",
+					"heroes-memorial.h7:h7SanctuaryMonkeyKing"
+				],
+				"modify@7": [
+					"toa-sanctuary-town:kirinAU",
+					"toa-sanctuary-town:sacredKirinAU",
+					"toa-sanctuary-town:enragedKirinAU",
+					"heroes-memorial.h7:h7NeutralBushi",
+					"heroes-memorial.h7:h7NeutralSeaGod",
+					"heroes-memorial.h7:h7SanctuaryUnagi",
+					"heroes-memorial.h7:h7SanctuaryDenkiUnagi"
 				]
 			},
 			"buildings": {
@@ -1964,8 +1989,388 @@
 						"gems": 25
 					},
 					"lotsRequiresAllDwellings": true
+				},
+				"dwellingUp2Lvl1": {
+					"name": "Upg. Reef Rampart",
+					"description": "Allows you to recruit Wanizame Bloodsuckers.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl1"
+						]
+					]
+				},
+				"dwellingUp2Lvl2": {
+					"name": "Upg. Blessed Pond",
+					"description": "Allows you to recruit Leaping Kappa Shoyas.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl2"
+						]
+					]
+				},
+				"dwellingLvl5": {
+					"name": "Ocean Shrine",
+					"description": "Allows you to recruit Ocean Guards.",
+					"requires": [
+						"allOf",
+						[
+							"dwellingLvl3"
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl5B"
+							]
+						]
+					]
+				},
+				"dwellingUpLvl5": {
+					"name": "Upg. Ocean Shrine",
+					"description": "Allows you to recruit Depth Guards."
+				},
+				"lotsDwellingLvl5B": {
+					"id": 48,
+					"name": "Monkey Temple",
+					"description": "Allows you to recruit Prophets Yoseikan.",
+					"cost": {
+						"gold": 3000,
+						"wood": 5,
+						"mercury": 5
+					},
+					"requires": [
+						"allOf",
+						[
+							"dwellingLvl3"
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl5"
+							]
+						]
+					]
+				},
+				"lotsDwellingUpLvl5B": {
+					"id": 55,
+					"name": "Upg. Monkey Temple",
+					"description": "Allows you to recruit Saru No.",
+					"cost": {
+						"gold": 2000,
+						"mercury": 5,
+						"gems": 5
+					},
+					"upgrades": "lotsDwellingLvl5B",
+					"requires": [
+						"mageGuild1"
+					]
+				},
+				"dwellingLvl7": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"dwellingLvl3"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl5"
+								],
+								[
+									"lotsDwellingLvl5B"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl7B"
+							],
+							[
+								"lotsDwellingLvl7C"
+							]
+						]
+					]
+				},
+				"lotsDwellingLvl7B": {
+					"id": 57,
+					"name": "Bushi Shrine",
+					"description": "Allows you to recruit Bushi Jinja.",
+					"cost": {
+						"gold": 10000,
+						"wood": 10,
+						"gems": 5
+					},
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"dwellingLvl3"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl5"
+								],
+								[
+									"lotsDwellingLvl5B"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl7"
+							],
+							[
+								"lotsDwellingLvl7C"
+							]
+						]
+					]
+				},
+				"lotsDwellingUpLvl7B": {
+					"id": 64,
+					"name": "Upg. Bushi Shrine",
+					"description": "Allows you to recruit Umi no Kami.",
+					"cost": {
+						"gold": 15000,
+						"wood": 10,
+						"gems": 15
+					},
+					"upgrades": "lotsDwellingLvl7B",
+					"requires": [
+						"mageGuild2"
+					]
+				},
+				"lotsDwellingLvl7C": {
+					"id": 71,
+					"name": "Unagi Depths",
+					"description": "Allows you to recruit Unagi.",
+					"cost": {
+						"gold": 10000,
+						"ore": 10,
+						"mercury": 5
+					},
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"dwellingLvl3"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl5"
+								],
+								[
+									"lotsDwellingLvl5B"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl7"
+							],
+							[
+								"lotsDwellingLvl7B"
+							]
+						]
+					]
+				},
+				"lotsDwellingUpLvl7C": {
+					"id": 1006,
+					"name": "Upg. Unagi Depths",
+					"description": "Allows you to recruit Denki Unagi.",
+					"cost": {
+						"gold": 14000,
+						"ore": 10,
+						"mercury": 15
+					},
+					"upgrades": "lotsDwellingLvl7C",
+					"requires": [
+						"mageGuild2"
+					]
+				},
+				"horde2": {
+					"name": "Tide Pools",
+					"description": "The Tide Pools increase Ocean Guard production by 2 per week."
+				},
+				"horde2Upgr": {
+					"name": "Tide Pools",
+					"description": "The Tide Pools increase Depth Guard production by 2 per week."
 				}
-			}
+			},
+			"structures": {
+				"dwellingUp2Lvl1": {
+					"animation": "town-screen/cyan",
+					"x": 273,
+					"y": 196,
+					"z": 9,
+					"border": "town-screen/sanctuary/borders/shark02",
+					"area": "town-screen/sanctuary/areas/shark02",
+					"hidden": true,
+					"builds": "dwellingUpLvl1"
+				},
+				"dwellingUp2Lvl2": {
+					"animation": "town-screen/cyan",
+					"x": 191,
+					"y": 150,
+					"z": 7,
+					"border": "town-screen/sanctuary/borders/kappa02",
+					"area": "town-screen/sanctuary/areas/kappa02",
+					"hidden": true,
+					"builds": "dwellingUpLvl2"
+				},
+				"lotsDwellingLvl5B": {
+					"animation": "town-screen/sanctuary/buildings/maiden01",
+					"x": 98,
+					"y": 0,
+					"z": 3,
+					"campaignBonus": "town-screen/sanctuary/campaignBonus/maiden01",
+					"border": "town-screen/sanctuary/borders/maiden01",
+					"area": "town-screen/sanctuary/areas/maiden01"
+				},
+				"lotsDwellingUpLvl5B": {
+					"animation": "town-screen/sanctuary/buildings/maiden02",
+					"x": 98,
+					"y": 0,
+					"z": 3,
+					"campaignBonus": "town-screen/sanctuary/campaignBonus/maiden02",
+					"border": "town-screen/sanctuary/borders/maiden02",
+					"area": "town-screen/sanctuary/areas/maiden02"
+				},
+				"lotsDwellingLvl7B": {
+					"animation": "town-screen/sanctuary/buildings/kirin01",
+					"x": 539,
+					"y": 7,
+					"z": 1,
+					"campaignBonus": "town-screen/sanctuary/campaignBonus/kirin01",
+					"border": "town-screen/sanctuary/borders/kirin01",
+					"area": "town-screen/sanctuary/areas/kirin01"
+				},
+				"lotsDwellingUpLvl7B": {
+					"animation": "town-screen/sanctuary/buildings/kirin02",
+					"x": 546,
+					"y": 10,
+					"z": 1,
+					"campaignBonus": "town-screen/sanctuary/campaignBonus/kirin02",
+					"border": "town-screen/sanctuary/borders/kirin01",
+					"area": "town-screen/sanctuary/areas/kirin01"
+				},
+				"lotsDwellingLvl7C": {
+					"animation": "town-screen/sanctuary/buildings/kirin01",
+					"x": 539,
+					"y": 7,
+					"z": 1,
+					"campaignBonus": "town-screen/sanctuary/campaignBonus/kirin01",
+					"border": "town-screen/sanctuary/borders/kirin01",
+					"area": "town-screen/sanctuary/areas/kirin01"
+				},
+				"lotsDwellingUpLvl7C": {
+					"animation": "town-screen/sanctuary/buildings/kirin02",
+					"x": 546,
+					"y": 10,
+					"z": 1,
+					"campaignBonus": "town-screen/sanctuary/campaignBonus/kirin02",
+					"border": "town-screen/sanctuary/borders/kirin01",
+					"area": "town-screen/sanctuary/areas/kirin01"
+				}
+			},
+			"hallSlots": [
+				[
+					[
+						"villageHall",
+						"townHall",
+						"cityHall",
+						"capitol"
+					],
+					[
+						"fort",
+						"citadel",
+						"castle"
+					],
+					[
+						"tavern"
+					],
+					[
+						"blacksmith"
+					]
+				],
+				[
+					[
+						"marketplace",
+						"resourceSilo"
+					],
+					[
+						"mageGuild1",
+						"mageGuild2",
+						"mageGuild3",
+						"mageGuild4",
+						"mageGuild5"
+					]
+				],
+				[
+					[
+						"horde1",
+						"horde1Upgr"
+					],
+					[
+						"horde2",
+						"horde2Upgr"
+					]
+				],
+				[
+					[
+						"dwellingLvl1",
+						"dwellingUpLvl1"
+					],
+					[
+						"dwellingLvl2",
+						"dwellingUpLvl2"
+					],
+					[
+						"dwellingLvl3",
+						"dwellingUpLvl3"
+					],
+					[
+						"dwellingLvl4",
+						"dwellingUpLvl4"
+					]
+				],
+				[
+					[
+						"dwellingLvl5",
+						"dwellingUpLvl5",
+						"lotsDwellingLvl5B",
+						"lotsDwellingUpLvl5B"
+					],
+					[
+						"dwellingLvl6",
+						"dwellingUpLvl6"
+					],
+					[
+						"dwellingLvl7",
+						"dwellingUpLvl7",
+						"lotsDwellingLvl7B",
+						"lotsDwellingUpLvl7B",
+						"lotsDwellingLvl7C",
+						"lotsDwellingUpLvl7C"
+					]
+				]
+			],
+			"lotsHallAlternatives": [
+				"lotsDwellingLvl5B",
+				"lotsDwellingLvl7B",
+				"lotsDwellingLvl7C"
+			]
 		}
 	},
 	"grod-town:grod": {
