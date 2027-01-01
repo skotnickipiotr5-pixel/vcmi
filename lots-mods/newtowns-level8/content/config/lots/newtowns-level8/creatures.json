@@ -201,6 +201,10 @@
 			"lotsHarvest": {
 				"type": "LOTS_SOUL_HARVEST",
 				"val": 2
+			},
+			"lotsDreadHealth": {
+				"type": "LOTS_DREAD_HEALTH",
+				"val": 20
 			}
 		}
 	},

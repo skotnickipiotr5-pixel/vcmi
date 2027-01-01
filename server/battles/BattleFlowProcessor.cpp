@@ -1940,7 +1940,7 @@ void BattleFlowProcessor::lotsDreadAura(const CBattleInfoCallback & battle)
 {
 	auto holders = battle.battleGetUnitsIf([](const battle::Unit * u)
 	{
-		return u->alive() && !u->isGhost() && u->hasBonusOfType(BonusType::LOTS_DREAD_AURA);
+		return u->alive() && !u->isGhost() && (u->hasBonusOfType(BonusType::LOTS_DREAD_AURA) || u->hasBonusOfType(BonusType::LOTS_DREAD_HEALTH));
 	});
 	if(holders.empty())
 		return;
@@ -1952,6 +1952,7 @@ void BattleFlowProcessor::lotsDreadAura(const CBattleInfoCallback & battle)
 			continue;
 		int morale = 0;
 		int luck = 0;
+		int health = 0;
 		for(const auto * holder : holders)
 		{
 			if(holder->unitSide() == enemy->unitSide())
@@ -1962,6 +1963,9 @@ void BattleFlowProcessor::lotsDreadAura(const CBattleInfoCallback & battle)
 					distance = std::min(distance, static_cast<int>(BattleHex::getDistance(a, b)));
 			if(distance > 2)
 				continue;
+			health = std::max(health, holder->valOfBonuses(BonusType::LOTS_DREAD_HEALTH));
+			if(!holder->hasBonusOfType(BonusType::LOTS_DREAD_AURA))
+				continue;
 			auto aura = holder->getBonus(Selector::type()(BonusType::LOTS_DREAD_AURA));
 			int auraLuck = 1;
 			if(aura && aura->parameters)
@@ -1971,7 +1975,7 @@ void BattleFlowProcessor::lotsDreadAura(const CBattleInfoCallback & battle)
 			morale = std::max(morale, holder->valOfBonuses(BonusType::LOTS_DREAD_AURA));
 			luck = std::max(luck, auraLuck);
 		}
-		if(morale <= 0 && luck <= 0)
+		if(morale <= 0 && luck <= 0 && health <= 0)
 			continue;
 		std::vector<Bonus> dread;
 		Bonus mark(BonusDuration::N_TURNS, BonusType::LOTS_DREADED, BonusSource::OTHER, 1, BonusSourceID());
@@ -1988,6 +1992,13 @@ void BattleFlowProcessor::lotsDreadAura(const CBattleInfoCallback & battle)
 			Bonus l(BonusDuration::N_TURNS, BonusType::LUCK, BonusSource::OTHER, -luck, BonusSourceID());
 			l.turnsRemain = 1;
 			dread.push_back(l);
+		}
+		if(health > 0)
+		{
+			Bonus h(BonusDuration::N_TURNS, BonusType::STACK_HEALTH, BonusSource::OTHER, -std::min(90, health), BonusSourceID());
+			h.valType = BonusValueType::PERCENT_TO_ALL;
+			h.turnsRemain = 1;
+			dread.push_back(h);
 		}
 		sse.toAdd.emplace_back(enemy->unitId(), dread);
 	}

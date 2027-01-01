@@ -309,5 +309,6 @@
 	"core.bonus.LOTS_HIT_GROWTH.description": "{Taniec tarczy i topora}\nKażdy otrzymany cios daje +${val} do ataku do końca bitwy.",
 	"core.bonus.LOTS_HIT_GROWTH_STACKS.description": "{Taniec tarczy i topora}\n+${val} do ataku.",
 	"core.bonus.LOTS_SPELL_RESONANCE.description": "{Rezonans pustki}\nKażde zaklęcie rzucone w bitwie daje +${val} do ataku, obrony i szybkości do końca bitwy (najwyżej +10).",
-	"core.bonus.LOTS_SPELL_RESONANCE_STACKS.description": "{Rezonans pustki}\n+${val} do ataku, obrony i szybkości."
+	"core.bonus.LOTS_SPELL_RESONANCE_STACKS.description": "{Rezonans pustki}\n+${val} do ataku, obrony i szybkości.",
+	"core.bonus.LOTS_DREAD_HEALTH.description": "{Oddech Mictlanu}\nWrogowie w promieniu 2 pól mają o ${val}% mniej maksymalnego zdrowia."
 }

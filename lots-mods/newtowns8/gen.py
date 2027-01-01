@@ -593,7 +593,9 @@ def strengthen_eighth(creatures, pl, spells):
         # Mictlantecuhtli: Shadow of Mictlan (-2 morale, -1 luck within 2 hexes), Harvest of Souls (+2/+2, no limit)
         'aom-aztec:aomAztMictlan': {
             'lotsDread': {'type': 'LOTS_DREAD_AURA', 'val': 2, 'addInfo': 1},
-            'lotsHarvest': {'type': 'LOTS_SOUL_HARVEST', 'val': 2}},
+            'lotsHarvest': {'type': 'LOTS_SOUL_HARVEST', 'val': 2},
+            # the user, 2.01: enemies within 2 hexes also -20% maximum health
+            'lotsDreadHealth': {'type': 'LOTS_DREAD_HEALTH', 'val': 20}},
         # Leviathan: scales (-30% from shots, water immunity), Wave of the Nile (40 per Leviathan, pushes back)
         'aom-egyptian:aomEgyLeviathan': {
             'lotsScales': {'type': 'GENERAL_DAMAGE_REDUCTION', 'subtype': 'damageTypeRanged', 'val': 30,

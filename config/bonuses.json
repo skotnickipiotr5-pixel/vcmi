@@ -1085,6 +1085,10 @@
 		"hidden" : true
 	},
 
+	"LOTS_DREAD_HEALTH":
+	{
+	},
+
 	"LOTS_DEATH_COUNTED":
 	{
 		"hidden" : true
