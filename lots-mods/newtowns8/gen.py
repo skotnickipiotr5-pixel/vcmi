@@ -53,13 +53,16 @@ APPEND = {
                        ('Colossus Assembly', 'Montownia Kolosa'), None),
     'toa-sanctuary-town:sanctuary': ('heroes-memorial.h7:h7NeutralBushi', 'h7NeutralBushi', 'gems',
                                      ('Bushi Shrine', 'Chram Bushi'), None),
-    'grod-town:grod': ('heroes-memorial.h7:h7NeutralKraken', 'h7NeutralKraken', 'gems',
-                  ('Kraken Mire', 'Bagno Krakena'), ('Kraken', 'Krakeny')),
+    # the user, 1.01: no Kraken; the Rat King (new neutral of grod-town 0.44) takes the 8th level for now
+    'grod-town:grod': ('grod-town:ratKing', 'ratKing', 'gems',
+                       ("Popiel's Tower", 'Wieża Popiela'), None),
 }
 EXTRA_MEM = {'h7NeutralBushi': 'heroes-memorial.h7:h7NeutralBushi', 'h7NeutralKraken': 'heroes-memorial.h7:h7NeutralKraken'}
 
 
 def src_stats(key):
+    if key == 'ratKing':
+        return load(U + 'grod-town/content/config/grod/creatures.json')['ratKing']
     if key in EXTRA_MEM:
         return stats.MEM[EXTRA_MEM[key]]
     return stats.EXTRA[key]
@@ -227,6 +230,10 @@ def main():
             sc, cn = cid.split(':')
             pl[f"creatures.{sc}.{cn}.name.singular"], pl[f"creatures.{sc}.{cn}.name.plural"] = names_pl
             pl[f"building.{SCOPE}.{faction}.dwellingLvl8.description"] = f"Pozwala rekrutować: {names_pl[1]}."
+
+    # the user, 1.01: Gród is called Bagno
+    towns['grod-town:grod']['name'] = 'Bagno'
+    pl['faction.grod-town.grod.name'] = 'Bagno'
 
     # Citadel: the T-Rex of the Factory (8th-level stats of the level8 mod, Factory silo crystal: sulfur)
     trex = 'new-monsters-pack.extra-creature-pack:expTRex'

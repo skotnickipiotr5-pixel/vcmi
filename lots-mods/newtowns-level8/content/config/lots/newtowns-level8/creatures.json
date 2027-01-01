@@ -714,13 +714,13 @@
 		"upgrades": [],
 		"faction": "sanctuary"
 	},
-	"heroes-memorial.h7:h7NeutralKraken": {
+	"grod-town:ratKing": {
 		"level": 8,
 		"attack": 31,
 		"defense": 30,
 		"damage": {
-			"min": 52,
-			"max": 68
+			"min": 53,
+			"max": 67
 		},
 		"hitPoints": 650,
 		"speed": 10,
