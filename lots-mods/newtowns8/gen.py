@@ -370,7 +370,7 @@ def whirlpool_spell():
     obstacle = {'type': 'obstacle', 'hidden': False, 'passable': False, 'trap': False, 'turnsRemaining': -1,
                 'lotsPartial': True, 'attacker': side, 'defender': side}
     desc = ("{Whirlpool}\n\nOnce per battle the Sea Monster opens a whirlpool the size of a Fireball: "
-            "nobody can enter it until the end of the battle. Hexes with units or obstacles are left out. At the end of every round it drains 50 HP per Sea Monster from every enemy stack next to it.")
+            "nobody can enter it until the end of the battle. Hexes with units or obstacles are left out. At the end of every round it drains 50 HP per Sea Monster (counted when it opens) from every enemy stack next to it, also after the Sea Monsters die. No spell removes it.")
     return {'lotsWhirlpool': {
         'name': 'Whirlpool', 'type': 'combat', 'targetType': 'LOCATION', 'level': 3,
         'school': {'air': False, 'earth': False, 'fire': False, 'water': True},
@@ -396,7 +396,7 @@ def new_towns_sea_wasp(creatures, towns, pl, spells):
     for lv in ('none', 'basic', 'advanced', 'expert'):
         pl[f"spell.{SCOPE}.lotsWhirlpool.description.{lv}"] = (
             "{Wir}\n\nRaz na bitwę Potwór Morski otwiera wir wielkości Kuli Ognia: "
-            "nikt nie może na niego wejść do końca bitwy. Pola zajęte przez jednostki lub przeszkody zostają wolne. Na koniec każdej rundy wysysa 50 PŻ za każdego Potwora Morskiego z każdego wrogiego oddziału, który do niego przylega.")
+            "nikt nie może na niego wejść do końca bitwy. Pola zajęte przez jednostki lub przeszkody zostają wolne. Na koniec każdej rundy wysysa 50 PŻ za każdego Potwora Morskiego (liczonego przy otwarciu) z każdego wrogiego oddziału, który do niego przylega, także po śmierci Potworów. Żaden czar go nie usuwa.")
 
     sea = 'heroes-memorial.h4:h4SeaMonster'
     src = stats.MEM[sea]
@@ -413,6 +413,9 @@ def new_towns_sea_wasp(creatures, towns, pl, spells):
         # the user, 1.01: at the end of every round the whirlpool drains 50 HP per Sea Monster from every enemy
         # stack in or next to it
         'lotsWhirlpoolDrain': {'type': 'LOTS_WHIRLPOOL_DRAIN', 'subtype': 'spell.lotsWhirlpool', 'val': 50},
+        # the drain is fixed when the whirlpool opens: its effect power, 50 per Sea Monster (the user, 1.01: the
+        # whirlpool stays and drains after the Sea Monsters die; no spell removes it)
+        'lotsWhirlpoolPower': {'type': 'CREATURE_SPELL_POWER', 'val': 5000, 'hidden': True},
     }
     e['description'] = ("Beware these legendary beasts of the deep: their blows blind and strike everything around "
                         "them, and once per battle they open a whirlpool nobody can cross, which drains every enemy next to it at the end of each round.")

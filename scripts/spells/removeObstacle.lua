@@ -2,8 +2,15 @@ local Base = require("spells/spellEffect")
 local Script = setmetatable({}, {__index = Base})
 Script.__index = Script
 
+-- LotS: permanent obstacles no spell removes (the user, 1.01: the Sea Monster whirlpool)
+local PERMANENT = { ["legacy-of-the-silence.town-tweaks.newtowns-level8:lotsWhirlpool"] = true }
+
 function Script:canRemove(obstacle)
 	local kind = obstacle:getObstacleType()
+	if kind == ENUM.ObstacleType.spellCreated then
+		local spell = obstacle:getSpell()
+		if spell and PERMANENT[spell:getJsonKey()] then return false end
+	end
 	if self.removeAbsolute  and kind == ENUM.ObstacleType.absolute     then return true end
 	if self.removeUsual     and kind == ENUM.ObstacleType.usual        then return true end
 	if self.removeAllSpells and kind == ENUM.ObstacleType.spellCreated then return true end

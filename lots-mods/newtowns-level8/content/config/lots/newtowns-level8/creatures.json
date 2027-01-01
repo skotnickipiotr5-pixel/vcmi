@@ -948,6 +948,11 @@
 				"type": "LOTS_WHIRLPOOL_DRAIN",
 				"subtype": "spell.lotsWhirlpool",
 				"val": 50
+			},
+			"lotsWhirlpoolPower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 5000,
+				"hidden": true
 			}
 		},
 		"description": "Beware these legendary beasts of the deep: their blows blind and strike everything around them, and once per battle they open a whirlpool nobody can cross, which drains every enemy next to it at the end of each round."

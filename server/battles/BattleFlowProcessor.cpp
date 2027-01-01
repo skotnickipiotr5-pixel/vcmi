@@ -396,57 +396,54 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 		}
 	}
 
-	// LotS: LOTS_WHIRLPOOL_DRAIN (Sea Monster) - at the end of every round each whirlpool of its side drains
-	// val HP per creature of the holder from every enemy stack next to it
+	// LotS: LOTS_WHIRLPOOL_DRAIN (Sea Monster) - at the end of every round each whirlpool drains every enemy stack next
+	// to it; the damage is fixed when the whirlpool opens (its effect power: val HP per creature of the caster, set by
+	// CREATURE_SPELL_POWER), so it lasts after the casters die (the user, 1.01)
 	if(!isFirstRound)
 	{
+		std::set<std::pair<int32_t, BattleSide>> drainSpells;
 		for(const auto * holder : battle.battleGetAllStacks(false))
 		{
-			if(!holder->alive() || !holder->hasBonusOfType(BonusType::LOTS_WHIRLPOOL_DRAIN))
-				continue;
-			const auto drainBonus = holder->getBonus(Selector::type()(BonusType::LOTS_WHIRLPOOL_DRAIN));
-			const SpellID drainSpell = drainBonus->subtype.as<SpellID>();
-			const int64_t damage = static_cast<int64_t>(holder->valOfBonuses(BonusType::LOTS_WHIRLPOOL_DRAIN)) * holder->getCount();
-			if(!drainSpell.hasValue() || damage <= 0)
-				continue;
-
-			StacksInjured injured;
-			injured.battleID = battle.getBattle()->getBattleID();
-			int whirlpools = 0;
-			for(const auto & obstPtr : battle.battleGetAllObstacles())
+			for(const auto & b : *holder->getBonuses(Selector::type()(BonusType::LOTS_WHIRLPOOL_DRAIN)))
 			{
-				const auto * sco = dynamic_cast<const SpellCreatedObstacle *>(obstPtr.get());
-				if(!sco || sco->ID != drainSpell.getNum() || sco->casterSide != holder->unitSide())
+				const SpellID sid = b->subtype.as<SpellID>();
+				if(sid.hasValue())
+					drainSpells.insert({sid.getNum(), holder->unitSide()});
+			}
+		}
+		StacksInjured injured;
+		injured.battleID = battle.getBattle()->getBattleID();
+		for(const auto & obstPtr : battle.battleGetAllObstacles())
+		{
+			const auto * sco = dynamic_cast<const SpellCreatedObstacle *>(obstPtr.get());
+			if(!sco || !drainSpells.count({sco->ID, sco->casterSide}) || sco->casterSpellPower <= 0)
+				continue;
+			const BattleHexArray area = sco->getAffectedTiles();
+			for(const auto * victim : battle.battleGetAllStacks(false))
+			{
+				if(!victim->alive() || victim->unitSide() == sco->casterSide || victim->isInvincible())
 					continue;
-				++whirlpools;
-				const BattleHexArray area = sco->getAffectedTiles();
-				for(const auto * victim : battle.battleGetAllStacks(false))
+				// only the enemies next to the whirlpool, its own hexes are blocked
+				bool touches = false;
+				for(const auto & hex : victim->getSurroundingHexes())
 				{
-					if(!victim->alive() || victim->unitSide() == holder->unitSide() || victim->isInvincible())
-						continue;
-					// the user, 1.01: only the enemies next to the whirlpool, its own hexes are blocked
-					bool touches = false;
-					for(const auto & hex : victim->getSurroundingHexes())
-					{
-						if(area.contains(hex))
-							touches = true;
-					}
-					if(!touches)
-						continue;
-					BattleStackAttacked bsa;
-					bsa.damageAmount = damage;
-					bsa.stackAttacked = victim->unitId();
-					bsa.attackerID = holder->unitId();
-					CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), victim->acquireState());
-					injured.stacks.push_back(bsa);
+					if(area.contains(hex))
+						touches = true;
 				}
+				if(!touches)
+					continue;
+				BattleStackAttacked bsa;
+				bsa.damageAmount = sco->casterSpellPower;
+				bsa.stackAttacked = victim->unitId();
+				bsa.attackerID = -1;
+				CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), victim->acquireState());
+				injured.stacks.push_back(bsa);
 			}
-			if(!injured.stacks.empty())
-			{
-				logGlobal->info("LotS: whirlpool of %s drains %d HP from %d stacks (%d whirlpools)", holder->getName(),
-					static_cast<int>(damage), static_cast<int>(injured.stacks.size()), whirlpools);
-				gameHandler->sendAndApply(injured);
-			}
+		}
+		if(!injured.stacks.empty())
+		{
+			logGlobal->info("LotS: whirlpools drain %d stacks", static_cast<int>(injured.stacks.size()));
+			gameHandler->sendAndApply(injured);
 		}
 	}
 
