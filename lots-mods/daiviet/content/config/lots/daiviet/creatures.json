@@ -1,0 +1,92 @@
+{
+	"dai-viet:dv_creature_lvl1_up": {
+		"abilities": {
+			"rangedDamageReduction": null
+		}
+	},
+	"dai-viet:dv_creature_lvl2": {
+		"abilities": {
+			"defenceReduction": null
+		}
+	},
+	"dai-viet:dv_creature_lvl2_up": {
+		"abilities": {
+			"defenceReduction": null
+		}
+	},
+	"dai-viet:dv_creature_lvl3": {
+		"abilities": {
+			"resistAura": null,
+			"reduceDamage": null
+		}
+	},
+	"dai-viet:dv_creature_lvl3_up": {
+		"abilities": {
+			"resistAura": null,
+			"reduceDamage": null,
+			"additionalDefence": null
+		}
+	},
+	"dai-viet:dv_creature_lvl4": {
+		"abilities": {
+			"rangedDamageReduction": null,
+			"joustingDamage": null
+		}
+	},
+	"dai-viet:dv_creature_lvl4_up": {
+		"abilities": {
+			"rangedDamageReduction": null,
+			"joustingDamage": null
+		}
+	},
+	"dai-viet:dv_creature_lvl5": {
+		"abilities": {
+			"blinds": null,
+			"magicResistance": null,
+			"hpRegen": null
+		}
+	},
+	"dai-viet:dv_creature_lvl5_up": {
+		"abilities": {
+			"blinds": null,
+			"magicResistance": null,
+			"hpRegen": null
+		}
+	},
+	"dai-viet:dv_creature_lvl6": {
+		"abilities": {
+			"oppositeMountain": null,
+			"casts": null,
+			"iceboltPower": null,
+			"castsMagicArrow": null,
+			"immunityWater": null,
+			"moreEarth": null,
+			"learnWaterWalk": null
+		}
+	},
+	"dai-viet:dv_creature_lvl6b": {
+		"abilities": {
+			"oppositeWater": null,
+			"casts": null,
+			"implosionPower": null,
+			"castsMagicArrow": null,
+			"immunityEarth": null,
+			"moreWater": null,
+			"learnTownPortal": null
+		}
+	},
+	"dai-viet:dv_creature_lvl7": {
+		"abilities": {
+			"KING_1": null,
+			"spellImmunity": null,
+			"lifeLeech": null
+		}
+	},
+	"dai-viet:dv_creature_lvl7_up": {
+		"abilities": {
+			"KING_1": null,
+			"spellImmunity": null,
+			"lifeLeech": null
+		}
+	}
+}
