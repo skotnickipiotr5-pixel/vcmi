@@ -290,5 +290,5 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - Slots 6 and 7 (Water Spirit, Mountain Spirit, both level 6) become one line: one the upgrade of the other; differentiation proposed by Claude.
 - Dragons (slot 8, level-7 stats): Heavenly Edict - once every 3 rounds one law for all units (own army too) until the end of the next round: no retaliation / no flying / no shooting / no moving more than 4 hexes. Lord of the Weather - rain (puddles slow movement), wind (longer flights), fog (shorter effective shooting range).
 - Heroes-o-pedia: next to the towns a separate entry "Neutral creatures" listing all creatures not assigned to any town (the user, 1.01).
-- Spell duplicates across all schools (after Heroes Memorial): find spells that exist twice (e.g. Blind in Light and in Fire) and remove or hide one of each pair (the user, 1.01).
+- DONE (1.01) Spell duplicates across all schools — see LOTS_CHANGES.md. Open: AoM Greek "Earthquake" (damage god power) shares its name with the H3 siege Earthquake; rename if the user wants.
 - Review levels 5-6 of the other new towns (health and prices against H3), proposal table (the user, 1.01).

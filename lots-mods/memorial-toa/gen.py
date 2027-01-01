@@ -50,7 +50,12 @@ def rescope(text):
 
 
 def norm(name):
-    return re.sub(r'[^a-z]', '', re.sub(r'\s*\(H\d\)\s*$', '', name).lower())
+    """comparable name: no generation tag, no articles, singular ("Blindness" = "Blind", "Mass Slow" = "Mass Slow")"""
+    n = re.sub(r'\s*\(H\d\)\s*$', '', name).lower()
+    n = re.sub(r'[^a-z ]', '', n)
+    n = re.sub(r'\b(the|of)\b', '', n)
+    n = re.sub(r'ness\b|s\b', '', n)
+    return n.replace(' ', '')
 
 
 def existing_names():
@@ -69,6 +74,26 @@ def existing_names():
     for n in ('Confusion', 'Deep Freeze', 'Dragon Strength', 'Fear', 'Levitation', 'Puppet Master', 'Vampirism',
               'Vigour', 'Wasp Swarm'):
         names[norm(n)] = 'New Old Spells: ' + n
+    # the user, 1.01: spells of the other mods with hero spells count too
+    others = [('New Summon Spells', U + 'new-summon-spells/content.zip', None)] + [
+        ('Age of Mythology', U + p, None) for p in (
+            'aom-norse/Content/config/spells.json', 'aom-greek/Content/config/spells.json',
+            'aom-aztec/Content/config/spells.json', 'aom-egyptian/Content/config/spells.json',
+            'aom-shenzhou/Content/config/spells.json', 'aom-takamagahara/Content/config/spells.json',
+            'aom-atlantean/Content/config/aom/atlantean/spells.json')] + [
+        ('Gród', U + 'grod-town/content/config/grod/spells.json', None)]
+    for label, path, _ in others:
+        if not os.path.exists(path):
+            continue
+        if path.endswith('.zip'):
+            z = zipfile.ZipFile(path)
+            datas = [loads(z.read(n).decode('utf-8-sig')) for n in z.namelist() if n.endswith('.json') and 'spell' in n.lower()]
+        else:
+            datas = [load(path)]
+        for d in datas:
+            for k, s in d.items():
+                if isinstance(s, dict) and s.get('name') and s.get('level') and s.get('type') in ('combat', 'adventure'):
+                    names.setdefault(norm(s['name']), label + ': ' + s['name'])
     for k, s in load('/home/claude/vcmi/lots-mods/spells/content/config/lots/spells/spells.json').items():
         if isinstance(s, dict) and s.get('name'):
             names[norm(s['name'])] = 'LotS: ' + s['name']
@@ -83,8 +108,13 @@ def memorial_spells():
         for k, s in d.items():
             if not isinstance(s, dict):
                 continue
+            # creature abilities and triggers (level 0) are not taught, a repeat of them is harmless
+            if s.get('type') == 'ability' or not s.get('level'):
+                continue
             sch = json.dumps(s.get('school', {}))
-            school = 'light' if 'lightSchool' in sch else 'dark' if 'darkSchool' in sch else None
+            # the user, 1.01: spells of every school, not only Light and Dark, are checked for repeats
+            school = 'light' if 'lightSchool' in sch else 'dark' if 'darkSchool' in sch else \
+                '/'.join(x for x in ('air', 'earth', 'fire', 'water') if s.get('school', {}).get(x)) or None
             if school:
                 out[f'heroes-memorial.{g}:{k}'] = (g, k, s.get('name', k), school, s.get('level'), s)
     return out

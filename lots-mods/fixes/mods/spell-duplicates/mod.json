@@ -1,0 +1,13 @@
+{
+	"name": "Spell duplicates",
+	"description": "Spells that two mods add under the same name and with the same effect: one of each pair is hidden (not in Mage Guilds, scrolls or Pandora boxes). Psychic Elemental of New Summon Spells (Tears of Ashan has it in all six schools) and Vampirism of Tears of Ashan (New Old Spells has it).",
+	"polish": {
+		"name": "Duplikaty czarów",
+		"description": "Czary, które dwa mody dodają pod tą samą nazwą i z tym samym działaniem: jeden z każdej pary jest ukryty (nie ma go w Gildiach Magów, zwojach ani skrzyniach Pandory). Psychiczny Żywiołak z New Summon Spells (Tears of Ashan ma go we wszystkich sześciu szkołach) i Wampiryzm z Tears of Ashan (jest w New Old Spells)."
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Compatibility",
+	"depends": ["new-summon-spells", "tears-of-ashan2", "new-old-spells-plus"],
+	"spells": ["config/lots/spell-duplicates/spells.json"]
+}
