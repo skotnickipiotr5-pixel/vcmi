@@ -280,3 +280,10 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - (27.12) DEPLOY when the PC is back: /mnt/user-data/outputs/pending-deploy/newtowns-level8 -> Mods\legacy-of-the-silence\mods\town-tweaks\mods\newtowns-level8,
   enable "town-tweaks.newtowns-level8" in modSettings (stage it fresh). Generator lots-mods/newtowns8/gen.py (needs /tmp/nt data: re-stage the mods' configs).
   Proposed to the user, not done: stronger abilities for the Bronze Colossus (Atlantis 8th level).
+
+## Dai Viet (the user, 1.01)
+- Tier 1 upgraded (Bamboo Villagers): once per battle (min. 30 in the stack) builds a wooden barricade on a chosen hex within its movement range; the barricade has 1 HP per villager, enemies can destroy it by attacking.
+- Tier 2 upgraded: Prey Tracking - every hex the chosen enemy moves gives the hunters +3% damage on their next attack, up to +45%.
+- Tier 3 upgraded (turtles): Weight of Eternity - anchored: while they do not move, adjacent allies cannot be moved by force and enemies cannot fly over their hex. Deferred Suffering - 40% of the damage taken by adjacent allies is dealt over the next 3 rounds instead.
+- Tier 4 (elephants): Breaking the Line - after attacking, the elephant pushes the enemy one hex back and takes its place; if another enemy stack stands behind it, both take extra damage.
+- Tier 5 (birds): Sun Trail - while flying the birds leave a shining path; allies moving along it spend no movement, at most 3 hexes per action. Herald of Fate - the birds mark an enemy; if the marked stack is destroyed before the end of the round, the allied unit that killed it may at once move to any free hex within its speed.
