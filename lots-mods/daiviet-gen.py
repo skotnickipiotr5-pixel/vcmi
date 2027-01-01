@@ -158,7 +158,21 @@ for b, (n, d) in {'dwellingLvl6': ('Świątynia Duchów', 'Pozwala rekrutować: 
 
 cfg = os.path.join(OUT, 'content', 'config', 'lots', 'daiviet')
 os.makedirs(cfg, exist_ok=True)
-for fn, data in (('creatures.json', creatures), ('towns.json', towns), ('spells.json', spells), ('polish.json', pl)):
+# fixes of the Dai Viet files (the user, 1.01): broken JSON of the level-2 sounds, of Son Tinh's army and of the General's
+# battle animation; the upgraded Stone Slingers on the arrow towers need a missile
+creatures['dai-viet:dv_creature_lvl2'].update({'sound': {
+    'attack': 'AGRMATTK.wav', 'defend': 'AGRMDFND.wav', 'killed': 'AGRMKILL.wav', 'move': 'AGRMMOVE.wav', 'wince': 'AGRMWNCE.wav'}})
+creatures['dai-viet:dv_creature_lvl2_up']['graphics'] = {'missile': {
+    'projectile': 'PHALF.DEF', 'frameAngles': [90, 60, 45, 20, 0, -20, -45, -60, -90]}}
+heroes = {'dai-viet:sontinh': {'army': [
+    {'creature': 'dv_creature_lvl1', 'max': 25, 'min': 15},
+    {'creature': 'dv_creature_lvl3', 'max': 6, 'min': 4},
+    {'creature': 'dv_creature_lvl3', 'max': 6, 'min': 4}]}}
+classes = {'dai-viet:dv_might': {'animation': {'battle': {
+    'female': 'daiviet/classes/might/battle_female/female.json',
+    'male': 'daiviet/classes/might/battle_male/male.json'}}}}
+for fn, data in (('creatures.json', creatures), ('towns.json', towns), ('spells.json', spells), ('polish.json', pl),
+                 ('heroes.json', heroes), ('heroClasses.json', classes)):
     json.dump(data, open(os.path.join(cfg, fn), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
 json.dump({
     'name': 'Dai Viet: LotS abilities',
@@ -173,5 +187,7 @@ json.dump({
     'creatures': ['config/lots/daiviet/creatures.json'],
     'factions': ['config/lots/daiviet/towns.json'],
     'spells': ['config/lots/daiviet/spells.json'],
+    'heroes': ['config/lots/daiviet/heroes.json'],
+    'heroClasses': ['config/lots/daiviet/heroClasses.json'],
 }, open(os.path.join(OUT, 'mod.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
 print(len(creatures))

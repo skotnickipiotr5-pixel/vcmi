@@ -1,0 +1,15 @@
+{
+	"skill.legacy-of-the-silence.reinforcements-skill.lotsReinforcements.name": "Posiłki",
+	"skill.legacy-of-the-silence.reinforcements-skill.lotsReinforcements.description.basic": "{Podstawowe Posiłki}\n\nKliknij ikonę umiejętności na ekranie bohatera, aby zabrać jednostki z garnizonu najbliższego miasta. Kosztuje 1000 punktów ruchu, nie wymaga many ani księgi zaklęć. Nie działa, gdy bohater jest w mieście.\n\n{Punkty klas (Legacy of the Silence):}\nWojownik +1, Mag +4, Poszukiwacz Przygód +5",
+	"skill.legacy-of-the-silence.reinforcements-skill.lotsReinforcements.description.advanced": "{Zaawansowane Posiłki}\n\nKliknij ikonę umiejętności na ekranie bohatera, aby zabrać jednostki z garnizonu najbliższego miasta lub je tam odesłać. Kosztuje 750 punktów ruchu, nie wymaga many ani księgi zaklęć. Nie działa, gdy bohater jest w mieście.\n\n{Punkty klas (Legacy of the Silence):}\nWojownik +1, Mag +4, Poszukiwacz Przygód +5",
+	"skill.legacy-of-the-silence.reinforcements-skill.lotsReinforcements.description.expert": "{Eksperckie Posiłki}\n\nKliknij ikonę umiejętności na ekranie bohatera, aby zabrać jednostki z garnizonu dowolnego swojego miasta (wybranego z listy) lub je tam odesłać. Kosztuje 500 punktów ruchu, nie wymaga many ani księgi zaklęć. Nie działa, gdy bohater jest w mieście.\n\n{Punkty klas (Legacy of the Silence):}\nWojownik +1, Mag +4, Poszukiwacz Przygód +5",
+	"spell.legacy-of-the-silence.reinforcements-skill.lotsReinforcementsSkill.name": "Posiłki",
+	"spell.legacy-of-the-silence.reinforcements-skill.lotsReinforcementsSkill.adventureEffect.reinforcements.selectTownTitle": "Posiłki",
+	"spell.legacy-of-the-silence.reinforcements-skill.lotsReinforcementsSkill.adventureEffect.reinforcements.selectTownDescription": "Wybierz miasto, z którym chcesz wymienić jednostki",
+	"spell.legacy-of-the-silence.reinforcements-skill.lotsReinforcementsSkill.adventureEffect.reinforcements.garrisonTitle": "Posiłki",
+	"spell.legacy-of-the-silence.reinforcements-skill.lotsReinforcementsSkill.adventureEffect.reinforcements.casterInTown": "Posiłków nie można użyć, gdy bohater przebywa w mieście.",
+	"spell.legacy-of-the-silence.reinforcements-skill.lotsReinforcementsSkill.description.none": "{Posiłki}",
+	"spell.legacy-of-the-silence.reinforcements-skill.lotsReinforcementsSkill.description.basic": "{Posiłki}",
+	"spell.legacy-of-the-silence.reinforcements-skill.lotsReinforcementsSkill.description.advanced": "{Posiłki}",
+	"spell.legacy-of-the-silence.reinforcements-skill.lotsReinforcementsSkill.description.expert": "{Posiłki}"
+}

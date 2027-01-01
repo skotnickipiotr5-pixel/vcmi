@@ -1,0 +1,10 @@
+{
+	"dai-viet:dv_might": {
+		"animation": {
+			"battle": {
+				"female": "daiviet/classes/might/battle_female/female.json",
+				"male": "daiviet/classes/might/battle_male/male.json"
+			}
+		}
+	}
+}

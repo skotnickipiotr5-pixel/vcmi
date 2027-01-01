@@ -7,11 +7,34 @@
 	"dai-viet:dv_creature_lvl2": {
 		"abilities": {
 			"defenceReduction": null
+		},
+		"sound": {
+			"attack": "AGRMATTK.wav",
+			"defend": "AGRMDFND.wav",
+			"killed": "AGRMKILL.wav",
+			"move": "AGRMMOVE.wav",
+			"wince": "AGRMWNCE.wav"
 		}
 	},
 	"dai-viet:dv_creature_lvl2_up": {
 		"abilities": {
 			"defenceReduction": null
+		},
+		"graphics": {
+			"missile": {
+				"projectile": "PHALF.DEF",
+				"frameAngles": [
+					90,
+					60,
+					45,
+					20,
+					0,
+					-20,
+					-45,
+					-60,
+					-90
+				]
+			}
 		}
 	},
 	"dai-viet:dv_creature_lvl3": {

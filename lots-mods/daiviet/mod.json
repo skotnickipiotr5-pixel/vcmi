@@ -25,5 +25,11 @@
 	],
 	"spells": [
 		"config/lots/daiviet/spells.json"
+	],
+	"heroes": [
+		"config/lots/daiviet/heroes.json"
+	],
+	"heroClasses": [
+		"config/lots/daiviet/heroClasses.json"
 	]
 }

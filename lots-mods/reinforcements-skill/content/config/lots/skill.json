@@ -1,0 +1,87 @@
+{
+	"lotsReinforcements": {
+		"name": "Reinforcements",
+		"gainChance": {
+			"might": 2,
+			"magic": 5
+		},
+		"specialty": [],
+		"base": {
+			"effects": {
+				"ability": {
+					"type": "SPELL",
+					"subtype": "spell.lotsReinforcementsSkill",
+					"val": 1,
+					"addInfo": true,
+					"valueType": "BASE_NUMBER"
+				},
+				"lotsClassWarrior": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"subtype": "legacy-of-the-silence.advanced-classes:lotsClassWarrior",
+					"val": 1,
+					"valueType": "BASE_NUMBER",
+					"stacking": "ALWAYS",
+					"hidden": true
+				},
+				"lotsClassMage": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"subtype": "legacy-of-the-silence.advanced-classes:lotsClassMage",
+					"val": 4,
+					"valueType": "BASE_NUMBER",
+					"stacking": "ALWAYS",
+					"hidden": true
+				},
+				"lotsClassAdventurer": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"subtype": "legacy-of-the-silence.advanced-classes:lotsClassAdventurer",
+					"val": 5,
+					"valueType": "BASE_NUMBER",
+					"stacking": "ALWAYS",
+					"hidden": true
+				}
+			}
+		},
+		"basic": {
+			"description": "{Basic Reinforcements}\n\nClick the skill icon on the hero screen to take creatures from the garrison of the nearest town. Costs 1000 movement points, no mana and no spellbook needed. Cannot be used while the hero is in a town.\n\n{Class points (Legacy of the Silence):}\nWarrior +1, Mage +4, Adventurer +5",
+			"effects": {
+				"ability": {
+					"val": 1
+				}
+			},
+			"images": {
+				"small": "lotsReinforcements/small_basic",
+				"medium": "lotsReinforcements/medium_basic",
+				"large": "lotsReinforcements/large_basic",
+				"scenarioBonus": "lotsReinforcements/large_basic"
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Reinforcements}\n\nClick the skill icon on the hero screen to take creatures from, or send them to, the garrison of the nearest town. Costs 750 movement points, no mana and no spellbook needed. Cannot be used while the hero is in a town.\n\n{Class points (Legacy of the Silence):}\nWarrior +1, Mage +4, Adventurer +5",
+			"effects": {
+				"ability": {
+					"val": 2
+				}
+			},
+			"images": {
+				"small": "lotsReinforcements/small_advanced",
+				"medium": "lotsReinforcements/medium_advanced",
+				"large": "lotsReinforcements/large_advanced",
+				"scenarioBonus": "lotsReinforcements/large_advanced"
+			}
+		},
+		"expert": {
+			"description": "{Expert Reinforcements}\n\nClick the skill icon on the hero screen to take creatures from, or send them to, the garrison of any of your towns, chosen from a list. Costs 500 movement points, no mana and no spellbook needed. Cannot be used while the hero is in a town.\n\n{Class points (Legacy of the Silence):}\nWarrior +1, Mage +4, Adventurer +5",
+			"effects": {
+				"ability": {
+					"val": 3
+				}
+			},
+			"images": {
+				"small": "lotsReinforcements/small_expert",
+				"medium": "lotsReinforcements/medium_expert",
+				"large": "lotsReinforcements/large_expert",
+				"scenarioBonus": "lotsReinforcements/large_expert"
+			}
+		}
+	}
+}

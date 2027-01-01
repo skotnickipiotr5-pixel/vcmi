@@ -1,0 +1,99 @@
+{
+	"lotsReinforcementsSkill": {
+		"type": "adventure",
+		"name": "Reinforcements",
+		"school": {
+			"earth": true
+		},
+		"level": 1,
+		"power": 0,
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"flags": {
+			"indifferent": true,
+			"positive": true,
+			"special": true
+		},
+		"graphics": {
+			"iconBook": "lotsReinforcements/spellBook",
+			"iconScroll": "lotsReinforcements/spellScroll",
+			"iconScenarioBonus": "lotsReinforcements/spellBonus",
+			"iconEffect": "lotsReinforcements/spellEffect"
+		},
+		"targetType": "NO_TARGET",
+		"levels": {
+			"base": {
+				"adventureEffect": {
+					"casterInTown": "Reinforcements cannot be used while the hero is visiting a town.",
+					"selectTownTitle": "Reinforcements",
+					"selectTownDescription": "Select a town to exchange creatures with",
+					"garrisonTitle": "Reinforcements"
+				}
+			},
+			"none": {
+				"description": "{Reinforcements}",
+				"cost": 0,
+				"power": 0,
+				"range": "X",
+				"targetModifier": {
+					"smart": false
+				},
+				"adventureEffect": {
+					"type": "reinforcements",
+					"allowTownSelection": false,
+					"castsPerDay": 0,
+					"lotsTakeOnly": true,
+					"lotsMovementCost": 1000
+				}
+			},
+			"basic": {
+				"description": "{Reinforcements}",
+				"cost": 0,
+				"power": 0,
+				"range": "X",
+				"targetModifier": {
+					"smart": false
+				},
+				"adventureEffect": {
+					"type": "reinforcements",
+					"allowTownSelection": false,
+					"castsPerDay": 0,
+					"lotsTakeOnly": true,
+					"lotsMovementCost": 1000
+				}
+			},
+			"advanced": {
+				"description": "{Reinforcements}",
+				"cost": 0,
+				"power": 0,
+				"range": "X",
+				"targetModifier": {
+					"smart": false
+				},
+				"adventureEffect": {
+					"type": "reinforcements",
+					"allowTownSelection": false,
+					"castsPerDay": 0,
+					"lotsTakeOnly": false,
+					"lotsMovementCost": 750
+				}
+			},
+			"expert": {
+				"description": "{Reinforcements}",
+				"cost": 0,
+				"power": 0,
+				"range": "X",
+				"targetModifier": {
+					"smart": false
+				},
+				"adventureEffect": {
+					"type": "reinforcements",
+					"allowTownSelection": true,
+					"castsPerDay": 0,
+					"lotsTakeOnly": false,
+					"lotsMovementCost": 500
+				}
+			}
+		}
+	}
+}
