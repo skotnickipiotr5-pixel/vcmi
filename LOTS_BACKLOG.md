@@ -292,3 +292,10 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 - Heroes-o-pedia: next to the towns a separate entry "Neutral creatures" listing all creatures not assigned to any town (the user, 1.01).
 - DONE (1.01) Spell duplicates across all schools — see LOTS_CHANGES.md. Open: AoM Greek "Earthquake" (damage god power) shares its name with the H3 siege Earthquake; rename if the user wants.
 - Review levels 5-6 of the other new towns (health and prices against H3), proposal table (the user, 1.01).
+
+## Queue from 1.01 evening (the user)
+- Sanctuary (toa-sanctuary-town): Bushi Jinja leaves the 8th level; 8th level = the H7 Kraken (memorial h7NeutralKraken, 8th-level stats). Level 5: Snow Maiden / Yuki-onna hidden; Ocean Guard -> Depth Guard and Prophet Yoseikan -> Saru No (memorial H7) as two alternative dwellings. Level 7: three alternatives - Kirin line, Bushi Jinja -> Umi no Kami (the user: Umi no Kami is Bushi's upgrade), Unagi -> Denki Unagi. Duplicates (Wanizame L1, Kappa Shoya L2): the memorial version as an alternative upgrade of the town base, recoloured; the memorial bases hidden. Every town unit has the SANCTUARY (Ashan Naga) bonus. Stats of the H7 units fitted to the town's levels - table for approval first.
+- Preserve (rezerwat): the LotS Preserve units of levels 2-7 as alternative units of those levels.
+- 8th levels of the new towns look weak: list their abilities, propose stronger ones.
+- Level 7 of the new towns: gold cost at most 5000 (e.g. Norse Frost Giants 6400 -> 5000), stats a bit lower. Exceptions: the Farriery Juggernauts and one upgrade of the Quartz Dragons (the user's "Gal" town).
+- "Drednoty" (recruit window 10000 gold + 5 crystal, two portraits): both versions mechanical - which town? (Farriery L7 = Mechanical/Hydraulic Dragons, already mechanical; Forge Juggernaut/Dreadnought already mechanical + living; HotA Factory ones mechanical in HotA.)
