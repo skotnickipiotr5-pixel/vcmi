@@ -292,5 +292,5 @@
 	"vcmi.lotsBattle.magmaBlood": "The magma blood of %s splashes the enemies around.",
 	"core.bonus.LOTS_ENEMY_RAGE.description": "{Defender's Rage}\nOut of control: attacks a random enemy it can reach, else charges the nearest one.",
 	"core.bonus.LOTS_ENEMY_SPELL_REGEN.description": "{Hydraulic Recovery}\nWhenever an enemy hero casts a spell, every creature of the stack regenerates ${val} HP; the fallen get back up.",
-	"core.bonus.LOTS_WHIRLPOOL_DRAIN.description": "{Devouring Whirlpool}\nAt the end of every round its whirlpool drains ${val} HP per creature of the stack from every enemy stack in or next to it."
+	"core.bonus.LOTS_WHIRLPOOL_DRAIN.description": "{Devouring Whirlpool}\nAt the end of every round its whirlpool drains ${val} HP per creature of the stack from every enemy stack next to it."
 }

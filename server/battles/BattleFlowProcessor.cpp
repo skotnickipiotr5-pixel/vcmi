@@ -397,7 +397,7 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 	}
 
 	// LotS: LOTS_WHIRLPOOL_DRAIN (Sea Monster) - at the end of every round each whirlpool of its side drains
-	// val HP per creature of the holders alive on that side from every enemy stack standing in or next to it
+	// val HP per creature of the holder from every enemy stack next to it
 	if(!isFirstRound)
 	{
 		for(const auto * holder : battle.battleGetAllStacks(false))
@@ -424,12 +424,8 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 				{
 					if(!victim->alive() || victim->unitSide() == holder->unitSide() || victim->isInvincible())
 						continue;
+					// the user, 1.01: only the enemies next to the whirlpool, its own hexes are blocked
 					bool touches = false;
-					for(const auto & hex : victim->getHexes())
-					{
-						if(area.contains(hex))
-							touches = true;
-					}
 					for(const auto & hex : victim->getSurroundingHexes())
 					{
 						if(area.contains(hex))

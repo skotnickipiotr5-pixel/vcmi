@@ -292,5 +292,5 @@
 	"vcmi.lotsBattle.magmaBlood": "Magmowa krew: %s opryskuje wrogów wokół.",
 	"core.bonus.LOTS_ENEMY_RAGE.description": "{Szał obrońcy}\nPoza kontrolą: atakuje losowego wroga w zasięgu, a gdy żadnego nie ma, biegnie do najbliższego.",
 	"core.bonus.LOTS_ENEMY_SPELL_REGEN.description": "{Hydrauliczna odnowa}\nGdy wrogi bohater rzuci zaklęcie, każda jednostka w oddziale regeneruje ${val} PŻ; polegli wstają.",
-	"core.bonus.LOTS_WHIRLPOOL_DRAIN.description": "{Pochłaniający wir}\nNa koniec każdej rundy jego wir wysysa ${val} PŻ za każdą jednostkę w oddziale z każdego wrogiego oddziału, który w nim stoi lub do niego przylega."
+	"core.bonus.LOTS_WHIRLPOOL_DRAIN.description": "{Pochłaniający wir}\nNa koniec każdej rundy jego wir wysysa ${val} PŻ za każdą jednostkę w oddziale z każdego wrogiego oddziału, który do niego przylega."
 }
