@@ -876,7 +876,7 @@
 		"level": 0,
 		"power": 0,
 		"sounds": {
-			"cast": "ICERAY"
+			"cast": ""
 		},
 		"animation": {},
 		"flags": {
@@ -918,7 +918,7 @@
 		"level": 0,
 		"power": 0,
 		"sounds": {
-			"cast": "ICERAY"
+			"cast": ""
 		},
 		"animation": {},
 		"flags": {

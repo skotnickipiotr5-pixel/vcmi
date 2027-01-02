@@ -31,6 +31,8 @@ function Script:apply(mechanics, server, target)
 	if not caster or not caster:isAlive() then return end
 	local east = caster:getSide() == ENUM.BattleSide.attacker
 	local push = rawget(self, "push") or 1
+	-- the wave of ERA Spells (Toxeos, MIT) rolls across the whole battlefield, away from the caster's side
+	server:showBattleAnimation(battle, {}, east and "lots/tsunamiWave" or "lots/tsunamiWaveLeft", "lots/tsunami", 1.0)
 
 	local victims = battle:getUnitsIf(function(unit)
 		return unit:isAlive() and unit:getSide() ~= caster:getSide() and unit:getCreature():getJsonKey() ~= nil
@@ -65,6 +67,7 @@ function Script:apply(mechanics, server, target)
 			local after = battle:getUnitByID(victim:unitID())
 			if blocked > 0 and after and after:isAlive() then
 				local damage = math.max(1, math.floor(Lots.rollAttack(server, battle, caster, after, false) * blocked / 2))
+				server:showBattleAnimation(battle, { { unit = after } }, "lots/tsunamiSplash", "", 1.0, true)
 				server:damageUnit(battle, after, damage)
 			end
 		end

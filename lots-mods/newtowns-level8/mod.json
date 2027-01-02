@@ -10,6 +10,7 @@
 	},
 	"version": "0.1.0",
 	"author": "Legacy of the Silence port",
+	"contact": "Tsunami wave, splash and sound: ERA Spells by Toxeos (ERA-Projects, MIT licence)",
 	"modType": "Creatures",
 	"depends": [
 		"aom-norse",

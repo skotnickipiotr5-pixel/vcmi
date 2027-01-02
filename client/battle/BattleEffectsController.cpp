@@ -78,6 +78,16 @@ void BattleEffectsController::battleAnimationPlayed(const BattleAnimationPlayed 
 			tiles.insert(tile);
 	}
 
+	// LotS: an animation without targets fills the battlefield (the Atlantis Tsunami wave)
+	if(pack.targets.empty())
+	{
+		owner.checkForAnimations();
+		ENGINE->sound().playSound(pack.sound);
+		owner.stacksController->addNewAnim(new EffectAnimation(owner, pack.animation, EffectAnimation::SCREEN_FILL, pack.transparency));
+		owner.waitForAnimations();
+		return;
+	}
+
 	if(tiles.empty())
 		return;
 

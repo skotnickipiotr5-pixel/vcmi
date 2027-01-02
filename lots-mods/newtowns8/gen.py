@@ -312,7 +312,7 @@ def main():
         'polish': {'name': 'Nowe miasta: 8. poziom',
                    'description': 'Miasta Age of Mythology: linie 6.-7. poziomu przeniesione na swoje poziomy, 8. poziom to samo pierwsze ulepszenie ostatniej linii ze zdolnościami także drugiego. 8. poziomy dla Atlantydy (Kolos z Brązu), Szczytu (Xingtian), Xel (Kolos Xel), Sanctuary (Kraken), Bagna (Król Szczurów), Cytadeli (T-Reks z Fabryki), Atlantydy (Potwór Morski) i Armady Roju (Królowa Os). Fabryka: Pożeracz z Lost Factory jako 8. poziom, Pancerniki i Juggernauty z powrotem na 7. poziomie, Technomagowie jako alternatywne siedlisko 6. poziomu obok Wieży Strażniczej.',
                    'translations': [f'config/lots/{SUB}/polish.json']},
-        'version': '0.1.0', 'author': 'Legacy of the Silence port', 'modType': 'Creatures',
+        'version': '0.1.0', 'author': 'Legacy of the Silence port', 'contact': 'Tsunami wave, splash and sound: ERA Spells by Toxeos (ERA-Projects, MIT licence)', 'modType': 'Creatures',
         'depends': ['aom-norse', 'aom-aztec', 'aom-egyptian', 'aom-greek', 'aom-shenzhou', 'aom-takamagahara', 'aom-atlantean',
                     'summit-town', 'h75-xel', 'h75-citadel', 'toa-sanctuary-town', 'grod-town', 'heroes-memorial.h7',
                     'hota.factory', 'vcmi-lost-factory', 'new-monsters-pack.extra-creature-pack', 'legacy-of-the-silence.level8',
@@ -1041,7 +1041,7 @@ def atlantis_abilities(creatures, pl, spells):
                f'{"pole" if push == 1 else "pola"}. Za każde pole, o które oddziału nie da się przesunąć (oddział, '
                f'przeszkoda lub krawędź), dostaje połowę ciosu Lewiatana.')
         spell(sid, 'Tsunami', 'Tsunami', en, plt, {
-            'type': 'ability', 'targetType': 'NO_TARGET', 'level': 0, 'power': 0, 'sounds': {'cast': 'ICERAY'},
+            'type': 'ability', 'targetType': 'NO_TARGET', 'level': 0, 'power': 0, 'sounds': {'cast': ''},
             'animation': {}, 'flags': {'negative': True, 'special': True}, 'targetCondition': {},
             'base': {'range': '0', 'power': 0, 'cost': 0,
                      'battleEffects': {'tsunami': {'type': 'core:lotsTsunami', 'push': push}}}})
