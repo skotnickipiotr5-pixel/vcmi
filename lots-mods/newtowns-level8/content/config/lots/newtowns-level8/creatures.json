@@ -2050,6 +2050,179 @@
 	"heroes-memorial.h7:h7SanctuaryKappaShoya": {
 		"special": true
 	},
+	"heroes-memorial.h7:h7SanctuaryNagaBather": {
+		"faction": "toa-sanctuary-town:sanctuary",
+		"level": 3,
+		"hitPoints": 20,
+		"attack": 12,
+		"defense": 8,
+		"damage": {
+			"min": 4,
+			"max": 6
+		},
+		"speed": 6,
+		"cost": {
+			"gold": 275
+		},
+		"growth": 7,
+		"special": false,
+		"abilities": {
+			"sanctuary": {
+				"type": "toa-sanctuary-town:SANCTUARY"
+			},
+			"waterReduction": {
+				"type": "SPELL_DAMAGE_REDUCTION",
+				"subtype": "water",
+				"val": 50,
+				"hidden": true
+			},
+			"lightningVulnerablity": {
+				"type": "MORE_DAMAGE_FROM_SPELL",
+				"subtype": "spell.lightningBolt",
+				"val": 25,
+				"hidden": true
+			},
+			"chainLightningVulnerablity": {
+				"type": "MORE_DAMAGE_FROM_SPELL",
+				"subtype": "spell.chainLightning",
+				"val": 25,
+				"hidden": true
+			},
+			"titanBoltVulnerablity": {
+				"type": "MORE_DAMAGE_FROM_SPELL",
+				"subtype": "spell.titanBolt",
+				"val": 25,
+				"hidden": true
+			}
+		}
+	},
+	"toa-sanctuary-town:coralPriestessAU": {
+		"upgrades": [
+			"toa-sanctuary-town:pearlPriestessAU",
+			"heroes-memorial.h7:h7SanctuaryNagaBather"
+		]
+	},
+	"heroes-memorial.h7:h7SanctuaryMizuonna": {
+		"faction": "toa-sanctuary-town:sanctuary",
+		"level": 4,
+		"hitPoints": 36,
+		"attack": 11,
+		"defense": 10,
+		"damage": {
+			"min": 8,
+			"max": 11
+		},
+		"speed": 8,
+		"cost": {
+			"gold": 400
+		},
+		"growth": 4,
+		"special": false,
+		"abilities": {
+			"sanctuary": {
+				"type": "toa-sanctuary-town:SANCTUARY"
+			},
+			"waterReduction": {
+				"type": "SPELL_DAMAGE_REDUCTION",
+				"subtype": "water",
+				"val": 50,
+				"hidden": true
+			},
+			"lightningVulnerablity": {
+				"type": "MORE_DAMAGE_FROM_SPELL",
+				"subtype": "spell.lightningBolt",
+				"val": 25,
+				"hidden": true
+			},
+			"chainLightningVulnerablity": {
+				"type": "MORE_DAMAGE_FROM_SPELL",
+				"subtype": "spell.chainLightning",
+				"val": 25,
+				"hidden": true
+			},
+			"titanBoltVulnerablity": {
+				"type": "MORE_DAMAGE_FROM_SPELL",
+				"subtype": "spell.titanBolt",
+				"val": 25,
+				"hidden": true
+			}
+		}
+	},
+	"toa-sanctuary-town:springSpiritAU": {
+		"upgrades": [
+			"toa-sanctuary-town:mizuKamiAU",
+			"heroes-memorial.h7:h7SanctuaryMizuonna"
+		]
+	},
+	"heroes-memorial.h7:h7SanctuaryDaimyo": {
+		"faction": "toa-sanctuary-town:sanctuary",
+		"level": 6,
+		"hitPoints": 115,
+		"attack": 15,
+		"defense": 17,
+		"damage": {
+			"min": 20,
+			"max": 24
+		},
+		"speed": 9,
+		"cost": {
+			"gold": 1400
+		},
+		"growth": 2,
+		"special": false,
+		"abilities": {
+			"sanctuary": {
+				"type": "toa-sanctuary-town:SANCTUARY"
+			},
+			"waterReduction": {
+				"type": "SPELL_DAMAGE_REDUCTION",
+				"subtype": "water",
+				"val": 50,
+				"hidden": true
+			},
+			"lightningVulnerablity": {
+				"type": "MORE_DAMAGE_FROM_SPELL",
+				"subtype": "spell.lightningBolt",
+				"val": 25,
+				"hidden": true
+			},
+			"chainLightningVulnerablity": {
+				"type": "MORE_DAMAGE_FROM_SPELL",
+				"subtype": "spell.chainLightning",
+				"val": 25,
+				"hidden": true
+			},
+			"titanBoltVulnerablity": {
+				"type": "MORE_DAMAGE_FROM_SPELL",
+				"subtype": "spell.titanBolt",
+				"val": 25,
+				"hidden": true
+			}
+		},
+		"graphics": {
+			"animation": "lots/sanctuary/DaimyoCrimson/battle.json",
+			"map": "lots/sanctuary/DaimyoCrimson/map.json",
+			"mapAttackFromLeft": "lots/sanctuary/DaimyoCrimson/map/atkL.png",
+			"mapAttackFromRight": "lots/sanctuary/DaimyoCrimson/map/atkR.png",
+			"iconLarge": "lots/sanctuary/icons/daimyoCrimson_large.png",
+			"iconSmall": "lots/sanctuary/icons/daimyoCrimson_small.png"
+		}
+	},
+	"toa-sanctuary-town:kenshiAU": {
+		"upgrades": [
+			"toa-sanctuary-town:kenseiAU",
+			"heroes-memorial.h7:h7SanctuaryDaimyo"
+		]
+	},
+	"heroes-memorial.h7:h7SanctuaryNagaFisher": {
+		"special": true
+	},
+	"heroes-memorial.h7:h7SanctuarySawaonna": {
+		"special": true
+	},
+	"heroes-memorial.h7:h7SanctuaryRonin": {
+		"special": true
+	},
 	"hota.factory:hotaDreadnought": {
 		"name": {
 			"plural": "Dreadnoughts",

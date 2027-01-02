@@ -2,7 +2,10 @@ import os, sys, json, numpy as np
 from PIL import Image
 SRC='/mnt/user-data/uploads/vcmi-lots/Mods/heroes-memorial/Mods/h7/Content/Sprites/h7/sanctuary/'
 OUT=sys.argv[1]
-SHIFT=0.42  # green (~0.33) -> purple/magenta (~0.8)
+NAME=sys.argv[2] if len(sys.argv)>2 else 'KappaShoya'
+NEWN=sys.argv[3] if len(sys.argv)>3 else 'KappaShoyaLeaper'
+ICON=sys.argv[4] if len(sys.argv)>4 else 'kappaShoyaLeaper'
+SHIFT=float(sys.argv[5]) if len(sys.argv)>5 else 0.42  # green (~0.33) -> purple/magenta (~0.8)
 def hue(img):
     a=np.asarray(img.convert('RGBA')).astype(np.float32)/255
     rgb=a[...,:3]; al=a[...,3:]
@@ -19,17 +22,17 @@ def hue(img):
     out=np.stack([np.choose(i,[v,q,p,p,t,v]),np.choose(i,[t,v,v,q,p,p]),np.choose(i,[p,p,t,v,v,q])],-1)
     res=np.concatenate([out,al],-1)
     return Image.fromarray((res*255+0.5).clip(0,255).astype(np.uint8),'RGBA')
-base=OUT+'/content/sprites/lots/sanctuary/KappaShoyaLeaper/'
+base=OUT+'/content/sprites/lots/sanctuary/'+NEWN+'/'
 for sub in ('battle','map'):
     os.makedirs(base+sub,exist_ok=True)
-    for f in os.listdir(SRC+'KappaShoya/'+sub):
-        im=Image.open(SRC+'KappaShoya/'+sub+'/'+f)
+    for f in os.listdir(SRC+NAME+'/'+sub):
+        im=Image.open(SRC+NAME+'/'+sub+'/'+f)
         (im if f.endswith('-overlay.png') else hue(im)).save(base+sub+'/'+f)
 for j in ('battle','map'):
-    d=json.load(open(SRC+f'KappaShoya/{j}.json'))
-    d['basepath']=f'lots/sanctuary/KappaShoyaLeaper/{"battle" if j=="battle" else "map"}/'
+    d=json.load(open(SRC+f'{NAME}/{j}.json'))
+    d['basepath']=f'lots/sanctuary/{NEWN}/{"battle" if j=="battle" else "map"}/'
     json.dump(d,open(base+f'{j}.json','w'),indent=1)
 os.makedirs(OUT+'/content/sprites/lots/sanctuary/icons',exist_ok=True)
 for s in ('large','small'):
-    hue(Image.open(SRC+f'icons/h7SanctuaryKappaShoya_{s}.png')).save(OUT+f'/content/sprites/lots/sanctuary/icons/kappaShoyaLeaper_{s}.png')
+    hue(Image.open(SRC+f'icons/h7Sanctuary{NAME}_{s}.png')).save(OUT+f'/content/sprites/lots/sanctuary/icons/{ICON}_{s}.png')
 print('ok', len(os.listdir(base+'battle')), len(os.listdir(base+'map')))

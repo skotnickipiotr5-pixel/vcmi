@@ -744,6 +744,27 @@ def sanctuary_rework(creatures, towns, pl):
                 H7 + 'h7SanctuaryKappaShoya'):
         creatures.setdefault(cid, {})['special'] = True
 
+    # the H7 Naga Ryoshi, Mizu-Onna and (recoloured) Daimyo: alternative upgrades on levels 3, 4 and 6 (the user, 2.01)
+    def town_growth(lvl):
+        return loads(z.read(f'config/creatures/sanctuary/lvl{lvl}Up.json').decode('utf-8-sig')).popitem()[1].get('growth', 1)
+    alt_up = {3: (H7 + 'h7SanctuaryNagaBather', 'coralPriestessAU', 'pearlPriestessAU', (20, 12, 8, (4, 6), 6, {'gold': 275})),
+              4: (H7 + 'h7SanctuaryMizuonna', 'springSpiritAU', 'mizuKamiAU', (36, 11, 10, (8, 11), 8, {'gold': 400})),
+              6: (H7 + 'h7SanctuaryDaimyo', 'kenshiAU', 'kenseiAU', (115, 15, 17, (20, 24), 9, {'gold': 1400}))}
+    for lvl, (cid, base, up, (hp, a, d, (dmin, dmax), sp, cost)) in alt_up.items():
+        src = stats.MEM[cid]
+        drop = [k for k in src.get('abilities', {}) if k in ('resWater', 'vulnEarth')]
+        creatures[cid] = {'faction': fac, 'level': lvl, 'hitPoints': hp, 'attack': a, 'defense': d,
+                          'damage': {'min': dmin, 'max': dmax}, 'speed': sp, 'cost': cost, 'growth': town_growth(lvl),
+                          'special': False, 'abilities': naga_of(cid, drop)}
+        creatures[f'{SANCT}:{base}'] = {'upgrades': [f'{SANCT}:{up}', cid]}
+    dm = stats.MEM[H7 + 'h7SanctuaryDaimyo']['graphics']
+    creatures[H7 + 'h7SanctuaryDaimyo']['graphics'] = dict(
+        animation='lots/sanctuary/DaimyoCrimson/battle.json', map='lots/sanctuary/DaimyoCrimson/map.json',
+        mapAttackFromLeft='lots/sanctuary/DaimyoCrimson/map/atkL.png', mapAttackFromRight='lots/sanctuary/DaimyoCrimson/map/atkR.png',
+        iconLarge='lots/sanctuary/icons/daimyoCrimson_large.png', iconSmall='lots/sanctuary/icons/daimyoCrimson_small.png')
+    for cid in (H7 + 'h7SanctuaryNagaFisher', H7 + 'h7SanctuarySawaonna', H7 + 'h7SanctuaryRonin'):
+        creatures.setdefault(cid, {})['special'] = True
+
     b = t['buildings']
     alt5, alt5up = 'lotsDwellingLvl5B', 'lotsDwellingUpLvl5B'
     alt7b, alt7bup, alt7c, alt7cup = 'lotsDwellingLvl7B', 'lotsDwellingUpLvl7B', 'lotsDwellingLvl7C', 'lotsDwellingUpLvl7C'
@@ -764,6 +785,12 @@ def sanctuary_rework(creatures, towns, pl):
                             'mode': 'auto', 'requires': ['allOf', ['dwellingUpLvl1']]},
         'dwellingUp2Lvl2': {'name': 'Upg. Blessed Pond', 'description': 'Allows you to recruit Leaping Kappa Shoyas.',
                             'mode': 'auto', 'requires': ['allOf', ['dwellingUpLvl2']]},
+        'dwellingUp2Lvl3': {'name': 'Upg. Pearl Sanctuary', 'description': 'Allows you to recruit Naga Ryoshi.',
+                            'mode': 'auto', 'requires': ['allOf', ['dwellingUpLvl3']]},
+        'dwellingUp2Lvl4': {'name': 'Upg. Sanctified Source', 'description': 'Allows you to recruit Mizu-Onna.',
+                            'mode': 'auto', 'requires': ['allOf', ['dwellingUpLvl4']]},
+        'dwellingUp2Lvl6': {'name': 'Upg. Sunken Dojo', 'description': 'Allows you to recruit Daimyo.',
+                            'mode': 'auto', 'requires': ['allOf', ['dwellingUpLvl6']]},
         'dwellingLvl5': {'name': 'Ocean Shrine', 'description': 'Allows you to recruit Ocean Guards.',
                          'requires': ['allOf', r5, ['noneOf', [alt5]]]},
         'dwellingUpLvl5': {'name': 'Upg. Ocean Shrine', 'description': 'Allows you to recruit Depth Guards.'},
@@ -795,7 +822,8 @@ def sanctuary_rework(creatures, towns, pl):
         up = st[f'dwellingUpLvl{level}']
         return {'animation': 'town-screen/cyan', 'x': up['x'], 'y': up['y'], 'z': up['z'], 'border': up['border'],
                 'area': up['area'], 'hidden': True, 'builds': f'dwellingUpLvl{level}'}
-    structures = {'dwellingUp2Lvl1': hidden_up(1), 'dwellingUp2Lvl2': hidden_up(2),
+    structures = {'dwellingUp2Lvl1': hidden_up(1), 'dwellingUp2Lvl2': hidden_up(2), 'dwellingUp2Lvl3': hidden_up(3),
+                  'dwellingUp2Lvl4': hidden_up(4), 'dwellingUp2Lvl6': hidden_up(6),
                   alt5: st['dwellingLvl5'], alt5up: st['dwellingUpLvl5'],
                   alt7b: st['dwellingLvl7'], alt7bup: st['dwellingUpLvl7'],
                   alt7c: st['dwellingLvl7'], alt7cup: st['dwellingUpLvl7']}
@@ -814,6 +842,9 @@ def sanctuary_rework(creatures, towns, pl):
     town.setdefault('creatures', {}).update({
         'modify@1': [S('sharkGuardAU'), S('wanizameAU'), H7 + 'h7SanctuaryWanizame'],
         'modify@2': [S('kappaAU'), S('kappaShoyaAU'), f'{SCOPE}:lotsKappaShoyaLeaper'],
+        'modify@3': [S('coralPriestessAU'), S('pearlPriestessAU'), H7 + 'h7SanctuaryNagaBather'],
+        'modify@4': [S('springSpiritAU'), S('mizuKamiAU'), H7 + 'h7SanctuaryMizuonna'],
+        'modify@6': [S('kenshiAU'), S('kenseiAU'), H7 + 'h7SanctuaryDaimyo'],
         'modify@5': [H7 + 'h7SanctuaryOceanGuard', H7 + 'h7SanctuaryDepthGuard', H7 + 'h7SanctuarySpiritMonkey',
                      H7 + 'h7SanctuaryMonkeyKing'],
         'modify@7': [S('kirinAU'), S('sacredKirinAU'), S('enragedKirinAU'), H7 + 'h7NeutralBushi', H7 + 'h7NeutralSeaGod',
@@ -823,10 +854,13 @@ def sanctuary_rework(creatures, towns, pl):
     town['hallSlots'] = hall
     town['lotsHallAlternatives'] = [alt5, alt7b, alt7c]
     PLB = {'dwellingUp2Lvl1': 'Ulepszony Wał Rafy', 'dwellingUp2Lvl2': 'Ulepszony Błogosławiony Staw',
+           'dwellingUp2Lvl3': 'Ulepszone Perłowe Sanktuarium', 'dwellingUp2Lvl4': 'Ulepszone Uświęcone Źródło',
+           'dwellingUp2Lvl6': 'Ulepszone Zatopione Dojo',
            'dwellingLvl5': 'Świątynia Oceanu', 'dwellingUpLvl5': 'Ulepszona Świątynia Oceanu',
            alt5: 'Chram Małp', alt5up: 'Ulepszony Chram Małp', alt7b: 'Chram Bushi', alt7bup: 'Ulepszony Chram Bushi',
            alt7c: 'Głębiny Unagi', alt7cup: 'Ulepszone Głębiny Unagi', 'horde2': 'Pływowe Sadzawki', 'horde2Upgr': 'Pływowe Sadzawki'}
     PLD = {'dwellingUp2Lvl1': 'Wanizame Krwiopijcy', 'dwellingUp2Lvl2': 'Kappa Shoya Skoczkowie',
+           'dwellingUp2Lvl3': 'Naga Ryoshi', 'dwellingUp2Lvl4': 'Mizu-Onna', 'dwellingUp2Lvl6': 'Daimyo',
            'dwellingLvl5': 'Strażnicy Oceanu', 'dwellingUpLvl5': 'Strażnicy Głębin', alt5: 'Prorocy Yoseikan',
            alt5up: 'Saru No', alt7b: 'Bushi Jinja', alt7bup: 'Umi no Kami', alt7c: 'Unagi', alt7cup: 'Denki Unagi'}
     for bid, n in PLB.items():

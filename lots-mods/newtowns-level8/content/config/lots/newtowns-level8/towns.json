@@ -1959,6 +1959,21 @@
 					"toa-sanctuary-town:kappaShoyaAU",
 					"legacy-of-the-silence.town-tweaks.newtowns-level8:lotsKappaShoyaLeaper"
 				],
+				"modify@3": [
+					"toa-sanctuary-town:coralPriestessAU",
+					"toa-sanctuary-town:pearlPriestessAU",
+					"heroes-memorial.h7:h7SanctuaryNagaBather"
+				],
+				"modify@4": [
+					"toa-sanctuary-town:springSpiritAU",
+					"toa-sanctuary-town:mizuKamiAU",
+					"heroes-memorial.h7:h7SanctuaryMizuonna"
+				],
+				"modify@6": [
+					"toa-sanctuary-town:kenshiAU",
+					"toa-sanctuary-town:kenseiAU",
+					"heroes-memorial.h7:h7SanctuaryDaimyo"
+				],
 				"modify@5": [
 					"heroes-memorial.h7:h7SanctuaryOceanGuard",
 					"heroes-memorial.h7:h7SanctuaryDepthGuard",
@@ -2009,6 +2024,39 @@
 						"allOf",
 						[
 							"dwellingUpLvl2"
+						]
+					]
+				},
+				"dwellingUp2Lvl3": {
+					"name": "Upg. Pearl Sanctuary",
+					"description": "Allows you to recruit Naga Ryoshi.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl3"
+						]
+					]
+				},
+				"dwellingUp2Lvl4": {
+					"name": "Upg. Sanctified Source",
+					"description": "Allows you to recruit Mizu-Onna.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl4"
+						]
+					]
+				},
+				"dwellingUp2Lvl6": {
+					"name": "Upg. Sunken Dojo",
+					"description": "Allows you to recruit Daimyo.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl6"
 						]
 					]
 				},
@@ -2228,6 +2276,36 @@
 					"area": "town-screen/sanctuary/areas/kappa02",
 					"hidden": true,
 					"builds": "dwellingUpLvl2"
+				},
+				"dwellingUp2Lvl3": {
+					"animation": "town-screen/cyan",
+					"x": 112,
+					"y": 119,
+					"z": 10,
+					"border": "town-screen/sanctuary/borders/priestess02",
+					"area": "town-screen/sanctuary/areas/priestess02",
+					"hidden": true,
+					"builds": "dwellingUpLvl3"
+				},
+				"dwellingUp2Lvl4": {
+					"animation": "town-screen/cyan",
+					"x": 552,
+					"y": 73,
+					"z": 2,
+					"border": "town-screen/sanctuary/borders/spirit02",
+					"area": "town-screen/sanctuary/areas/spirit02",
+					"hidden": true,
+					"builds": "dwellingUpLvl4"
+				},
+				"dwellingUp2Lvl6": {
+					"animation": "town-screen/cyan",
+					"x": 331,
+					"y": 205,
+					"z": 8,
+					"border": "town-screen/sanctuary/borders/naga02",
+					"area": "town-screen/sanctuary/areas/naga02",
+					"hidden": true,
+					"builds": "dwellingUpLvl6"
 				},
 				"lotsDwellingLvl5B": {
 					"animation": "town-screen/sanctuary/buildings/maiden01",
