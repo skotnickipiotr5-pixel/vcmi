@@ -2339,6 +2339,8 @@ TOWN_LINEUPS = {
                                 "mode": "auto", "upgrades": "dwellingLvl2", "requires": ["dwellingUpLvl2"]},
         },
         "polish": {"dwellingUp2Lvl2": ("Ul. Aleja rafowa", "Pozwala rekrutować: Szczurzy Grenadierzy.")},
+        # the user, 2.01: the town is called Pirate Bay in Polish
+        "polishRaw": {"faction.haven-town.modern.haven.name": "Zatoka Piratów", "faction.haven-town.haven.name": "Zatoka Piratów"},
     },
     # Sanctuary / Ostoja (retreat-town; the user's plan): only base + upgrade (the third versions leave the town and
     # become neutral); tiers 1-2 VCMI; tiers 3 and 4 swap places as in LotS (Dhuta = LotS Mace Soldiers on tier 3,
