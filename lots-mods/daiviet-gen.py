@@ -198,18 +198,19 @@ spells['lotsDvBarricade'] = {
     'defaultGainChance': 0, 'gainChance': {}, 'animation': {}, 'sounds': {'cast': 'BUILDTWN'},
     'flags': {'positive': True, 'special': True}, 'targetCondition': {},
     'levels': {'base': {'range': '0', 'power': 0, 'cost': 0,
-                        'description': 'Once per battle (at least 30 villagers): builds a wooden barricade on a free hex, '
+                        'description': 'Once per battle (at least 30 villagers): builds a wooden barricade on a free hex next to the villagers, '
                                        '1 HP per villager. It never acts; enemies destroy it by attacking.',
                         'targetModifier': {'clearAffected': True},
                         'battleEffects': {'summon': {'type': 'core:summon', 'id': 'lotsDvBarricade',
                                                      'permanent': False, 'exclusive': False, 'summonSameUnit': False,
-                                                     'atTarget': True}}},
+                                                     # the user, 2.01: only on a free hex next to the villagers
+                                                     'lotsAdjacentHex': True}}},
                'none': {}, 'basic': {}, 'advanced': {}, 'expert': {}},
 }
 pl[f'spell.{SCOPE}.lotsDvBarricade.name'] = 'Barykada'
 for lv in ('none', 'basic', 'advanced', 'expert'):
     pl[f'spell.{SCOPE}.lotsDvBarricade.description.{lv}'] = (
-        'Raz na bitwę (co najmniej 30 wieśniaków): stawia drewnianą barykadę na wolnym polu, 1 punkt życia na każdego '
+        'Raz na bitwę (co najmniej 30 wieśniaków): stawia drewnianą barykadę na wolnym polu obok wieśniaków, 1 punkt życia na każdego '
         'wieśniaka. Barykada nie działa; wrogowie niszczą ją atakami.')
 new_abilities['dv_creature_lvl1_up'] = {
     'lotsBarricade': {'type': 'SPELLCASTER', 'subtype': 'spell.lotsDvBarricade', 'val': 0},

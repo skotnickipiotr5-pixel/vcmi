@@ -124,7 +124,44 @@ end
 --- converts specified range into actual list of affected targets
 --- for example, area damage spells should locate all units on affected hexes
 --- and return list of affected units
+local NEIGHBOURS = { "copyToNorthWest", "copyToNorthEast", "copyToEast", "copyToSouthEast", "copyToSouthWest", "copyToWest" }
+
+--- LotS: lotsAdjacentHex - the aimed hex itself, only when it is free and next to the casting unit (Dai Viet barricade)
+function Script:lotsAdjacentTarget(mechanics, aimPoint)
+	local battle = mechanics:getBattle()
+	local caster = mechanics:getUnitCaster()
+	if caster == nil or #aimPoint == 0 or aimPoint[1].hex == nil or not aimPoint[1].hex:isAvailable() then
+		return {}
+	end
+	local aim = aimPoint[1].hex
+	if battle:getUnitByPos(aim, true) ~= nil or #battle:getObstaclesOnPos(aim, false) > 0 then
+		return {}
+	end
+	local hexes = caster:getHexes()
+	for i = 1, hexes:size() do
+		local own = hexes:at(i)
+		for _, d in ipairs(NEIGHBOURS) do
+			local n = own[d](own)
+			if n:isValid() and n == aim then
+				return { { hex = aim, unit = nil } }
+			end
+		end
+	end
+	return {}
+end
+
+function Script:applicableTarget(mechanics, problem, target)
+	if rawget(self, "lotsAdjacentHex") == true and #target == 0 then
+		problem:addStandard(mechanics, ENUM.SpellCastProblem.noAppropriateTarget)
+		return false
+	end
+	return true
+end
+
 function Script:transformTarget(mechanics, aimPoint, spellTarget)
+	if rawget(self, "lotsAdjacentHex") == true then
+		return self:lotsAdjacentTarget(mechanics, aimPoint)
+	end
 	local creature = LIBRARY:getCreatureByName(self.id)
 	local battle = mechanics:getBattle()
 	-- own summoned unit that is hypnotized fights for the enemy, so it is not reinforced

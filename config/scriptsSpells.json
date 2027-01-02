@@ -231,7 +231,8 @@
 				"summonByHealth" : { "type" : "boolean" },
 				"summonSameUnit" : { "type" : "boolean" },
 				"atTarget" : { "type" : "boolean" },
-				"nearCaster" : { "type" : "boolean" }
+				"nearCaster" : { "type" : "boolean" },
+				"lotsAdjacentHex" : { "type" : "boolean", "description" : "LotS: the creature appears on the aimed hex, which must be free and next to the casting unit" }
 			},
 			"additionalProperties" : false
 		}

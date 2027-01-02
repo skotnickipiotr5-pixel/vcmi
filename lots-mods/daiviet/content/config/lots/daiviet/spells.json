@@ -252,7 +252,7 @@
 				"range": "0",
 				"power": 0,
 				"cost": 0,
-				"description": "Once per battle (at least 30 villagers): builds a wooden barricade on a free hex, 1 HP per villager. It never acts; enemies destroy it by attacking.",
+				"description": "Once per battle (at least 30 villagers): builds a wooden barricade on a free hex next to the villagers, 1 HP per villager. It never acts; enemies destroy it by attacking.",
 				"targetModifier": {
 					"clearAffected": true
 				},
@@ -263,7 +263,7 @@
 						"permanent": false,
 						"exclusive": false,
 						"summonSameUnit": false,
-						"atTarget": true
+						"lotsAdjacentHex": true
 					}
 				}
 			},
