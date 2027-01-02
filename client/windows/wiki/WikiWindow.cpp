@@ -60,6 +60,11 @@
 #include "../../../lib/mapping/MapFeaturesH3M.h"
 #include "../../../lib/mapping/MapFormat.h"
 #include "../../../lib/mapObjects/CGHeroInstance.h"
+#include "../../../lib/mapObjectConstructors/CObjectClassesHandler.h"
+#include "../../../lib/mapObjectConstructors/AObjectTypeHandler.h"
+#include "../../../lib/mapObjectConstructors/CommonConstructors.h"
+#include "../../../lib/rewardable/Info.h"
+#include "../../../lib/texts/MetaString.h"
 
 // ============================================================================
 // Built-in category string-id → WikiCategory mapping
@@ -470,6 +475,117 @@ WikiWindow::WikiWindow(WikiWindow::Style style_, std::optional<WikiEntryKey> ini
 	{
 		const auto iGlossary = static_cast<int>(WikiCategory::GLOSSARY);
 		std::sort(categoryEntries[iGlossary].begin(), categoryEntries[iGlossary].end(),
+		          [](const WikiEntry & a, const WikiEntry & b){ return a.name < b.name; });
+	}
+
+	// LotS: "Map objects" - every building a hero can visit on the adventure map, with what it does
+	// (no creature dwellings, monsters, treasures, towns, heroes or decorations)
+	{
+		const auto idx = static_cast<int>(categoryNames.size());
+		categoryNames.push_back(LIBRARY->generaltexth->translate("vcmi.wiki.category.mapObjects"));
+		categoryEntries.emplace_back();
+		customCategoryIds["lotsMapObjects"] = idx;
+
+		static const std::set<std::string> handlers = {
+			"configurable", "flaggable", "market", "hillFort", "shipyard", "mine", "borderGate", "borderGuard",
+			"denOfThieves", "garrison", "keymaster", "magi", "obelisk", "prison", "questGuard", "seerHut", "sign",
+			"siren", "monolith", "subterraneanGate", "whirlpool"};
+		auto textOf = [](const std::string & id) -> std::string
+		{
+			if(id.empty() || !LIBRARY->generaltexth->identifierExists(TextIdentifier(id)))
+				return "";
+			return LIBRARY->generaltexth->translate(id);
+		};
+		// a message of a configurable object: a text id ("@id"), its own text (registered under the object) or an
+		// index of the H3 adventure texts
+		auto messageOf = [&textOf](const JsonNode & value, const std::string & ownId) -> std::string
+		{
+			if(value.isNumber())
+			{
+				MetaString text;
+				text.appendLocalString(EMetaText::ADVOB_TXT, static_cast<ui32>(value.Float()));
+				return text.toString(&GAME->translator());
+			}
+			if(value.isVector())
+			{
+				std::string all;
+				for(const auto & part : value.Vector())
+				{
+					if(part.isNumber())
+					{
+						MetaString text;
+						text.appendLocalString(EMetaText::ADVOB_TXT, static_cast<ui32>(part.Float()));
+						all += text.toString(&GAME->translator());
+					}
+					else if(part.isString())
+						all += part.String();
+				}
+				return all;
+			}
+			if(!value.isString() || value.String().empty())
+				return "";
+			if(value.String().front() == '@')
+				return textOf(value.String().substr(1));
+			return textOf(ownId);
+		};
+		std::set<std::string> seen;
+		for(const auto & type : LIBRARY->objtypeh->knownObjects())
+		{
+			const std::string handlerName = LIBRARY->objtypeh->getObjectHandlerName(type);
+			if(!handlers.count(handlerName))
+				continue;
+			for(const auto & subtype : LIBRARY->objtypeh->knownSubObjects(type))
+			{
+				const AObjectTypeHandler * handler = nullptr;
+				try { handler = &LIBRARY->objtypeh->getHandlerFor(type, subtype); } catch(...) { continue; }
+				if(!handler)
+					continue;
+				const std::string name = handler->getNameTranslated();
+				if(name.empty())
+					continue;
+				const std::string base = handler->getBaseTextID();
+				std::string description;
+				if(handlerName == "configurable")
+				{
+					const auto info = handler->getObjectInfo();
+					const auto * rewardable = dynamic_cast<const Rewardable::Info *>(info.get());
+					if(!rewardable)
+						continue;
+					const JsonNode & config = rewardable->getParameters();
+					// things that are picked up (chests, campfires, flotsam...) are treasures, not buildings
+					bool picked = false;
+					for(const std::string mode : {"rewards", "onVisited"})
+						for(const auto & reward : config[mode].Vector())
+							picked = picked || reward["removeObject"].Bool();
+					if(picked)
+						continue;
+					description = messageOf(config["description"], base + ".description");
+					if(description.empty())
+						description = messageOf(config["onSelectMessage"], base + ".onSelect");
+					if(description.empty() && !config["rewards"].Vector().empty())
+						description = messageOf(config["rewards"][0]["message"], base + ".rewards.0");
+					if(description.empty())
+						description = messageOf(config["onVisitedMessage"], base + ".onVisited");
+				}
+				else if(const auto * mine = dynamic_cast<const MineInstanceConstructor *>(handler))
+					description = textOf(mine->getDescriptionTextID());
+				else
+					description = textOf(base + ".description");
+				const std::string general = textOf("vcmi.wiki.mapObject.handler." + handlerName);
+				if(description.empty())
+					description = general.empty() ? LIBRARY->generaltexth->translate("vcmi.wiki.mapObject.noDescription") : general;
+				else if(!general.empty() && handlerName != "configurable")
+					description += "\n\n" + general;
+				// H3 colour markers are not markdown
+				boost::erase_all(description, "{");
+				boost::erase_all(description, "}");
+				if(!seen.insert(name + "\n" + description).second)
+					continue;
+				categoryEntries[idx].push_back({handler->getJsonKey(), name, description, std::nullopt,
+					handler->getModScope(), ""});
+			}
+		}
+		std::sort(categoryEntries[idx].begin(), categoryEntries[idx].end(),
 		          [](const WikiEntry & a, const WikiEntry & b){ return a.name < b.name; });
 	}
 
