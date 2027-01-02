@@ -86,6 +86,33 @@ for level, line in LINES.items():
             if t:
                 pl[f'creatures.{SCOPE}.{NEW[old]}.bonus.{k}'] = t
 
+# the user, 2.01: the abilities of the LotS Preserve units (LotS creature windows; level 3 has no LotS counterpart -
+# the LotS Bees / Hornets are other creatures - and keeps its classic abilities)
+SLOW = {'type': 'SPELL_AFTER_ATTACK', 'subtype': 'spell.slow', 'val': 100, 'addInfo': [1, 0]}
+LOTS_ABILITIES = {
+    'treelurker': {},
+    'caveleaper': {'retaliateTwice': {'type': 'ADDITIONAL_RETALIATION', 'val': 1}},
+    'foxdruid': {'shooter': {'type': 'SHOOTER'}},
+    'highdruid': {'shooter': {'type': 'SHOOTER'}},
+    'hippogryph': {'flying': {'type': 'FLYING'}},
+    'grimhippo': {'flying': {'type': 'FLYING'}, 'killExtraTurn': {'type': 'LOTS_KILL_EXTRA_TURN'}},
+    'fairybear': {'defendGrowth': {'type': 'LOTS_DEFEND_GROWTH', 'val': 5},
+                  'unlimitedRetaliation': {'type': 'UNLIMITED_RETALIATIONS'}},
+    'mysticalbear': {'defendGrowth': {'type': 'LOTS_DEFEND_GROWTH', 'val': 10},
+                     'unlimitedRetaliation': {'type': 'UNLIMITED_RETALIATIONS'}},
+    'treant': {'shooter': {'type': 'SHOOTER'}, 'slow': SLOW},
+    'ancienttreant': {'shooter': {'type': 'SHOOTER'}, 'slow': SLOW, 'areaShot': {'type': 'SHOOTS_ALL_ADJACENT'}},
+}
+# the LotS Treants throw rocks (8 / 16 shots): the Treant gets the missile of the Ancient Treant
+creatures[NEW['treant']]['shots'] = 8
+creatures[NEW['treant']]['graphics']['missile'] = copy.deepcopy(creatures[NEW['ancienttreant']]['graphics']['missile'])
+creatures[NEW['ancienttreant']]['shots'] = 16
+for old, abilities in LOTS_ABILITIES.items():
+    c = creatures[NEW[old]]
+    c['abilities'] = abilities
+    for k in [k for k in pl if k.startswith(f'creatures.{SCOPE}.{NEW[old]}.bonus.') or k == f'creatures.{SCOPE}.{NEW[old]}.description']:
+        del pl[k]
+
 # the two classic spells that name their casters
 for f, key in (('symbiosis', 'symbiosis'), ('wolverineHeart', 'wolverineHeart')):
     s = loads(zc.read(CL[f'config/preserve/newoldspells/{f}.json'.lower()]).decode('utf-8-sig'))[key]

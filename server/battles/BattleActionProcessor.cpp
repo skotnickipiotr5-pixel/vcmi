@@ -3133,7 +3133,8 @@ void BattleActionProcessor::lotsAfterAttack(const CBattleInfoCallback & battle, 
 	}
 
 	// Judge: the extra move also follows when the attack itself wiped the whole stack out
-	if(stack->alive() && stack->hasBonusOfType(BonusType::LOTS_EXECUTE) && !target->alive() && targetCountBefore > 0
+	// LOTS_KILL_EXTRA_TURN (Grim Hippogryphs): the same extra move after annihilating a stack
+	if(stack->alive() && (stack->hasBonusOfType(BonusType::LOTS_EXECUTE) || stack->hasBonusOfType(BonusType::LOTS_KILL_EXTRA_TURN)) && !target->alive() && targetCountBefore > 0
 		&& !stack->hasBonusOfType(BonusType::LOTS_EXTRA_TURN))
 	{
 		SetStackEffect sse;
