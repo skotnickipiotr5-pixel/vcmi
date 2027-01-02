@@ -124,7 +124,7 @@ local function step(hex, direction)
 end
 
 --- LotS: lotsBehindTarget - the hex behind the target, as seen from the casting unit standing next to it
-function Script:lotsBehindTarget(mechanics, spellTarget)
+function Script:lotsHexesBehindTarget(mechanics, spellTarget)
 	local battle = mechanics:getBattle()
 	local caster = mechanics:getUnitCaster()
 	local result = {}
@@ -161,8 +161,10 @@ end
 
 function Script:transformTarget(mechanics, aimPoint, spellTarget)
 	if mechanics:isMassive() then return {} end
-	if self.lotsBehindTarget and mechanics:getUnitCaster() ~= nil then
-		return self:lotsBehindTarget(mechanics, spellTarget)
+	-- the parameter, not the method: self falls back to the script table for missing parameters (a method with the
+	-- same name made every obstacle cast by a unit look for a target behind a unit, so a free hex got none)
+	if rawget(self, "lotsBehindTarget") == true and mechanics:getUnitCaster() ~= nil then
+		return self:lotsHexesBehindTarget(mechanics, spellTarget)
 	end
 
 	local opts   = sideOptions(self, mechanics:getCasterSide())
