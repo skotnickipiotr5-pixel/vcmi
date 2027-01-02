@@ -1,0 +1,11 @@
+{
+	"basepath": "lots/daiviet/barricade/map/",
+	"sequences": [
+		{
+			"group": 0,
+			"frames": [
+				"stand.png"
+			]
+		}
+	]
+}

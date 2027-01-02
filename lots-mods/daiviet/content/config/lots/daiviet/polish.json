@@ -25,5 +25,12 @@
 	"building.dai-viet.daiviet.dwellingUp2Lvl6.name": "Świątynia Góry",
 	"building.dai-viet.daiviet.dwellingUp2Lvl6.description": "Pozwala rekrutować: Duchy Góry.",
 	"building.dai-viet.daiviet.dwellingLvl8.name": "Świątynia Kim Quy",
-	"building.dai-viet.daiviet.dwellingLvl8.description": "Pozwala rekrutować: Kim Quy."
+	"building.dai-viet.daiviet.dwellingLvl8.description": "Pozwala rekrutować: Kim Quy.",
+	"creatures.legacy-of-the-silence.town-tweaks.daiviet.lotsDvBarricade.name.singular": "Barykada",
+	"creatures.legacy-of-the-silence.town-tweaks.daiviet.lotsDvBarricade.name.plural": "Barykady",
+	"spell.legacy-of-the-silence.town-tweaks.daiviet.lotsDvBarricade.name": "Barykada",
+	"spell.legacy-of-the-silence.town-tweaks.daiviet.lotsDvBarricade.description.none": "Raz na bitwę (co najmniej 30 wieśniaków): stawia drewnianą barykadę na wolnym polu, 1 punkt życia na każdego wieśniaka. Barykada nie działa; wrogowie niszczą ją atakami.",
+	"spell.legacy-of-the-silence.town-tweaks.daiviet.lotsDvBarricade.description.basic": "Raz na bitwę (co najmniej 30 wieśniaków): stawia drewnianą barykadę na wolnym polu, 1 punkt życia na każdego wieśniaka. Barykada nie działa; wrogowie niszczą ją atakami.",
+	"spell.legacy-of-the-silence.town-tweaks.daiviet.lotsDvBarricade.description.advanced": "Raz na bitwę (co najmniej 30 wieśniaków): stawia drewnianą barykadę na wolnym polu, 1 punkt życia na każdego wieśniaka. Barykada nie działa; wrogowie niszczą ją atakami.",
+	"spell.legacy-of-the-silence.town-tweaks.daiviet.lotsDvBarricade.description.expert": "Raz na bitwę (co najmniej 30 wieśniaków): stawia drewnianą barykadę na wolnym polu, 1 punkt życia na każdego wieśniaka. Barykada nie działa; wrogowie niszczą ją atakami."
 }

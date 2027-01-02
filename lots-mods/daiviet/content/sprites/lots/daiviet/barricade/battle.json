@@ -1,0 +1,129 @@
+{
+	"basepath": "lots/daiviet/barricade/battle/",
+	"sequences": [
+		{
+			"group": 0,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 1,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 2,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 3,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 4,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 7,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 8,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 11,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 12,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 13,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 14,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 15,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 16,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 17,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 18,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 19,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 20,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 21,
+			"frames": [
+				"stand.png"
+			]
+		},
+		{
+			"group": 5,
+			"frames": [
+				"death_0.png",
+				"death_1.png",
+				"death_2.png",
+				"death_3.png",
+				"death_4.png"
+			]
+		},
+		{
+			"group": 22,
+			"frames": [
+				"dead.png"
+			]
+		}
+	]
+}

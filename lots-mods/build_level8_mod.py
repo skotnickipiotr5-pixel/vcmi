@@ -1622,7 +1622,8 @@ TOWN_LINEUPS = {
             "new-pavilion:venomousWadjet": {
                 "level": 1, "hitPoints": 6, "speed": 7, "attack": 6, "defense": 5, "damage": {"min": 2, "max": 3},
                 "cost": {"gold": 75}, "growth": 14,
-                "abilities": {"poisonous": None, "preemptive": {"type": "FIRST_STRIKE"}}},
+                # the user, 2.01: 20% chance of basic Poison instead of the preemptive retaliation
+                "abilities": {"poisonous": None, "lotsPoison": {"type": "SPELL_AFTER_ATTACK", "subtype": "spell.poison", "val": 20, "addInfo": [1, 0]}}},
             "new-pavilion:whipper": {
                 "upgrades": ["new-pavilion:overseer", "lotsDesertGuard"],
                 "level": 2, "hitPoints": 12, "speed": 4, "attack": 6, "defense": 3, "damage": {"min": 2, "max": 4},

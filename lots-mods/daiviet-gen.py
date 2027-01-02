@@ -176,6 +176,49 @@ new_abilities = {
     'dv_creature_lvl4': {'lotsLineBreak': {'type': 'LOTS_LINE_BREAK', 'val': 30}},
     'dv_creature_lvl4_up': {'lotsLineBreak': {'type': 'LOTS_LINE_BREAK', 'val': 30}},
 }
+# tier 1 upgraded (Bamboo Villagers): once per battle, at least 30 in the stack, a wooden barricade (the user's model,
+# 2.01) on a chosen hex: 1 HP per villager, it never acts, enemies destroy it by attacking
+creatures['lotsDvBarricade'] = {
+    'name': {'singular': 'Barricade', 'plural': 'Barricades'}, 'faction': 'daiviet', 'level': 1, 'special': True,
+    'hitPoints': 1, 'speed': 0, 'attack': 0, 'defense': 0, 'damage': {'min': 0, 'max': 0},
+    'cost': {'gold': 0}, 'growth': 0, 'fightValue': 1, 'aiValue': 1, 'advMapAmount': {'min': 1, 'max': 1},
+    'abilities': {'inactive': {'type': 'NOT_ACTIVE'}, 'noRetaliation': {'type': 'NO_RETALIATION'},
+                  'nonLiving': {'type': 'NON_LIVING'}, 'mind': {'type': 'MIND_IMMUNITY'},
+                  'noMorale': {'type': 'NO_MORALE'}, 'noLuck': {'type': 'NO_LUCK'}},
+    'graphics': {'animation': 'lots/daiviet/barricade/battle.json', 'map': 'lots/daiviet/barricade/map.json',
+                 'iconLarge': 'lots/daiviet/barricade/icons/barricade_large.png',
+                 'iconSmall': 'lots/daiviet/barricade/icons/barricade_small.png'},
+    'sound': {'killed': 'DRAWBRG.wav', 'wince': 'BLOCK.wav'},
+}
+pl[f'creatures.{SCOPE}.lotsDvBarricade.name.singular'] = 'Barykada'
+pl[f'creatures.{SCOPE}.lotsDvBarricade.name.plural'] = 'Barykady'
+spells['lotsDvBarricade'] = {
+    'type': 'ability', 'name': 'Barricade', 'targetType': 'LOCATION', 'level': 0, 'power': 0,
+    'school': {'air': False, 'earth': False, 'fire': False, 'water': False},
+    'defaultGainChance': 0, 'gainChance': {}, 'animation': {}, 'sounds': {'cast': 'BUILDTWN'},
+    'flags': {'positive': True, 'special': True}, 'targetCondition': {},
+    'levels': {'base': {'range': '0', 'power': 0, 'cost': 0,
+                        'description': 'Once per battle (at least 30 villagers): builds a wooden barricade on a free hex, '
+                                       '1 HP per villager. It never acts; enemies destroy it by attacking.',
+                        'targetModifier': {'clearAffected': True},
+                        'battleEffects': {'summon': {'type': 'core:summon', 'id': 'lotsDvBarricade',
+                                                     'permanent': False, 'exclusive': False, 'summonSameUnit': False,
+                                                     'atTarget': True}}},
+               'none': {}, 'basic': {}, 'advanced': {}, 'expert': {}},
+}
+pl[f'spell.{SCOPE}.lotsDvBarricade.name'] = 'Barykada'
+for lv in ('none', 'basic', 'advanced', 'expert'):
+    pl[f'spell.{SCOPE}.lotsDvBarricade.description.{lv}'] = (
+        'Raz na bitwę (co najmniej 30 wieśniaków): stawia drewnianą barykadę na wolnym polu, 1 punkt życia na każdego '
+        'wieśniaka. Barykada nie działa; wrogowie niszczą ją atakami.')
+new_abilities['dv_creature_lvl1_up'] = {
+    'lotsBarricade': {'type': 'SPELLCASTER', 'subtype': 'spell.lotsDvBarricade', 'val': 0},
+    'lotsBarricadeCasts': {'type': 'CASTS', 'val': 1},
+    'lotsBarricadeOnce': {'type': 'LOTS_SPELL_CASTS_LIMIT', 'subtype': 'spell.lotsDvBarricade', 'val': 1},
+    'lotsBarricadeMin': {'type': 'LOTS_SPELL_MIN_COUNT', 'subtype': 'spell.lotsDvBarricade', 'val': 30},
+    'lotsBarricadePower': {'type': 'CREATURE_SPELL_POWER', 'val': 100, 'hidden': True},
+    'noDefaultCast': {'type': 'NO_SPELLCAST_BY_DEFAULT'},
+}
 for cid, abilities in new_abilities.items():
     creatures.setdefault(f'dai-viet:{cid}', {}).setdefault('abilities', {}).update(abilities)
 heroes = {'dai-viet:sontinh': {'army': [

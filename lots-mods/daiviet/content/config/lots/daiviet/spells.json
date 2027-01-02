@@ -223,5 +223,54 @@
 			"advanced": {},
 			"expert": {}
 		}
+	},
+	"lotsDvBarricade": {
+		"type": "ability",
+		"name": "Barricade",
+		"targetType": "LOCATION",
+		"level": 0,
+		"power": 0,
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": false
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"animation": {},
+		"sounds": {
+			"cast": "BUILDTWN"
+		},
+		"flags": {
+			"positive": true,
+			"special": true
+		},
+		"targetCondition": {},
+		"levels": {
+			"base": {
+				"range": "0",
+				"power": 0,
+				"cost": 0,
+				"description": "Once per battle (at least 30 villagers): builds a wooden barricade on a free hex, 1 HP per villager. It never acts; enemies destroy it by attacking.",
+				"targetModifier": {
+					"clearAffected": true
+				},
+				"battleEffects": {
+					"summon": {
+						"type": "core:summon",
+						"id": "lotsDvBarricade",
+						"permanent": false,
+						"exclusive": false,
+						"summonSameUnit": false,
+						"atTarget": true
+					}
+				}
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
+		}
 	}
 }

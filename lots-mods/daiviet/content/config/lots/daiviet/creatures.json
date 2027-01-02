@@ -1,7 +1,34 @@
 {
 	"dai-viet:dv_creature_lvl1_up": {
 		"abilities": {
-			"rangedDamageReduction": null
+			"rangedDamageReduction": null,
+			"lotsBarricade": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsDvBarricade",
+				"val": 0
+			},
+			"lotsBarricadeCasts": {
+				"type": "CASTS",
+				"val": 1
+			},
+			"lotsBarricadeOnce": {
+				"type": "LOTS_SPELL_CASTS_LIMIT",
+				"subtype": "spell.lotsDvBarricade",
+				"val": 1
+			},
+			"lotsBarricadeMin": {
+				"type": "LOTS_SPELL_MIN_COUNT",
+				"subtype": "spell.lotsDvBarricade",
+				"val": 30
+			},
+			"lotsBarricadePower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 100,
+				"hidden": true
+			},
+			"noDefaultCast": {
+				"type": "NO_SPELLCAST_BY_DEFAULT"
+			}
 		}
 	},
 	"dai-viet:dv_creature_lvl2": {
@@ -321,6 +348,63 @@
 		"special": false,
 		"abilities": {
 			"bT_titanize": null
+		}
+	},
+	"lotsDvBarricade": {
+		"name": {
+			"singular": "Barricade",
+			"plural": "Barricades"
+		},
+		"faction": "daiviet",
+		"level": 1,
+		"special": true,
+		"hitPoints": 1,
+		"speed": 0,
+		"attack": 0,
+		"defense": 0,
+		"damage": {
+			"min": 0,
+			"max": 0
+		},
+		"cost": {
+			"gold": 0
+		},
+		"growth": 0,
+		"fightValue": 1,
+		"aiValue": 1,
+		"advMapAmount": {
+			"min": 1,
+			"max": 1
+		},
+		"abilities": {
+			"inactive": {
+				"type": "NOT_ACTIVE"
+			},
+			"noRetaliation": {
+				"type": "NO_RETALIATION"
+			},
+			"nonLiving": {
+				"type": "NON_LIVING"
+			},
+			"mind": {
+				"type": "MIND_IMMUNITY"
+			},
+			"noMorale": {
+				"type": "NO_MORALE"
+			},
+			"noLuck": {
+				"type": "NO_LUCK"
+			}
+		},
+		"graphics": {
+			"animation": "lots/daiviet/barricade/battle.json",
+			"map": "lots/daiviet/barricade/map.json",
+			"iconLarge": "lots/daiviet/barricade/icons/barricade_large.png",
+			"iconSmall": "lots/daiviet/barricade/icons/barricade_small.png"
+		},
+		"sound": {
+			"killed": "DRAWBRG.wav",
+			"wince": "BLOCK.wav"
 		}
 	}
 }
