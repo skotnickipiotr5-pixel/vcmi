@@ -504,6 +504,14 @@ class JsonNode;
 	BONUS_NAME(LOTS_DREAD_HEALTH) /* LotS: enemies within 2 hexes have val% less maximum health */ \
 	BONUS_NAME(LOTS_DEFIANCE) /* LotS: +1% damage per 1% of the health its stack is missing, up to val% */ \
 	BONUS_NAME(LOTS_DEATH_COUNTED) /* LotS, internal: the death of the unit was counted for LOTS_SOUL_HARVEST */ \
+	BONUS_NAME(LOTS_LINE_BREAK) /* LotS: after its melee attack the target is pushed one hex back and the unit takes its place; an enemy stack behind the target: both take val% of the attack's damage instead */ \
+	BONUS_NAME(LOTS_PREY_TRACKING) /* LotS: the enemy it attacked becomes its prey; every hex the prey moves gives +val% damage against it on the next attack, up to addInfo% */ \
+	BONUS_NAME(LOTS_PREY_MARK) /* LotS, internal: prey of the unit with id val-1 (LOTS_PREY_TRACKING) */ \
+	BONUS_NAME(LOTS_PREY_STACKS) /* LotS, internal: damage % gained by LOTS_PREY_TRACKING */ \
+	BONUS_NAME(LOTS_DEFERRED_SUFFERING) /* LotS: val% of the damage taken by adjacent allies is dealt to them over the next 3 rounds instead */ \
+	BONUS_NAME(LOTS_DEFERRED_DAMAGE) /* LotS, internal: damage dealt at the start of each of the next rounds (LOTS_DEFERRED_SUFFERING) */ \
+	BONUS_NAME(LOTS_ANCHOR) /* LotS: while it has not moved this round, adjacent allies cannot be moved by force */ \
+	BONUS_NAME(LOTS_ANCHOR_MOVED) /* LotS, internal: the unit with LOTS_ANCHOR moved this round */ \
 	BONUS_NAME(LOTS_MIGHTY_BLOW) /* LotS: its melee attack also hits enemies next to the target for val% of its damage and enemies 2 hexes from it for val/2% */ \
 
 	/* end of list */

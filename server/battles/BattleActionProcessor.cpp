@@ -437,6 +437,49 @@ bool BattleActionProcessor::makeBattleActionImpl(const CBattleInfoCallback & bat
 	return valid;
 }
 
+// LotS: after a unit moved - its hunters (LOTS_PREY_TRACKING) gain damage per hex, an anchored turtle (LOTS_ANCHOR)
+// loses its anchor for the round
+
+void BattleActionProcessor::lotsAfterMove(const CBattleInfoCallback & battle, int unitId, BattleHex start)
+{
+	const CStack * unit = battle.battleGetStackByID(unitId, false);
+	if(!unit || !unit->alive() || unit->getPosition() == start)
+		return;
+	const int hexes = BattleHex::getDistance(start, unit->getPosition());
+	const auto battleID = battle.getBattle()->getBattleID();
+	for(const auto & mark : *unit->getBonusesOfType(BonusType::LOTS_PREY_MARK))
+	{
+		const CStack * hunter = battle.battleGetStackByID(mark->val - 1, false);
+		if(!hunter || !hunter->alive() || !hunter->hasBonusOfType(BonusType::LOTS_PREY_TRACKING))
+			continue;
+		auto tracking = hunter->getBonus(Selector::type()(BonusType::LOTS_PREY_TRACKING));
+		int cap = 45;
+		if(tracking && tracking->parameters)
+		{
+			try { cap = tracking->parameters->toNumber(); } catch(...) {}
+		}
+		const int now = hunter->valOfBonuses(BonusType::LOTS_PREY_STACKS);
+		const int add = std::min(cap - now, hexes * hunter->valOfBonuses(BonusType::LOTS_PREY_TRACKING));
+		if(add <= 0)
+			continue;
+		SetStackEffect sse;
+		sse.battleID = battleID;
+		Bonus gain(BonusDuration::ONE_BATTLE, BonusType::LOTS_PREY_STACKS, BonusSource::OTHER, add, BonusSourceID());
+		gain.stacking = "lotsPreyGain" + std::to_string(now + add);
+		sse.toAdd.emplace_back(hunter->unitId(), std::vector<Bonus>{gain});
+		gameHandler->sendAndApply(sse);
+	}
+	if(unit->hasBonusOfType(BonusType::LOTS_ANCHOR) && !unit->hasBonusOfType(BonusType::LOTS_ANCHOR_MOVED))
+	{
+		SetStackEffect sse;
+		sse.battleID = battleID;
+		Bonus moved(BonusDuration::N_TURNS, BonusType::LOTS_ANCHOR_MOVED, BonusSource::OTHER, 1, BonusSourceID());
+		moved.turnsRemain = 1;
+		sse.toAdd.emplace_back(unit->unitId(), std::vector<Bonus>{moved});
+		gameHandler->sendAndApply(sse);
+	}
+}
+
 BattleActionProcessor::MovementResult BattleActionProcessor::moveStack(const CBattleInfoCallback & battle, int stack, BattleHex dest)
 {
 	const CStack *currentUnit = battle.battleGetStackByID(stack);
@@ -468,6 +511,7 @@ BattleActionProcessor::MovementResult BattleActionProcessor::moveStack(const CBa
 	auto moveEnded = [&](const MovementResult & result)
 	{
 		processBattleEventTriggers(battle, BattleEventType::AFTER_MOVE, currentUnit, nullptr);
+		lotsAfterMove(battle, stack, start);
 		return result;
 	};
 
@@ -2166,6 +2210,22 @@ int64_t BattleActionProcessor::lotsPartialDamage(const CBattleInfoCallback & bat
 	return battle.getBattle()->getActualDamage(range.damage, attacker->getCount(), gameHandler->getRandomGenerator()) * percent / 100;
 }
 
+// LotS: a unit that cannot be pushed, pulled or thrown: LOTS_UNSTOPPABLE, or an adjacent allied LOTS_ANCHOR (Dai Viet
+// turtles, Weight of Eternity) that has not moved this round
+
+bool BattleActionProcessor::lotsImmovable(const CBattleInfoCallback & battle, const battle::Unit * unit) const
+{
+	if(!unit)
+		return true;
+	if(unit->hasBonusOfType(BonusType::LOTS_UNSTOPPABLE))
+		return true;
+	for(const auto * other : battle.battleAdjacentUnits(unit))
+		if(other && other->alive() && other->unitSide() == unit->unitSide() && other->unitId() != unit->unitId()
+			&& other->hasBonusOfType(BonusType::LOTS_ANCHOR) && !other->hasBonusOfType(BonusType::LOTS_ANCHOR_MOVED))
+			return true;
+	return false;
+}
+
 // LotS: deals damage to several stacks at once (no retaliation)
 
 void BattleActionProcessor::lotsInjure(const CBattleInfoCallback & battle, const CStack * attacker, const std::vector<std::pair<const CStack *, int64_t>> & victims) const
@@ -2538,7 +2598,7 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 			lotsInjure(battle, stack, victims);
 			for(const auto * victim : hit)
 			{
-				if(!victim->alive() || victim->doubleWide() || victim->hasBonusOfType(BonusType::LOTS_UNSTOPPABLE))
+				if(!victim->alive() || victim->doubleWide() || lotsImmovable(battle, victim))
 					continue;
 				const BattleHex back = victim->getPosition().cloneInDirection(dir, false);
 				if(!back.isValid() || !back.isAvailable() || battle.battleGetUnitByPos(back, true)
@@ -2552,6 +2612,97 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 				gameHandler->sendAndApply(move);
 				lotsLog(battle, victim, "vcmi.lotsBattle.knockback");
 			}
+		}
+	}
+
+	// LotS: LOTS_LINE_BREAK (Dai Viet elephants) - the target is pushed one hex back and the attacker takes its place;
+	// with an enemy stack behind the target both take val% of the attack's damage
+	if(!ranged && stack->alive() && target->alive() && target->unitSide() != stack->unitSide()
+		&& stack->hasBonusOfType(BonusType::LOTS_LINE_BREAK))
+	{
+		BattleHex from = BattleHex::INVALID;
+		BattleHex::EDir dir = BattleHex::NONE;
+		for(const auto & a : stack->getHexes())
+			for(const auto & b : target->getHexes())
+				if(dir == BattleHex::NONE && BattleHex::mutualPosition(a, b) != BattleHex::NONE)
+				{
+					dir = BattleHex::mutualPosition(a, b);
+					from = b;
+				}
+		if(dir != BattleHex::NONE)
+		{
+			// the hex behind the whole target, in the line of the attack
+			BattleHex behind = from.cloneInDirection(dir, false);
+			while(behind.isValid() && target->coversPos(behind))
+				behind = behind.cloneInDirection(dir, false);
+			const CStack * backer = behind.isValid() ? battle.battleGetStackByPos(behind, true) : nullptr;
+			if(backer && backer->unitSide() != stack->unitSide() && backer->unitId() != target->unitId())
+			{
+				const int percent = stack->valOfBonuses(BonusType::LOTS_LINE_BREAK);
+				lotsInjure(battle, stack, {{target, lotsPartialDamage(battle, stack, target, percent)},
+					{backer, lotsPartialDamage(battle, stack, backer, percent)}});
+				lotsLog(battle, stack, "vcmi.lotsBattle.lineBreak");
+			}
+			else if(!backer && !target->doubleWide() && !lotsImmovable(battle, target))
+			{
+				const BattleHex old = target->getPosition();
+				const BattleHex back = old.cloneInDirection(dir, false);
+				if(back.isValid() && back.isAvailable() && !battle.battleGetUnitByPos(back, true)
+					&& battle.battleGetAllObstaclesOnPos(back, false).empty()
+					&& battle.getAccessibility(target).accessible(back, target))
+				{
+					BattleStackMoved push;
+					push.battleID = battleID;
+					push.stack = target->unitId();
+					push.tilesToMove.insert(back);
+					push.teleporting = true;
+					gameHandler->sendAndApply(push);
+					// the elephant steps into the place of the pushed unit (its front hex there)
+					if(stack->alive() && battle.getAccessibility(stack).accessible(old, stack))
+					{
+						BattleStackMoved step;
+						step.battleID = battleID;
+						step.stack = stack->unitId();
+						step.tilesToMove.insert(old);
+						step.teleporting = true;
+						gameHandler->sendAndApply(step);
+					}
+					lotsLog(battle, target, "vcmi.lotsBattle.knockback");
+				}
+			}
+		}
+	}
+
+	// LotS: LOTS_PREY_TRACKING (Dai Viet hunters) - the bonus of the attack against the prey is spent; the attacked
+	// enemy becomes the prey (one prey per hunter)
+	if(stack->alive() && stack->hasBonusOfType(BonusType::LOTS_PREY_TRACKING) && target->unitSide() != stack->unitSide())
+	{
+		const int mark = static_cast<int>(stack->unitId()) + 1;
+		auto dropOwn = [&](const battle::Unit * unit, BonusType type, bool onlyMark)
+		{
+			std::vector<Bonus> old;
+			for(const auto & b : *unit->getBonusesOfType(type))
+				if(!onlyMark || b->val == mark)
+					old.push_back(*b);
+			if(old.empty())
+				return;
+			SetStackEffect sse;
+			sse.battleID = battleID;
+			sse.toRemove.emplace_back(unit->unitId(), old);
+			gameHandler->sendAndApply(sse);
+		};
+		dropOwn(stack, BonusType::LOTS_PREY_STACKS, false);
+		bool already = false;
+		for(const auto & b : *target->getBonusesOfType(BonusType::LOTS_PREY_MARK))
+			already = already || b->val == mark;
+		if(!already && target->alive())
+		{
+			for(const auto * unit : battle.battleGetAllUnits())
+				if(unit->unitId() != target->unitId())
+					dropOwn(unit, BonusType::LOTS_PREY_MARK, true);
+			Bonus prey(BonusDuration::ONE_BATTLE, BonusType::LOTS_PREY_MARK, BonusSource::OTHER, mark, BonusSourceID());
+			prey.stacking = "lotsPrey" + std::to_string(mark);
+			give(target, prey);
 		}
 	}
 
@@ -2689,7 +2840,7 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 
 	// LOTS_KNOCKBACK: a shot may push a 1-hex target one hex away from the shooter
 	if(ranged && stack->alive() && target->alive() && !target->doubleWide() && stack->hasBonusOfType(BonusType::LOTS_KNOCKBACK)
-		&& !target->hasBonusOfType(BonusType::LOTS_UNSTOPPABLE)
+		&& !lotsImmovable(battle, target)
 		&& gameHandler->getRandomGenerator().nextInt(1, 100) <= stack->valOfBonuses(BonusType::LOTS_KNOCKBACK))
 	{
 		const BattleHex from = target->getPosition();
@@ -3859,6 +4010,37 @@ void BattleActionProcessor::lotsBallistaFollowup(const CBattleInfoCallback & bat
 
 void BattleActionProcessor::lotsModifyHit(const CBattleInfoCallback & battle, BattleAttack & bat, std::shared_ptr<battle::CUnitState> attackerState, const CStack * def, BattleStackAttacked & bsa, bool secondary) const
 {
+	// LotS: LOTS_PREY_TRACKING - +LOTS_PREY_STACKS% against the prey of the hunter
+	if(attackerState->hasBonusOfType(BonusType::LOTS_PREY_TRACKING))
+	{
+		bool prey = false;
+		for(const auto & b : *def->getBonusesOfType(BonusType::LOTS_PREY_MARK))
+			prey = prey || b->val == static_cast<int>(attackerState->unitId()) + 1;
+		if(prey)
+			bsa.damageAmount += bsa.damageAmount * attackerState->valOfBonuses(BonusType::LOTS_PREY_STACKS) / 100;
+	}
+	// LotS: LOTS_DEFERRED_SUFFERING (Dai Viet turtles) - part of the damage of an adjacent ally is dealt over 3 rounds
+	if(bsa.damageAmount > 0)
+	{
+		int deferred = 0;
+		for(const auto * one : battle.battleAdjacentUnits(def))
+			if(one->alive() && one->unitSide() == def->unitSide() && one->unitId() != def->unitId())
+				vstd::amax(deferred, one->valOfBonuses(BonusType::LOTS_DEFERRED_SUFFERING));
+		vstd::abetween(deferred, 0, 100);
+		const int64_t cut = bsa.damageAmount * deferred / 100;
+		if(cut >= 3)
+		{
+			bsa.damageAmount -= cut;
+			static int deferredCounter = 0;
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			// dealt at the start of the next 3 rounds (BattleFlowProcessor::lotsDeferredDamage counts them down)
+			Bonus pain(BonusDuration::ONE_BATTLE, BonusType::LOTS_DEFERRED_DAMAGE, BonusSource::OTHER, static_cast<int>(cut / 3), BonusSourceID());
+			pain.stacking = "lotsDeferred" + std::to_string(++deferredCounter) + "_r3"; // every deferred blow counts
+			sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{pain});
+			gameHandler->sendAndApply(sse);
+		}
+	}
 	// LotS: LOTS_POINT_BLANK - shots at targets within 4 hexes deal +val% damage
 	if(bat.shot() && attackerState->hasBonusOfType(BonusType::LOTS_POINT_BLANK)
 		&& BattleHex::getDistance(attackerState->getPosition(), def->getPosition()) <= 4)

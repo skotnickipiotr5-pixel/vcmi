@@ -432,6 +432,49 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 		}
 	}
 
+	// LotS: LOTS_DEFERRED_SUFFERING (Dai Viet turtles) - the deferred part of the blows is dealt, one third per round
+	{
+		StacksInjured injured;
+		injured.battleID = battle.getBattle()->getBattleID();
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		for(const auto * victim : battle.battleGetAllStacks(false))
+		{
+			if(!victim->alive() || !victim->hasBonusOfType(BonusType::LOTS_DEFERRED_DAMAGE))
+				continue;
+			int64_t total = 0;
+			std::vector<Bonus> old, renewed;
+			for(const auto & b : *victim->getBonusesOfType(BonusType::LOTS_DEFERRED_DAMAGE))
+			{
+				total += b->val;
+				old.push_back(*b);
+				const auto cut = b->stacking.rfind("_r");
+				const int left = cut == std::string::npos ? 1 : std::atoi(b->stacking.c_str() + cut + 2);
+				if(left > 1)
+				{
+					Bonus next = *b;
+					next.stacking = b->stacking.substr(0, cut) + "_r" + std::to_string(left - 1);
+					renewed.push_back(next);
+				}
+			}
+			sse.toRemove.emplace_back(victim->unitId(), old);
+			if(!renewed.empty())
+				sse.toAdd.emplace_back(victim->unitId(), renewed);
+			if(total <= 0)
+				continue;
+			BattleStackAttacked bsa;
+			bsa.damageAmount = total;
+			bsa.stackAttacked = victim->unitId();
+			bsa.attackerID = -1;
+			CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), victim->acquireState());
+			injured.stacks.push_back(bsa);
+		}
+		if(!sse.toRemove.empty() || !sse.toAdd.empty())
+			gameHandler->sendAndApply(sse);
+		if(!injured.stacks.empty())
+			gameHandler->sendAndApply(injured);
+	}
+
 	// LotS: LOTS_SUMMON_PACK (Rat King) - every round val/100 creatures (subtype) per own creature join its summoned stack
 	for(const auto * stack : battle.battleGetAllStacks(false))
 	{

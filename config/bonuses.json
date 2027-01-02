@@ -1093,6 +1093,40 @@
 	{
 	},
 
+	"LOTS_LINE_BREAK":
+	{
+	},
+
+	"LOTS_PREY_TRACKING":
+	{
+	},
+
+	"LOTS_PREY_MARK":
+	{
+		"hidden" : true
+	},
+
+	"LOTS_PREY_STACKS":
+	{
+	},
+
+	"LOTS_DEFERRED_SUFFERING":
+	{
+	},
+
+	"LOTS_DEFERRED_DAMAGE":
+	{
+	},
+
+	"LOTS_ANCHOR":
+	{
+	},
+
+	"LOTS_ANCHOR_MOVED":
+	{
+		"hidden" : true
+	},
+
 	"LOTS_DEATH_COUNTED":
 	{
 		"hidden" : true

@@ -256,6 +256,8 @@ public:
 
 	/// LotS: a location spell (sand swamp) on up to count random free hexes around a unit (count < 0: all of them)
 	void lotsCastAround(const CBattleInfoCallback & battle, const CStack * caster, const CStack * center, SpellID spell, int count) const;
+	bool lotsImmovable(const CBattleInfoCallback & battle, const battle::Unit * unit) const;
+	void lotsAfterMove(const CBattleInfoCallback & battle, int unitId, BattleHex start);
 	void lotsPlaceSpellObstacle(const CBattleInfoCallback & battle, const CStack * caster, const CSpell * spell, const BattleHex & hex) const;
 
 	/// Discards queued events when a battle ends

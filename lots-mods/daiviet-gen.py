@@ -164,6 +164,20 @@ creatures['dai-viet:dv_creature_lvl2'].update({'sound': {
     'attack': 'AGRMATTK.wav', 'defend': 'AGRMDFND.wav', 'killed': 'AGRMKILL.wav', 'move': 'AGRMMOVE.wav', 'wince': 'AGRMWNCE.wav'}})
 creatures['dai-viet:dv_creature_lvl2_up']['graphics'] = {'missile': {
     'projectile': 'PHALF.DEF', 'frameAngles': [90, 60, 45, 20, 0, -20, -45, -60, -90]}}
+# the new abilities (the user, 1.01; LOTS_BACKLOG.md), first batch 2.01
+new_abilities = {
+    # tier 2 upgraded: Prey Tracking - +3% per hex the prey moves, up to +45%, spent on the next attack at it
+    'dv_creature_lvl2_up': {'lotsPrey': {'type': 'LOTS_PREY_TRACKING', 'val': 3, 'addInfo': 45}},
+    # tier 3 upgraded (turtles): Weight of Eternity (no forced movement of adjacent allies while the turtles stand),
+    # Deferred Suffering (40% of the damage of adjacent allies comes over the next 3 rounds)
+    'dv_creature_lvl3_up': {'lotsAnchor': {'type': 'LOTS_ANCHOR'},
+                            'lotsDeferred': {'type': 'LOTS_DEFERRED_SUFFERING', 'val': 40}},
+    # tier 4 (elephants): Breaking the Line - push back and take the place; an enemy behind: both take 30% again
+    'dv_creature_lvl4': {'lotsLineBreak': {'type': 'LOTS_LINE_BREAK', 'val': 30}},
+    'dv_creature_lvl4_up': {'lotsLineBreak': {'type': 'LOTS_LINE_BREAK', 'val': 30}},
+}
+for cid, abilities in new_abilities.items():
+    creatures.setdefault(f'dai-viet:{cid}', {}).setdefault('abilities', {}).update(abilities)
 heroes = {'dai-viet:sontinh': {'army': [
     {'creature': 'dv_creature_lvl1', 'max': 25, 'min': 15},
     {'creature': 'dv_creature_lvl3', 'max': 6, 'min': 4},

@@ -18,7 +18,12 @@
 	},
 	"dai-viet:dv_creature_lvl2_up": {
 		"abilities": {
-			"defenceReduction": null
+			"defenceReduction": null,
+			"lotsPrey": {
+				"type": "LOTS_PREY_TRACKING",
+				"val": 3,
+				"addInfo": 45
+			}
 		},
 		"graphics": {
 			"missile": {
@@ -47,19 +52,34 @@
 		"abilities": {
 			"resistAura": null,
 			"reduceDamage": null,
-			"additionalDefence": null
+			"additionalDefence": null,
+			"lotsAnchor": {
+				"type": "LOTS_ANCHOR"
+			},
+			"lotsDeferred": {
+				"type": "LOTS_DEFERRED_SUFFERING",
+				"val": 40
+			}
 		}
 	},
 	"dai-viet:dv_creature_lvl4": {
 		"abilities": {
 			"rangedDamageReduction": null,
-			"joustingDamage": null
+			"joustingDamage": null,
+			"lotsLineBreak": {
+				"type": "LOTS_LINE_BREAK",
+				"val": 30
+			}
 		}
 	},
 	"dai-viet:dv_creature_lvl4_up": {
 		"abilities": {
 			"rangedDamageReduction": null,
-			"joustingDamage": null
+			"joustingDamage": null,
+			"lotsLineBreak": {
+				"type": "LOTS_LINE_BREAK",
+				"val": 30
+			}
 		}
 	},
 	"dai-viet:dv_creature_lvl5": {

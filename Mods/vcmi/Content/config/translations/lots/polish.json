@@ -267,6 +267,7 @@
 	"core.bonus.LOTS_PURGE.description": "{Oczyszczenie}\nAtak zdejmuje z celu pozytywne zaklęcia (Spalacz: jedno losowe, Oczyszczacz: wszystkie). +50% obrażeń przeciw nieumarłym, nieożywionym i roślinom.",
 	"core.bonus.LOTS_ADAPTATION.description": "{Adaptacja bojowa}\nKażdy atak danej jednostki na ten oddział daje mu ${val}% odporności na kolejne ataki tej jednostki (najwyżej 50%).",
 	"vcmi.lotsBattle.knockback": "%s zostaje odrzucony do tyłu.",
+	"vcmi.lotsBattle.lineBreak": "%s przełamuje szyk: dostaje też wróg stojący za celem!",
 	"vcmi.lotsBattle.arcaneProphet": "%s przewiduje wolę bogów: %s zadaje w tej bitwie %d%% obrażeń.",
 	"vcmi.lotsBattle.moduleAssault": "%s: moduł szturmowy (+atak w tej rundzie).",
 	"vcmi.lotsBattle.moduleProtection": "%s: moduł ochronny (+obrona w tej rundzie).",
@@ -311,5 +312,11 @@
 	"core.bonus.LOTS_SPELL_RESONANCE.description": "{Rezonans pustki}\nKażde zaklęcie rzucone w bitwie daje +${val} do ataku, obrony i szybkości do końca bitwy (najwyżej +10).",
 	"core.bonus.LOTS_SPELL_RESONANCE_STACKS.description": "{Rezonans pustki}\n+${val} do ataku, obrony i szybkości.",
 	"core.bonus.LOTS_DREAD_HEALTH.description": "{Oddech Mictlanu}\nWrogowie w promieniu 2 pól mają o ${val}% mniej maksymalnego zdrowia.",
-	"core.bonus.LOTS_DEFIANCE.description": "{Wieczny bunt}\nIm bardziej ranny oddział, tym mocniej bije: +1% obrażeń za każdy 1% brakującego zdrowia, najwyżej +${val}%."
+	"core.bonus.LOTS_DEFIANCE.description": "{Wieczny bunt}\nIm bardziej ranny oddział, tym mocniej bije: +1% obrażeń za każdy 1% brakującego zdrowia, najwyżej +${val}%.",
+	"core.bonus.LOTS_LINE_BREAK.description": "{Przełamanie szyku}\nPo ataku odpycha wroga o pole i zajmuje jego miejsce. Jeśli za nim stoi inny oddział wroga, oba dostają jeszcze ${val}% obrażeń.",
+	"core.bonus.LOTS_PREY_TRACKING.description": "{Tropienie ofiary}\nZaatakowany wróg staje się ofiarą: każde pole, które ofiara przejdzie, daje +${val}% obrażeń przeciw niej przy następnym ataku.",
+	"core.bonus.LOTS_PREY_STACKS.description": "{Tropienie ofiary}\n+${val}% obrażeń przeciw ofierze przy następnym ataku.",
+	"core.bonus.LOTS_DEFERRED_SUFFERING.description": "{Odroczone cierpienie}\n${val}% obrażeń zadanych sąsiednim sojusznikom rozkłada się na 3 kolejne rundy.",
+	"core.bonus.LOTS_DEFERRED_DAMAGE.description": "{Odroczone cierpienie}\nNa początku kolejnych rund otrzymuje ${val} obrażeń.",
+	"core.bonus.LOTS_ANCHOR.description": "{Ciężar wieczności}\nDopóki w tej rundzie się nie ruszył, sąsiednich sojuszników nie można przesunąć siłą."
 }

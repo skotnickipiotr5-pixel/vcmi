@@ -267,6 +267,7 @@
 	"core.bonus.LOTS_PURGE.description": "{Purification}\nIts attack removes positive spells from the target (Incinerator: one random, Purifier: all). +50% damage against undead, non-living and plants.",
 	"core.bonus.LOTS_ADAPTATION.description": "{Combat Adaptation}\nEvery attack of a given unit on it gives ${val}% resistance to that unit's next attacks (up to 50%).",
 	"vcmi.lotsBattle.knockback": "%s is knocked back.",
+	"vcmi.lotsBattle.lineBreak": "%s breaks the line: the enemy behind is hit too!",
 	"vcmi.lotsBattle.arcaneProphet": "%s foresees the will of the gods: %s deals %d%% damage in this battle.",
 	"vcmi.lotsBattle.moduleAssault": "%s: assault module (+Attack this round).",
 	"vcmi.lotsBattle.moduleProtection": "%s: protection module (+Defense this round).",
@@ -311,5 +312,11 @@
 	"core.bonus.LOTS_SPELL_RESONANCE.description": "{Void Resonance}\nEvery spell cast in the battle gives +${val} Attack, Defense and Speed until the battle ends (up to +10).",
 	"core.bonus.LOTS_SPELL_RESONANCE_STACKS.description": "{Void Resonance}\n+${val} Attack, Defense and Speed.",
 	"core.bonus.LOTS_DREAD_HEALTH.description": "{Breath of Mictlan}\nEnemies within 2 hexes have ${val}% less maximum health.",
-	"core.bonus.LOTS_DEFIANCE.description": "{Eternal Defiance}\nThe more wounded its stack, the harder it strikes: +1% damage per 1% of missing health, up to +${val}%."
+	"core.bonus.LOTS_DEFIANCE.description": "{Eternal Defiance}\nThe more wounded its stack, the harder it strikes: +1% damage per 1% of missing health, up to +${val}%.",
+	"core.bonus.LOTS_LINE_BREAK.description": "{Breaking the Line}\nAfter attacking, pushes the enemy one hex back and takes its place. If another enemy stack stands behind it, both take ${val}% of the damage again.",
+	"core.bonus.LOTS_PREY_TRACKING.description": "{Prey Tracking}\nThe enemy it attacks becomes its prey: every hex the prey moves gives +${val}% damage against it on the next attack.",
+	"core.bonus.LOTS_PREY_STACKS.description": "{Prey Tracking}\n+${val}% damage against the prey on the next attack.",
+	"core.bonus.LOTS_DEFERRED_SUFFERING.description": "{Deferred Suffering}\n${val}% of the damage taken by adjacent allies is dealt to them over the next 3 rounds instead.",
+	"core.bonus.LOTS_DEFERRED_DAMAGE.description": "{Deferred Suffering}\nTakes ${val} damage at the start of the next rounds.",
+	"core.bonus.LOTS_ANCHOR.description": "{Weight of Eternity}\nWhile it has not moved this round, adjacent allies cannot be moved by force."
 }
