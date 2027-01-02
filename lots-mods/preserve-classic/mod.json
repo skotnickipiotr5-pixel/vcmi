@@ -1,0 +1,31 @@
+{
+	"name": "Preserve: the LotS units",
+	"description": "The units of the old LotS Preserve (Classic Woodlands) as alternative dwellings of levels 2-7 of the Forest Reborn Preserve. Needs the LotS fork of VCMI.",
+	"polish": {
+		"name": "Rezerwat: jednostki LotS",
+		"description": "Jednostki starego Rezerwatu z LotS (Classic Woodlands) jako alternatywne siedliska poziomów 2-7 Rezerwatu Forest Reborn. Wymaga wersji VCMI z LotS.",
+		"translations": [
+			"config/lots/preserve-classic/polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Town",
+	"depends": [
+		"preserve-town",
+		"preserve-town.modern"
+	],
+	"softDepends": [
+		"legacy-of-the-silence.level8",
+		"legacy-of-the-silence.town-tweaks.preserve-wolves"
+	],
+	"creatures": [
+		"config/lots/preserve-classic/creatures.json"
+	],
+	"factions": [
+		"config/lots/preserve-classic/towns.json"
+	],
+	"spells": [
+		"config/lots/preserve-classic/spells.json"
+	]
+}

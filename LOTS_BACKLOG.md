@@ -295,7 +295,7 @@ Castle, Rampart, Tower, Inferno, Necropolis, Dungeon, Stronghold, Fortress, Conf
 
 ## Queue from 1.01 evening (the user)
 - DONE (2.01) Sanctuary rework (newtowns8/gen.py sanctuary_rework; approved table). Open: the alternative level-5 line has no horde building (Tide Pools boost the Ocean Guards only).
-- Preserve (rezerwat): the LotS Preserve units of levels 2-7 as alternative units of those levels.
+- DONE (2.01) Preserve (rezerwat): the LotS Preserve units of levels 2-7 as alternative units of those levels (town-tweaks.preserve-classic).
 - DONE (2.01) 8th levels of the new towns look weak: list their abilities, propose stronger ones (original ones). Unchanged (the user): Wasp Queen, Bronze Colossus, Qiongqi, Citadel T-Rex. Rat King: summons temporary rats (Haven / Neutral Rats model), splitting already there. Proposals for Nidhogg, Mictlantecuhtli, Leviathan, Hydra, Seiryu, Xingtian, Xel Colossus await approval; Devourer: 'dostanie' or 'zostanie'?
 - Level 7 of the new towns: gold cost at most 5000 (e.g. Norse Frost Giants 6400 -> 5000), stats a bit lower. Exceptions: Farriery level 7 (Juggernauts / Dreadnoughts of town-tweaks.farriery-juggernauts) and one of the three upgrades of the Quartz Dragons of the Grove (gaj).
 - DONE (2.01) "Drednoty": the Farriery Juggernaut / Dreadnought of town-tweaks.farriery-juggernauts are MECHANICAL (were NON_LIVING).

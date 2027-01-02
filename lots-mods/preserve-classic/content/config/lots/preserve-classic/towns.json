@@ -1,0 +1,680 @@
+{
+	"preserve-town.modern:preserve": {
+		"town": {
+			"creatures": {
+				"modify@2": [
+					"preserve-town.modern:treelurker",
+					"preserve-town.modern:caveleaper",
+					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcTreelurker",
+					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcCaveleaper"
+				],
+				"modify@3": [
+					"preserve-town.modern:magiceye",
+					"preserve-town.modern:misfortuneeye",
+					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcMagiceye",
+					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcMisfortuneeye"
+				],
+				"modify@4": [
+					"preserve-town.modern:foxdruid",
+					"preserve-town.modern:highdruid",
+					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcFoxdruid",
+					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcHighdruid"
+				],
+				"modify@5": [
+					"preserve-town.modern:hippogryph",
+					"preserve-town.modern:grimhippo",
+					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcHippogryph",
+					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcGrimhippo"
+				],
+				"modify@6": [
+					"preserve-town.modern:fairybear",
+					"preserve-town.modern:mysticalbear",
+					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcFairybear",
+					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcMysticalbear"
+				],
+				"modify@7": [
+					"preserve-town.modern:treant",
+					"preserve-town.modern:ancienttreant",
+					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcTreant",
+					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcAncienttreant"
+				]
+			},
+			"buildings": {
+				"dwellingLvl2": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"dwellingLvl1"
+							]
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl2B"
+							]
+						]
+					]
+				},
+				"lotsDwellingLvl2B": {
+					"id": 45,
+					"name": "Lurker Thicket",
+					"description": "Allows you to recruit Tree Lurkers.",
+					"cost": {
+						"gold": 1200,
+						"ore": 5,
+						"mercury": 2
+					},
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"dwellingLvl1"
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl2"
+							]
+						]
+					]
+				},
+				"lotsDwellingUpLvl2B": {
+					"id": 52,
+					"name": "Upg. Lurker Thicket",
+					"description": "Allows you to recruit Cave Leapers.",
+					"cost": {
+						"gold": 1700,
+						"wood": 2,
+						"ore": 2,
+						"mercury": 2
+					},
+					"upgrades": "lotsDwellingLvl2B"
+				},
+				"dwellingLvl3": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"mageGuild1"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl2"
+								],
+								[
+									"lotsDwellingLvl2B"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl3B"
+							]
+						]
+					]
+				},
+				"lotsDwellingLvl3B": {
+					"id": 46,
+					"name": "Wasp Nest",
+					"description": "Allows you to recruit Wasps.",
+					"cost": {
+						"gold": 1800,
+						"wood": 10,
+						"ore": 5,
+						"sulfur": 2
+					},
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"mageGuild1"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl2"
+								],
+								[
+									"lotsDwellingLvl2B"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl3"
+							]
+						]
+					]
+				},
+				"lotsDwellingUpLvl3B": {
+					"id": 53,
+					"name": "Upg. Wasp Nest",
+					"description": "Allows you to recruit Hornets.",
+					"cost": {
+						"gold": 1300,
+						"ore": 5,
+						"wood": 5,
+						"sulfur": 2
+					},
+					"upgrades": "lotsDwellingLvl3B",
+					"requires": [
+						"allOf",
+						[
+							"anyOf",
+							[
+								"dwellingUpLvl2"
+							],
+							[
+								"lotsDwellingUpLvl2B"
+							]
+						]
+					]
+				},
+				"dwellingUpLvl3": {
+					"requires": [
+						"allOf",
+						[
+							"anyOf",
+							[
+								"dwellingUpLvl2"
+							],
+							[
+								"lotsDwellingUpLvl2B"
+							]
+						]
+					]
+				},
+				"dwellingLvl4": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"mageGuild1"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl2"
+								],
+								[
+									"lotsDwellingLvl2B"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl4B"
+							]
+						]
+					]
+				},
+				"lotsDwellingLvl4B": {
+					"id": 47,
+					"name": "Fox Grove",
+					"description": "Allows you to recruit Fox Druids.",
+					"cost": {
+						"gold": 2400,
+						"ore": 15,
+						"gems": 3
+					},
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"mageGuild1"
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl2"
+								],
+								[
+									"lotsDwellingLvl2B"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl4"
+							]
+						]
+					]
+				},
+				"lotsDwellingUpLvl4B": {
+					"id": 54,
+					"name": "Upg. Fox Grove",
+					"description": "Allows you to recruit High Druids.",
+					"cost": {
+						"gold": 2400,
+						"ore": 5,
+						"gems": 10
+					},
+					"upgrades": "lotsDwellingLvl4B"
+				},
+				"dwellingLvl5": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"anyOf",
+								[
+									"dwellingLvl2"
+								],
+								[
+									"lotsDwellingLvl2B"
+								]
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl3"
+								],
+								[
+									"lotsDwellingLvl3B"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl5B"
+							]
+						]
+					]
+				},
+				"lotsDwellingLvl5B": {
+					"id": 48,
+					"name": "Hippogryph Cliff",
+					"description": "Allows you to recruit Hippogryphs.",
+					"cost": {
+						"gold": 3500,
+						"wood": 15,
+						"crystal": 3
+					},
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"anyOf",
+								[
+									"dwellingLvl2"
+								],
+								[
+									"lotsDwellingLvl2B"
+								]
+							],
+							[
+								"anyOf",
+								[
+									"dwellingLvl3"
+								],
+								[
+									"lotsDwellingLvl3B"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl5"
+							]
+						]
+					]
+				},
+				"lotsDwellingUpLvl5B": {
+					"id": 55,
+					"name": "Upg. Hippogryph Cliff",
+					"description": "Allows you to recruit Grim Hippogryphs.",
+					"cost": {
+						"gold": 3000,
+						"wood": 15,
+						"crystal": 5
+					},
+					"upgrades": "lotsDwellingLvl5B"
+				},
+				"dwellingLvl6": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"anyOf",
+								[
+									"dwellingLvl4"
+								],
+								[
+									"lotsDwellingLvl4B"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl6B"
+							]
+						]
+					]
+				},
+				"lotsDwellingLvl6B": {
+					"id": 49,
+					"name": "Furbolg Cave",
+					"description": "Allows you to recruit Furbolgs.",
+					"cost": {
+						"gold": 4600,
+						"ore": 10,
+						"mercury": 15
+					},
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"anyOf",
+								[
+									"dwellingLvl4"
+								],
+								[
+									"lotsDwellingLvl4B"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl6"
+							]
+						]
+					]
+				},
+				"lotsDwellingUpLvl6B": {
+					"id": 56,
+					"name": "Upg. Furbolg Cave",
+					"description": "Allows you to recruit Mystical Furbolgs.",
+					"cost": {
+						"gold": 3600,
+						"ore": 5,
+						"mercury": 9
+					},
+					"upgrades": "lotsDwellingLvl6B"
+				},
+				"dwellingLvl7": {
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"anyOf",
+								[
+									"dwellingLvl6"
+								],
+								[
+									"lotsDwellingLvl6B"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"lotsDwellingLvl7B"
+							]
+						]
+					]
+				},
+				"lotsDwellingLvl7B": {
+					"id": 50,
+					"name": "Treant Glade",
+					"description": "Allows you to recruit Treants.",
+					"cost": {
+						"gold": 15700,
+						"wood": 20,
+						"ore": 5,
+						"crystal": 10
+					},
+					"requires": [
+						"allOf",
+						[
+							"allOf",
+							[
+								"anyOf",
+								[
+									"dwellingLvl6"
+								],
+								[
+									"lotsDwellingLvl6B"
+								]
+							]
+						],
+						[
+							"noneOf",
+							[
+								"dwellingLvl7"
+							]
+						]
+					]
+				},
+				"lotsDwellingUpLvl7B": {
+					"id": 57,
+					"name": "Upg. Treant Glade",
+					"description": "Allows you to recruit Ancient Treants.",
+					"cost": {
+						"gold": 15700,
+						"wood": 5,
+						"ore": 5,
+						"crystal": 20
+					},
+					"upgrades": "lotsDwellingLvl7B",
+					"requires": [
+						"allOf",
+						[
+							"mageGuild2"
+						]
+					]
+				}
+			},
+			"structures": {
+				"lotsDwellingLvl2B": {
+					"animation": "preserve/town-screen/buildings/TBPRdw_1",
+					"area": "preserve/town-screen/buildings-area/TZPRdw_1",
+					"border": "preserve/town-screen/buildings-border/TOPRdw_1",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUpLvl2B": {
+					"animation": "preserve/town-screen/buildings/TBPRup_1",
+					"area": "preserve/town-screen/buildings-area/TZPRup_1",
+					"border": "preserve/town-screen/buildings-border/TOPRup_1",
+					"x": 86,
+					"y": 116
+				},
+				"lotsDwellingLvl3B": {
+					"animation": "preserve/town-screen/buildings/TBPRdw_2",
+					"area": "preserve/town-screen/buildings-area/TZPRdw_2",
+					"border": "preserve/town-screen/buildings-border/TOPRdw_2",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUpLvl3B": {
+					"animation": "preserve/town-screen/buildings/TBPRup_2",
+					"area": "preserve/town-screen/buildings-area/TZPRup_2",
+					"border": "preserve/town-screen/buildings-border/TOPRup_2",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingLvl4B": {
+					"animation": "preserve/town-screen/buildings/TBPRdw_3",
+					"area": "preserve/town-screen/buildings-area/TZPRdw_3",
+					"border": "preserve/town-screen/buildings-border/TOPRdw_3",
+					"x": 0,
+					"y": 0,
+					"z": 4
+				},
+				"lotsDwellingUpLvl4B": {
+					"animation": "preserve/town-screen/buildings/TBPRup_3",
+					"area": "preserve/town-screen/buildings-area/TZPRup_3",
+					"border": "preserve/town-screen/buildings-border/TOPRup_3",
+					"x": 0,
+					"y": 0,
+					"z": 4
+				},
+				"lotsDwellingLvl5B": {
+					"animation": "preserve/town-screen/buildings/TBPRdw_4",
+					"area": "preserve/town-screen/buildings-area/TZPRdw_4",
+					"border": "preserve/town-screen/buildings-border/TOPRdw_4",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUpLvl5B": {
+					"animation": "preserve/town-screen/buildings/TBPRup_4",
+					"area": "preserve/town-screen/buildings-area/TZPRup_4",
+					"border": "preserve/town-screen/buildings-border/TOPRup_4",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingLvl6B": {
+					"animation": "preserve/town-screen/buildings/TBPRdw_5",
+					"area": "preserve/town-screen/buildings-area/TZPRdw_5",
+					"border": "preserve/town-screen/buildings-border/TOPRdw_5",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUpLvl6B": {
+					"animation": "preserve/town-screen/buildings/TBPRup_5",
+					"area": "preserve/town-screen/buildings-area/TZPRup_5",
+					"border": "preserve/town-screen/buildings-border/TOPRup_5",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingLvl7B": {
+					"animation": "preserve/town-screen/buildings/TBPRdw_6",
+					"area": "preserve/town-screen/buildings-area/TZPRdw_6",
+					"border": "preserve/town-screen/buildings-border/TOPRdw_6",
+					"x": 0,
+					"y": 0
+				},
+				"lotsDwellingUpLvl7B": {
+					"animation": "preserve/town-screen/buildings/TBPRup_6",
+					"area": "preserve/town-screen/buildings-area/TZPRup_6",
+					"border": "preserve/town-screen/buildings-border/TOPRup_6",
+					"x": 0,
+					"y": 0
+				}
+			},
+			"hallSlots": [
+				[
+					[
+						"villageHall",
+						"townHall",
+						"cityHall",
+						"capitol"
+					],
+					[
+						"fort",
+						"citadel",
+						"castle"
+					],
+					[
+						"tavern"
+					],
+					[
+						"blacksmith"
+					]
+				],
+				[
+					[
+						"marketplace",
+						"resourceSilo"
+					],
+					[
+						"mageGuild1",
+						"mageGuild2",
+						"mageGuild3",
+						"mageGuild4",
+						"mageGuild5"
+					],
+					[
+						"dock"
+					]
+				],
+				[
+					[
+						"special1"
+					],
+					[
+						"special2"
+					],
+					[
+						"horde1",
+						"horde1Upgr"
+					]
+				],
+				[
+					[
+						"dwellingLvl1",
+						"dwellingUpLvl1"
+					],
+					[
+						"dwellingLvl2",
+						"dwellingUpLvl2",
+						"lotsDwellingLvl2B",
+						"lotsDwellingUpLvl2B"
+					],
+					[
+						"dwellingLvl3",
+						"dwellingUpLvl3",
+						"lotsDwellingLvl3B",
+						"lotsDwellingUpLvl3B"
+					],
+					[
+						"dwellingLvl4",
+						"dwellingUpLvl4",
+						"lotsDwellingLvl4B",
+						"lotsDwellingUpLvl4B"
+					]
+				],
+				[
+					[
+						"dwellingLvl5",
+						"dwellingUpLvl5",
+						"lotsDwellingLvl5B",
+						"lotsDwellingUpLvl5B"
+					],
+					[
+						"dwellingLvl6",
+						"dwellingUpLvl6",
+						"lotsDwellingLvl6B",
+						"lotsDwellingUpLvl6B"
+					],
+					[
+						"dwellingLvl7",
+						"dwellingUpLvl7",
+						"lotsDwellingLvl7B",
+						"lotsDwellingUpLvl7B"
+					]
+				]
+			],
+			"lotsHallAlternatives": [
+				"lotsDwellingLvl2B",
+				"lotsDwellingLvl3B",
+				"lotsDwellingLvl4B",
+				"lotsDwellingLvl5B",
+				"lotsDwellingLvl6B",
+				"lotsDwellingLvl7B"
+			]
+		}
+	}
+}

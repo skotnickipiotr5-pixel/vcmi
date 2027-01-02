@@ -1,0 +1,2269 @@
+{
+	"lotsPcTreelurker": {
+		"description": "Tree Lurkers know every shadow beneath the canopy. Use them to screen the fragile ranged troops and obstruct enemy advances.",
+		"name": {
+			"plural": "Tree Lurkers",
+			"singular": "Tree Lurker"
+		},
+		"advMapAmount": {
+			"max": 30,
+			"min": 16
+		},
+		"faction": "preserve-town.modern:preserve",
+		"aiValue": 170,
+		"attack": 8,
+		"cost": {
+			"gold": 110
+		},
+		"damage": {
+			"max": 4,
+			"min": 2
+		},
+		"defense": 3,
+		"fightValue": 198,
+		"graphics": {
+			"animation": "lots/preserveClassic/preserve/battle/creatures/C2Cree.def",
+			"map": "lots/preserveClassic/preserve/map/creatures/AVWC165.def",
+			"iconSmall": "lots/preserveClassic/preserve/iconsSmall/creatures/CPRS165P.png",
+			"iconLarge": "lots/preserveClassic/preserve/iconsBig/creatures/CPrL165P.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1.25,
+				"attack": 1,
+				"idle": 10
+			}
+		},
+		"doubleWide": true,
+		"growth": 8,
+		"hitPoints": 15,
+		"level": 2,
+		"upgrades": [
+			"lotsPcCaveleaper"
+		],
+		"sound": {
+			"attack": "lots/preserveClassic/preserve/S165ATTK.wav",
+			"defend": "preserve/S165DFND.wav",
+			"killed": "preserve/S165KILL.wav",
+			"move": "preserve/S165MOVE.wav",
+			"wince": "preserve/S165WNCE.wav"
+		},
+		"speed": 6,
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.attack"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					2,
+					2,
+					2,
+					3,
+					3,
+					3,
+					4
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.defence"
+				},
+				"values": [
+					1,
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					3,
+					4,
+					4
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					1,
+					2,
+					2,
+					2,
+					3,
+					3,
+					4
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					0,
+					0,
+					1,
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					3
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			}
+		]
+	},
+	"lotsPcCaveleaper": {
+		"description": "Cave Leapers defend the hidden shelters of the forest. Their additional retaliations punish enemies that attack the same stack repeatedly.",
+		"name": {
+			"plural": "Cave Leapers",
+			"singular": "Cave Leaper"
+		},
+		"advMapAmount": {
+			"max": 25,
+			"min": 16
+		},
+		"faction": "preserve-town.modern:preserve",
+		"aiValue": 230,
+		"attack": 8,
+		"cost": {
+			"gold": 150
+		},
+		"damage": {
+			"max": 4,
+			"min": 3
+		},
+		"defense": 5,
+		"fightValue": 233,
+		"graphics": {
+			"animation": "lots/preserveClassic/preserve/battle/creatures/C2Jump.def",
+			"map": "lots/preserveClassic/preserve/map/creatures/AVWC166.def",
+			"iconSmall": "lots/preserveClassic/preserve/iconsSmall/creatures/CPRS166P.png",
+			"iconLarge": "lots/preserveClassic/preserve/iconsBig/creatures/CPrL166P.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1.25,
+				"attack": 1,
+				"idle": 10
+			}
+		},
+		"doubleWide": true,
+		"growth": 8,
+		"hitPoints": 16,
+		"level": 2,
+		"sound": {
+			"attack": "preserve/S166ATTK.wav",
+			"defend": "preserve/S166DFND.wav",
+			"killed": "preserve/S166KILL.wav",
+			"move": "preserve/S166MOVE.wav",
+			"wince": "preserve/S166WNCE.wav"
+		},
+		"speed": 8,
+		"abilities": {
+			"extraRetaliation": {
+				"type": "ADDITIONAL_RETALIATION",
+				"val": 2
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.attack"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					2,
+					2,
+					2,
+					3,
+					3,
+					3,
+					4
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.defence"
+				},
+				"values": [
+					1,
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					3,
+					4,
+					4
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					1,
+					2,
+					2,
+					2,
+					3,
+					3,
+					4
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					0,
+					0,
+					1,
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					3
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			}
+		],
+		"upgrades": []
+	},
+	"lotsPcMagiceye": {
+		"description": "Wasps swarm through the clearings. Flight lets them bypass obstacles and threaten vulnerable enemies behind the front line.",
+		"name": {
+			"plural": "Wasps",
+			"singular": "Wasp"
+		},
+		"advMapAmount": {
+			"max": 25,
+			"min": 12
+		},
+		"faction": "preserve-town.modern:preserve",
+		"aiValue": 305,
+		"attack": 9,
+		"cost": {
+			"gold": 200
+		},
+		"damage": {
+			"max": 5,
+			"min": 4
+		},
+		"defense": 5,
+		"fightValue": 305,
+		"graphics": {
+			"animation": "lots/preserveClassic/preserve/battle/creatures/C3Meye.def",
+			"map": "lots/preserveClassic/preserve/map/creatures/AVWC167.def",
+			"iconSmall": "lots/preserveClassic/preserve/iconsSmall/creatures/CPrS167P.png",
+			"iconLarge": "lots/preserveClassic/preserve/iconsBig/creatures/CPrL167P.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1.25,
+				"attack": 1,
+				"idle": 10
+			}
+		},
+		"growth": 7,
+		"hitPoints": 20,
+		"level": 3,
+		"upgrades": [
+			"lotsPcMisfortuneeye"
+		],
+		"sound": {
+			"attack": "preserve/S167ATTK.wav",
+			"defend": "preserve/S167DFND.wav",
+			"killed": "preserve/S167KILL.wav",
+			"move": "preserve/S167MOVE.wav",
+			"wince": "preserve/S167WNCE.wav"
+		},
+		"speed": 9,
+		"abilities": {
+			"canFly": {
+				"type": "FLYING",
+				"subtype": "movementFlying"
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.attack"
+				},
+				"values": [
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					5,
+					5
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.defence"
+				},
+				"values": [
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					5,
+					5
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					5
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					5
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			},
+			{
+				"bonus": {
+					"type": "RETURN_AFTER_STRIKE"
+				},
+				"values": [
+					false,
+					false,
+					false,
+					true,
+					true,
+					true,
+					true,
+					true,
+					true,
+					true
+				]
+			}
+		]
+	},
+	"lotsPcMisfortuneeye": {
+		"description": "Hornets bring ill fortune to intruders. Their flying attacks inflict Misfortune, helping the rest of the army fight the afflicted enemy.",
+		"name": {
+			"plural": "Hornets",
+			"singular": "Hornet"
+		},
+		"advMapAmount": {
+			"max": 20,
+			"min": 12
+		},
+		"faction": "preserve-town.modern:preserve",
+		"aiValue": 410,
+		"attack": 10,
+		"cost": {
+			"gold": 240
+		},
+		"damage": {
+			"max": 5,
+			"min": 4
+		},
+		"defense": 5,
+		"fightValue": 374,
+		"graphics": {
+			"animation": "lots/preserveClassic/preserve/battle/creatures/C3UEye.def",
+			"map": "lots/preserveClassic/preserve/map/creatures/AVWC168.def",
+			"iconSmall": "lots/preserveClassic/preserve/iconsSmall/creatures/CPrS168P.png",
+			"iconLarge": "lots/preserveClassic/preserve/iconsBig/creatures/CPrL168P.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1.25,
+				"attack": 1,
+				"idle": 10
+			}
+		},
+		"growth": 7,
+		"hitPoints": 25,
+		"level": 3,
+		"sound": {
+			"attack": "preserve/S168ATTK.wav",
+			"defend": "preserve/S168DFND.wav",
+			"killed": "preserve/S168KILL.wav",
+			"move": "preserve/S168MOVE.wav",
+			"wince": "preserve/S168WNCE.wav"
+		},
+		"speed": 12,
+		"abilities": {
+			"canFly": {
+				"type": "FLYING",
+				"subtype": "movementFlying"
+			},
+			"castMisfortune": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "spell.misfortune",
+				"val": 100,
+				"addInfo": [
+					1,
+					2
+				]
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.attack"
+				},
+				"values": [
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					5,
+					5
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.defence"
+				},
+				"values": [
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					5,
+					5
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					5
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					5
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			},
+			{
+				"bonus": {
+					"type": "RETURN_AFTER_STRIKE"
+				},
+				"values": [
+					false,
+					false,
+					false,
+					true,
+					true,
+					true,
+					true,
+					true,
+					true,
+					true
+				]
+			}
+		],
+		"upgrades": []
+	},
+	"lotsPcFoxdruid": {
+		"description": "Fox Druids wield the forest's magic from afar. Unlike ordinary shooters, they fight in melee without a damage penalty.",
+		"name": {
+			"plural": "Fox Druids",
+			"singular": "Fox Druid"
+		},
+		"advMapAmount": {
+			"max": 20,
+			"min": 10
+		},
+		"faction": "preserve-town.modern:preserve",
+		"aiValue": 550,
+		"attack": 8,
+		"cost": {
+			"gold": 370
+		},
+		"damage": {
+			"max": 10,
+			"min": 6
+		},
+		"defense": 10,
+		"fightValue": 553,
+		"graphics": {
+			"animation": "lots/preserveClassic/preserve/battle/creatures/C4Fdru.def",
+			"map": "lots/preserveClassic/preserve/map/creatures/AVWC169.def",
+			"iconSmall": "lots/preserveClassic/preserve/iconsSmall/creatures/CPRS169P.png",
+			"iconLarge": "lots/preserveClassic/preserve/iconsBig/creatures/CPrL169P.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"missile": {
+				"projectile": "preserve/battle/creatures/projectile/zap1.DEF",
+				"attackClimaxFrame": 7,
+				"offset": {
+					"upperX": 38,
+					"upperY": -65,
+					"middleX": 36,
+					"middleY": -59,
+					"lowerX": 21,
+					"lowerY": -50
+				},
+				"frameAngles": [
+					90,
+					72,
+					45,
+					27,
+					0,
+					-27,
+					-45,
+					-72,
+					-90,
+					0,
+					0,
+					0
+				]
+			}
+		},
+		"growth": 4,
+		"hitPoints": 30,
+		"level": 4,
+		"upgrades": [
+			"lotsPcHighdruid"
+		],
+		"shots": 8,
+		"sound": {
+			"attack": "preserve/S169ATTK.wav",
+			"defend": "preserve/S169DFND.wav",
+			"killed": "preserve/S169KILL.wav",
+			"move": "preserve/S169MOVE.wav",
+			"wince": "preserve/S169WNCE.wav",
+			"shoot": "preserve/S169SHOT.wav"
+		},
+		"speed": 6,
+		"abilities": {
+			"canShoot": {
+				"type": "SHOOTER"
+			},
+			"noMeleePenalty": {
+				"type": "NO_MELEE_PENALTY"
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.attack"
+				},
+				"values": [
+					1,
+					2,
+					2,
+					3,
+					4,
+					5,
+					6,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.defence"
+				},
+				"values": [
+					1,
+					2,
+					2,
+					3,
+					4,
+					4,
+					5,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					5
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					4
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			},
+			{
+				"bonus": {
+					"type": "ADDITIONAL_ATTACK"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1
+				]
+			},
+			{
+				"bonus": {
+					"type": "SPELL_IMMUNITY",
+					"subtype": "spell.dispelHelpful"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1
+				]
+			},
+			{
+				"bonus": {
+					"type": "SPELL_AFTER_ATTACK",
+					"subtype": "spell.stoneGaze",
+					"addInfo": [
+						3,
+						0
+					]
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"type": "STACKS_SPEED"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					1,
+					1,
+					1,
+					2,
+					2,
+					2,
+					2
+				]
+			}
+		]
+	},
+	"lotsPcHighdruid": {
+		"description": "High Druids master healing and command the forest's birds. They can cast Cure three times; before a melee attack they have a 20% chance to summon three Ravens per druid for the battle.",
+		"name": {
+			"plural": "High Druids",
+			"singular": "High Druid"
+		},
+		"advMapAmount": {
+			"max": 16,
+			"min": 10
+		},
+		"faction": "preserve-town.modern:preserve",
+		"aiValue": 795,
+		"attack": 9,
+		"cost": {
+			"gold": 420
+		},
+		"damage": {
+			"max": 12,
+			"min": 6
+		},
+		"defense": 11,
+		"fightValue": 672,
+		"graphics": {
+			"animation": "lots/preserveClassic/preserve/battle/creatures/C4HDru.def",
+			"map": "lots/preserveClassic/preserve/map/creatures/AVWC170.def",
+			"iconSmall": "lots/preserveClassic/preserve/iconsSmall/creatures/CPRS170P.png",
+			"iconLarge": "lots/preserveClassic/preserve/iconsBig/creatures/CPrL170P.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10
+			},
+			"missile": {
+				"projectile": "preserve/battle/creatures/projectile/zap2.DEF",
+				"attackClimaxFrame": 7,
+				"offset": {
+					"upperX": 38,
+					"upperY": -65,
+					"middleX": 36,
+					"middleY": -59,
+					"lowerX": 21,
+					"lowerY": -50
+				},
+				"frameAngles": [
+					90,
+					72,
+					45,
+					27,
+					0,
+					-27,
+					-45,
+					-72,
+					-90,
+					0,
+					0,
+					0
+				]
+			}
+		},
+		"growth": 4,
+		"hitPoints": 35,
+		"level": 4,
+		"shots": 12,
+		"sound": {
+			"attack": "preserve/S170ATTK.wav",
+			"defend": "preserve/S170DFND.wav",
+			"killed": "preserve/S170KILL.wav",
+			"move": "preserve/S170MOVE.wav",
+			"wince": "preserve/S170WNCE.wav",
+			"shoot": "preserve/S170SHOT.wav"
+		},
+		"speed": 8,
+		"abilities": {
+			"canShoot": {
+				"type": "SHOOTER"
+			},
+			"noMeleePenalty": {
+				"type": "NO_MELEE_PENALTY"
+			},
+			"castsCure": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.cure",
+				"val": 2
+			},
+			"castsCount": {
+				"type": "CASTS",
+				"val": 3
+			},
+			"castRaven": {
+				"type": "SPELL_BEFORE_ATTACK",
+				"addInfo": [
+					0,
+					2
+				],
+				"subtype": "preserve-town.modern:spell.summonRaven",
+				"val": 20,
+				"description": "High Druids have a 20% chance before a melee attack to summon 3 Ravens per High Druid. Ravens disappear after battle."
+			},
+			"spellpower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 300
+			},
+			"castLength": {
+				"type": "SPECIFIC_SPELL_POWER",
+				"subtype": "spell.cure",
+				"val": 30
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.attack"
+				},
+				"values": [
+					1,
+					2,
+					2,
+					3,
+					4,
+					5,
+					6,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.defence"
+				},
+				"values": [
+					1,
+					2,
+					2,
+					3,
+					4,
+					4,
+					5,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					5
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					4
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			},
+			{
+				"bonus": {
+					"type": "ADDITIONAL_ATTACK"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1
+				]
+			},
+			{
+				"bonus": {
+					"type": "SPELL_IMMUNITY",
+					"subtype": "spell.dispelHelpful"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					1
+				]
+			},
+			{
+				"bonus": {
+					"type": "SPELL_AFTER_ATTACK",
+					"subtype": "spell.stoneGaze",
+					"addInfo": [
+						1,
+						2
+					]
+				},
+				"values": [
+					1,
+					1,
+					2,
+					2,
+					3,
+					3,
+					4,
+					4,
+					5,
+					5
+				]
+			},
+			{
+				"bonus": {
+					"type": "BATTLE_EVENT_TRIGGER",
+					"subtype": "enchanted",
+					"addInfo": {
+						"spell": "bloodlust"
+					}
+				},
+				"values": [
+					0,
+					0,
+					0,
+					1,
+					1,
+					1,
+					2,
+					2,
+					2,
+					3
+				]
+			},
+			{
+				"bonus": {
+					"type": "STACKS_SPEED"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					1,
+					1,
+					1,
+					2,
+					2,
+					2,
+					2
+				]
+			}
+		],
+		"upgrades": []
+	},
+	"lotsPcHippogryph": {
+		"description": "Hippogryphs patrol the forest skies. Flight and regeneration make them reliable raiders; regeneration restores health but does not revive fallen creatures.",
+		"name": {
+			"plural": "Hippogryphs",
+			"singular": "Hippogryph"
+		},
+		"advMapAmount": {
+			"max": 16,
+			"min": 8
+		},
+		"faction": "preserve-town.modern:preserve",
+		"aiValue": 1110,
+		"attack": 14,
+		"cost": {
+			"gold": 600
+		},
+		"damage": {
+			"max": 14,
+			"min": 12
+		},
+		"defense": 11,
+		"fightValue": 899,
+		"graphics": {
+			"animation": "lots/preserveClassic/preserve/battle/creatures/C5Hipp.def",
+			"map": "lots/preserveClassic/preserve/map/creatures/AVWC171.def",
+			"iconSmall": "lots/preserveClassic/preserve/iconsSmall/creatures/CPRS171P.png",
+			"iconLarge": "lots/preserveClassic/preserve/iconsBig/creatures/CPrL171P.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1.25,
+				"attack": 1,
+				"idle": 10
+			}
+		},
+		"doubleWide": true,
+		"growth": 3,
+		"hitPoints": 50,
+		"level": 5,
+		"upgrades": [
+			"lotsPcGrimhippo"
+		],
+		"sound": {
+			"attack": "lots/preserveClassic/preserve/S171ATTK.wav",
+			"defend": "lots/preserveClassic/preserve/S171DFND.wav",
+			"killed": "lots/preserveClassic/preserve/S171KILL.wav",
+			"move": "lots/preserveClassic/preserve/S171MOVE.wav",
+			"wince": "lots/preserveClassic/preserve/S171WNCE.wav"
+		},
+		"speed": 7,
+		"abilities": {
+			"canFly": {
+				"type": "FLYING",
+				"subtype": "movementFlying"
+			},
+			"regenerates": {
+				"type": "HP_REGENERATION",
+				"val": 100000,
+				"valueType": "ADDITIVE_VALUE"
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.attack"
+				},
+				"values": [
+					1,
+					1,
+					2,
+					3,
+					4,
+					5,
+					5,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.defence"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					3,
+					4,
+					4,
+					6,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					1,
+					2,
+					2,
+					3,
+					4,
+					4,
+					5,
+					6,
+					7,
+					7
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					0,
+					1,
+					2,
+					3,
+					3,
+					4,
+					5,
+					6,
+					6,
+					7
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			}
+		]
+	},
+	"lotsPcGrimhippo": {
+		"description": "Grim Hippogryphs bond with their allies. Besides flight and regeneration, their once-per-stack Symbiosis restores 50 HP per Hippogryph and can permanently resurrect fallen allies.",
+		"name": {
+			"plural": "Grim Hippogryphs",
+			"singular": "Grim Hippogryph"
+		},
+		"advMapAmount": {
+			"max": 12,
+			"min": 8
+		},
+		"faction": "preserve-town.modern:preserve",
+		"aiValue": 1440,
+		"attack": 15,
+		"cost": {
+			"gold": 700
+		},
+		"damage": {
+			"max": 14,
+			"min": 12
+		},
+		"defense": 12,
+		"fightValue": 1234,
+		"graphics": {
+			"animation": "lots/preserveClassic/preserve/battle/creatures/C5MHip.def",
+			"map": "lots/preserveClassic/preserve/map/creatures/AVWC172.def",
+			"iconSmall": "lots/preserveClassic/preserve/iconsSmall/creatures/CPRS172P.png",
+			"iconLarge": "lots/preserveClassic/preserve/iconsBig/creatures/CPrL172P.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1.25,
+				"attack": 1,
+				"idle": 10
+			}
+		},
+		"doubleWide": true,
+		"growth": 3,
+		"hitPoints": 55,
+		"level": 5,
+		"sound": {
+			"attack": "preserve/S172ATTK.wav",
+			"defend": "preserve/S172DFND.wav",
+			"killed": "preserve/S172KILL.wav",
+			"move": "preserve/S172MOVE.wav",
+			"wince": "preserve/S172WNCE.wav"
+		},
+		"speed": 11,
+		"abilities": {
+			"canFly": {
+				"type": "FLYING",
+				"subtype": "movementFlying"
+			},
+			"regenerates": {
+				"type": "HP_REGENERATION",
+				"val": 100000,
+				"valueType": "ADDITIVE_VALUE"
+			},
+			"symbiosis": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsPcSymbiosis",
+				"val": 2,
+				"description": "Each Grim Hippogryph stack can cast once per battle and restore 50 HP per caster to eligible allied Treants, Ancient Treants or Grim Hippogryphs, permanently resurrecting fallen creatures. Removes negative spell effects."
+			},
+			"castLength": {
+				"type": "SPECIFIC_SPELL_POWER",
+				"subtype": "spell.lotsPcSymbiosis",
+				"val": 50
+			},
+			"castsCount": {
+				"type": "CASTS",
+				"val": 1
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.attack"
+				},
+				"values": [
+					1,
+					1,
+					2,
+					3,
+					4,
+					5,
+					5,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.defence"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					3,
+					4,
+					4,
+					6,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					1,
+					2,
+					2,
+					3,
+					4,
+					4,
+					5,
+					6,
+					7,
+					7
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					0,
+					1,
+					2,
+					3,
+					3,
+					4,
+					5,
+					6,
+					6,
+					7
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			}
+		],
+		"upgrades": []
+	},
+	"lotsPcFairybear": {
+		"description": "Furbolgs are mighty woodland guardians. Their blows ignore 20% of enemy Defense, making them useful against heavily protected opponents.",
+		"name": {
+			"plural": "Furbolgs",
+			"singular": "Furbolg"
+		},
+		"advMapAmount": {
+			"max": 12,
+			"min": 5
+		},
+		"faction": "preserve-town.modern:preserve",
+		"aiValue": 1520,
+		"attack": 16,
+		"cost": {
+			"gold": 1100
+		},
+		"damage": {
+			"max": 20,
+			"min": 16
+		},
+		"defense": 16,
+		"fightValue": 1341,
+		"graphics": {
+			"animation": "lots/preserveClassic/preserve/battle/creatures/C6Bear.def",
+			"map": "lots/preserveClassic/preserve/map/creatures/AVWC173.def",
+			"iconSmall": "lots/preserveClassic/preserve/iconsSmall/creatures/CPRS173P.png",
+			"iconLarge": "lots/preserveClassic/preserve/iconsBig/creatures/CPrL173P.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1,
+				"attack": 1,
+				"idle": 10.5
+			}
+		},
+		"doubleWide": true,
+		"growth": 2,
+		"hitPoints": 90,
+		"level": 6,
+		"upgrades": [
+			"lotsPcMysticalbear"
+		],
+		"sound": {
+			"attack": "preserve/S173ATTK.wav",
+			"defend": "preserve/S173DFND.wav",
+			"killed": "preserve/S173KILL.wav",
+			"move": "lots/preserveClassic/preserve/S173MOVE.wav",
+			"wince": "lots/preserveClassic/preserve/S173WNCE.wav"
+		},
+		"speed": 6,
+		"abilities": {
+			"reduceDefence": {
+				"type": "ENEMY_DEFENCE_REDUCTION",
+				"val": 20
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.attack"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.defence"
+				},
+				"values": [
+					1,
+					2,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					8,
+					9
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					0,
+					1,
+					2,
+					3,
+					4,
+					5,
+					5,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			}
+		]
+	},
+	"lotsPcMysticalbear": {
+		"description": "Mystical Furbolgs combine brute force with a terrifying Shout. Their attacks ignore 40% of enemy Defense; Shout prevents an eligible enemy from acting and retaliating for one round.",
+		"name": {
+			"plural": "Mystical Furbolgs",
+			"singular": "Mystical Furbolg"
+		},
+		"advMapAmount": {
+			"max": 10,
+			"min": 5
+		},
+		"faction": "preserve-town.modern:preserve",
+		"aiValue": 2130,
+		"attack": 18,
+		"cost": {
+			"gold": 1300
+		},
+		"damage": {
+			"max": 20,
+			"min": 16
+		},
+		"defense": 18,
+		"fightValue": 2013,
+		"graphics": {
+			"animation": "lots/preserveClassic/preserve/battle/creatures/C6MBea.def",
+			"map": "lots/preserveClassic/preserve/map/creatures/AVWC174.def",
+			"iconSmall": "lots/preserveClassic/preserve/iconsSmall/creatures/CPRS174P.png",
+			"iconLarge": "lots/preserveClassic/preserve/iconsBig/creatures/CPrL174P.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1.5,
+				"attack": 1,
+				"idle": 10.5
+			}
+		},
+		"doubleWide": true,
+		"growth": 2,
+		"hitPoints": 100,
+		"level": 6,
+		"sound": {
+			"attack": "preserve/S174ATTK.wav",
+			"defend": "preserve/S174DFND.wav",
+			"killed": "preserve/S174KILL.wav",
+			"move": "preserve/S174MOVE.wav",
+			"wince": "preserve/S174WNCE.wav"
+		},
+		"speed": 8,
+		"abilities": {
+			"reduceDefence": {
+				"type": "ENEMY_DEFENCE_REDUCTION",
+				"val": 40
+			},
+			"castsScout": {
+				"type": "SPELLCASTER",
+				"subtype": "preserve-town.modern:spell.scout",
+				"val": 3,
+				"description": "Prevents the affected creature from acting or retaliating for 1 round. Does not affect creatures immune to fear."
+			},
+			"castLength": {
+				"type": "CREATURE_ENCHANT_POWER",
+				"val": 1
+			},
+			"castsCount": {
+				"type": "CASTS",
+				"val": 1
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.attack"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.defence"
+				},
+				"values": [
+					1,
+					2,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					8,
+					9
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					0,
+					1,
+					2,
+					3,
+					4,
+					5,
+					5,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			}
+		],
+		"upgrades": []
+	},
+	"lotsPcTreant": {
+		"description": "Treants are living ramparts of the ancient woods. Their binding attacks pin enemies in place, helping protect the forest's ranged ranks.",
+		"name": {
+			"plural": "Treants",
+			"singular": "Treant"
+		},
+		"advMapAmount": {
+			"max": 10,
+			"min": 4
+		},
+		"faction": "preserve-town.modern:preserve",
+		"aiValue": 3950,
+		"attack": 19,
+		"cost": {
+			"gold": 2400,
+			"gems": 1
+		},
+		"damage": {
+			"max": 40,
+			"min": 30
+		},
+		"defense": 21,
+		"fightValue": 3034,
+		"graphics": {
+			"animation": "lots/preserveClassic/preserve/battle/creatures/C7Trea.def",
+			"map": "lots/preserveClassic/preserve/map/creatures/AVWC175.def",
+			"iconSmall": "lots/preserveClassic/preserve/iconsSmall/creatures/CPRS175P.png",
+			"iconLarge": "lots/preserveClassic/preserve/iconsBig/creatures/CPrL175P.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1.5,
+				"attack": 1,
+				"idle": 10.5
+			}
+		},
+		"doubleWide": true,
+		"growth": 1,
+		"hitPoints": 200,
+		"level": 7,
+		"upgrades": [
+			"lotsPcAncienttreant"
+		],
+		"sound": {
+			"attack": "preserve/S175ATTK.wav",
+			"defend": "preserve/S175DFND.wav",
+			"killed": "preserve/S175KILL.wav",
+			"move": "preserve/S175MOVE.wav",
+			"wince": "preserve/S175WNCE.wav"
+		},
+		"speed": 7,
+		"abilities": {
+			"advancedSlayer": {
+				"type": "KING",
+				"val": 2,
+				"valueType": "ADDITIVE_VALUE"
+			},
+			"binds": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "spell.bind",
+				"addInfo": [
+					0,
+					2
+				],
+				"val": 100
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.attack"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.defence"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			},
+			{
+				"bonus": {
+					"type": "HP_REGENERATION"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			},
+			{
+				"bonus": {
+					"subtype": "earth",
+					"type": "SPELL_DAMAGE_REDUCTION",
+					"val": 100
+				},
+				"values": [
+					false,
+					false,
+					false,
+					false,
+					false,
+					false,
+					false,
+					false,
+					false,
+					true
+				]
+			},
+			{
+				"bonus": {
+					"type": "STACKS_SPEED"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					2
+				]
+			}
+		]
+	},
+	"lotsPcAncienttreant": {
+		"description": "Ancient Treants defend the forest with binding blows, ranged attacks and siege fire. Rage of Forest grants +5 Attack and +2 Speed, at the cost of 5 Defense and 50% ranged damage, for the rest of the battle.",
+		"name": {
+			"plural": "Ancient Treants",
+			"singular": "Ancient Treant"
+		},
+		"advMapAmount": {
+			"max": 8,
+			"min": 3
+		},
+		"faction": "preserve-town.modern:preserve",
+		"aiValue": 9580,
+		"attack": 23,
+		"cost": {
+			"gold": 5000,
+			"gems": 2
+		},
+		"damage": {
+			"max": 50,
+			"min": 35
+		},
+		"defense": 28,
+		"fightValue": 7569,
+		"graphics": {
+			"animation": "lots/preserveClassic/preserve/battle/creatures/C7UTre.def",
+			"map": "lots/preserveClassic/preserve/map/creatures/AVWC176.def",
+			"iconSmall": "lots/preserveClassic/preserve/iconsSmall/creatures/CPRS176P.png",
+			"iconLarge": "lots/preserveClassic/preserve/iconsBig/creatures/CPrL176P.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1.5,
+				"attack": 1,
+				"idle": 10.5
+			},
+			"missile": {
+				"projectile": "PCYCLBX.DEF",
+				"attackClimaxFrame": 7,
+				"offset": {
+					"upperX": 38,
+					"upperY": -65,
+					"middleX": 36,
+					"middleY": -59,
+					"lowerX": 21,
+					"lowerY": -50
+				},
+				"frameAngles": [
+					90,
+					72,
+					45,
+					27,
+					0,
+					-27,
+					-45,
+					-72,
+					-90,
+					0,
+					0,
+					0
+				]
+			}
+		},
+		"doubleWide": true,
+		"growth": 1,
+		"hitPoints": 300,
+		"level": 7,
+		"shots": 12,
+		"sound": {
+			"attack": "preserve/S176ATTK.wav",
+			"defend": "preserve/S176DFND.wav",
+			"killed": "preserve/S176KILL.wav",
+			"move": "preserve/S176MOVE.wav",
+			"wince": "preserve/S176WNCE.wav"
+		},
+		"speed": 10,
+		"abilities": {
+			"binds": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "spell.bind",
+				"val": 100,
+				"addInfo": [
+					1,
+					1
+				]
+			},
+			"canShoot": {
+				"type": "SHOOTER"
+			},
+			"advancedSlayer": {
+				"type": "KING",
+				"val": 2,
+				"valueType": "ADDITIVE_VALUE"
+			},
+			"noMeleePenalty": {
+				"type": "NO_MELEE_PENALTY"
+			},
+			"rageOfFrorest": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsPcWolverineHeart",
+				"val": 2,
+				"description": "Eligible allied Ancient Treants gain +5 Attack and +2 Speed, but lose 5 Defense and deal 50% less ranged damage for the rest of the battle."
+			},
+			"castsCount": {
+				"type": "CASTS",
+				"val": 1
+			},
+			"catapult": {
+				"type": "CATAPULT"
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.attack"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.defence"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			},
+			{
+				"bonus": {
+					"type": "HP_REGENERATION"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			},
+			{
+				"bonus": {
+					"subtype": "earth",
+					"type": "SPELL_DAMAGE_REDUCTION",
+					"val": 100
+				},
+				"values": [
+					false,
+					false,
+					false,
+					false,
+					false,
+					false,
+					false,
+					false,
+					false,
+					true
+				]
+			},
+			{
+				"bonus": {
+					"type": "STACKS_SPEED"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					0,
+					1,
+					1,
+					1,
+					1,
+					1,
+					2
+				]
+			}
+		],
+		"upgrades": []
+	}
+}
