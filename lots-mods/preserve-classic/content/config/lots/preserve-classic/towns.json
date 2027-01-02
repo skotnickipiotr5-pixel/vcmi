@@ -30,7 +30,8 @@
 					"preserve-town.modern:fairybear",
 					"preserve-town.modern:mysticalbear",
 					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcFairybear",
-					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcMysticalbear"
+					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcMysticalbear",
+					"legacy-of-the-silence.town-tweaks.preserve-classic:lotsPcAncientbear"
 				],
 				"modify@7": [
 					"preserve-town.modern:treant",
@@ -484,6 +485,19 @@
 							"mageGuild2"
 						]
 					]
+				},
+				"lotsDwellingUp2Lvl6B": {
+					"id": 63,
+					"name": "Upg. Furbolg Cave",
+					"description": "Allows you to recruit Ancient Furbolgs.",
+					"mode": "auto",
+					"upgrades": "lotsDwellingLvl6B",
+					"requires": [
+						"allOf",
+						[
+							"lotsDwellingUpLvl6B"
+						]
+					]
 				}
 			},
 			"structures": {
@@ -572,6 +586,15 @@
 					"border": "preserve/town-screen/buildings-border/TOPRup_6",
 					"x": 0,
 					"y": 0
+				},
+				"lotsDwellingUp2Lvl6B": {
+					"animation": "preserve/town-screen/buildings/TBPRup_5",
+					"area": "preserve/town-screen/buildings-area/TZPRup_5",
+					"border": "preserve/town-screen/buildings-border/TOPRup_5",
+					"x": 0,
+					"y": 0,
+					"hidden": true,
+					"builds": "lotsDwellingUpLvl6B"
 				}
 			},
 			"hallSlots": [

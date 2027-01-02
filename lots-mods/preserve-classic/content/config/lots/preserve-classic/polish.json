@@ -19,8 +19,11 @@
 	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcGrimhippo.name.plural": "Ponure Hipogryfy",
 	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcFairybear.name.singular": "Furbolg",
 	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcFairybear.name.plural": "Furbolgi",
+	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcFairybear.description": "Furbolgi są potężnymi strażnikami lasu. Ich ciosy ignorują 20% obrony wroga, co pomaga w walce z silnie opancerzonymi przeciwnikami.",
 	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcMysticalbear.name.singular": "Mistyczny Furbolg",
 	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcMysticalbear.name.plural": "Mistyczne Furbolgi",
+	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcMysticalbear.description": "Mistyczne Furbolgi łączą siłę z przerażającym Krzykiem. Ignorują 40% obrony wroga; Krzyk na rundę blokuje działanie i kontratak podatnego celu.",
+	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcMysticalbear.bonus.castsScout": "Uniemożliwia dotkniętej jednostce działanie i kontratak przez 1 rundę. Nie działa na jednostki odporne na strach.",
 	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcTreant.name.singular": "Driant",
 	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcTreant.name.plural": "Drianty",
 	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcTreant.description": "Drianty są żywymi wałami pradawnego lasu. Ich ataki unieruchamiają wroga, pomagając osłaniać oddziały dystansowe.",
@@ -28,6 +31,8 @@
 	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcAncienttreant.name.plural": "Prastarzy Drianci",
 	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcAncienttreant.description": "Prastare Drianty bronią lasu ciosami unieruchamiającymi, ostrzałem i atakami na umocnienia. Gniew Lasu daje +5 ataku i +2 szybkości kosztem 5 obrony i 50% obrażeń dystansowych do końca bitwy.",
 	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcAncienttreant.bonus.rageOfFrorest": "Uprawnione sojusznicze Prastare Enty zyskują +5 do ataku i +2 do szybkości, ale tracą 5 obrony i zadają o 50% mniej obrażeń z dystansu do końca bitwy.",
+	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcAncientbear.name.singular": "Pradawny Furbolg",
+	"creatures.legacy-of-the-silence.town-tweaks.preserve-classic.lotsPcAncientbear.name.plural": "Pradawne Furbolgi",
 	"building.legacy-of-the-silence.town-tweaks.preserve-classic.preserve.lotsDwellingLvl2B.name": "Gąszcz Tropicieli",
 	"building.legacy-of-the-silence.town-tweaks.preserve-classic.preserve.lotsDwellingUpLvl2B.name": "Ulepszone Gąszcz Tropicieli",
 	"building.legacy-of-the-silence.town-tweaks.preserve-classic.preserve.lotsDwellingLvl2B.description": "Pozwala rekrutować: Drzewni Tropicielie.",
@@ -75,5 +80,9 @@
 	"building.preserve-town.modern.preserve.lotsDwellingLvl7B.name": "Polana Driantów",
 	"building.preserve-town.modern.preserve.lotsDwellingUpLvl7B.name": "Ulepszona Polana Driantów",
 	"building.preserve-town.modern.preserve.lotsDwellingLvl7B.description": "Pozwala rekrutować: Drianty.",
-	"building.preserve-town.modern.preserve.lotsDwellingUpLvl7B.description": "Pozwala rekrutować: Prastarzy Drianci."
+	"building.preserve-town.modern.preserve.lotsDwellingUpLvl7B.description": "Pozwala rekrutować: Prastarzy Drianci.",
+	"building.legacy-of-the-silence.town-tweaks.preserve-classic.preserve.lotsDwellingUp2Lvl6B.name": "Ulepszona Jaskinia Furbolgów",
+	"building.legacy-of-the-silence.town-tweaks.preserve-classic.preserve.lotsDwellingUp2Lvl6B.description": "Pozwala rekrutować: Pradawne Furbolgi.",
+	"building.preserve-town.modern.preserve.lotsDwellingUp2Lvl6B.name": "Ulepszona Jaskinia Furbolgów",
+	"building.preserve-town.modern.preserve.lotsDwellingUp2Lvl6B.description": "Pozwala rekrutować: Pradawne Furbolgi."
 }

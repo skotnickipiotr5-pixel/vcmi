@@ -95,15 +95,32 @@ LOTS_ABILITIES = {
     'highdruid': {'shooter': {'type': 'SHOOTER'}},
     'hippogryph': {'flying': {'type': 'FLYING'}},
     'grimhippo': {'flying': {'type': 'FLYING'}, 'killExtraTurn': {'type': 'LOTS_KILL_EXTRA_TURN'}},
-    'fairybear': {'defendGrowth': {'type': 'LOTS_DEFEND_GROWTH', 'val': 5},
-                  'unlimitedRetaliation': {'type': 'UNLIMITED_RETALIATIONS'}},
-    'mysticalbear': {'defendGrowth': {'type': 'LOTS_DEFEND_GROWTH', 'val': 10},
-                     'unlimitedRetaliation': {'type': 'UNLIMITED_RETALIATIONS'}},
     # the user, 2.01: level 7 keeps the classic abilities
 }
 # level 3 upgraded (the user, 2.01): its classic abilities and a 15% chance of Paralysis, as the LotS Hornets
 creatures[NEW['misfortuneeye']]['abilities']['lotsParalyze'] = {
     'type': 'SPELL_AFTER_ATTACK', 'subtype': 'spell.paralyze', 'val': 15, 'addInfo': [1, 0]}
+# level 6 (the user, 2.01): the Furbolg and the Mystical Furbolg keep their classic abilities, without ignoring the
+# target's Defense, and ignore 15% / 30% of the enemy's Attack instead; a second upgrade (Ancient Furbolg) has the
+# LotS abilities (+10 Defense per Defend, unlimited retaliation), also ignoring 30% of the enemy's Attack
+bear, mystic = creatures[NEW['fairybear']], creatures[NEW['mysticalbear']]
+ancient = copy.deepcopy(mystic)
+for c, val in ((bear, 15), (mystic, 30)):
+    c['abilities'].pop('reduceDefence', None)
+    c['abilities']['lotsIgnoreAttack'] = {'type': 'ENEMY_ATTACK_REDUCTION', 'val': val}
+ancient['abilities'] = {'defendGrowth': {'type': 'LOTS_DEFEND_GROWTH', 'val': 10},
+                        'unlimitedRetaliation': {'type': 'UNLIMITED_RETALIATIONS'},
+                        'lotsIgnoreAttack': {'type': 'ENEMY_ATTACK_REDUCTION', 'val': 30}}
+ancient['name'] = {'singular': 'Ancient Furbolg', 'plural': 'Ancient Furbolgs'}
+ancient.pop('description', None)
+creatures['lotsPcAncientbear'] = ancient
+NEW['ancientbear'] = 'lotsPcAncientbear'
+bear['upgrades'] = [NEW['mysticalbear'], 'lotsPcAncientbear']
+pl[f'creatures.{SCOPE}.lotsPcAncientbear.name.singular'] = 'Pradawny Furbolg'
+pl[f'creatures.{SCOPE}.lotsPcAncientbear.name.plural'] = 'Pradawne Furbolgi'
+for k in [k for k in pl if k.startswith(f'creatures.{SCOPE}.{NEW["fairybear"]}.bonus.reduceDefence')
+          or k.startswith(f'creatures.{SCOPE}.{NEW["mysticalbear"]}.bonus.reduceDefence')]:
+    del pl[k]
 for old, abilities in LOTS_ABILITIES.items():
     c = creatures[NEW[old]]
     c['abilities'] = abilities
@@ -211,6 +228,14 @@ for row in t['hallSlots']:
     hall.append(boxes)
 town_creatures = {f'modify@{lv}': [f'{MOD}:{line_old}' for line_old in t['creatures'][lv - 1]] +
                   [f'{SCOPE}:{NEW[o]}' for o in LINES[lv]] for lv in LINES}
+town_creatures['modify@6'].append(f'{SCOPE}:lotsPcAncientbear')
+buildings['lotsDwellingUp2Lvl6B'] = {'id': dwelling_id(6, 4), 'name': 'Upg. Furbolg Cave',
+                                    'description': 'Allows you to recruit Ancient Furbolgs.', 'mode': 'auto',
+                                    'upgrades': 'lotsDwellingLvl6B', 'requires': ['allOf', ['lotsDwellingUpLvl6B']]}
+structures['lotsDwellingUp2Lvl6B'] = dict(st['dwellingUpLvl6'], hidden=True, builds='lotsDwellingUpLvl6B')
+for sc in (SCOPE, MOD):
+    pl[f'building.{sc}.preserve.lotsDwellingUp2Lvl6B.name'] = 'Ulepszona Jaskinia Furbolgów'
+    pl[f'building.{sc}.preserve.lotsDwellingUp2Lvl6B.description'] = 'Pozwala rekrutować: Pradawne Furbolgi.'
 towns = {f'{MOD}:preserve': {'town': {'creatures': town_creatures, 'buildings': buildings, 'structures': structures,
                                        'hallSlots': hall, 'lotsHallAlternatives': [v[0] for v in ALT.values()]}}}
 

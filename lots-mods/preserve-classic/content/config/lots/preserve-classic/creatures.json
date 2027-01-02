@@ -1481,7 +1481,8 @@
 		"hitPoints": 90,
 		"level": 6,
 		"upgrades": [
-			"lotsPcMysticalbear"
+			"lotsPcMysticalbear",
+			"lotsPcAncientbear"
 		],
 		"sound": {
 			"attack": "preserve/S173ATTK.wav",
@@ -1492,12 +1493,9 @@
 		},
 		"speed": 6,
 		"abilities": {
-			"defendGrowth": {
-				"type": "LOTS_DEFEND_GROWTH",
-				"val": 5
-			},
-			"unlimitedRetaliation": {
-				"type": "UNLIMITED_RETALIATIONS"
+			"lotsIgnoreAttack": {
+				"type": "ENEMY_ATTACK_REDUCTION",
+				"val": 15
 			}
 		},
 		"stackExperience": [
@@ -1640,12 +1638,23 @@
 		},
 		"speed": 8,
 		"abilities": {
-			"defendGrowth": {
-				"type": "LOTS_DEFEND_GROWTH",
-				"val": 10
+			"castsScout": {
+				"type": "SPELLCASTER",
+				"subtype": "preserve-town.modern:spell.scout",
+				"val": 3,
+				"description": "Prevents the affected creature from acting or retaliating for 1 round. Does not affect creatures immune to fear."
 			},
-			"unlimitedRetaliation": {
-				"type": "UNLIMITED_RETALIATIONS"
+			"castLength": {
+				"type": "CREATURE_ENCHANT_POWER",
+				"val": 1
+			},
+			"castsCount": {
+				"type": "CASTS",
+				"val": 1
+			},
+			"lotsIgnoreAttack": {
+				"type": "ENEMY_ATTACK_REDUCTION",
+				"val": 30
 			}
 		},
 		"stackExperience": [
@@ -2205,6 +2214,158 @@
 					1,
 					1,
 					2
+				]
+			}
+		],
+		"upgrades": []
+	},
+	"lotsPcAncientbear": {
+		"name": {
+			"singular": "Ancient Furbolg",
+			"plural": "Ancient Furbolgs"
+		},
+		"advMapAmount": {
+			"max": 10,
+			"min": 5
+		},
+		"faction": "preserve-town.modern:preserve",
+		"aiValue": 2130,
+		"attack": 18,
+		"cost": {
+			"gold": 1300
+		},
+		"damage": {
+			"max": 20,
+			"min": 16
+		},
+		"defense": 18,
+		"fightValue": 2013,
+		"graphics": {
+			"animation": "lots/preserveClassic/preserve/battle/creatures/C6MBea.def",
+			"map": "lots/preserveClassic/preserve/map/creatures/AVWC174.def",
+			"iconSmall": "lots/preserveClassic/preserve/iconsSmall/creatures/CPRS174P.png",
+			"iconLarge": "lots/preserveClassic/preserve/iconsBig/creatures/CPrL174P.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1.5,
+				"attack": 1,
+				"idle": 10.5
+			}
+		},
+		"doubleWide": true,
+		"growth": 2,
+		"hitPoints": 100,
+		"level": 6,
+		"sound": {
+			"attack": "preserve/S174ATTK.wav",
+			"defend": "preserve/S174DFND.wav",
+			"killed": "preserve/S174KILL.wav",
+			"move": "preserve/S174MOVE.wav",
+			"wince": "preserve/S174WNCE.wav"
+		},
+		"speed": 8,
+		"abilities": {
+			"defendGrowth": {
+				"type": "LOTS_DEFEND_GROWTH",
+				"val": 10
+			},
+			"unlimitedRetaliation": {
+				"type": "UNLIMITED_RETALIATIONS"
+			},
+			"lotsIgnoreAttack": {
+				"type": "ENEMY_ATTACK_REDUCTION",
+				"val": 30
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.attack"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "primarySkill.defence"
+				},
+				"values": [
+					1,
+					2,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					8,
+					9
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					0,
+					1,
+					2,
+					3,
+					4,
+					5,
+					5,
+					6,
+					7,
+					8
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
 				]
 			}
 		],
