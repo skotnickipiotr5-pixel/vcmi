@@ -184,7 +184,6 @@ class BattleActionProcessor : boost::noncopyable
 	void lotsDispelOnShot(const CBattleInfoCallback & battle, const CStack * shooter, const CStack * target) const;
 	void lotsChasten(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * target) const;
 	void lotsSwampOnHit(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * target) const;
-	void lotsCastAround(const CBattleInfoCallback & battle, const CStack * caster, const CStack * center, SpellID spell, int count) const;
 	void lotsShootOnMove(const CBattleInfoCallback & battle, const CStack * stack);
 	void lotsBarrage(const CBattleInfoCallback & battle, const CStack * mover);
 	void lotsJoinAdjacentShot(const CBattleInfoCallback & battle, const CStack * shooter, const CStack * target);
@@ -254,6 +253,10 @@ public:
 
 	/// Dispatches queued BATTLE_SETUP and UNIT_DEATH events in batches until handlers queue no new ones
 	void flushPendingEvents(const CBattleInfoCallback & battle);
+
+	/// LotS: a location spell (sand swamp) on up to count random free hexes around a unit (count < 0: all of them)
+	void lotsCastAround(const CBattleInfoCallback & battle, const CStack * caster, const CStack * center, SpellID spell, int count) const;
+	void lotsPlaceSpellObstacle(const CBattleInfoCallback & battle, const CStack * caster, const CSpell * spell, const BattleHex & hex) const;
 
 	/// Discards queued events when a battle ends
 	void forgetPendingEvents(const BattleID & battleID);

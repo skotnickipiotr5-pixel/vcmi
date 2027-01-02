@@ -13,6 +13,7 @@
 #include "../LotsDuel.h"
 
 #include "BattleProcessor.h"
+#include "BattleActionProcessor.h"
 
 #include "../CGameHandler.h"
 #include "../TurnTimerHandler.h"
@@ -323,23 +324,7 @@ void BattleFlowProcessor::onTacticsEnded(const CBattleInfoCallback & battle)
 		SpellID swampSpell = stack->getBonus(Selector::type()(BonusType::LOTS_SWAMP_AROUND_START))->subtype.as<SpellID>();
 		if(!swampSpell.hasValue())
 			continue;
-		const CSpell * spell = swampSpell.toSpell();
-		if(!spell)
-			continue;
-		int placed = 0;
-		for(const auto & hex : stack->getSurroundingHexes())
-		{
-			if(!hex.isAvailable() || battle.battleGetUnitByPos(hex, true) || !battle.battleGetAllObstaclesOnPos(hex, false).empty())
-				continue;
-			spells::AbilityCaster caster(stack, 1);
-			spells::Target spellTarget;
-			spellTarget.emplace_back(hex);
-			spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, spell);
-			parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
-			++placed;
-		}
-		logGlobal->info("LotS: %s casts %s around itself at battle start on %d hexes, obstacles now %d", stack->getName(),
-			spell->getJsonKey(), placed, static_cast<int>(battle.battleGetAllObstacles().size()));
+		owner->actionsProcessor->lotsCastAround(battle, stack, stack, swampSpell, -1);
 	}
 
 	castOpeningSpells(battle);

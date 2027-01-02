@@ -1997,11 +1997,59 @@ void BattleActionProcessor::lotsCastAround(const CBattleInfoCallback & battle, c
 		spells::AbilityCaster abilityCaster(caster, 1);
 		spells::Target spellTarget;
 		spellTarget.emplace_back(hex);
+		const int before = static_cast<int>(battle.battleGetAllObstacles(BattleSide::ALL_KNOWING).size());
 		spells::BattleCast parameters(&battle, &abilityCaster, spells::Mode::PASSIVE, spell);
 		parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
+		const int after = static_cast<int>(battle.battleGetAllObstacles(BattleSide::ALL_KNOWING).size());
+		if(after <= before)
+			lotsPlaceSpellObstacle(battle, caster, spell, hex);
 	}
 	logGlobal->info("LotS: %s casts %s around %s, obstacles now %d", caster->getName(), spell->getJsonKey(), center->getName(),
-		static_cast<int>(battle.battleGetAllObstacles().size()));
+		static_cast<int>(battle.battleGetAllObstacles(BattleSide::ALL_KNOWING).size()));
+}
+
+// LotS: the swamp spells cast by units (Sea Snake, Ocean Worm, Peryton) did not leave their obstacle when cast as a
+// passive ability - this places the obstacle of the spell's obstacle effect directly on the hex
+
+void BattleActionProcessor::lotsPlaceSpellObstacle(const CBattleInfoCallback & battle, const CStack * caster, const CSpell * spell, const BattleHex & hex) const
+{
+	const JsonNode * config = nullptr;
+	for(const auto & [name, effect] : spell->getLevelInfo(1).battleEffects.Struct())
+		if(effect["type"].String() == "obstacle" || effect["type"].String() == "core:obstacle")
+			config = &effect;
+	if(!config)
+	{
+		logGlobal->warn("LotS: %s has no obstacle effect, nothing placed", spell->getJsonKey());
+		return;
+	}
+	const JsonNode & side = (*config)[caster->unitSide() == BattleSide::ATTACKER ? "attacker" : "defender"];
+
+	SpellCreatedObstacle obstacle;
+	obstacle.uniqueID = battle.nextObstacleId();
+	obstacle.pos = hex;
+	obstacle.obstacleType = CObstacleInstance::SPELL_CREATED;
+	obstacle.ID = spell->getId();
+	obstacle.turnsRemaining = (*config)["turnsRemaining"].isNull() ? -1 : static_cast<int32_t>((*config)["turnsRemaining"].Integer());
+	obstacle.casterSpellPower = 0;
+	obstacle.spellLevel = 1;
+	obstacle.casterSide = caster->unitSide();
+	obstacle.hidden = (*config)["hidden"].Bool();
+	obstacle.passable = (*config)["passable"].Bool();
+	obstacle.trap = (*config)["trap"].Bool();
+	obstacle.removeOnTrigger = (*config)["removeOnTrigger"].Bool();
+	obstacle.nativeVisible = !(*config)["hideNative"].Bool();
+	obstacle.trigger = SpellID(SpellID::NONE);
+	obstacle.appearSound = AudioPath::builtin(side["appearSound"].String());
+	obstacle.appearAnimation = AnimationPath::builtin(side["appearAnimation"].String());
+	obstacle.animation = AnimationPath::builtin(side["animation"].String());
+	obstacle.removalAnimation = AnimationPath::builtin(side["removalAnimation"].String());
+	obstacle.customSize.insert(hex);
+
+	BattleObstaclesChanged pack;
+	pack.battleID = battle.getBattle()->getBattleID();
+	obstacle.toInfo(pack.change);
+	gameHandler->sendAndApply(pack);
+	logGlobal->info("LotS: %s placed directly on hex %d", spell->getJsonKey(), hex.toInt());
 }
 
 // LotS (Storm Aurelia): after a move without attack, shoots the enemy it designated, or a random one
