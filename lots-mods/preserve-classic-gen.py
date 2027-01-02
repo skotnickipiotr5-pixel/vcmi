@@ -88,7 +88,6 @@ for level, line in LINES.items():
 
 # the user, 2.01: the abilities of the LotS Preserve units (LotS creature windows; level 3 has no LotS counterpart -
 # the LotS Bees / Hornets are other creatures - and keeps its classic abilities)
-SLOW = {'type': 'SPELL_AFTER_ATTACK', 'subtype': 'spell.slow', 'val': 100, 'addInfo': [1, 0]}
 LOTS_ABILITIES = {
     'treelurker': {},
     'caveleaper': {'retaliateTwice': {'type': 'ADDITIONAL_RETALIATION', 'val': 1}},
@@ -100,13 +99,11 @@ LOTS_ABILITIES = {
                   'unlimitedRetaliation': {'type': 'UNLIMITED_RETALIATIONS'}},
     'mysticalbear': {'defendGrowth': {'type': 'LOTS_DEFEND_GROWTH', 'val': 10},
                      'unlimitedRetaliation': {'type': 'UNLIMITED_RETALIATIONS'}},
-    'treant': {'shooter': {'type': 'SHOOTER'}, 'slow': SLOW},
-    'ancienttreant': {'shooter': {'type': 'SHOOTER'}, 'slow': SLOW, 'areaShot': {'type': 'SHOOTS_ALL_ADJACENT'}},
+    # the user, 2.01: level 7 keeps the classic abilities
 }
-# the LotS Treants throw rocks (8 / 16 shots): the Treant gets the missile of the Ancient Treant
-creatures[NEW['treant']]['shots'] = 8
-creatures[NEW['treant']]['graphics']['missile'] = copy.deepcopy(creatures[NEW['ancienttreant']]['graphics']['missile'])
-creatures[NEW['ancienttreant']]['shots'] = 16
+# level 3 upgraded (the user, 2.01): its classic abilities and a 15% chance of Paralysis, as the LotS Hornets
+creatures[NEW['misfortuneeye']]['abilities']['lotsParalyze'] = {
+    'type': 'SPELL_AFTER_ATTACK', 'subtype': 'spell.paralyze', 'val': 15, 'addInfo': [1, 0]}
 for old, abilities in LOTS_ABILITIES.items():
     c = creatures[NEW[old]]
     c['abilities'] = abilities

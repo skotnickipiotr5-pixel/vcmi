@@ -510,6 +510,15 @@
 					1,
 					2
 				]
+			},
+			"lotsParalyze": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "spell.paralyze",
+				"val": 15,
+				"addInfo": [
+					1,
+					0
+				]
 			}
 		},
 		"stackExperience": [
@@ -1766,32 +1775,6 @@
 				"walk": 1.5,
 				"attack": 1,
 				"idle": 10.5
-			},
-			"missile": {
-				"projectile": "PCYCLBX.DEF",
-				"attackClimaxFrame": 7,
-				"offset": {
-					"upperX": 38,
-					"upperY": -65,
-					"middleX": 36,
-					"middleY": -59,
-					"lowerX": 21,
-					"lowerY": -50
-				},
-				"frameAngles": [
-					90,
-					72,
-					45,
-					27,
-					0,
-					-27,
-					-45,
-					-72,
-					-90,
-					0,
-					0,
-					0
-				]
 			}
 		},
 		"doubleWide": true,
@@ -1810,17 +1793,19 @@
 		},
 		"speed": 7,
 		"abilities": {
-			"shooter": {
-				"type": "SHOOTER"
+			"advancedSlayer": {
+				"type": "KING",
+				"val": 2,
+				"valueType": "ADDITIVE_VALUE"
 			},
-			"slow": {
+			"binds": {
 				"type": "SPELL_AFTER_ATTACK",
-				"subtype": "spell.slow",
-				"val": 100,
+				"subtype": "spell.bind",
 				"addInfo": [
-					1,
-					0
-				]
+					0,
+					2
+				],
+				"val": 100
 			}
 		},
 		"stackExperience": [
@@ -1967,8 +1952,7 @@
 					2
 				]
 			}
-		],
-		"shots": 8
+		]
 	},
 	"lotsPcAncienttreant": {
 		"description": "Ancient Treants defend the forest with binding blows, ranged attacks and siege fire. Rage of Forest grants +5 Attack and +2 Speed, at the cost of 5 Defense and 50% ranged damage, for the rest of the battle.",
@@ -2035,7 +2019,7 @@
 		"growth": 1,
 		"hitPoints": 300,
 		"level": 7,
-		"shots": 16,
+		"shots": 12,
 		"sound": {
 			"attack": "preserve/S176ATTK.wav",
 			"defend": "preserve/S176DFND.wav",
@@ -2045,20 +2029,38 @@
 		},
 		"speed": 10,
 		"abilities": {
-			"shooter": {
-				"type": "SHOOTER"
-			},
-			"slow": {
+			"binds": {
 				"type": "SPELL_AFTER_ATTACK",
-				"subtype": "spell.slow",
+				"subtype": "spell.bind",
 				"val": 100,
 				"addInfo": [
 					1,
-					0
+					1
 				]
 			},
-			"areaShot": {
-				"type": "SHOOTS_ALL_ADJACENT"
+			"canShoot": {
+				"type": "SHOOTER"
+			},
+			"advancedSlayer": {
+				"type": "KING",
+				"val": 2,
+				"valueType": "ADDITIVE_VALUE"
+			},
+			"noMeleePenalty": {
+				"type": "NO_MELEE_PENALTY"
+			},
+			"rageOfFrorest": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsPcWolverineHeart",
+				"val": 2,
+				"description": "Eligible allied Ancient Treants gain +5 Attack and +2 Speed, but lose 5 Defense and deal 50% less ranged damage for the rest of the battle."
+			},
+			"castsCount": {
+				"type": "CASTS",
+				"val": 1
+			},
+			"catapult": {
+				"type": "CATAPULT"
 			}
 		},
 		"stackExperience": [
