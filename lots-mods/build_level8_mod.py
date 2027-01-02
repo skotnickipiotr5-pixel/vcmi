@@ -2294,8 +2294,8 @@ TOWN_LINEUPS = {
             # upgraded Wererat: casts disease, 20% chance (the user's list, item 21); when attacked it casts basic
             # Bloodlust on itself (item 82)
             "haven-town:havC02": {"abilities": {
-                "lotsDisease": {"type": "SPELL_AFTER_ATTACK", "subtype": "spell.disease", "val": 20},
-                "lotsRage": {"type": "LOTS_SPELL_WHEN_HIT", "subtype": "spell.bloodlust", "val": 1}}},
+                # the user, 2.01: only the disease (no Bloodlust when hit)
+                "lotsDisease": {"type": "SPELL_AFTER_ATTACK", "subtype": "spell.disease", "val": 20}}},
             "haven-town:havC03": {"upgrades": ["haven-town:havC04", "lotsRatGrenadier"],
                                   "abilities": {"swampSpeed": {"type": "STACKS_SPEED", "val": 100, "valueType": "PERCENT_TO_ALL", "limiters": [{"type": "CREATURE_TERRAIN_LIMITER", "terrain": "swamp"}]}}},
             # Wererat Ragers: also Bloodlust on itself when hit (the user, 20.12)
