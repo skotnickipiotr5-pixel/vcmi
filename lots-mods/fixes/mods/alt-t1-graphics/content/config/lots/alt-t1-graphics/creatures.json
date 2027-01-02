@@ -1,0 +1,120 @@
+{
+	"fairy-town.04modern:ftFae1": {
+		"name": {
+			"plural": "Flower Dragonets",
+			"singular": "Flower Dragonet"
+		},
+		"graphics": {
+			"animation": "fairy/battle/creatures/CFar01DRGN.def",
+			"map": "fairy/map/creatures/mapfairy1DRGN.def",
+			"iconSmall": "fairy/iconsSmall/creatures/fay01DRGN.bmp",
+			"iconLarge": "fairy/iconsBig/creatures/fairy01DRGN.bmp"
+		},
+		"sound": {
+			"attack": "FAERATTK.wav",
+			"defend": "FAERDFND.wav",
+			"killed": "FAERKILL.wav",
+			"move": "PIXIMOVE.wav",
+			"wince": "FAERWNCE.wav"
+		}
+	},
+	"fairy-town.04modern:ftFae2": {
+		"name": {
+			"plural": "Rainbow Dragonets",
+			"singular": "Rainbow Dragonet"
+		},
+		"graphics": {
+			"animation": "fairy/battle/creatures/CFar02DRGN.def",
+			"map": "fairy/map/creatures/mapfairy2DRGN.def",
+			"iconSmall": "fairy/iconsSmall/creatures/fay02DRGN.bmp",
+			"iconLarge": "fairy/iconsBig/creatures/fairy02DRGN.bmp"
+		},
+		"sound": {
+			"attack": "FAERATTK.wav",
+			"defend": "FAERDFND.wav",
+			"killed": "FAERKILL.wav",
+			"move": "PIXIMOVE.wav",
+			"wince": "FAERWNCE.wav"
+		}
+	},
+	"haven-town.modern:havC01": {
+		"name": {
+			"plural": "Rats",
+			"singular": "Rat"
+		},
+		"graphics": {
+			"animation": "haven/battle/creatures/Hav01rep.def",
+			"map": "haven/map/creatures/AVWHAV01rep.def",
+			"iconSmall": "haven/iconsSmall/creatures/Port1Srep.bmp",
+			"iconLarge": "haven/iconsBig/creatures/port1rep.bmp"
+		},
+		"sound": {
+			"attack": "Nrat Attack.wav",
+			"defend": "Nrat Defend.wav",
+			"killed": "Nrat Death.wav",
+			"move": "Nrat Move.wav",
+			"wince": "Nrat Wince.wav",
+			"startMoving": "Nrat In.wav",
+			"endMoving": "Nrat Out.wav"
+		}
+	},
+	"haven-town.modern:havC02": {
+		"name": {
+			"plural": "Battle Rats",
+			"singular": "Battle Rat"
+		},
+		"graphics": {
+			"animation": "haven/battle/creatures/Hav02rep.def",
+			"map": "haven/map/creatures/AVWHAV02rep.def",
+			"iconSmall": "haven/iconsSmall/creatures/Port2Srep.bmp",
+			"iconLarge": "haven/iconsBig/creatures/port2rep.bmp"
+		},
+		"sound": {
+			"attack": "Nrat Attack.wav",
+			"defend": "Nrat Defend.wav",
+			"killed": "Nrat Death.wav",
+			"move": "Nrat Move.wav",
+			"wince": "Nrat Wince.wav",
+			"startMoving": "Nrat In.wav",
+			"endMoving": "Nrat Out.wav"
+		}
+	},
+	"haven-town.modern:havC03": {
+		"name": {
+			"plural": "Wererats",
+			"singular": "Wererat"
+		},
+		"graphics": {
+			"animation": "haven/battle/Hav01.def",
+			"map": "haven/map/AVWHAV01.def",
+			"iconSmall": "haven/iconsSmall/port1S.bmp",
+			"iconLarge": "haven/iconsBig/port1.bmp"
+		},
+		"sound": {
+			"attack": "haven/CHV1ATTK.wav",
+			"defend": "haven/CHV1DFND.wav",
+			"killed": "haven/CHV1KILL.wav",
+			"move": "haven/CHV1MOVE.wav",
+			"wince": "haven/CHV1WNCE.wav"
+		}
+	},
+	"haven-town.modern:havC04": {
+		"name": {
+			"plural": "Wererat Ragers",
+			"singular": "Wererat Rager"
+		},
+		"graphics": {
+			"animation": "haven/battle/Hav02.def",
+			"map": "haven/map/AVWHAV02.def",
+			"iconSmall": "haven/iconsSmall/port2S.bmp",
+			"iconLarge": "haven/iconsBig/port2.bmp"
+		},
+		"sound": {
+			"attack": "haven/CHV1ATTK.wav",
+			"defend": "haven/CHV1DFND.wav",
+			"killed": "haven/CHV1KILL.wav",
+			"move": "haven/CHV1MOVE.wav",
+			"wince": "haven/CHV1WNCE.wav"
+		}
+	}
+}

@@ -3,7 +3,7 @@
 		"name": "Whirlpool",
 		"type": "combat",
 		"targetType": "LOCATION",
-		"level": 3,
+		"level": 0,
 		"school": {
 			"air": false,
 			"earth": false,

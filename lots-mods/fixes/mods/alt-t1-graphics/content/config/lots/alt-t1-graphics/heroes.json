@@ -1,0 +1,50 @@
+{
+	"fairy-town.04modern:ftI_Zerela": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Attack and Defense skills of Flower Dragonets or Rainbow Dragonets or each level attained after 1st level.",
+				"tooltip": "Increases the Attack and Defense skills of Flower Dragonets or Rainbow Dragonets",
+				"name": "Dragonets"
+			}
+		},
+		"images": {
+			"specialtySmall": "fairy/heroes/ft9_vanessa/fae-spec-small.bmp",
+			"specialtyLarge": "fairy/heroes/ft9_vanessa/fae-spec-large.bmp"
+		}
+	},
+	"haven-town.modern:havAhero08": {
+		"texts": {
+			"name": "Sniff",
+			"biography": "'Sniff' seems like a mocking nickname, but he's really proud of his sense of smell. That's also the reason why foes who try to track him often find themselves waylaid instead.",
+			"specialty": {
+				"description": "Increases the Attack and Defense skills of any Rat or Battle Rat for each level attained after 1st level.",
+				"tooltip": "Increases the Attack and Defense skills of Rats or Battle Rats",
+				"name": "Rats"
+			}
+		},
+		"images": {
+			"specialtySmall": "haven/heroes/havHero8-rep/skill8S.bmp",
+			"specialtyLarge": "haven/heroes/havHero8-rep/skill8.bmp",
+			"large": "haven/heroes/havHero8-rep/hero8.bmp",
+			"small": "haven/heroes/havHero8-rep/hero8S.bmp"
+		}
+	},
+	"haven-town.modern:havAhero14": {
+		"female": false,
+		"texts": {
+			"name": "Gnawy",
+			"biography": "Gnawy learned a lot from the pirates, he was not skilled in navigation, but people often see wererats on her ship. Perhaps they consider him the leader.",
+			"specialty": {
+				"description": "Increases the Attack and Defense skills of any Wererat or Wererat Rager for each level attained after 2nd level.",
+				"tooltip": "Increases the Attack and Defense skills of Wererat or Wererat Rager",
+				"name": "Wererats"
+			}
+		},
+		"images": {
+			"specialtySmall": "haven/heroes/havHero14-rep/skill14S.bmp",
+			"specialtyLarge": "haven/heroes/havHero14-rep/skill14.bmp",
+			"large": "haven/heroes/havHero14-rep/hero14.bmp",
+			"small": "haven/heroes/havHero14-rep/hero14S.bmp"
+		}
+	}
+}

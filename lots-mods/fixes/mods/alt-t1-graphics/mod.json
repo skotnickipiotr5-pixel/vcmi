@@ -1,0 +1,32 @@
+{
+	"name": "Fixes and Spices: alternative T1/T2 graphics",
+	"description": "The Fixes and Spices mods Replace: Fairy Alternative T1 and Replace: Haven Alternative T1 and T2 patch fairy-town:ftFae1 and haven-town:havC01, but in the LotS collections the creatures, the towns and the heroes belong to the editions (fairy-town.04modern, haven-town.modern), so nothing changed. The same changes for the Modern editions, with the graphics and sounds of the two mods.",
+	"polish": {
+		"name": "Fixes and Spices: alternatywne grafiki T1/T2",
+		"description": "Mody Fixes and Spices Replace: Fairy Alternative T1 i Replace: Haven Alternative T1 and T2 zmieniają jednostki fairy-town:ftFae1 i haven-town:havC01, ale w kolekcjach LotS jednostki, miasta i bohaterowie należą do edycji (fairy-town.04modern, haven-town.modern), więc nic się nie zmieniało. Te same zmiany dla edycji Modern, z grafikami i dźwiękami tych dwóch modów.",
+		"translations": [
+			"config/lots/alt-t1-graphics/polish.json"
+		]
+	},
+	"version": "0.1.0",
+	"author": "Legacy of the Silence port",
+	"modType": "Compatibility",
+	"depends": [
+		"fairy-town.04modern",
+		"haven-town.modern",
+		"graphics-balance-music.graphics.replace-fairy-alt-1lvl",
+		"graphics-balance-music.graphics.replace-haven-alt-1lvl"
+	],
+	"softDepends": [
+		"legacy-of-the-silence.level8"
+	],
+	"creatures": [
+		"config/lots/alt-t1-graphics/creatures.json"
+	],
+	"factions": [
+		"config/lots/alt-t1-graphics/towns.json"
+	],
+	"heroes": [
+		"config/lots/alt-t1-graphics/heroes.json"
+	]
+}

@@ -1,0 +1,40 @@
+{
+	"fairy-town.04modern:fairy": {
+		"town": {
+			"buildings": {
+				"horde2": {
+					"description": "The Magic Shroom increases Flower Dragonets production by 8 per week."
+				},
+				"horde2Upgr": {
+					"description": "The Magic Shroom increases Rainbow Dragonets production by 8 per week."
+				},
+				"dwellingLvl1": {
+					"description": "Arcane Blossom allows you to recruit Flower Dragonets."
+				},
+				"dwellingUpLvl1": {
+					"description": "Upg. Arcane Blossom allows you to recruit Rainbow Dragonets."
+				}
+			}
+		}
+	},
+	"haven-town.modern:haven": {
+		"town": {
+			"buildings": {
+				"dwellingLvl1": {
+					"description": "Stockpile allows you to recruit Rats."
+				},
+				"dwellingUpLvl1": {
+					"description": "Upg. Stockpile allows you to recruit Battle Rats."
+				},
+				"dwellingLvl2": {
+					"description": "Reef Caves allows you to recruit Wererats.",
+					"name": "Reef Caves"
+				},
+				"dwellingUpLvl2": {
+					"description": "Upg. Reef Caves allows you to recruit Wererat Ragers.",
+					"name": "Upg. Reef Caves"
+				}
+			}
+		}
+	}
+}

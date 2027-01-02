@@ -365,6 +365,7 @@ def whirlpool_sprites(out):
 
 
 def whirlpool_spell():
+    # the user, 2.01: the whirlpool could not be placed at all - a level 0 ability now, so no spell level limit blocks it
     side = {'range': [["BL"]],
             # the area seen from its lower-left hex: itself, the centre (TR) and the centre's other neighbours
             'shape': [[""], ["R"], ["TR"], ["TL"], ["TR", "TL"], ["TR", "TR"], ["TR", "R"]],
@@ -376,7 +377,7 @@ def whirlpool_spell():
     desc = ("{Whirlpool}\n\nOnce per battle the Sea Monster opens a whirlpool the size of a Fireball: "
             "nobody can enter it until the end of the battle. Hexes with units or obstacles are left out. At the end of every round it drains 50 HP per Sea Monster (counted when it opens) from every enemy stack next to it, also after the Sea Monsters die. No spell removes it.")
     return {'lotsWhirlpool': {
-        'name': 'Whirlpool', 'type': 'combat', 'targetType': 'LOCATION', 'level': 3,
+        'name': 'Whirlpool', 'type': 'combat', 'targetType': 'LOCATION', 'level': 0,
         'school': {'air': False, 'earth': False, 'fire': False, 'water': True},
         'defaultGainChance': 0, 'gainChance': {},
         'flags': {'indifferent': True, 'special': True},

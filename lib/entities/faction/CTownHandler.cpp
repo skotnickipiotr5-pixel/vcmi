@@ -1040,7 +1040,9 @@ void CTownHandler::lotsArrangeDwellings(CTown & town) const
 	};
 	std::map<BuildingID, std::vector<std::pair<int, BuildingID>>> chains;
 	for(const auto & [id, building] : town.buildings)
-		if(id.isDwelling())
+		// an automatic alternative upgrade (dwellingUp2LvlN) has no hall slot and no picture of its own: the hall
+		// keeps showing the upgraded dwelling it comes with (the user: empty Sacred Garden box in Fairyland)
+		if(id.isDwelling() && building->mode != CBuilding::BUILD_AUTO)
 		{
 			const auto [root, depth] = rootOf(id);
 			chains[root].emplace_back(depth, id);
