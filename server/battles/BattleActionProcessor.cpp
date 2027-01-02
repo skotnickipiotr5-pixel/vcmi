@@ -78,6 +78,18 @@ void BattleActionProcessor::performAttackSequence(const CBattleInfoCallback & ba
 	BonusList attackerBonusesToRemove = *attacker->getAllBonuses(Bonus::untilAfterAttackSequence);
 	BonusList defenderBonusesToRemove = *defender->getAllBonuses(Bonus::untilAfterAttackSequence);
 
+	// LotS: LOTS_SPEAR_WALL (Atlantis Tritons) - an enemy that moved at least 3 hexes before attacking them in melee
+	// first takes val% of their normal damage
+	if(distance >= 3 && defender->alive() && attacker->alive() && defender->unitSide() != attacker->unitSide()
+		&& defender->hasBonusOfType(BonusType::LOTS_SPEAR_WALL) && !defender->hasBonusOfType(BonusType::NOT_ACTIVE))
+	{
+		const int64_t damage = lotsPartialDamage(battle, defender, attacker, defender->valOfBonuses(BonusType::LOTS_SPEAR_WALL));
+		if(damage > 0)
+			lotsInjure(battle, defender, {{attacker, damage}});
+		if(!attacker->alive())
+			return;
+	}
+
 	for (int i = 0; i < totalAttacks; ++i)
 	{
 		if(i == 0 && firstStrike && defender->ableToRetaliate() && (!attacker->hasBonusOfType(BonusType::BLOCKS_RETALIATION) || defender->hasBonusOfType(BonusType::LOTS_IGNORES_RETALIATION_BLOCK)) && !attacker->isInvincible() && retaliation)
@@ -469,6 +481,34 @@ void BattleActionProcessor::lotsAfterMove(const CBattleInfoCallback & battle, in
 		sse.toAdd.emplace_back(hunter->unitId(), std::vector<Bonus>{gain});
 		gameHandler->sendAndApply(sse);
 	}
+	// LOTS_TETHER: every hex moved away from the hunter costs val damage per hunter; the tether breaks with the move
+	if(unit->hasBonusOfType(BonusType::LOTS_TETHER_MARK))
+	{
+		std::vector<Bonus> marks;
+		std::vector<std::pair<const CStack *, int64_t>> pain;
+		for(const auto & mark : *unit->getBonusesOfType(BonusType::LOTS_TETHER_MARK))
+		{
+			marks.push_back(*mark);
+			const CStack * hunter = battle.battleGetStackByID(mark->val - 1, false);
+			if(!hunter || !hunter->alive())
+				continue;
+			const int away = static_cast<int>(BattleHex::getDistance(unit->getPosition(), hunter->getPosition()))
+				- static_cast<int>(BattleHex::getDistance(start, hunter->getPosition()));
+			if(away > 0)
+				lotsInjure(battle, hunter, {{unit, static_cast<int64_t>(away) * hunter->valOfBonuses(BonusType::LOTS_TETHER) * hunter->getCount()}});
+		}
+		const CStack * still = battle.battleGetStackByID(unitId, false);
+		if(still && still->alive())
+		{
+			SetStackEffect sse;
+			sse.battleID = battleID;
+			sse.toRemove.emplace_back(still->unitId(), marks);
+			gameHandler->sendAndApply(sse);
+		}
+		unit = battle.battleGetStackByID(unitId, false);
+		if(!unit || !unit->alive())
+			return;
+	}
 	if(unit->hasBonusOfType(BonusType::LOTS_ANCHOR) && !unit->hasBonusOfType(BonusType::LOTS_ANCHOR_MOVED))
 	{
 		SetStackEffect sse;
@@ -818,6 +858,41 @@ BattleActionProcessor::MovementResult BattleActionProcessor::moveStack(const CBa
 				spellTarget.emplace_back(hex);
 				spells::BattleCast parameters(&battle, &caster, spells::Mode::PASSIVE, trailSpell.toSpell());
 				parameters.cast(gameHandler->spellcastEnvironment(), spellTarget);
+			}
+		}
+	}
+
+	// LotS: LOTS_SEA_CURRENT (Atlantis Hippocampi) - the unit leaves a sea current on the hexes it went through
+	if(currentUnit->alive() && currentUnit->hasBonusOfType(BonusType::LOTS_SEA_CURRENT) && currentUnit->getPosition() != start
+		&& !battle.battleTacticDist())
+	{
+		const CSpell * current = nullptr;
+		for(size_t i = 0; i < LIBRARY->spellh->size(); i++)
+		{
+			const CSpell * spell = SpellID(static_cast<int>(i)).toSpell();
+			if(spell && boost::ends_with(spell->getJsonKey(), ":lotsSeaCurrent"))
+				current = spell;
+		}
+		if(current)
+		{
+			BattleHexArray trail = unitPath;
+			trail.insert(start);
+			if(currentUnit->doubleWide())
+				trail.insert(battle::Unit::occupiedHex(start, true, currentUnit->unitSide()));
+			const int power = currentUnit->valOfBonuses(BonusType::LOTS_SEA_CURRENT);
+			for(const auto & hex : trail)
+			{
+				if(!hex.isAvailable() || currentUnit->coversPos(hex))
+					continue;
+				bool already = false;
+				for(const auto & obstacle : battle.battleGetAllObstaclesOnPos(hex, false))
+				{
+					const auto * spellObstacle = dynamic_cast<const SpellCreatedObstacle *>(obstacle.get());
+					already = already || (spellObstacle && spellObstacle->ID == current->getId().getNum()
+						&& spellObstacle->casterSide == currentUnit->unitSide());
+				}
+				if(!already)
+					lotsPlaceSpellObstacle(battle, currentUnit, current, hex, power);
 			}
 		}
 	}
@@ -1235,6 +1310,9 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 	auto range = battle.calculateDmgRange(bai);
 	{
 		bsa.damageAmount = battle.getBattle()->getActualDamage(range.damage, attackerState->getCount(), gameHandler->getRandomGenerator());
+		// LotS: LOTS_FATE_MARK (Great Oracle) - the damage of an enemy attack is rolled twice, the lower roll counts
+		if(def->hasBonusOfType(BonusType::LOTS_FATE_MARK) && def->unitSide() != attackerState->unitSide())
+			vstd::amin(bsa.damageAmount, battle.getBattle()->getActualDamage(range.damage, attackerState->getCount(), gameHandler->getRandomGenerator()));
 		if(lotsDef)
 			lotsModifyHit(battle, bat, attackerState, lotsDef, bsa, secondary); // LotS
 		CStack::prepareAttacked(bsa, gameHandler->getRandomGenerator(), bai.defender->acquireState()); //calculate casualties
@@ -2055,7 +2133,7 @@ void BattleActionProcessor::lotsCastAround(const CBattleInfoCallback & battle, c
 // LotS: the swamp spells cast by units (Sea Snake, Ocean Worm, Peryton) did not leave their obstacle when cast as a
 // passive ability - this places the obstacle of the spell's obstacle effect directly on the hex
 
-void BattleActionProcessor::lotsPlaceSpellObstacle(const CBattleInfoCallback & battle, const CStack * caster, const CSpell * spell, const BattleHex & hex) const
+void BattleActionProcessor::lotsPlaceSpellObstacle(const CBattleInfoCallback & battle, const CStack * caster, const CSpell * spell, const BattleHex & hex, int power) const
 {
 	const JsonNode * config = nullptr;
 	for(const auto & [name, effect] : spell->getLevelInfo(1).battleEffects.Struct())
@@ -2074,7 +2152,7 @@ void BattleActionProcessor::lotsPlaceSpellObstacle(const CBattleInfoCallback & b
 	obstacle.obstacleType = CObstacleInstance::SPELL_CREATED;
 	obstacle.ID = spell->getId();
 	obstacle.turnsRemaining = (*config)["turnsRemaining"].isNull() ? -1 : static_cast<int32_t>((*config)["turnsRemaining"].Integer());
-	obstacle.casterSpellPower = 0;
+	obstacle.casterSpellPower = power;
 	obstacle.spellLevel = 1;
 	obstacle.casterSide = caster->unitSide();
 	obstacle.hidden = (*config)["hidden"].Bool();
@@ -2670,6 +2748,82 @@ void BattleActionProcessor::lotsAfterAttackMore(const CBattleInfoCallback & batt
 					lotsLog(battle, target, "vcmi.lotsBattle.knockback");
 				}
 			}
+		}
+	}
+
+	// LotS: LOTS_PROPHECY_MARK (Oracles) - the prophecy comes true when the unit has lost 20% of its health
+	lotsCheckProphecy(battle, target ? target->unitId() : -1);
+	lotsCheckProphecy(battle, stack->unitId());
+
+	// LotS: LOTS_SPELL_ABSORB - the released energy is gone after the melee attack
+	if(!ranged && stack->alive() && stack->hasBonusOfType(BonusType::LOTS_SPELL_ABSORB_STORED))
+	{
+		std::vector<Bonus> stored;
+		for(const auto & b : *stack->getBonusesOfType(BonusType::LOTS_SPELL_ABSORB_STORED))
+			stored.push_back(*b);
+		SetStackEffect sse;
+		sse.battleID = battleID;
+		sse.toRemove.emplace_back(stack->unitId(), stored);
+		gameHandler->sendAndApply(sse);
+	}
+
+	// LotS: LOTS_HARPOON_PULL (Atlantis harpooners) - the hit enemy is pulled up to val hexes towards the attacker
+	if(stack->alive() && target->alive() && target->unitSide() != stack->unitSide() && !target->doubleWide()
+		&& stack->hasBonusOfType(BonusType::LOTS_HARPOON_PULL) && !lotsImmovable(battle, target)
+		&& !target->hasBonusOfType(BonusType::SIEGE_WEAPON))
+	{
+		BattleHex at = target->getPosition();
+		const auto accessibility = battle.getAccessibility(target);
+		for(int i = 0; i < stack->valOfBonuses(BonusType::LOTS_HARPOON_PULL); ++i)
+		{
+			int best = BattleHex::getDistance(at, stack->getPosition());
+			for(const auto & a : stack->getHexes())
+				vstd::amin(best, static_cast<int>(BattleHex::getDistance(at, a)));
+			if(best <= 1)
+				break;
+			BattleHex next = BattleHex::INVALID;
+			for(const auto & n : at.getNeighbouringTiles())
+			{
+				if(!n.isAvailable() || battle.battleGetUnitByPos(n, true) || !battle.battleGetAllObstaclesOnPos(n, false).empty()
+					|| !accessibility.accessible(n, target))
+					continue;
+				int d = BattleHex::getDistance(n, stack->getPosition());
+				for(const auto & a : stack->getHexes())
+					vstd::amin(d, static_cast<int>(BattleHex::getDistance(n, a)));
+				if(d < best)
+				{
+					best = d;
+					next = n;
+				}
+			}
+			if(!next.isValid())
+				break;
+			at = next;
+		}
+		if(at != target->getPosition())
+		{
+			BattleStackMoved pull;
+			pull.battleID = battleID;
+			pull.stack = target->unitId();
+			pull.tilesToMove.insert(at);
+			pull.teleporting = true;
+			gameHandler->sendAndApply(pull);
+			lotsLog(battle, target, "vcmi.lotsBattle.harpoonPull");
+		}
+	}
+
+	// LotS: LOTS_TETHER (Leviathan Hunters) - the hit enemy is tethered until its next move
+	if(stack->alive() && target->alive() && target->unitSide() != stack->unitSide() && stack->hasBonusOfType(BonusType::LOTS_TETHER))
+	{
+		const int mark = static_cast<int>(stack->unitId()) + 1;
+		bool already = false;
+		for(const auto & b : *target->getBonusesOfType(BonusType::LOTS_TETHER_MARK))
+			already = already || b->val == mark;
+		if(!already)
+		{
+			Bonus tether(BonusDuration::ONE_BATTLE, BonusType::LOTS_TETHER_MARK, BonusSource::OTHER, mark, BonusSourceID());
+			tether.stacking = "lotsTether" + std::to_string(mark);
+			give(target, tether);
 		}
 	}
 
@@ -4011,6 +4165,19 @@ void BattleActionProcessor::lotsBallistaFollowup(const CBattleInfoCallback & bat
 
 void BattleActionProcessor::lotsModifyHit(const CBattleInfoCallback & battle, BattleAttack & bat, std::shared_ptr<battle::CUnitState> attackerState, const CStack * def, BattleStackAttacked & bsa, bool secondary) const
 {
+	// LotS: LOTS_SPELL_ABSORB - the stored spell damage is released by the next melee attack (not a retaliation)
+	if(!bat.shot() && !bat.counter() && !secondary && attackerState->hasBonusOfType(BonusType::LOTS_SPELL_ABSORB_STORED))
+		bsa.damageAmount += attackerState->valOfBonuses(BonusType::LOTS_SPELL_ABSORB_STORED);
+	// LotS: LOTS_METAL_MEMORY (Orichalcum Praetorian) - every further hit from the same enemy unit deals val% less, up to 3*val%
+	if(def->hasBonusOfType(BonusType::LOTS_METAL_MEMORY) && def->unitSide() != attackerState->unitSide())
+	{
+		int hits = 0;
+		for(const auto & b : *def->getBonusesOfType(BonusType::LOTS_METAL_MEMORY_HIT))
+			hits += b->val == static_cast<int>(attackerState->unitId()) + 1 ? 1 : 0;
+		const int step = def->valOfBonuses(BonusType::LOTS_METAL_MEMORY);
+		const int cut = std::min(3 * step, hits * step);
+		bsa.damageAmount -= bsa.damageAmount * cut / 100;
+	}
 	// LotS: LOTS_PREY_TRACKING - +LOTS_PREY_STACKS% against the prey of the hunter
 	if(attackerState->hasBonusOfType(BonusType::LOTS_PREY_TRACKING))
 	{
@@ -4313,6 +4480,23 @@ void BattleActionProcessor::lotsModifyHit(const CBattleInfoCallback & battle, Ba
 
 void BattleActionProcessor::lotsAfterHit(const CBattleInfoCallback & battle, BattleAttack & bat, std::shared_ptr<battle::CUnitState> attackerState, const CStack * def, const BattleStackAttacked & bsa, bool secondary) const
 {
+	// LotS: LOTS_METAL_MEMORY - the unit remembers each hit of an enemy unit
+	if(!bsa.killed() && def->hasBonusOfType(BonusType::LOTS_METAL_MEMORY) && attackerState->unitSide() != def->unitSide())
+	{
+		int hits = 0;
+		for(const auto & b : *def->getBonusesOfType(BonusType::LOTS_METAL_MEMORY_HIT))
+			hits += b->val == static_cast<int>(attackerState->unitId()) + 1 ? 1 : 0;
+		if(hits < 3)
+		{
+			SetStackEffect sse;
+			sse.battleID = battle.getBattle()->getBattleID();
+			Bonus hit(BonusDuration::ONE_BATTLE, BonusType::LOTS_METAL_MEMORY_HIT, BonusSource::OTHER,
+				static_cast<int>(attackerState->unitId()) + 1, BonusSourceID());
+			hit.stacking = "lotsMetal" + std::to_string(attackerState->unitId()) + "_" + std::to_string(hits);
+			sse.toAdd.emplace_back(def->unitId(), std::vector<Bonus>{hit});
+			gameHandler->sendAndApply(sse);
+		}
+	}
 	// LotS: LOTS_REVENGE - the unit remembers the enemy that hit it
 	if(!bsa.killed() && def->hasBonusOfType(BonusType::LOTS_REVENGE) && attackerState->unitSide() != def->unitSide()
 		&& def->valOfBonuses(BonusType::LOTS_REVENGE_TARGET) != static_cast<int>(attackerState->unitId()) + 1)
@@ -4824,4 +5008,27 @@ void BattleActionProcessor::lotsDevastation(const CBattleInfoCallback & battle, 
 		parameters.cast(gameHandler->spellcastEnvironment(), dest);
 		break;
 	}
+}
+
+// LotS: LOTS_PROPHECY_MARK (Atlantis Oracles) - when the marked unit has lost 20% of the health it had when it was
+// marked, the prophecy comes true: it takes 10% of that health as extra damage, and the mark is gone
+void BattleActionProcessor::lotsCheckProphecy(const CBattleInfoCallback & battle, int unitId)
+{
+	const CStack * unit = unitId >= 0 ? battle.battleGetStackByID(unitId, true) : nullptr;
+	if(!unit || !unit->hasBonusOfType(BonusType::LOTS_PROPHECY_MARK))
+		return;
+	std::vector<Bonus> marks;
+	int64_t marked = 0;
+	for(const auto & b : *unit->getBonusesOfType(BonusType::LOTS_PROPHECY_MARK))
+	{
+		marks.push_back(*b);
+		vstd::amax(marked, static_cast<int64_t>(b->val));
+	}
+	if(marked <= 0 || unit->getAvailableHealth() * 100 > marked * 80)
+		return;
+	SetStackEffect sse;
+	sse.battleID = battle.getBattle()->getBattleID();
+	sse.toRemove.emplace_back(unit->unitId(), marks);
+	gameHandler->sendAndApply(sse);
+	lotsInjure(battle, nullptr, {{unit, std::max<int64_t>(1, marked / 10)}});
 }

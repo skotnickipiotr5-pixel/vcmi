@@ -294,6 +294,7 @@ def main():
     new_towns_sea_wasp(creatures, towns, pl, spells)
     strengthen_eighth(creatures, pl, spells)
     sanctuary_rework(creatures, towns, pl)
+    atlantis_abilities(creatures, pl, spells)
 
     write_factory(creatures, towns, pl)
 
@@ -304,6 +305,7 @@ def main():
     json.dump(pl, open(os.path.join(cfg, 'polish.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
     json.dump(spells, open(os.path.join(cfg, 'spells.json'), 'w', encoding='utf-8'), indent='\t', ensure_ascii=False)
     whirlpool_sprites(os.path.join(OUT, 'content', 'sprites', 'lots', 'whirlpool'))
+    sea_current_sprites(os.path.join(OUT, 'content', 'sprites', 'lots', 'seaCurrent'))
     json.dump({
         'name': 'New towns: 8th level',
         'description': 'Age of Mythology towns: the levels 6-7 lines moved up to their levels, the 8th level is the first upgrade of the last line alone, with the abilities of the second upgrade too. 8th levels for Atlantis (Bronze Colossus), Summit (Xingtian), Xel (Xel Colossus), Sanctuary (Kraken), Grod (Rat King), Citadel (T-Rex from the Factory), Atlantis (Sea Monster) and Hive Armada (Wasp Queen). Factory: the Devourer of the Lost Factory as the 8th level, Dreadnoughts and Juggernauts back on level 7, Technomages as an alternative level-6 dwelling to the Watchtower.',
@@ -362,6 +364,34 @@ def whirlpool_sprites(out):
               open(os.path.join(out, '..', 'whirlpoolAppear.json'), 'w'), indent='\t')
     json.dump({'basepath': 'lots/whirlpool/', 'sequences': [{'group': 0, 'frames': frames[12:]}]},
               open(os.path.join(out, '..', 'whirlpoolRemove.json'), 'w'), indent='\t')
+
+
+def sea_current_sprites(out):
+    """the Atlantis Hippocampus current: a see-through blue hex with waves running over it (drawn here, 8 frames)"""
+    from PIL import Image, ImageDraw
+    import math
+    os.makedirs(out, exist_ok=True)
+    w, h = 45, 52
+    hexagon = [(22, 0), (44, 11), (44, 41), (22, 52), (0, 41), (0, 11)]
+    frames = []
+    for i in range(8):
+        im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        base = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(base).polygon(hexagon, fill=(40, 120, 210, 70))
+        mask = Image.new('L', (w, h), 0)
+        ImageDraw.Draw(mask).polygon(hexagon, fill=255)
+        waves = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(waves)
+        for row in range(4):
+            y0 = 10 + row * 11
+            pts = [(x, y0 + 2.5 * math.sin((x + i * 5.5 + row * 7) / 5.0)) for x in range(0, w)]
+            d.line(pts, fill=(200, 235, 255, 150), width=2)
+        im.alpha_composite(base)
+        im.paste(waves, (0, 0), Image.composite(waves, Image.new('RGBA', (w, h)), mask).getchannel('A'))
+        im.save(os.path.join(out, f'{i:02d}.png'))
+        frames.append(f'{i:02d}.png')
+    json.dump({'basepath': 'lots/seaCurrent/', 'sequences': [{'group': 0, 'frames': frames}]},
+              open(os.path.join(out, '..', 'seaCurrent.json'), 'w'), indent='\t')
 
 
 def whirlpool_spell():
@@ -874,6 +904,151 @@ def sanctuary_rework(creatures, towns, pl):
         pl[f'building.{sc}.sanctuary.horde2.description'] = 'Pływowe Sadzawki zwiększają przyrost Strażników Oceanu o 2 na tydzień.'
         pl[f'building.{sc}.sanctuary.horde2Upgr.description'] = 'Pływowe Sadzawki zwiększają przyrost Strażników Głębin o 2 na tydzień.'
 
+
+
+def atlantis_abilities(creatures, pl, spells):
+    """the user, 2.01: new abilities of the Atlantis units (the user dictates them, tier by tier); their earlier
+    abilities are gone (shooting and flying stay, as in Dai Viet)"""
+    A = 'atlantis-town-new:'
+    LV = ('none', 'basic', 'advanced', 'expert')
+
+    def put(cid, abilities, drop=()):
+        entry = creatures.setdefault(A + cid, {}).setdefault('abilities', {})
+        entry.update({k: None for k in drop})
+        entry.update(abilities)
+
+    def spell(sid, en, pl_name, desc_en, desc_pl, data):
+        data.setdefault('school', {'air': False, 'earth': False, 'fire': False, 'water': True})
+        data.setdefault('defaultGainChance', 0)
+        data.setdefault('gainChance', {})
+        data['levels'] = {'base': dict(data.pop('base'), description=desc_en), **{lv: {} for lv in LV}}
+        data['name'] = en
+        spells[sid] = data
+        pl[f'spell.{SCOPE}.{sid}.name'] = pl_name
+        for lv in LV:
+            pl[f'spell.{SCOPE}.{sid}.description.{lv}'] = desc_pl
+
+    def caster(sid, casts, once=False):
+        sid = 'lots' + sid
+        out = {sid: {'type': 'SPELLCASTER', 'subtype': 'spell.' + sid, 'val': 0},
+               'lotsCasts': {'type': 'CASTS', 'val': casts},
+               'lotsSpellPower': {'type': 'CREATURE_SPELL_POWER', 'val': 100, 'hidden': True},
+               'noDefaultCast': {'type': 'NO_SPELLCAST_BY_DEFAULT'}}
+        if once:
+            out[sid + 'Once'] = {'type': 'LOTS_SPELL_CASTS_LIMIT', 'subtype': 'spell.' + sid, 'val': 1}
+        return out
+
+    # tier 1: Spear Wall - an enemy that moved at least 3 hexes before attacking the Tritons in melee first takes
+    # 25% (Legionary 40%) of their normal damage
+    put('triton', {'lotsSpearWall': {'type': 'LOTS_SPEAR_WALL', 'val': 25}})
+    put('tritonLegionary', {'lotsSpearWall': {'type': 'LOTS_SPEAR_WALL', 'val': 40}}, drop=['extraRetaliation'])
+    # tier 2: Hooked Harpoon - the hit enemy is pulled 1 hex (Harpooner) / 2 hexes (Leviathan Hunter) towards the
+    # shooter; Breaking the Bonds (upgrade only) - the hit enemy takes 2 damage per Hunter for every hex it moves away
+    # from the Hunters in its next move
+    put('harpooner', {'lotsHarpoon': {'type': 'LOTS_HARPOON_PULL', 'val': 1}})
+    put('leviathanHunter', {'lotsHarpoon': {'type': 'LOTS_HARPOON_PULL', 'val': 2},
+                            'lotsTether': {'type': 'LOTS_TETHER', 'val': 2}}, drop=['slows'])
+    # tier 3: Sea Current - the path is left as a current for 2 rounds: allies pay half a point per hex there; the
+    # War Hippocampus's current costs enemies 2 points per hex
+    put('hippocampus', {'lotsSeaCurrent': {'type': 'LOTS_SEA_CURRENT', 'val': 1}})
+    put('warHippocampus', {'lotsSeaCurrent': {'type': 'LOTS_SEA_CURRENT', 'val': 2}}, drop=['strikeAndReturn'])
+    current_side = {'shape': [['']], 'range': [['']], 'animation': 'lots/seaCurrent', 'appearAnimation': '',
+                    'removalAnimation': ''}
+    spells['lotsSeaCurrent'] = {
+        'name': 'Sea Current', 'type': 'combat', 'targetType': 'LOCATION', 'level': 0,
+        'school': {'air': False, 'earth': False, 'fire': False, 'water': True},
+        'defaultGainChance': 0, 'gainChance': {}, 'flags': {'indifferent': True, 'special': True},
+        'sounds': {'cast': ''}, 'power': 0,
+        'levels': {lv: {'range': '0', 'cost': 0, 'power': 0, 'description': '', 'targetModifier': {'clearAffected': True},
+                        'battleEffects': {'obstacle': {'type': 'obstacle', 'hidden': False, 'passable': True,
+                                                       'trap': False, 'turnsRemaining': 2,
+                                                       'attacker': current_side, 'defender': current_side}}}
+                   for lv in LV}}
+    pl[f'spell.{SCOPE}.lotsSeaCurrent.name'] = 'Prąd morski'
+    # tier 4: Magic Absorption - 25% (Praetorian 40%) of the spell damage is stored and dealt by the next melee
+    # attack; Metal Memory (upgrade) - every further hit from the same enemy unit deals 10% less, up to 30%
+    put('orichalcumGuard', {'lotsSpellAbsorb': {'type': 'LOTS_SPELL_ABSORB', 'val': 25}}, drop=['magicResistance'])
+    put('orichalcumPraetorian', {'lotsSpellAbsorb': {'type': 'LOTS_SPELL_ABSORB', 'val': 40},
+                                 'lotsMetalMemory': {'type': 'LOTS_METAL_MEMORY', 'val': 10}},
+        drop=['magicResistance', 'rangedDamageReduction'])
+    # tier 5: Doom Prophecy - marks an enemy unit for the round: losing 20% of its health then costs it 10% more;
+    # Fate Change (Great Oracle, once per battle) - for 3 rounds enemy attacks on the marked ally roll twice, the
+    # lower roll counts
+    doom_en = ('{Doom Prophecy}\n\nMarks an enemy unit until the end of the round. If it loses at least 20% of its '
+               'health (as it was when marked) this round, the prophecy comes true: it takes extra damage equal to 10% '
+               'of that health.')
+    doom_pl = ('{Przepowiednia zagłady}\n\nOznacza wrogi oddział do końca rundy. Jeśli w tej rundzie straci co '
+               'najmniej 20% zdrowia (z chwili oznaczenia), przepowiednia się spełnia: dostaje dodatkowe obrażenia '
+               'równe 10% tego zdrowia.')
+    spell('lotsAtProphecy', 'Doom Prophecy', 'Przepowiednia zagłady', doom_en, doom_pl, {
+        'type': 'ability', 'targetType': 'CREATURE', 'level': 0, 'power': 0, 'sounds': {'cast': 'CURSE'},
+        'animation': {'affect': ['C04SPA0']}, 'flags': {'negative': True, 'special': True}, 'targetCondition': {},
+        'base': {'range': '0', 'power': 0, 'cost': 0, 'targetModifier': {'smart': True},
+                 'battleEffects': {'prophecy': {'type': 'core:lotsProphecy'}}}})
+    fate_en = ('{Fate Change}\n\nOnce per battle: for 3 rounds the damage of enemy attacks on the chosen ally is '
+               'rolled twice and the lower roll counts.')
+    fate_pl = ('{Zmiana przeznaczenia}\n\nRaz na bitwę: przez 3 rundy obrażenia wrogich ataków na wybranego '
+               'sojusznika losują się dwa razy i liczy się mniejszy wynik.')
+    spell('lotsAtFate', 'Fate Change', 'Zmiana przeznaczenia', fate_en, fate_pl, {
+        'type': 'ability', 'targetType': 'CREATURE', 'level': 0, 'power': 0, 'sounds': {'cast': 'PROTECTA'},
+        'animation': {'affect': ['C01SPA0']}, 'flags': {'positive': True, 'special': True}, 'targetCondition': {},
+        'base': {'range': '0', 'power': 0, 'cost': 0, 'targetModifier': {'smart': True},
+                 'battleEffects': {'fate': {'type': 'core:timed', 'bonus': {
+                     'fate': {'type': 'LOTS_FATE_MARK', 'duration': 'N_TURNS', 'turns': 3}}}}}})
+    put('oracle', caster('AtProphecy', 99))
+    great = caster('AtProphecy', 99)
+    great['lotsAtFate'] = {'type': 'SPELLCASTER', 'subtype': 'spell.lotsAtFate', 'val': 0}
+    great['lotsAtFateOnce'] = {'type': 'LOTS_SPELL_CASTS_LIMIT', 'subtype': 'spell.lotsAtFate', 'val': 1}
+    put('greatOracle', great, drop=['noMeleePenalty', 'castsCure', 'castsCount', 'curePower'])
+    # tier 6: Living Tentacles - a tentacle on a free hex up to 3 hexes away: it blocks the hex, enemies destroy it;
+    # the Deep Kraken keeps up to three
+    creatures['lotsAtTentacle'] = {
+        'name': {'singular': 'Tentacle', 'plural': 'Tentacles'}, 'faction': 'neutral', 'level': 6, 'special': True,
+        'hitPoints': 25, 'speed': 0, 'attack': 0, 'defense': 14, 'damage': {'min': 0, 'max': 0},
+        'cost': {'gold': 0}, 'growth': 0, 'fightValue': 1, 'aiValue': 1, 'advMapAmount': {'min': 1, 'max': 1},
+        'abilities': {'inactive': {'type': 'NOT_ACTIVE'}, 'noRetaliation': {'type': 'NO_RETALIATION'},
+                      'mind': {'type': 'MIND_IMMUNITY'}, 'noMorale': {'type': 'NO_MORALE'},
+                      'noLuck': {'type': 'NO_LUCK'}},
+        'graphics': {'animation': 'atlantis/battle/kraken.json', 'map': 'atlantis/map/units/kraken.json',
+                     'iconLarge': 'atlantis/creatures/kraken-large.png',
+                     'iconSmall': 'atlantis/creatures/kraken-small.png'},
+    }
+    pl[f'creatures.{SCOPE}.lotsAtTentacle.name.singular'] = 'Macka'
+    pl[f'creatures.{SCOPE}.lotsAtTentacle.name.plural'] = 'Macki'
+    for sid, alive in (('lotsAtTentacle', 1), ('lotsAtTentacles', 3)):
+        en = (f'{{Living Tentacles}}\n\nPlaces a tentacle (25 HP per Kraken) on a free hex up to 3 hexes away. It '
+              f'blocks the hex and never acts; enemies destroy it by attacking. At most {alive} at once.')
+        plt = (f'{{Żywe macki}}\n\nUmieszcza mackę (25 PŻ na każdego Krakena) na wolnym polu w promieniu 3 pól. '
+               f'Blokuje pole i nie działa; wrogowie niszczą ją atakami. Najwyżej {alive} naraz.')
+        spell(sid, 'Living Tentacles', 'Żywe macki', en, plt, {
+            'type': 'ability', 'targetType': 'LOCATION', 'level': 0, 'power': 0, 'sounds': {'cast': ''},
+            'animation': {}, 'flags': {'positive': True, 'special': True}, 'targetCondition': {},
+            'base': {'range': '0', 'power': 0, 'cost': 0, 'targetModifier': {'clearAffected': True},
+                     'battleEffects': {'summon': {'type': 'core:summon', 'id': 'lotsAtTentacle', 'permanent': False,
+                                                  'exclusive': False, 'summonSameUnit': False,
+                                                  'lotsAdjacentHex': True, 'lotsMaxDistance': 3,
+                                                  'lotsMaxAlive': alive}}}})
+    put('kraken', caster('AtTentacle', 99), drop=['binds'])
+    put('deepKraken', caster('AtTentacles', 99), drop=['binds', 'threeHeads'])
+    # tier 7: Tsunami (once per battle, instead of the attack) - every enemy unit is pushed 1 hex (Ancient 2) away;
+    # each hex it cannot go costs it half a strike; Deep Pressure (upgrade) - enemies within 2 hexes lose 10% of
+    # their maximum health each round, up to 30%, back when they leave
+    for sid, push in (('lotsAtTsunami', 1), ('lotsAtTsunami2', 2)):
+        en = (f'{{Tsunami}}\n\nOnce per battle, instead of attacking: a wave pushes every enemy unit {push} '
+              f'{"hex" if push == 1 else "hexes"} away. For every hex a unit cannot be pushed (a unit, an obstacle or '
+              f'the edge in the way) it takes half of the Leviathan\'s strike.')
+        plt = (f'{{Tsunami}}\n\nRaz na bitwę, zamiast ataku: fala odpycha każdy wrogi oddział o {push} '
+               f'{"pole" if push == 1 else "pola"}. Za każde pole, o które oddziału nie da się przesunąć (oddział, '
+               f'przeszkoda lub krawędź), dostaje połowę ciosu Lewiatana.')
+        spell(sid, 'Tsunami', 'Tsunami', en, plt, {
+            'type': 'ability', 'targetType': 'NO_TARGET', 'level': 0, 'power': 0, 'sounds': {'cast': 'ICERAY'},
+            'animation': {}, 'flags': {'negative': True, 'special': True}, 'targetCondition': {},
+            'base': {'range': '0', 'power': 0, 'cost': 0,
+                     'battleEffects': {'tsunami': {'type': 'core:lotsTsunami', 'push': push}}}})
+    put('leviathan', caster('AtTsunami', 1, once=True), drop=['breath'])
+    put('ancientLeviathan', dict(caster('AtTsunami2', 1, once=True),
+                                 lotsDeepPressure={'type': 'LOTS_DEEP_PRESSURE', 'val': 10}),
+        drop=['breath', 'waterImmunity', 'mindImmunity'])
 
 main()
 

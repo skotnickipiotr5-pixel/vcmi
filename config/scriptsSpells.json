@@ -232,7 +232,9 @@
 				"summonSameUnit" : { "type" : "boolean" },
 				"atTarget" : { "type" : "boolean" },
 				"nearCaster" : { "type" : "boolean" },
-				"lotsAdjacentHex" : { "type" : "boolean", "description" : "LotS: the creature appears on the aimed hex, which must be free and next to the casting unit" }
+				"lotsAdjacentHex" : { "type" : "boolean", "description" : "LotS: the creature appears on the aimed hex, which must be free and next to the casting unit" },
+				"lotsMaxDistance" : { "type" : "number", "description" : "LotS: with lotsAdjacentHex, the aimed hex may be up to this many hexes from the caster (default 1)" },
+				"lotsMaxAlive" : { "type" : "number", "description" : "LotS: with lotsAdjacentHex, at most this many of the creature may be alive on the caster's side" }
 			},
 			"additionalProperties" : false
 		}
@@ -313,6 +315,36 @@
 				"cross" : { "type" : "boolean" },
 				"damagePercent" : { "type" : "number" },
 				"friendlyFire" : { "type" : "boolean" }
+			},
+			"additionalProperties" : false
+		}
+	},
+	"lotsProphecy" : {
+		"implements" : "spellEffect",
+		"script" : "spells/lots/prophecy",
+		"patches" : [],
+		"schema" : {
+			"properties" : {
+				"type" : {},
+				"indirect" : {},
+				"optional" : {},
+				"ignoreImmunity" : { "type" : "boolean" },
+				"chainLength" : { "type" : "number" },
+				"chainFactor" : { "type" : "number" }
+			},
+			"additionalProperties" : false
+		}
+	},
+	"lotsTsunami" : {
+		"implements" : "spellEffect",
+		"script" : "spells/lots/tsunami",
+		"patches" : [],
+		"schema" : {
+			"properties" : {
+				"type" : {},
+				"indirect" : {},
+				"optional" : {},
+				"push" : { "type" : "number", "description" : "LotS: hexes the wave pushes every enemy unit" }
 			},
 			"additionalProperties" : false
 		}

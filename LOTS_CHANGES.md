@@ -486,3 +486,12 @@ Used by the LotS Seashell Pile of the Abyss.
 - (2.01) Preserve classic: level 7 keeps its classic abilities (the user); upgraded level 3 (Misfortune Eye) also 15% chance of Paralysis after attack.
 - (2.01) Preserve classic level 6: Furbolg / Mystical Furbolg keep their classic abilities without ignoring the target's Defense, ignore 15% / 30% of the enemy's Attack (ENEMY_ATTACK_REDUCTION); new second upgrade Ancient Furbolg (lotsPcAncientbear, automatic building lotsDwellingUp2Lvl6B id 63) with the LotS abilities (+10 Defense per Defend, unlimited retaliation) and 30% of the enemy's Attack ignored.
 - (2.01) Haven: Polish town name Zatoka Piratów (level8 haven polish.json).
+
+- (2.01) Atlantis (atlantis-town-new), new abilities dictated by the user; the earlier abilities are gone (shooting and flying stay):
+  - T1 Triton / Legionary: Spear Wall (LOTS_SPEAR_WALL 25/40) - an enemy that moved 3+ hexes before attacking them in melee first takes 25/40% of their normal damage.
+  - T2 Harpooner / Leviathan Hunter: Hooked Harpoon (pull 1/2 hexes); Hunter: Breaking the Bonds (2 damage per Hunter per hex moved away).
+  - T3 Hippocampus / War Hippocampus: Sea Current (LOTS_SEA_CURRENT, obstacle lotsSeaCurrent for 2 rounds): allies pay half a point per hex (makeBFS in half points); War Hippocampus current costs enemies 2.
+  - T4 Orichalcum Guard / Praetorian: Magic Absorption 25/40% of spell damage stored, released by the next melee attack; Praetorian: Metal Memory (-10% per further hit of the same enemy unit, up to 30%).
+  - T5 Oracle / Great Oracle: Doom Prophecy (mark for the round; 20% health lost -> 10% of the marked health as extra damage); Great Oracle: Fate Change once per battle (3 rounds, enemy attacks roll twice, the lower counts).
+  - T6 Kraken / Deep Kraken: Living Tentacles (summon on a free hex up to 3 hexes away, 25 HP per Kraken, 1 / 3 alive at once; summon lotsMaxDistance, lotsMaxAlive).
+  - T7 Leviathan / Ancient: Tsunami once per battle (push every enemy 1/2 hexes away, half a strike per hex not pushed); Ancient: Deep Pressure (enemies within 2 hexes -10% max health per round, up to 30%, back when they leave).

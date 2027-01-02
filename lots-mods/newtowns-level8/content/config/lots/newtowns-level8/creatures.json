@@ -2223,6 +2223,295 @@
 	"heroes-memorial.h7:h7SanctuaryRonin": {
 		"special": true
 	},
+	"atlantis-town-new:triton": {
+		"abilities": {
+			"lotsSpearWall": {
+				"type": "LOTS_SPEAR_WALL",
+				"val": 25
+			}
+		}
+	},
+	"atlantis-town-new:tritonLegionary": {
+		"abilities": {
+			"extraRetaliation": null,
+			"lotsSpearWall": {
+				"type": "LOTS_SPEAR_WALL",
+				"val": 40
+			}
+		}
+	},
+	"atlantis-town-new:harpooner": {
+		"abilities": {
+			"lotsHarpoon": {
+				"type": "LOTS_HARPOON_PULL",
+				"val": 1
+			}
+		}
+	},
+	"atlantis-town-new:leviathanHunter": {
+		"abilities": {
+			"slows": null,
+			"lotsHarpoon": {
+				"type": "LOTS_HARPOON_PULL",
+				"val": 2
+			},
+			"lotsTether": {
+				"type": "LOTS_TETHER",
+				"val": 2
+			}
+		}
+	},
+	"atlantis-town-new:hippocampus": {
+		"abilities": {
+			"lotsSeaCurrent": {
+				"type": "LOTS_SEA_CURRENT",
+				"val": 1
+			}
+		}
+	},
+	"atlantis-town-new:warHippocampus": {
+		"abilities": {
+			"strikeAndReturn": null,
+			"lotsSeaCurrent": {
+				"type": "LOTS_SEA_CURRENT",
+				"val": 2
+			}
+		}
+	},
+	"atlantis-town-new:orichalcumGuard": {
+		"abilities": {
+			"magicResistance": null,
+			"lotsSpellAbsorb": {
+				"type": "LOTS_SPELL_ABSORB",
+				"val": 25
+			}
+		}
+	},
+	"atlantis-town-new:orichalcumPraetorian": {
+		"abilities": {
+			"magicResistance": null,
+			"rangedDamageReduction": null,
+			"lotsSpellAbsorb": {
+				"type": "LOTS_SPELL_ABSORB",
+				"val": 40
+			},
+			"lotsMetalMemory": {
+				"type": "LOTS_METAL_MEMORY",
+				"val": 10
+			}
+		}
+	},
+	"atlantis-town-new:oracle": {
+		"abilities": {
+			"lotsAtProphecy": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsAtProphecy",
+				"val": 0
+			},
+			"lotsCasts": {
+				"type": "CASTS",
+				"val": 99
+			},
+			"lotsSpellPower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 100,
+				"hidden": true
+			},
+			"noDefaultCast": {
+				"type": "NO_SPELLCAST_BY_DEFAULT"
+			}
+		}
+	},
+	"atlantis-town-new:greatOracle": {
+		"abilities": {
+			"noMeleePenalty": null,
+			"castsCure": null,
+			"castsCount": null,
+			"curePower": null,
+			"lotsAtProphecy": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsAtProphecy",
+				"val": 0
+			},
+			"lotsCasts": {
+				"type": "CASTS",
+				"val": 99
+			},
+			"lotsSpellPower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 100,
+				"hidden": true
+			},
+			"noDefaultCast": {
+				"type": "NO_SPELLCAST_BY_DEFAULT"
+			},
+			"lotsAtFate": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsAtFate",
+				"val": 0
+			},
+			"lotsAtFateOnce": {
+				"type": "LOTS_SPELL_CASTS_LIMIT",
+				"subtype": "spell.lotsAtFate",
+				"val": 1
+			}
+		}
+	},
+	"lotsAtTentacle": {
+		"name": {
+			"singular": "Tentacle",
+			"plural": "Tentacles"
+		},
+		"faction": "neutral",
+		"level": 6,
+		"special": true,
+		"hitPoints": 25,
+		"speed": 0,
+		"attack": 0,
+		"defense": 14,
+		"damage": {
+			"min": 0,
+			"max": 0
+		},
+		"cost": {
+			"gold": 0
+		},
+		"growth": 0,
+		"fightValue": 1,
+		"aiValue": 1,
+		"advMapAmount": {
+			"min": 1,
+			"max": 1
+		},
+		"abilities": {
+			"inactive": {
+				"type": "NOT_ACTIVE"
+			},
+			"noRetaliation": {
+				"type": "NO_RETALIATION"
+			},
+			"mind": {
+				"type": "MIND_IMMUNITY"
+			},
+			"noMorale": {
+				"type": "NO_MORALE"
+			},
+			"noLuck": {
+				"type": "NO_LUCK"
+			}
+		},
+		"graphics": {
+			"animation": "atlantis/battle/kraken.json",
+			"map": "atlantis/map/units/kraken.json",
+			"iconLarge": "atlantis/creatures/kraken-large.png",
+			"iconSmall": "atlantis/creatures/kraken-small.png"
+		}
+	},
+	"atlantis-town-new:kraken": {
+		"abilities": {
+			"binds": null,
+			"lotsAtTentacle": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsAtTentacle",
+				"val": 0
+			},
+			"lotsCasts": {
+				"type": "CASTS",
+				"val": 99
+			},
+			"lotsSpellPower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 100,
+				"hidden": true
+			},
+			"noDefaultCast": {
+				"type": "NO_SPELLCAST_BY_DEFAULT"
+			}
+		}
+	},
+	"atlantis-town-new:deepKraken": {
+		"abilities": {
+			"binds": null,
+			"threeHeads": null,
+			"lotsAtTentacles": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsAtTentacles",
+				"val": 0
+			},
+			"lotsCasts": {
+				"type": "CASTS",
+				"val": 99
+			},
+			"lotsSpellPower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 100,
+				"hidden": true
+			},
+			"noDefaultCast": {
+				"type": "NO_SPELLCAST_BY_DEFAULT"
+			}
+		}
+	},
+	"atlantis-town-new:leviathan": {
+		"abilities": {
+			"breath": null,
+			"lotsAtTsunami": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsAtTsunami",
+				"val": 0
+			},
+			"lotsCasts": {
+				"type": "CASTS",
+				"val": 1
+			},
+			"lotsSpellPower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 100,
+				"hidden": true
+			},
+			"noDefaultCast": {
+				"type": "NO_SPELLCAST_BY_DEFAULT"
+			},
+			"lotsAtTsunamiOnce": {
+				"type": "LOTS_SPELL_CASTS_LIMIT",
+				"subtype": "spell.lotsAtTsunami",
+				"val": 1
+			}
+		}
+	},
+	"atlantis-town-new:ancientLeviathan": {
+		"abilities": {
+			"breath": null,
+			"waterImmunity": null,
+			"mindImmunity": null,
+			"lotsAtTsunami2": {
+				"type": "SPELLCASTER",
+				"subtype": "spell.lotsAtTsunami2",
+				"val": 0
+			},
+			"lotsCasts": {
+				"type": "CASTS",
+				"val": 1
+			},
+			"lotsSpellPower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 100,
+				"hidden": true
+			},
+			"noDefaultCast": {
+				"type": "NO_SPELLCAST_BY_DEFAULT"
+			},
+			"lotsAtTsunami2Once": {
+				"type": "LOTS_SPELL_CASTS_LIMIT",
+				"subtype": "spell.lotsAtTsunami2",
+				"val": 1
+			},
+			"lotsDeepPressure": {
+				"type": "LOTS_DEEP_PRESSURE",
+				"val": 10
+			}
+		}
+	},
 	"hota.factory:hotaDreadnought": {
 		"name": {
 			"plural": "Dreadnoughts",

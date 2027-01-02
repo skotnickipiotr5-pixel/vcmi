@@ -504,6 +504,18 @@ class JsonNode;
 	BONUS_NAME(LOTS_DREAD_HEALTH) /* LotS: enemies within 2 hexes have val% less maximum health */ \
 	BONUS_NAME(LOTS_DEFIANCE) /* LotS: +1% damage per 1% of the health its stack is missing, up to val% */ \
 	BONUS_NAME(LOTS_DEATH_COUNTED) /* LotS, internal: the death of the unit was counted for LOTS_SOUL_HARVEST */ \
+	BONUS_NAME(LOTS_SPELL_ABSORB) /* LotS: val% of the spell damage it takes is stored and dealt as extra damage by its next melee attack */ \
+	BONUS_NAME(LOTS_SPELL_ABSORB_STORED) /* LotS, internal: spell damage stored by LOTS_SPELL_ABSORB */ \
+	BONUS_NAME(LOTS_SEA_CURRENT) /* LotS: leaves a sea current on its path for 2 rounds: allies pay half a movement point per hex there; val 2: enemies pay 2 */ \
+	BONUS_NAME(LOTS_METAL_MEMORY) /* LotS: every further hit from the same enemy unit deals val% less, up to 3*val% */ \
+	BONUS_NAME(LOTS_METAL_MEMORY_HIT) /* LotS, internal: one hit taken from the unit val-1 (LOTS_METAL_MEMORY) */ \
+	BONUS_NAME(LOTS_PROPHECY_MARK) /* LotS: doom prophecy; val: health when marked - losing 20% of it this round costs 10% more */ \
+	BONUS_NAME(LOTS_FATE_MARK) /* LotS: fate change - enemy attacks roll the damage twice and the lower roll counts */ \
+	BONUS_NAME(LOTS_DEEP_PRESSURE) /* LotS: enemies within 2 hexes lose val% of their maximum health each round, up to 3*val%, back when out of reach */ \
+	BONUS_NAME(LOTS_SPEAR_WALL) /* LotS: an enemy that moved at least 3 hexes before attacking it in melee first takes val% of its normal damage */ \
+	BONUS_NAME(LOTS_HARPOON_PULL) /* LotS: a hit enemy is pulled up to val hexes towards the unit (free hexes only) */ \
+	BONUS_NAME(LOTS_TETHER) /* LotS: a hit enemy takes val damage per creature of the unit for every hex it moves away from the unit in its next move */ \
+	BONUS_NAME(LOTS_TETHER_MARK) /* LotS, internal: tethered by the unit with id val-1 (LOTS_TETHER) */ \
 	BONUS_NAME(LOTS_KILL_EXTRA_TURN) /* LotS: after annihilating an enemy stack with an attack the unit acts again */ \
 	BONUS_NAME(LOTS_LINE_BREAK) /* LotS: after its melee attack the target is pushed one hex back and the unit takes its place; an enemy stack behind the target: both take val% of the attack's damage instead */ \
 	BONUS_NAME(LOTS_PREY_TRACKING) /* LotS: the enemy it attacked becomes its prey; every hex the prey moves gives +val% damage against it on the next attack, up to addInfo% */ \

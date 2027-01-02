@@ -126,7 +126,8 @@ end
 --- and return list of affected units
 local NEIGHBOURS = { "copyToNorthWest", "copyToNorthEast", "copyToEast", "copyToSouthEast", "copyToSouthWest", "copyToWest" }
 
---- LotS: lotsAdjacentHex - the aimed hex itself, only when it is free and next to the casting unit (Dai Viet barricade)
+--- LotS: lotsAdjacentHex - the aimed hex itself, only when it is free and at most lotsMaxDistance hexes (default 1,
+--- next to it) from the casting unit (Dai Viet barricade, Atlantis kraken tentacles)
 function Script:lotsAdjacentTarget(mechanics, aimPoint)
 	local battle = mechanics:getBattle()
 	local caster = mechanics:getUnitCaster()
@@ -137,15 +138,37 @@ function Script:lotsAdjacentTarget(mechanics, aimPoint)
 	if battle:getUnitByPos(aim, true) ~= nil or #battle:getObstaclesOnPos(aim, false) > 0 then
 		return {}
 	end
+	-- LotS: lotsMaxAlive - at most that many of the creature alive on the caster's side at once
+	local maxAlive = rawget(self, "lotsMaxAlive")
+	if maxAlive ~= nil then
+		local alive = battle:getUnitsIf(function(unit)
+			return unit:getSide() == mechanics:getCasterSide() and unit:isAlive() and not unit:isClone()
+				and unit:getCreature():getJsonKey() == LIBRARY:getCreatureByName(self.id):getJsonKey()
+		end)
+		if #alive >= maxAlive then
+			return {}
+		end
+	end
+	local maxDistance = rawget(self, "lotsMaxDistance") or 1
+	local frontier = {}
 	local hexes = caster:getHexes()
 	for i = 1, hexes:size() do
-		local own = hexes:at(i)
-		for _, d in ipairs(NEIGHBOURS) do
-			local n = own[d](own)
-			if n:isValid() and n == aim then
-				return { { hex = aim, unit = nil } }
+		table.insert(frontier, hexes:at(i))
+	end
+	for _ = 1, maxDistance do
+		local nextFrontier = {}
+		for _, own in ipairs(frontier) do
+			for _, d in ipairs(NEIGHBOURS) do
+				local n = own[d](own)
+				if n:isValid() then
+					if n == aim then
+						return { { hex = aim, unit = nil } }
+					end
+					table.insert(nextFrontier, n)
+				end
 			end
 		end
+		frontier = nextFrontier
 	end
 	return {}
 end

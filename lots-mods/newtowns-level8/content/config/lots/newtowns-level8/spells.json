@@ -448,5 +448,510 @@
 			"advanced": {},
 			"expert": {}
 		}
+	},
+	"lotsSeaCurrent": {
+		"name": "Sea Current",
+		"type": "combat",
+		"targetType": "LOCATION",
+		"level": 0,
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": true
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"flags": {
+			"indifferent": true,
+			"special": true
+		},
+		"sounds": {
+			"cast": ""
+		},
+		"power": 0,
+		"levels": {
+			"none": {
+				"range": "0",
+				"cost": 0,
+				"power": 0,
+				"description": "",
+				"targetModifier": {
+					"clearAffected": true
+				},
+				"battleEffects": {
+					"obstacle": {
+						"type": "obstacle",
+						"hidden": false,
+						"passable": true,
+						"trap": false,
+						"turnsRemaining": 2,
+						"attacker": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "lots/seaCurrent",
+							"appearAnimation": "",
+							"removalAnimation": ""
+						},
+						"defender": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "lots/seaCurrent",
+							"appearAnimation": "",
+							"removalAnimation": ""
+						}
+					}
+				}
+			},
+			"basic": {
+				"range": "0",
+				"cost": 0,
+				"power": 0,
+				"description": "",
+				"targetModifier": {
+					"clearAffected": true
+				},
+				"battleEffects": {
+					"obstacle": {
+						"type": "obstacle",
+						"hidden": false,
+						"passable": true,
+						"trap": false,
+						"turnsRemaining": 2,
+						"attacker": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "lots/seaCurrent",
+							"appearAnimation": "",
+							"removalAnimation": ""
+						},
+						"defender": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "lots/seaCurrent",
+							"appearAnimation": "",
+							"removalAnimation": ""
+						}
+					}
+				}
+			},
+			"advanced": {
+				"range": "0",
+				"cost": 0,
+				"power": 0,
+				"description": "",
+				"targetModifier": {
+					"clearAffected": true
+				},
+				"battleEffects": {
+					"obstacle": {
+						"type": "obstacle",
+						"hidden": false,
+						"passable": true,
+						"trap": false,
+						"turnsRemaining": 2,
+						"attacker": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "lots/seaCurrent",
+							"appearAnimation": "",
+							"removalAnimation": ""
+						},
+						"defender": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "lots/seaCurrent",
+							"appearAnimation": "",
+							"removalAnimation": ""
+						}
+					}
+				}
+			},
+			"expert": {
+				"range": "0",
+				"cost": 0,
+				"power": 0,
+				"description": "",
+				"targetModifier": {
+					"clearAffected": true
+				},
+				"battleEffects": {
+					"obstacle": {
+						"type": "obstacle",
+						"hidden": false,
+						"passable": true,
+						"trap": false,
+						"turnsRemaining": 2,
+						"attacker": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "lots/seaCurrent",
+							"appearAnimation": "",
+							"removalAnimation": ""
+						},
+						"defender": {
+							"shape": [
+								[
+									""
+								]
+							],
+							"range": [
+								[
+									""
+								]
+							],
+							"animation": "lots/seaCurrent",
+							"appearAnimation": "",
+							"removalAnimation": ""
+						}
+					}
+				}
+			}
+		}
+	},
+	"lotsAtProphecy": {
+		"type": "ability",
+		"targetType": "CREATURE",
+		"level": 0,
+		"power": 0,
+		"sounds": {
+			"cast": "CURSE"
+		},
+		"animation": {
+			"affect": [
+				"C04SPA0"
+			]
+		},
+		"flags": {
+			"negative": true,
+			"special": true
+		},
+		"targetCondition": {},
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": true
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"levels": {
+			"base": {
+				"range": "0",
+				"power": 0,
+				"cost": 0,
+				"targetModifier": {
+					"smart": true
+				},
+				"battleEffects": {
+					"prophecy": {
+						"type": "core:lotsProphecy"
+					}
+				},
+				"description": "{Doom Prophecy}\n\nMarks an enemy unit until the end of the round. If it loses at least 20% of its health (as it was when marked) this round, the prophecy comes true: it takes extra damage equal to 10% of that health."
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
+		},
+		"name": "Doom Prophecy"
+	},
+	"lotsAtFate": {
+		"type": "ability",
+		"targetType": "CREATURE",
+		"level": 0,
+		"power": 0,
+		"sounds": {
+			"cast": "PROTECTA"
+		},
+		"animation": {
+			"affect": [
+				"C01SPA0"
+			]
+		},
+		"flags": {
+			"positive": true,
+			"special": true
+		},
+		"targetCondition": {},
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": true
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"levels": {
+			"base": {
+				"range": "0",
+				"power": 0,
+				"cost": 0,
+				"targetModifier": {
+					"smart": true
+				},
+				"battleEffects": {
+					"fate": {
+						"type": "core:timed",
+						"bonus": {
+							"fate": {
+								"type": "LOTS_FATE_MARK",
+								"duration": "N_TURNS",
+								"turns": 3
+							}
+						}
+					}
+				},
+				"description": "{Fate Change}\n\nOnce per battle: for 3 rounds the damage of enemy attacks on the chosen ally is rolled twice and the lower roll counts."
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
+		},
+		"name": "Fate Change"
+	},
+	"lotsAtTentacle": {
+		"type": "ability",
+		"targetType": "LOCATION",
+		"level": 0,
+		"power": 0,
+		"sounds": {
+			"cast": ""
+		},
+		"animation": {},
+		"flags": {
+			"positive": true,
+			"special": true
+		},
+		"targetCondition": {},
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": true
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"levels": {
+			"base": {
+				"range": "0",
+				"power": 0,
+				"cost": 0,
+				"targetModifier": {
+					"clearAffected": true
+				},
+				"battleEffects": {
+					"summon": {
+						"type": "core:summon",
+						"id": "lotsAtTentacle",
+						"permanent": false,
+						"exclusive": false,
+						"summonSameUnit": false,
+						"lotsAdjacentHex": true,
+						"lotsMaxDistance": 3,
+						"lotsMaxAlive": 1
+					}
+				},
+				"description": "{Living Tentacles}\n\nPlaces a tentacle (25 HP per Kraken) on a free hex up to 3 hexes away. It blocks the hex and never acts; enemies destroy it by attacking. At most 1 at once."
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
+		},
+		"name": "Living Tentacles"
+	},
+	"lotsAtTentacles": {
+		"type": "ability",
+		"targetType": "LOCATION",
+		"level": 0,
+		"power": 0,
+		"sounds": {
+			"cast": ""
+		},
+		"animation": {},
+		"flags": {
+			"positive": true,
+			"special": true
+		},
+		"targetCondition": {},
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": true
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"levels": {
+			"base": {
+				"range": "0",
+				"power": 0,
+				"cost": 0,
+				"targetModifier": {
+					"clearAffected": true
+				},
+				"battleEffects": {
+					"summon": {
+						"type": "core:summon",
+						"id": "lotsAtTentacle",
+						"permanent": false,
+						"exclusive": false,
+						"summonSameUnit": false,
+						"lotsAdjacentHex": true,
+						"lotsMaxDistance": 3,
+						"lotsMaxAlive": 3
+					}
+				},
+				"description": "{Living Tentacles}\n\nPlaces a tentacle (25 HP per Kraken) on a free hex up to 3 hexes away. It blocks the hex and never acts; enemies destroy it by attacking. At most 3 at once."
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
+		},
+		"name": "Living Tentacles"
+	},
+	"lotsAtTsunami": {
+		"type": "ability",
+		"targetType": "NO_TARGET",
+		"level": 0,
+		"power": 0,
+		"sounds": {
+			"cast": "ICERAY"
+		},
+		"animation": {},
+		"flags": {
+			"negative": true,
+			"special": true
+		},
+		"targetCondition": {},
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": true
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"levels": {
+			"base": {
+				"range": "0",
+				"power": 0,
+				"cost": 0,
+				"battleEffects": {
+					"tsunami": {
+						"type": "core:lotsTsunami",
+						"push": 1
+					}
+				},
+				"description": "{Tsunami}\n\nOnce per battle, instead of attacking: a wave pushes every enemy unit 1 hex away. For every hex a unit cannot be pushed (a unit, an obstacle or the edge in the way) it takes half of the Leviathan's strike."
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
+		},
+		"name": "Tsunami"
+	},
+	"lotsAtTsunami2": {
+		"type": "ability",
+		"targetType": "NO_TARGET",
+		"level": 0,
+		"power": 0,
+		"sounds": {
+			"cast": "ICERAY"
+		},
+		"animation": {},
+		"flags": {
+			"negative": true,
+			"special": true
+		},
+		"targetCondition": {},
+		"school": {
+			"air": false,
+			"earth": false,
+			"fire": false,
+			"water": true
+		},
+		"defaultGainChance": 0,
+		"gainChance": {},
+		"levels": {
+			"base": {
+				"range": "0",
+				"power": 0,
+				"cost": 0,
+				"battleEffects": {
+					"tsunami": {
+						"type": "core:lotsTsunami",
+						"push": 2
+					}
+				},
+				"description": "{Tsunami}\n\nOnce per battle, instead of attacking: a wave pushes every enemy unit 2 hexes away. For every hex a unit cannot be pushed (a unit, an obstacle or the edge in the way) it takes half of the Leviathan's strike."
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
+		},
+		"name": "Tsunami"
 	}
 }

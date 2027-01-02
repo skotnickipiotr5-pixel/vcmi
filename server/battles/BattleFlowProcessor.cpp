@@ -432,6 +432,51 @@ void BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 		}
 	}
 
+	// LotS: LOTS_DEEP_PRESSURE (Ancient Leviathan) - enemies within 2 hexes of it lose val% of their maximum health
+	// each round (up to 3*val%); the loss is gone as soon as they start a round out of its reach
+	{
+		SetStackEffect sse;
+		sse.battleID = battle.getBattle()->getBattleID();
+		const auto stacks = battle.battleGetAllStacks(false);
+		for(const auto * victim : stacks)
+		{
+			if(!victim->alive())
+				continue;
+			int step = 0;
+			for(const auto * leviathan : stacks)
+				if(leviathan->alive() && leviathan->unitSide() != victim->unitSide()
+					&& leviathan->hasBonusOfType(BonusType::LOTS_DEEP_PRESSURE))
+				{
+					int distance = 100;
+					for(const auto & a : leviathan->getHexes())
+						for(const auto & b : victim->getHexes())
+							vstd::amin(distance, static_cast<int>(BattleHex::getDistance(a, b)));
+					if(distance <= 2)
+						vstd::amax(step, leviathan->valOfBonuses(BonusType::LOTS_DEEP_PRESSURE));
+				}
+			std::vector<Bonus> old;
+			int now = 0;
+			for(const auto & b : *victim->getBonuses(Selector::type()(BonusType::STACK_HEALTH).And(Selector::sourceTypeSel(BonusSource::OTHER))))
+				if(b->stacking.rfind("lotsPressure", 0) == 0)
+				{
+					old.push_back(*b);
+					vstd::amin(now, b->val);
+				}
+			if(!old.empty())
+				sse.toRemove.emplace_back(victim->unitId(), old);
+			if(step > 0)
+			{
+				const int loss = std::max(-3 * step, now - step);
+				Bonus pressure(BonusDuration::ONE_BATTLE, BonusType::STACK_HEALTH, BonusSource::OTHER, loss, BonusSourceID());
+				pressure.valType = BonusValueType::PERCENT_TO_ALL;
+				pressure.stacking = "lotsPressure" + std::to_string(-loss);
+				sse.toAdd.emplace_back(victim->unitId(), std::vector<Bonus>{pressure});
+			}
+		}
+		if(!sse.toAdd.empty() || !sse.toRemove.empty())
+			gameHandler->sendAndApply(sse);
+	}
+
 	// LotS: LOTS_DEFERRED_SUFFERING (Dai Viet turtles) - the deferred part of the blows is dealt, one third per round
 	{
 		StacksInjured injured;

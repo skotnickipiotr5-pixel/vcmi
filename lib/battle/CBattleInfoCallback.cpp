@@ -9,6 +9,7 @@
  */
 #include "StdInc.h"
 #include "CBattleInfoCallback.h"
+#include "../spells/CSpellHandler.h"
 
 #include <vcmi/scripting/Service.h>
 #include <vstd/RNG.h>
@@ -1486,6 +1487,35 @@ ReachabilityInfo CBattleInfoCallback::makeBFS(const AccessibilityInfo & accessib
 	for(int hex = 0; hex < GameConstants::BFIELD_SIZE; hex++)
 		accessibleCache[hex] = accessibility.accessible(hex, params.doubleWide, params.side, params.canUseGate);
 
+	// LotS: LOTS_SEA_CURRENT (Atlantis Hippocampi) - the current costs allies half a point per hex (two hexes for one,
+	// rounded down) and enemies of a War Hippocampus current 2 points; the search then runs in half points
+	std::array<int, GameConstants::BFIELD_SIZE> stepCost{};
+	stepCost.fill(1);
+	int scale = 1;
+	if(!params.flying && params.side != BattleSide::NONE)
+	{
+		for(const auto & obstacle : getBattle()->getAllObstacles())
+		{
+			const auto * current = dynamic_cast<const SpellCreatedObstacle *>(obstacle.get());
+			if(!current || current->ID < 0 || !SpellID(current->ID).toSpell() || !boost::ends_with(SpellID(current->ID).toSpell()->getJsonKey(), ":lotsSeaCurrent"))
+				continue;
+			if(scale == 1)
+			{
+				scale = 2;
+				stepCost.fill(2);
+			}
+			for(const auto & hex : current->getAffectedTiles())
+			{
+				if(!hex.isValid())
+					continue;
+				if(current->casterSide == params.side)
+					stepCost[hex.toInt()] = std::min(stepCost[hex.toInt()], 1);
+				else if(current->casterSpellPower >= 2)
+					stepCost[hex.toInt()] = std::max(stepCost[hex.toInt()], 4);
+			}
+		}
+	}
+
 	while(!hexq.empty()) //bfs loop
 	{
 		const BattleHex curHex = hexq.front();
@@ -1495,10 +1525,9 @@ ReachabilityInfo CBattleInfoCallback::makeBFS(const AccessibilityInfo & accessib
 		if(isInObstacle(curHex, obstacles, checkParams))
 			continue;
 
-		const int costToNeighbour = ret.distances.at(curHex.toInt()) + 1;
-
 		for(const BattleHex & neighbour : curHex.getNeighbouringTiles())
 		{
+			const int costToNeighbour = ret.distances.at(curHex.toInt()) + stepCost[neighbour.toInt()];
 			auto additionalCost = 0;
 
 			if(params.bypassEnemyStacks)
@@ -1507,7 +1536,7 @@ ReachabilityInfo CBattleInfoCallback::makeBFS(const AccessibilityInfo & accessib
 
 				if(enemyToBypass >= 0)
 				{
-					additionalCost = enemyToBypass;
+					additionalCost = enemyToBypass * scale;
 				}
 			}
 
@@ -1521,6 +1550,11 @@ ReachabilityInfo CBattleInfoCallback::makeBFS(const AccessibilityInfo & accessib
 			}
 		}
 	}
+
+	if(scale > 1)
+		for(auto & distance : ret.distances)
+			if(distance != ReachabilityInfo::INFINITE_DIST)
+				distance /= scale;
 
 	return ret;
 }

@@ -123,6 +123,26 @@ function Script:apply(mechanics, server, target)
 				end
 			end
 			local dmg, killed = server:damageUnit(battle, unit, amount)
+			-- LotS: LOTS_PROPHECY_MARK (Atlantis Oracles) - the prophecy comes true when the unit has lost 20% of its health
+			local doomed = battle:getUnitByID(unit:unitID())
+			if doomed and doomed:isAlive() and doomed:hasBonuses({type = "LOTS_PROPHECY_MARK"}) then
+				local marked = doomed:getBonusesValue({type = "LOTS_PROPHECY_MARK"})
+				if marked > 0 and doomed:getAvailableHealth() * 100 <= marked * 80 then
+					server:removeUnitBonuses(battle, doomed, doomed:getBonuses({type = "LOTS_PROPHECY_MARK"}))
+					server:damageUnit(battle, doomed, math.max(1, math.floor(marked / 10)))
+				end
+			end
+			-- LotS: LOTS_SPELL_ABSORB (Orichalcum Guards) - part of the spell damage is stored for the next melee attack
+			if dmg > 0 and unit:isAlive() and unit:hasBonuses({type = "LOTS_SPELL_ABSORB"}) then
+				local stored = math.floor(dmg * math.min(100, unit:getBonusesValue({type = "LOTS_SPELL_ABSORB"})) / 100)
+				if stored > 0 then
+					server:addUnitBonus(battle, unit, {
+						type = "LOTS_SPELL_ABSORB_STORED", val = stored, duration = ENUM.BonusDuration.oneBattle,
+						sourceType = ENUM.BonusSource.other,
+						stacking = "lotsAbsorb" .. tostring(unit:getBonusesValue({type = "LOTS_SPELL_ABSORB_STORED"})) .. "_" .. tostring(stored)
+					}, true)
+				end
+			end
 			if describe then
 				if firstUnit then multiple = true else firstUnit = unit end
 				totalDamage = totalDamage + dmg

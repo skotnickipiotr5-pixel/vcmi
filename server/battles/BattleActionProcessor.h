@@ -258,7 +258,8 @@ public:
 	void lotsCastAround(const CBattleInfoCallback & battle, const CStack * caster, const CStack * center, SpellID spell, int count) const;
 	bool lotsImmovable(const CBattleInfoCallback & battle, const battle::Unit * unit) const;
 	void lotsAfterMove(const CBattleInfoCallback & battle, int unitId, BattleHex start);
-	void lotsPlaceSpellObstacle(const CBattleInfoCallback & battle, const CStack * caster, const CSpell * spell, const BattleHex & hex) const;
+	void lotsPlaceSpellObstacle(const CBattleInfoCallback & battle, const CStack * caster, const CSpell * spell, const BattleHex & hex, int power = 0) const;
+	void lotsCheckProphecy(const CBattleInfoCallback & battle, int unitId);
 
 	/// Discards queued events when a battle ends
 	void forgetPendingEvents(const BattleID & battleID);
